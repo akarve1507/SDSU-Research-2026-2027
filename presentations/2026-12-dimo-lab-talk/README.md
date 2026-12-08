@@ -1,29 +1,25 @@
 # DiMo Lab talk (December 2026): interactive presentation
 
-**Open it:** https://claude.ai/artifact/SGobVw6huB9RruXXAywiai (private to Anusha until shared from the page's Share menu). The same page is `index.html` here; open it in any browser (keep the 3 PNG files next to it).
+**Open it:** https://claude.ai/artifact/SGobVw6huB9RruXXAywiai (private to Anusha until shared from the page's Share menu). The same page is `index.html` here; open it in any browser (no extra files needed).
 
-A 10-minute informal lab-meeting talk. It follows the outline of the lab template (`DiMo_Lab_Slides_Template.pptx`: background, methods, results, conclusions) but is a custom interactive web page, not PowerPoint.
+**Current version (2026-12-07): a one-page interactive scroll story in 5 chapters** (DECISIONS E6–E7). The older 12-slide version is kept in `archive/v1_12_slides/` (with its 3 PNG files).
 
 ## How to present
-- **Next / Back** buttons, or the ← → arrow keys (also PageUp/PageDown for clickers).
-- **Full screen** button. **Speaker notes** button (or the `N` key) shows the script for the current slide.
-- Each slide has a link (`#slide-5` and so on).
+- Scroll, or press **Space** / → / PageDown for the next chapter (← / PageUp for the previous one). Clickers work.
+- The **chapter bar** on top jumps to any chapter and shows where you are (orange line = progress).
+- **Speaker notes** button (or the `N` key) shows the script for the current chapter. **Full screen** button.
+- Each chapter has a link (`#c3` and so on). After the talk, people can open the same link and play with everything.
 
-## Slides and what you can click
-| # | Title | Interaction |
-|---|---|---|
-| 1 | A stochastic temperature model for Dhaka and its effect on mosquitoes | the model draws a new random year live; "Draw another random year" |
-| 2 | Mosquitoes run on temperature | temperature slider + presets (15, 27.1, 33 °C): eggs/day, days to adult, adult lifespan |
-| 3 | Real weather is not a smooth curve (aim) | switch lines: smooth average, real data, one model run |
-| 4 | The model: an average plus two random waves | click T<sub>m</sub>, A(t), B(t) for their numbers; randomness slider 0–2× |
-| 5 | Is the randomness the right size? | 200 runs build the 95% band live, then the real data; "Run 200 again"; live coverage |
-| 6 | MMNN prediction: learn the average of all possible futures | "Add 50 futures" from 9 Jan 2024; running average |
-| 7 | Your guess: how close can we predict tomorrow’s temperature? | audience vote, then RMSE bars |
-| 8 | Does the network match the equations? | tabs: vs stochastic equations / vs real data (regression + t-test) |
-| 9 | Temperature drives the mosquito population | live mosquito simulation, smooth vs random temperature, add runs |
-| 10 | Your guess: more mosquitoes, the same, or fewer? | vote, then "7% fewer" |
-| 11 | The same network predicts mosquitoes | results (0.03%, 0.2%, p = 0.999) |
-| 12 | Takeaways | — |
+## Chapters and what you can click
+| # | Chapter | Story step | Interaction |
+|---|---|---|---|
+| 1 | The problem | Dengue 2023 (321,179 hospitalised, 1,705 deaths; DGHS) → mosquitoes run on temperature → Dhaka's temperature is random → most models use a smooth average → our question | real Dhaka data, smooth curve and a live random year; "Draw another random year" |
+| 2 | Weather model | Step one: build Dhaka's weather | click T<sub>m</sub>, A(t), B(t); 200 runs build the 95% band live, then the real data (93%); "Run 200 again" |
+| 3 | MINN | Step two: predict it | before (end-value loss) vs now (professor's residual loss); chart of 2024 test error builds on arrival; "Build the chart again" |
+| 4 | Mosquitoes | Step three: what randomness does to mosquitoes | temperature slider + presets → rates; live mosquito simulation, smooth vs random, add runs; 7% fewer |
+| 5 | Takeaways | Back to the question: 93%, 0.08%, 7% fewer; next steps | — |
+
+Sources for chapter 1: DGHS figures as reported by The Business Standard ("Dengue deaths in 2023 double the total toll in 23 years") and The Financial Express (2022: 62,423 cases, 281 deaths); daily temperature swings linked to dengue in Dhaka: PMC4498835.
 
 All live parts run the real model with the fitted Dhaka parameters and the real 2022–2024 daily data (embedded in the page). Checked: the live mosquito simulation gives exactly 35,258 average adults with smooth temperature (same as the Python notebook), and the live 200-run band covers about 93% of real days.
 

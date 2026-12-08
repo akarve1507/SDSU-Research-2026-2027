@@ -264,5 +264,6 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 
 ## `tools`
 
-- `test_presentation.js` (3 KB)
+- `test_presentation.js` (3 KB, tests the 5-chapter scroll story)
+- `archive/test_presentation_v1_12_slides.js`
 - `verify_notebooks.py` (4 KB)

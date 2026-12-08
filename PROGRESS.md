@@ -18,7 +18,7 @@ Last updated: **2026-12-07**
 | 10 | Combined temperature + mosquito model (deterministic + 200 stochastic runs) | `notebooks/03_mosquito_combined/` |
 | 11 | MMNN prediction for mosquitoes, regression, t-test, hidden layers | `notebooks/04_mmnn_mosquito/`, `docs/05_mmnn_mosquito.md` |
 | 12 | Plots PDF + plain speaking notes (temperature regression/t-test + whole mosquito section) | `presentations/2026-12-speaking-notes/` |
-| 13 | Interactive 10-minute DiMo Lab presentation (HTML, 12 slides, live model, votes, speaker notes) | `presentations/2026-12-dimo-lab-talk/` · https://claude.ai/artifact/SGobVw6huB9RruXXAywiai |
+| 13 | Interactive DiMo Lab talk, now a **5-chapter scroll story** starting from the dengue problem (old 12-slide version in `archive/`) | `presentations/2026-12-dimo-lab-talk/` · https://claude.ai/artifact/SGobVw6huB9RruXXAywiai |
 | 14 | Meeting video 2026-12-07 analysed: professor's MINN (residual + data loss) | `notes/meetings/` |
 | 15 | **MINN prediction for temperature with the professor's residual loss** (model only; model + data), 1 & 7 days, 5 runs, 2024 as test year | `notebooks/05_minn_residual_temperature/`, `docs/09_minn_residual_temperature.md`, `figures/minn_temperature/` |
 
@@ -34,7 +34,7 @@ Last updated: **2026-12-07**
 
 ## Next steps ▶️
 
-0. **MINN follow-ups (DECISIONS F1–F3):** (a) residual-loss MINN for the mosquito model; (b) rename "MMNN" → "MINN" in all notebooks, plots, docs and the paper (old files stay in `archive/`); (c) then cut the talk to 5 slides with the MINN results.
+0. **MINN follow-ups (DECISIONS F1–F3):** (a) residual-loss MINN for the mosquito model; (b) rename "MMNN" → "MINN" in all notebooks, plots, docs and the paper (old files stay in `archive/`); (c) ~~cut the talk to 5 slides~~ done 2026-12-07: 5-chapter scroll story.
 1. Ask the professor the questions above (C first).
 2. Paper: add the MMNN method (equations 13–18 of the handout) to Section 6, and the MMNN results (tables, regression, t-test, plots) to Section 7.1, using **only the name "MMNN prediction"**.
 3. Paper: add the mosquito model results to Section 7.2 (combined model plots, bands, MMNN mosquito tables).
