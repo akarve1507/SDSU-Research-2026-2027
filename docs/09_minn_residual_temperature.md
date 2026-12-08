@@ -27,6 +27,8 @@ $$L_{\text{model}}=\Big(\tfrac{dA}{ds}-\big[r_m\bar\varepsilon_m\sin\theta_m-r_m
 
 **Data part:** $L_{\text{data}}=\big(g(X_\theta(t_0,x_0,h))-\text{actual}(t_0+h)\big)^2$, $g=(T_m+A,\ T_m+A+\varepsilon_d,\ T_m+A-\varepsilon_d)$, start days in 2022–2023 only.
 
+Written as on the professor's 7 Dec slide (multiply each model term by $dt$): $(dA-[\dots]dt)^2+(d\varepsilon_d-r_d(\bar\varepsilon_d-\varepsilon_d)dt)^2+\dots$ — the same loss.
+
 **Loss** $=L_{\text{model}}+L_{\text{start}}+\lambda L_{\text{data}}$, with λ = 0 ("model only") or λ = 1 ("model + data").
 
 Why no σ dW in the model part: the drift is linear in A and ε_d, so the **expected value** of the stochastic equations follows the same equation without noise. The network therefore predicts the expected temperature, the same thing the old network and the Monte Carlo reference predict.
