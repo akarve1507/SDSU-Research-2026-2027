@@ -59,6 +59,13 @@ Every decision made during the project, why it was made, and who decided. Newest
 | D7 | Mosquito MMNN predicts **today's number + the change** (start value = current mosquito numbers + network output). | Without this the network was no better than "tomorrow = today". With it, it is about 16× more accurate. | Claude, accepted |
 | D8 | Mosquito MMNN state X = (A_temp, ε_d, A_aq, M_s), 6 noises (2 temperature + 4 mosquito events); targets M_s and A_aq in thousands. | | Claude |
 
+## F. Pending decisions
+
+| # | Question | Notes |
+|---|---|---|
+| F1 | Rename "MMNN prediction" → **"MINN" (Math-model Informed Neural Network)**? | The professor's slides on 2026-12-07 use MINN. |
+| F2 | Build a **MINN version** of the network (loss = equation residual² + data², as the professor described), keep the current one, or both? | Our current loss is the end-value loss of Han, Jentzen & E with no data (see notes/meetings/2026-12-07_professor_meeting_MINN.md). |
+
 ## E. Presentations
 
 | # | Decision | Why / notes | By |

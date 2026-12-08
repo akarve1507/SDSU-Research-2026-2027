@@ -22,6 +22,8 @@ Last updated: **2026-12-07**
 
 ## Open questions for Professor Vaidya ❓
 
+0. **NEW (2026-12-07 meeting):** the professor described a **MINN (Math-model Informed Neural Network)** with loss = (equation residual)² + (model − data)², and wants us to verify we did this. Our current network uses a different loss (end-value loss of Han, Jentzen & E, no data). See `notes/meetings/2026-12-07_professor_meeting_MINN.md`. Decide: build the MINN version and/or rename MMNN → MINN.
+
 1. **Carrying capacity C** for Dhaka (currently 10,000). If it changes, edit `C = 10_000` in `notebooks/03_mosquito_combined` (cell M1) and `notebooks/04_mmnn_mosquito` (Step 1), then rerun.
 2. **Paper title.**
 3. Any **real mosquito count data** for Dhaka?
@@ -47,3 +49,4 @@ Last updated: **2026-12-07**
 | 2026-12-01 | Mosquito combined model + mosquito MMNN completed; plots and speaking notes PDFs made. |
 | 2026-12-07 | GitHub repo created and organized; everything verified (all notebooks run from the repo); save-and-verify rule added. |
 | 2026-12-07 | Interactive presentation for the informal DiMo Lab meeting built (outline from the lab template). |
+| 2026-12-07 | Meeting video analysed: professor presented MINN (residual + data loss); asked to verify our network does this; also asked to shorten the talk to 5 slides (Anusha). Notes: `notes/meetings/`. |
