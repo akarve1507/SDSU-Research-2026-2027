@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dhaka Temperature, MINN and Mosquitoes</title>
+<meta name="claude:search" content="An interactive slide deck about a stochastic temperature model for Dhaka, Bangladesh, a math-model informed neural network (MINN) that predicts it, and how temperature drives mosquitoes. Five slides moved with arrow keys or buttons, each with a live simulation or chart. Also called a talk, pitch or lab presentation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap">
+<style>
+/* VOICE a short lab talk that the audience can keep playing with afterwards
+   IDEA a thermograph roll: one long sheet of chart paper, the model is the pen
+   COLOUR white chart paper, navy ink, heat-orange pen, model blue
+   TYPE Sofia Sans Condensed (chart lettering) + Instrument Sans
+   LAYOUT one page, five chapters, a chapter bar on top; stacks on phones */
+:root{color-scheme:light;--paper:#fff;--ink:#13293D;--soft:#4A5A6A;--pen:#E2572A;--pentext:#B8441B;--model:#2A78D6;--grid:rgba(19,41,61,.07);--night:#13293D;--nink:#EEF2F6;--nsoft:#B3C3D3}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;overflow:hidden}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:clamp(16px,1.2vw,19px)/1.5 "Instrument Sans",Arial,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
+h1,h2,.num,.chno{font-family:"Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,3.6vw,54px);max-width:30ch}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* chapter bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:10;height:56px;display:flex;align-items:center;gap:10px;padding:0 max(2vw,10px);background:rgba(19,41,61,.96);color:var(--nink)}
+.chaps{display:flex;gap:4px;flex:1;overflow-x:auto;scrollbar-width:none}
+.chaps::-webkit-scrollbar{display:none}
+.chaps a{color:var(--nsoft);text-decoration:none;white-space:nowrap;padding:8px 12px;border-radius:18px;font-weight:600;font-size:15px;min-height:40px;display:flex;align-items:center;gap:6px}
+.chaps a b{font-family:"Sofia Sans Condensed",Arial,sans-serif;font-size:17px}
+.chaps a[aria-current=true]{background:var(--nink);color:var(--ink)}
+.chaps a:focus-visible,.btn:focus-visible,input:focus-visible,.term:focus-visible{outline:3px solid var(--model);outline-offset:2px}
+.prog{position:absolute;left:0;bottom:0;height:3px;background:var(--pen);width:0}
+.bar .btn{min-height:40px;padding:6px 14px;font-size:15px;border-color:rgba(238,242,246,.6)}
+.bar .btn[aria-pressed=true]{background:var(--nink);color:var(--ink)}
+.sm{display:none}
+@media (max-width:700px){.chaps a span{display:none}#fsBtn{display:none}.lg{display:none}.sm{display:inline}}
+
+/* chapters */
+.deck{position:fixed;inset:56px 0 0 0;overflow:clip}
+.ch{overflow-x:clip}
+@media (max-height:800px) and (min-width:861px){#s1 h1.ttl{font-size:clamp(30px,3vw,44px)}h2{font-size:clamp(28px,3vw,42px)}.in{gap:12px}.stat .num,#s1 .stat .num{font-size:clamp(36px,3.6vw,54px)}.fig{height:42vh;min-height:220px}.pts{font-size:clamp(15px,1.15vw,18px);gap:6px}.take{gap:12px}.take p{font-size:clamp(16px,1.4vw,21px)}.take .num{font-size:clamp(28px,2.8vw,42px)}.q{padding:10px 16px;font-size:clamp(16px,1.3vw,20px)}.rates .num{font-size:clamp(24px,2.4vw,34px)}.ch{padding-bottom:64px}}
+.ch{position:absolute;inset:0;padding:clamp(14px,3vh,34px) max(4vw,16px) 76px;display:flex;overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.ch.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.ch.left{transform:translateX(-40px)}
+.ch .in{margin:auto}
+.navb{position:fixed;right:max(2vw,12px);bottom:14px;z-index:9;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.92);border-radius:26px;padding:4px 6px;box-shadow:0 2px 10px rgba(19,41,61,.15)}
+.navb .num{font-size:17px;padding:0 6px}
+.navb .btn{min-height:42px;padding:6px 16px;font-size:15px;color:var(--ink)}
+.pts{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:clamp(16px,1.3vw,21px);color:var(--nink)}
+.pts.dark{color:var(--ink)}
+.pts li::marker{color:var(--pen)}
+.loss{font-size:clamp(15px,1.2vw,19px);background:rgba(19,41,61,.05);border-radius:12px;padding:12px 14px;margin:0}
+.tl{font-size:clamp(17px,1.3vw,20px)}.tl .num{font-size:clamp(24px,2.4vw,34px)}
+.btn.sm2{min-height:40px;padding:6px 14px;font-size:15px}
+.in{max-width:1240px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:clamp(14px,2.2vh,26px)}
+.chno{position:absolute;top:calc(56px + 14px);right:max(3vw,14px);font-size:clamp(70px,10vw,150px);color:rgba(19,41,61,.07);pointer-events:none}
+.night{background:var(--night);color:var(--nink);background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
+.night .chno{color:rgba(255,255,255,.06)}
+.kick{font:600 14px "Instrument Sans",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--pentext)}
+.night .kick{color:#F4A07E}
+.lead{font-size:clamp(17px,1.45vw,22px);color:var(--soft);max-width:62ch}
+.night .lead{color:var(--nsoft)}
+.two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:stretch}
+.side{display:flex;flex-direction:column;gap:16px}
+.fig{position:relative;min-height:260px;height:46vh}
+.fig>canvas{position:absolute;inset:0;width:100%;height:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:44px;padding:8px 18px;border:1.5px solid currentColor;border-radius:22px;background:transparent;color:inherit;font:600 16px "Instrument Sans",Arial,sans-serif;cursor:pointer}
+.btn:hover{background:rgba(19,41,61,.06)}
+.btn[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.stat .num{font-size:clamp(40px,4.6vw,72px)}
+.stat p{color:var(--soft);font-size:clamp(15px,1.1vw,18px);max-width:30ch}
+.pen{color:var(--pentext)}
+.cap{font-size:14px;color:var(--soft)}
+.night .cap{color:var(--nsoft)}
+input[type=range]{width:100%;height:44px;accent-color:var(--pen)}
+.card{background:#fff;border:1.5px solid rgba(19,41,61,.15);border-radius:14px;padding:14px 16px}
+.card h3{margin:0 0 6px;font:800 clamp(20px,1.8vw,26px)/1.1 "Sofia Sans Condensed",Arial,sans-serif}
+.card.now{border-color:var(--pen);box-shadow:0 0 0 1px var(--pen)}
+.card .tag{font-size:13px;font-weight:600;color:var(--soft)}
+.card.now .tag{color:var(--pentext)}
+.card .f{font-size:clamp(14px,1.05vw,17px);margin-top:6px}
+@media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.fig{height:46vh;min-height:280px}}
+
+/* chapter 1 */
+#s1 .stat .num{font-size:clamp(44px,5vw,80px)}
+#s1 h1.ttl{font-size:clamp(34px,3.6vw,58px);max-width:none}
+#s1 .in,#s2 .in,#s3 .in,#s4 .in,#s5 .in{min-height:100%;margin:0 auto}
+#s5 h2{max-width:none}
+.cf{flex:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.cf>div{display:flex;flex-direction:column;gap:12px}
+.concl,.fw{flex:1;display:grid;grid-auto-rows:1fr;gap:clamp(10px,1.8vh,18px)}
+.concl>div{display:grid;grid-template-columns:clamp(150px,15vw,240px) minmax(0,1fr);align-items:center;gap:22px;border-top:1px solid rgba(238,242,246,.2);padding-top:clamp(8px,1.4vh,14px)}
+.concl .num{font-size:clamp(40px,4.4vw,72px);color:#F4A07E}
+.concl p{font-size:clamp(18px,1.6vw,26px);color:var(--nink)}
+.fw>div{display:flex;align-items:center;gap:16px;border:1.5px solid rgba(238,242,246,.28);border-radius:14px;padding:clamp(12px,2vh,22px) 18px}
+.fw b{font-family:"Sofia Sans Condensed",Arial,sans-serif;font-size:clamp(28px,2.6vw,40px);color:#F4A07E;line-height:1}
+.fw p{font-size:clamp(17px,1.45vw,23px);color:var(--nink)}
+.thanks{font:800 clamp(24px,2.4vw,38px)/1.1 "Sofia Sans Condensed",Arial,sans-serif;color:var(--nink);border-top:1px solid rgba(238,242,246,.2);padding-top:clamp(10px,2vh,20px)}
+@media (max-width:860px){.cf{grid-template-columns:minmax(0,1fr)}.concl>div{grid-template-columns:minmax(0,1fr);gap:4px}}
+#s4 .two{flex:1;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+#s4 .two>.side:first-child{justify-content:center;gap:clamp(12px,2.2vh,24px)}
+#s4 .two>.side:last-child .fig{flex:1;height:auto;min-height:260px}
+#s4 .stat p{max-width:none}
+#s4 h2{max-width:none}
+#s4 .pts{font-size:clamp(17px,1.4vw,22px)}
+.tbox{background:rgba(19,41,61,.05);border-radius:10px;padding:10px 14px;display:grid;gap:6px}
+.tbox input[type=range]{height:34px}
+#s3 .two{flex:1;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+#s3 .two>.side:first-child{justify-content:center;gap:clamp(16px,2.6vh,30px)}
+#s3 .two>.side:last-child .fig{flex:1;height:auto;min-height:260px}
+#s3 .stat p{max-width:none}
+#s3 h2{max-width:none}
+#s3 .pts{font-size:clamp(17px,1.4vw,22px);gap:clamp(8px,1.4vh,14px)}
+.lossbox{background:rgba(19,41,61,.05);border-left:3px solid var(--pen);border-radius:6px;padding:12px 16px}
+.lossbox .kick{margin-bottom:6px}
+.lterm{font-size:clamp(18px,1.6vw,26px);font-weight:600;margin:2px 0}
+#s2 .two{flex:1;align-items:stretch}
+#s2 .two>.side:first-child{justify-content:center;gap:clamp(16px,2.6vh,30px)}
+#s2 .stat p{max-width:none}
+#s2 .two>.side:last-child .fig{flex:1;height:auto;min-height:260px}
+#s2 .two{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.terms{font-size:clamp(17px,1.45vw,23px)!important;gap:clamp(8px,1.4vh,14px)!important}
+.terms li{border-left:3px solid transparent;padding:4px 10px;margin-left:-12px;border-radius:4px;transition:background .2s}
+.terms li.sel{border-left-color:var(--pen);background:rgba(226,87,42,.08)}
+.terms .more{display:block;font-size:.8em;color:var(--soft);max-height:0;overflow:hidden;transition:max-height .25s}
+.terms li.sel .more{max-height:4em;margin-top:2px}
+#s1 .two{flex:1;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+#s1 .two>.side:first-child{justify-content:center;gap:clamp(18px,3vh,34px)}
+#s1 .two>.side:last-child .fig{flex:1;height:auto;min-height:240px}
+#s1 .pts{font-size:clamp(18px,1.6vw,25px);gap:clamp(10px,1.8vh,18px)}
+#s1 .stat p{font-size:clamp(16px,1.3vw,20px);max-width:none}
+.by{color:var(--nsoft);font-size:clamp(16px,1.3vw,20px);margin:0}
+.rule{border:0;border-top:1px solid rgba(238,242,246,.25);margin:4px 0;width:100%}
+
+.chain{margin:0;padding-left:1.3em;display:grid;gap:8px;color:var(--nink);font-size:clamp(16px,1.25vw,20px)}
+.chain b{color:#fff}
+.q{border:2px solid var(--pen);border-radius:14px;padding:14px 18px;font-size:clamp(17px,1.5vw,23px);max-width:70ch;color:var(--nink)}
+.q b{color:#F4A07E}
+.cue{display:inline-flex;align-items:center;gap:10px;font-weight:600;color:var(--nsoft);text-decoration:none;min-height:44px}
+.cue i{display:inline-block;width:12px;height:12px;border-right:2.5px solid currentColor;border-bottom:2.5px solid currentColor;transform:rotate(45deg);animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(5px) rotate(45deg)}}
+/* chapter 2 */
+.eq{font:600 clamp(24px,2.6vw,40px)/1.2 "Instrument Sans",Arial,sans-serif;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.term{border:1.5px solid var(--ink);border-radius:10px;padding:2px 14px;background:#fff;cursor:pointer;font:inherit;color:inherit;min-height:44px}
+.term[aria-pressed=true]{background:var(--ink);color:#fff}
+.explain{background:rgba(19,41,61,.05);border-radius:12px;padding:14px 16px;min-height:96px}
+.de{font-size:clamp(14px,1.1vw,17px)}
+/* chapter 4 */
+.rates{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.rates .num{font-size:clamp(28px,2.8vw,42px)}
+.rates p{font-size:14px;color:var(--soft)}
+/* chapter 5 */
+.take{display:grid;gap:22px;max-width:900px}
+.take p{font-size:clamp(18px,1.7vw,26px);color:var(--nink)}
+.take .num{font-size:clamp(34px,3.4vw,54px);color:#F4A07E;display:block}
+.next{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:980px}
+.next div{border:1.5px solid rgba(238,242,246,.3);border-radius:14px;padding:14px 16px;color:var(--nsoft)}
+.next b{color:var(--nink);display:block}
+@media (max-width:700px){.next{grid-template-columns:minmax(0,1fr)}}
+
+/* speaker notes */
+#notes{position:fixed;left:0;right:0;bottom:0;z-index:11;max-height:32%;overflow-y:auto;background:#0E1F2E;color:var(--nink);padding:14px max(4vw,16px);font-size:17px;line-height:1.5;border-top:2px solid var(--pen)}
+#notes[hidden]{display:none}
+aside.notes{display:none}
+</style>
+</head>
+<body>
+<nav class="bar" aria-label="Slides">
+<div class="chaps" id="chaps">
+<a href="#s1"><b>1</b><span>Motivation</span></a>
+<a href="#s2"><b>2</b><span>Model</span></a>
+<a href="#s3"><b>3</b><span>MINN</span></a>
+<a href="#s4"><b>4</b><span>Mosquitoes</span></a>
+<a href="#s5"><b>5</b><span>Conclusions</span></a>
+</div>
+<button class="btn" id="notesBtn" aria-pressed="false"><span class="lg">Speaker notes</span><span class="sm">Notes</span></button>
+<button class="btn" id="fsBtn">Full screen</button>
+<div class="prog" id="prog"></div>
+</nav>
+
+<main class="deck" id="deck">
+<section class="ch night" id="s1" aria-label="Slide 1: Title and motivation">
+<div class="in">
+<h1 class="ttl">A Stochastic Temperature Model for Dhaka<br>and Its Effect on Mosquito Populations</h1>
+<p class="by">Anusha A. Karve · Advisor: Prof. Naveen K. Vaidya<br>DiMo Lab, San Diego State University</p>
+<hr class="rule">
+<p class="kick">Motivation</p>
+<div class="two">
+<div class="side">
+<div class="stat"><div class="num" style="color:#F4A07E">321,179</div><p style="color:var(--nsoft);max-width:44ch">dengue hospitalisations in Bangladesh in 2023, the worst year on record (1,705 deaths). Source: DGHS.</p></div>
+<ul class="pts">
+<li>Dengue is spread by <i>Aedes</i> mosquitoes, whose breeding and survival are driven by temperature.</li>
+<li>Dhaka’s daily temperature varies randomly.</li>
+<li>Most models use a smooth seasonal average.</li>
+</ul>
+</div>
+<div class="side">
+<div class="fig"><canvas id="cvCover" aria-label="Real Dhaka daily temperature 2022 to 2024, the smooth average curve, and a live random year from our model"></canvas></div>
+<div class="row"><button class="btn" id="coverNew">Draw another random year</button><span class="cap">Grey: real Dhaka data · dashed: smooth average · orange: our model, live</span></div>
+</div>
+</div>
+
+</div>
+<aside class="notes">Good afternoon. I am Anusha Karve, and this work is with Professor Vaidya. My project is a stochastic temperature model for Dhaka and its effect on mosquito populations. The motivation: in 2023 Bangladesh had its worst dengue year on record, more than 320 thousand hospitalisations and 1,705 deaths. Dengue is spread by Aedes mosquitoes, mainly Aedes aegypti, and their breeding and survival are driven by temperature. Dhaka's daily temperature varies randomly, the grey line, but most models use a smooth seasonal average, the dashed line. Our model, in orange, captures that variability.</aside>
+</section>
+
+<section class="ch" id="s2" aria-label="Slide 2: The stochastic temperature model">
+<div class="in">
+<h2>The Stochastic Temperature Model</h2>
+<div class="two">
+<div class="side">
+<div class="eq" role="group" aria-label="Click a part of the equation"><span>T(t) =</span><button class="term" data-k="m" aria-pressed="true">T<sub>m</sub></button><span>+</span><button class="term" data-k="a">A(t)</button><span>+</span><button class="term" data-k="b">B(t)</button></div>
+<ul class="pts dark terms">
+<li data-k="m"><b>T<sub>m</sub></b>: mean temperature, 27.1 °C<span class="more">Average Dhaka temperature over 2022–2024.</span></li>
+<li data-k="a"><b>A(t)</b>: seasonal cycle with a random, mean-reverting amplitude<span class="more">Amplitude around 4.5 °C, pulled back at 0.11 per day, random kicks of 1.04 °C per √day.</span></li>
+<li data-k="b"><b>B(t)</b>: day–night cycle with a random, mean-reverting amplitude<span class="more">Amplitude around 3.9 °C, pulled back at 0.28 per day, random kicks of 0.88 °C per √day; peak at 3 PM.</span></li>
+<li>Fitted to 1,096 days of Dhaka data (2022–2024)</li>
+</ul>
+<div class="stat"><div class="num pen">93%</div><p>of real days fall inside the model’s 95% band</p></div>
+</div>
+<div class="side">
+<div class="fig"><canvas id="cvBand" aria-label="200 runs of the model build a 95 percent band, then the real Dhaka data is drawn on top"></canvas></div>
+<div class="row"><button class="btn" id="bandAgain">Run 200 again</button><span id="covLive" class="cap" aria-live="polite">This live run: computing…</span></div>
+</div>
+</div>
+</div>
+<aside class="notes">This is the stochastic temperature model. Temperature is the mean, 27.1 degrees, plus a seasonal cycle A and a day–night cycle B. The amplitude of each cycle changes randomly but is pulled back to its average; that is what mean-reverting means. You can click each term for its fitted values. We fitted the model to 1,096 days of Dhaka data. To validate it, 200 runs of the model build this 95 percent band, and then the real data is drawn on top: 93 percent of real days fall inside the band, so the model captures the right amount of variability.</aside>
+</section>
+
+<section class="ch" id="s3" aria-label="Slide 3: Math-model informed neural network">
+<div class="in">
+<h2>Math-Model Informed Neural Network (MINN)</h2>
+<div class="two">
+<div class="side">
+<div class="lossbox"><p class="kick">Training loss</p>
+<p class="lterm">( d<i>A</i>/d<i>s</i> − model drift )²</p>
+<p class="lterm">+ ( initial condition )²</p>
+<p class="lterm">+ λ ( model − data )²</p></div>
+<ul class="pts dark">
+<li>The network outputs the solution; the equation is enforced in the loss.</li>
+<li>Data term uses 2022–2023 only; 2024 is held out for testing.</li>
+<li>Same accuracy as the stochastic model on unseen 2024 data.</li>
+</ul>
+<div class="stat"><div class="num pen">0.08%</div><p>difference from the stochastic model’s prediction, 1 day ahead</p></div>
+</div>
+<div class="side">
+<div class="fig"><canvas id="cvMinn" aria-label="Prediction error on unseen 2024 days for daily mean, max and min, 1 and 7 days ahead, for the stochastic equations, MINN, and MINN with data"></canvas></div>
+<div class="row"><button class="btn" id="minnAgain">Build the chart again</button><span class="cap">Mean of 5 training runs</span></div>
+</div>
+</div>
+</div>
+<aside class="notes">To predict temperature quickly we use a math-model informed neural network, MINN. The network outputs the temperature itself, and the training loss enforces the equation: the derivative of the network minus the model's drift, squared, plus the initial condition, and optionally the difference from data. The data term uses only 2022 and 2023, so 2024 is a fair test. The chart shows the error on 2024: the blue squares, MINN, sit right next to the black circles, the stochastic model, so the network is as accurate as the model, and its prediction is within 0.08 percent of the model's. Adding data, the orange triangles, helps only the daily minimum.</aside>
+</section>
+
+<section class="ch" id="s4" aria-label="Slide 4: Effect on mosquito populations">
+<div class="in">
+<h2>Effect on Mosquito Populations</h2>
+<div class="two">
+<div class="side">
+<ul class="pts dark">
+<li>Coupled with the Vaidya–Wang <i>Aedes</i> model, solved hourly.</li>
+<li>Temperature sets egg-laying, development and death.</li>
+</ul>
+<div class="tbox">
+<label for="tSlider" class="tl">Temperature <b class="num"><span id="tVal">27.1</span> °C</b></label>
+<input type="range" id="tSlider" min="12" max="36" step="0.1" value="27.1" aria-label="Temperature in degrees Celsius">
+<div class="row"><button class="btn sm2" data-t="15">15 °C</button><button class="btn sm2" data-t="27.1" aria-pressed="true">Dhaka mean</button><button class="btn sm2" data-t="33">33 °C</button></div>
+<div class="rates">
+<div class="stat"><div class="num" id="rEgg">7.5</div><p>eggs / adult / day</p></div>
+<div class="stat"><div class="num" id="rGrow">8</div><p>days egg → adult</p></div>
+<div class="stat"><div class="num" id="rLife">36</div><p>days adult life</p></div>
+</div>
+</div>
+<div class="stat"><div class="num pen">7% fewer</div><p>adults with random temperature: 32,738 vs <span id="mqDet">35,258</span> with a smooth curve (200 runs)</p></div>
+<p class="cap" style="font-size:clamp(14px,1.1vw,17px)">MINN predicts the mosquito model within 0.03% (1 day ahead).</p>
+</div>
+<div class="side">
+<div class="fig"><canvas id="cvMosq" aria-label="Adult female mosquitoes over 2022 to 2024 with smooth temperature and with random temperature runs"></canvas></div>
+<div class="row" role="group" aria-label="Temperature used"><button class="btn" id="mqSmooth" aria-pressed="true">Smooth temperature</button><button class="btn" id="mqRand" aria-pressed="false">Random temperature</button><button class="btn" id="mqMore" hidden>Add 10 runs</button><span class="cap" id="mqRandLab">Switch on random temperature to see it live.</span></div>
+</div>
+</div>
+</div>
+<aside class="notes">Next, the effect on mosquito populations. We coupled the temperature model with the Vaidya–Wang model for Aedes mosquitoes and solved it hourly. Temperature sets how many eggs an adult lays, how fast an egg becomes an adult, and how long adults live. With the slider: at 15 degrees an adult lays about half an egg a day; at Dhaka's mean, 27 degrees, seven and a half eggs, and an egg becomes an adult in 8 days. On the right, the smooth temperature gives the dashed curve. With random temperature, the average is 32,738 adults instead of 35,258: 7 percent fewer. So a model that uses a smooth average overestimates the mosquito population. MINN also predicts the mosquito model within 0.03 percent.</aside>
+</section>
+
+<section class="ch night" id="s5" aria-label="Slide 5: Conclusions and future work">
+<div class="in">
+<h2>Conclusions and Future Work</h2>
+<div class="cf">
+<div>
+<p class="kick">Conclusions</p>
+<div class="concl">
+<div><span class="num">93%</span><p>The stochastic model captures Dhaka’s daily temperature variability.</p></div>
+<div><span class="num">0.08%</span><p>MINN predicts temperature as accurately as the model, without simulations.</p></div>
+<div><span class="num">7%</span><p>A smooth temperature curve overestimates the mosquito population.</p></div>
+</div>
+</div>
+<div>
+<p class="kick">Future work</p>
+<div class="fw">
+<div><b>1</b><p>MINN with the residual loss for the mosquito model</p></div>
+<div><b>2</b><p>Link the predictions to Dhaka dengue case data</p></div>
+<div><b>3</b><p>Confirm the carrying capacity <i>C</i></p></div>
+</div>
+</div>
+</div>
+<p class="thanks">Thank you · Questions?</p>
+</div>
+<aside class="notes">To conclude. First, the stochastic model captures Dhaka's daily temperature variability: 93 percent of real days fall inside its band. Second, MINN predicts temperature as accurately as the model, within 0.08 percent, without running simulations. Third, a smooth temperature curve overestimates the mosquito population by about 7 percent. For future work, we will build the residual-loss MINN for the mosquito model, link the predictions to Dhaka's dengue case data, and confirm the carrying capacity. Thank you, I am happy to take questions.</aside>
+</section>
+</main>
+<div class="navb"><button class="btn" id="prev" aria-label="Previous slide">‹ Back</button><span id="count" class="num">1 / 5</span><button class="btn" id="next" aria-label="Next slide">Next ›</button></div>
+<div id="notes" hidden aria-live="polite"></div>
+
+
+<script>
+{
+const D="2w2r302y2p2r3g3h3d3n3n3b3i2v2z302w30302p2t2v323430302t2m212b2q2s393b2m2r2f2n2t302j2u2v343a3l3i3d3i3l3b3g3i3q47404f4g4f4j4j4i4i4n4u4t4w5353595353575d5e5d5i5i5n5f5e5s5r5r5i5e5j5c5i5l5l5q5o5t5u5q5x5s5s5o5q5m5v5r5w5p5q5u624c4o55595s625y66646b5s5q5j4w4x5f545d5t5g4x4r515e5g5w5t5v615u5i575i5v5r595h5j5m5n5c5k5c5e58575o5x5o5v515g5q60605u5i5n4o4k5858565g5g5t5n5p605q5g515i5w5r5n5s595s5p605s5x5x646562615x5w5s5c5r5x5y5454545q5p5u5o5l5e5e5n5b5w5m5x5u5m5b5k5k5e4z5l5s5r645j5m5s5t5m5j5j5s5t5i5p5z5x5z5r58585c545n5h5t5j5f4x4n4j5d5o5m585j5l5s5r5d5d5d5d5f5g5f5t5q524w595i5q5m5q5j5l5j52575b5g5k5l5h5e5f5k5l5240434z4y4s4r4u515a584t4k4o4u4u4r4s4n4m4k4d4d494d494a414a4f473z424b4c4d484c4p4c46413u3s3r3q3r3o3s3w3m3l3j3l3a3a363a3i3h3g3c363d3k3d372r2j2e2g2r2o1y1t1q1t1s2p342u2b2h2t342y2m2h2j2q2t2x323e3i3d3o3k333d3n3q36363936343a3j3t3q3s413s3g3e3g3k3u43444b4m4p4t4n4f4i4i4s4n4w4r4y51524y514y4y5258534w4y4h4g3x4a4e4e4k4g4k4w4u4z4k4s4j484h4z595g5i5q5o5o5t5t5w65686j6k6b6867675n5c4v505n5t5n595h5f575j5c535n5m5w6e6d625z5y5s5a5h5e4v4t5c5o5m5g544z595i515e5w676a6c6b686b6d6k6f5q4y535b535h5v5s5t5l545c525e5h5i5m5i594s4q4p4z4r585j5y5n5d5d5g5l5l5j5m5k5n5e565i5s605x5w5v5w62605v5m5i5q5y615o585b535f544y4x5856535f4w525d5a5q5x5j5s5t5b5b5754575h5n5l5z5m5l5o5m5l5x5q5m595g5l5i5h5m5f5l5p5v595351565a56595h5j5n5z5t5j5m5j524w4r4o5b5i5i5e5i5l5h5d5c575859545753554n4r524z4z4x4u4t4w575b54534y4r4l4n4o4h4i4k4o4o4o4d3k434f4l4i47403z3z434c4h4c494e4a48464441343b3n382v2s312r2p2w303330333b3b39393b393c3e3f3e2p2n24252c242q2w2q2h2b251l1n1n211j1c1v2m251z151m1x2c2f222b2a2k303537332z3236342m2m2w353d3d3h3v3u3j3g3q3v4d3u3h3r3e3h3l3w40433z453y4a3t3s3v3w3v464l524o4u514t4z4n3p3h3q4d404m4p4q4h4n5c4v5l5j5q5m5g5u564t525b5g5u5t5v655o5h5m686h696b6c6g6g6a666e6m6f6k6g5w635o474p4o525b4q515e5v606a68545d4z5n5q606e6c5j4n565w5y5n5y605o5h5m5f5g5o5m535x5y5e565n5s5v5i524r5e5e5s5u5v5h5m5b5a53504u4z51525c5n5n5g5o5d4z5b5m5t5n5v6a5x5r5i5b595g5q5s5w5v5k5b5i4r4m4x5b595c5c5a585958585g5p5q58514w4n544u4p515c4t4r53585q5q5o5g5e515j5d5i5p5u5r5h5s625q4g4h515j5v666e595r5z5o4r4h4t5e5g5d5a594o4s4h5753534u5156545c5954574y4p504y515e50484t56585c585d5c58524y4z4x494l4p4m4n4s4t4j4i4c473z3u3x3u3s3u3x3r3l3j3n3s453y3v3q3q3h3i35302x2v2y2j1w2e2g2m2q31302v2v2t2q2w2w343b3634343a2f";
+const OBS=[];for(let i=0;i<D.length;i+=2)OBS.push((parseInt(D.substr(i,2),36)+100)/10);
+const N=OBS.length,Tm=27.114659,em=4.541995,pm=268.3952,rm=0.111365,sm=1.037413,ed=3.858957,pd=0.625,rd=0.277695,sd=0.883995,w=2*Math.PI/365,K=0.5,C=10000;
+const COL={ink:'#13293D',soft:'#4A5A6A',pen:'#E2572A',model:'#2A78D6',grid:'rgba(19,41,61,.10)',nink:'#EEF2F6',nsoft:'#B3C3D3'};
+const FONT='14px "Instrument Sans", Arial, sans-serif';
+const $=id=>document.getElementById(id);
+function rng(seed){let s=seed>>>0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function gauss(r){let u=0;while(!u)u=r();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*r())}
+const smooth=t=>Tm+em*Math.sin(w*(t+pm));
+function stepA(A,t,dt,z,mul){const th=w*(t+pm),s=Math.sin(th),c=Math.cos(th),ss=Math.abs(s)<.1?(s>=0?.1:-.1):s;return A+(rm*em*s-rm*A+w*A*c/ss)*dt+mul*sm*Math.sqrt(dt)*z}
+function runTemp(r,days,start=0,A0=em*Math.sin(w*pm),mul=1){const p=new Float32Array(days);let A=A0;for(let i=0;i<days;i++){p[i]=Tm+A;A=stepA(A,start+i,1,gauss(r),mul)}return p}
+const delta=T=>{const x=Math.max(T,0);return 1e-6+9.531*x**7.084/(22.55**7.084+x**7.084)};
+const theta=T=>(T>=11.386&&T<=40.1461)?1e-6+8.044e-5*T*(T-11.386)*Math.sqrt(40.1461-T):1e-6;
+const muA=T=>2.914-0.4986*T+0.03099*T**2-0.0008236*T**3+7.975e-6*T**4;
+const muM=T=>0.1901-0.0134*T+2.739e-4*T**2;
+function canvas(cv){const b=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.max(1,b.width*d);cv.height=Math.max(1,b.height*d);const x=cv.getContext('2d');x.setTransform(d,0,0,d,0,0);return{x,W:b.width,H:b.height}}
+function axisT(x,W,H,L,lo,hi,col,steps){x.font=FONT;x.fillStyle=col;x.strokeStyle=COL.grid;x.lineWidth=1;const Y=T=>8+(hi-T)/(hi-lo)*(H-36);for(const T of steps){x.beginPath();x.moveTo(L,Y(T));x.lineTo(W,Y(T));x.stroke();x.fillText(T+' °C',0,Y(T)+5)}return Y}
+function years(x,W,H,L,n,col){x.fillStyle=col;x.font=FONT;[['2022',0],['2023',365],['2024',730]].forEach(([s,i])=>x.fillText(s,L+i/(n-1)*(W-L),H-8))}
+function path(x,arr,X,Y,col,lw,dash){x.strokeStyle=col;x.lineWidth=lw;x.setLineDash(dash||[]);x.beginPath();for(let i=0;i<arr.length;i++){i?x.lineTo(X(i),Y(arr[i])):x.moveTo(X(i),Y(arr[i]))}x.stroke();x.setLineDash([])}
+const fmt=v=>Math.round(v).toLocaleString('en-US');
+
+
+/* ---------- slide 1: cover pen ---------- */
+let coverRun=[],coverK=0,coverSeed=11;
+function coverNew(){coverRun=runTemp(rng(coverSeed++),N);coverK=0}
+function coverDraw(){const cv=$('cvCover'),{x,W,H}=canvas(cv);const Y=T=>6+(37-T)/(37-14)*(H-12),X=i=>i/(N-1)*W;
+ path(x,OBS,X,Y,'rgba(179,195,211,.45)',1.2);const sm=Array.from({length:N},(_,i)=>smooth(i));path(x,sm,X,Y,'rgba(238,242,246,.85)',2,[8,8]);
+ path(x,coverRun.slice(0,Math.min(coverK,N)),X,Y,COL.pen,2.5);
+ if(coverK<N&&coverK>0){const i=coverK-1;x.fillStyle='#F6B48F';x.beginPath();x.arc(X(i),Y(coverRun[i]),5,0,7);x.fill()}}
+$('coverNew').onclick=()=>{coverNew()};coverNew();
+
+
+/* ---------- chapter 2: equation ---------- */
+const EX={m:'<b>T<sub>m</sub> = 27.1 °C</b>, the average Dhaka temperature over 2022–2024.',
+ a:'<b>A(t)</b>: the seasonal wave (summer and winter). Its size wanders around <b>4.5 °C</b>, is pulled back at <b>0.11 per day</b>, with random kicks of <b>1.04 °C</b> per √day.',
+ b:'<b>B(t)</b>: the day–night wave. Its size wanders around <b>3.9 °C</b> (half the daily max − min), is pulled back at <b>0.28 per day</b>, with random kicks of <b>0.88 °C</b> per √day; peak at 3 PM.'};
+function term(k){document.querySelectorAll('.term').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));document.querySelectorAll('.terms li[data-k]').forEach(l=>l.classList.toggle('sel',l.dataset.k===k))}
+document.querySelectorAll('.term').forEach(b=>b.onclick=()=>term(b.dataset.k));term('m');
+
+/* ---------- slide 5: 200 runs band ---------- */
+let band={runs:[],lo:null,hi:null,dp:0,seed:2024,phase:0};
+function bandReset(){band={runs:[],lo:null,hi:null,dp:0,seed:band.seed+1,phase:0,r:rng(band.seed+1)};$('covLive').textContent='This live run: computing…'}
+function bandTick(){const cv=$('cvBand'),{x,W,H}=canvas(cv);const L=48,Y=axisT(x,W,H,L,12,40,COL.soft,[15,20,25,30,35]),X=i=>L+i/(N-1)*(W-L);years(x,W,H,L,N,COL.soft);
+ if(band.phase===0){for(let k=0;k<8&&band.runs.length<200;k++)band.runs.push(runTemp(band.r,N));for(const p of band.runs)path(x,p,X,Y,'rgba(42,120,214,.05)',1.5);x.fillStyle=COL.ink;x.fillText('runs: '+band.runs.length+' / 200',L+4,18);
+  if(band.runs.length>=200){const lo=new Float32Array(N),hi=new Float32Array(N),c=new Float32Array(200);let inside=0;for(let i=0;i<N;i++){for(let r=0;r<200;r++)c[r]=band.runs[r][i];c.sort();lo[i]=c[4];hi[i]=c[195];if(OBS[i]>=lo[i]&&OBS[i]<=hi[i])inside++}band.lo=lo;band.hi=hi;band.phase=1;$('covLive').textContent='This live run: '+(100*inside/N).toFixed(1)+'% of days inside'}}
+ else{x.fillStyle='rgba(42,120,214,.30)';x.beginPath();for(let i=0;i<N;i++)x.lineTo(X(i),Y(band.hi[i]));for(let i=N-1;i>=0;i--)x.lineTo(X(i),Y(band.lo[i]));x.fill();band.dp=Math.min(N,band.dp+10);path(x,OBS.slice(0,band.dp),X,Y,COL.ink,1.8);x.fillStyle=COL.ink;x.fillText('blue: 95% band of 200 runs   navy: real data',L+4,18)}}
+$('bandAgain').onclick=bandReset;bandReset();
+
+
+/* ---------- chapter 3: MINN chart (builds on arrival) ---------- */
+const MR={se:[1.175,1.863,1.300,1.999,2.578,2.126],mo:[1.178,1.866,1.303,2.025,2.611,2.147],md:[1.224,1.879,1.235,2.120,2.567,1.976]};
+let minnP=0,minnRun=false;
+function marker(x,k,px,py,col,a){x.globalAlpha=a;x.fillStyle=col;x.beginPath();if(k==='c')x.arc(px,py,7,0,7);else if(k==='s')x.rect(px-6.5,py-6.5,13,13);else{x.moveTo(px,py-8);x.lineTo(px+8,py+6);x.lineTo(px-8,py+6);x.closePath()}x.fill();x.globalAlpha=1}
+function minnDraw(){const {x,W,H}=canvas($('cvMinn'));const L=56,lo=1,hi=2.8,top=W<520?96:60,bot=50,Y=v=>top+(hi-v)/(hi-lo)*(H-top-bot);x.font=FONT;
+ for(const v of [1,1.5,2,2.5]){x.strokeStyle=COL.grid;x.beginPath();x.moveTo(L,Y(v));x.lineTo(W,Y(v));x.stroke();x.fillStyle=COL.soft;x.fillText(v.toFixed(1)+' °C',0,Y(v)+5)}
+ const gw=(W-L)/6,Xc=i=>L+gw*(i+.5),names=['mean','max','min','mean','max','min'],sp=Math.min(18,gw/4);
+ 
+ const sets=[['se','c',COL.ink,'Stochastic model'],['mo','s',COL.model,'MINN'],['md','t',COL.pen,'MINN + data']];
+ for(let i=0;i<6;i++){sets.forEach(([k,m,col],j)=>{const a=Math.max(0,Math.min(1,minnP*18-(j*6+i)));if(a>0)marker(x,m,Xc(i)+(j-1)*sp,Y(MR[k][i])-(1-a)*14,col,a)});x.fillStyle=COL.soft;x.textAlign='center';x.fillText(names[i],Xc(i),H-28)}
+ x.fillStyle=COL.ink;x.font='600 15px "Instrument Sans", Arial, sans-serif';x.fillText('1 day ahead',L+gw*1.5,H-6);x.fillText('7 days ahead',L+gw*4.5,H-6);x.textAlign='left';x.font=FONT;
+ let lx=L,ly=16;sets.forEach(([k,m,col,lab])=>{const wd=x.measureText(lab).width+46;if(lx+wd>W){lx=L;ly+=22}marker(x,m,lx+8,ly,col,1);x.fillStyle=COL.ink;x.fillText(lab,lx+22,ly+5);lx+=wd});
+ x.fillStyle=COL.soft;x.fillText(W<520?'2024 error (RMSE), lower = better':'error on unseen 2024 days (RMSE), lower = better',L,ly+28);x.strokeStyle='rgba(19,41,61,.25)';x.beginPath();x.moveTo(L+gw*3,Y(hi));x.lineTo(L+gw*3,H-8);x.stroke()}
+function minnBuild(){minnP=0;minnRun=true}
+$('minnAgain').onclick=minnBuild;
+/* ---------- slide 9: mosquito simulation ---------- */
+function mosq(r,random){const dt=1/24,steps=(365+N)*24,out=new Float32Array(N),sq=Math.sqrt(dt);let At=em*Math.sin(w*(-365+pm)),e=ed,Aq=C/2,M=C/2;
+ for(let n=0;n<steps;n++){const t=-365+n*dt,th=w*(t+pm),s=Math.sin(th),c=Math.cos(th),sd_=Math.sin(2*Math.PI*(t+pd));
+  const T=random?Tm+At+e*sd_:Tm+em*s+ed*sd_;
+  const l1=K*delta(T)*Math.max(1-Aq/C,0)*M,l2=theta(T)*Aq,l3=muA(T)*Aq,l4=muM(T)*M;
+  let dA=(l1-l2-l3)*dt,dM=(l2-l4)*dt;
+  if(random){const z1=gauss(r),z2=gauss(r),z3=gauss(r),z4=gauss(r);dA+=sq*(Math.sqrt(l1)*z1-Math.sqrt(l2)*z2-Math.sqrt(l3)*z3);dM+=sq*(Math.sqrt(l2)*z2-Math.sqrt(l4)*z4);
+   const ss=Math.abs(s)<.1?(s>=0?.1:-.1):s;At+=(rm*em*s-rm*At+w*At*c/ss)*dt+sm*sq*gauss(r);e+=rd*(ed-e)*dt+sd*sq*gauss(r)}
+  Aq=Math.max(Aq+dA,0);M=Math.max(M+dM,0);
+  if((n+1)%24===0){const day=Math.round(t+dt);if(day>=1&&day<=N)out[day-1]=M}}
+ return out}
+let MQ={det:null,runs:[],on:false,r:rng(77)};
+const mean=a=>{let s=0;for(const v of a)s+=v;return s/a.length};
+function mqDraw(){const {x,W,H}=canvas($('cvMosq'));if(!MQ.det)return;const L=64,lo=10000,hi=42000,Y=v=>8+(hi-v)/(hi-lo)*(H-36),X=i=>L+i/(N-1)*(W-L);x.font=FONT;x.strokeStyle=COL.grid;x.fillStyle=COL.soft;
+ for(const v of [15000,20000,25000,30000,35000,40000]){x.beginPath();x.moveTo(L,Y(v));x.lineTo(W,Y(v));x.stroke();x.fillText((v/1000)+'k',8,Y(v)+5)}years(x,W,H,L,N,COL.soft);
+ if(MQ.on){for(const p of MQ.runs)path(x,p,X,Y,'rgba(226,87,42,.22)',1.2);if(MQ.runs.length){const m=new Float32Array(N);for(const p of MQ.runs)for(let i=0;i<N;i++)m[i]+=p[i]/MQ.runs.length;path(x,m,X,Y,COL.pen,3)}}
+ path(x,MQ.det,X,Y,COL.ink,2.5,[9,7]);x.fillStyle=COL.soft;if(W>=520)x.fillText('dashed: smooth temperature'+(MQ.on?'   orange: random runs, thick line = their average':''),L+4,18)}
+function mqAdd(n){for(let k=0;k<n;k++)MQ.runs.push(mosq(MQ.r,true));const all=MQ.runs.reduce((s,p)=>s+mean(p),0)/MQ.runs.length;$('mqRandLab').textContent='Live: '+fmt(all)+' adults on average over '+MQ.runs.length+' random runs (paper, 200 runs: 32,738).';mqDraw()}
+function mqInit(){if(MQ.det)return;MQ.det=mosq(null,false);$('mqDet').textContent=fmt(mean(MQ.det));mqDraw()}
+$('mqSmooth').onclick=()=>{MQ.on=false;$('mqSmooth').setAttribute('aria-pressed','true');$('mqRand').setAttribute('aria-pressed','false');$('mqMore').hidden=true;mqDraw()};
+$('mqRand').onclick=()=>{MQ.on=true;$('mqRand').setAttribute('aria-pressed','true');$('mqSmooth').setAttribute('aria-pressed','false');$('mqMore').hidden=false;if(!MQ.runs.length)setTimeout(()=>mqAdd(10),30);else mqDraw()};
+$('mqMore').onclick=()=>mqAdd(10);
+
+
+/* ---------- chapter 4: rates ---------- */
+const tS=$('tSlider');
+function rates(){const T=+tS.value;$('tVal').textContent=T.toFixed(1);$('rEgg').textContent=delta(T).toFixed(1);$('rGrow').textContent=Math.round(1/theta(T)).toLocaleString('en-US');$('rLife').textContent=Math.round(1/muM(T));
+ document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(+b.dataset.t-T)<.05)))}
+tS.oninput=rates;document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tS.value=b.dataset.t;rates()});
+
+/* ---------- slides, keys ---------- */
+const chs=[...document.querySelectorAll('.ch')],links=[...document.querySelectorAll('#chaps a')];let cur=-1;const seen=new Set();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){i=Math.max(0,Math.min(chs.length-1,i));if(i===cur)return;cur=i;
+ chs.forEach((c,k)=>{c.classList.toggle('on',k===i);c.classList.toggle('left',k<i);c.setAttribute('aria-hidden',String(k!==i));c.inert=k!==i});
+ links.forEach((a,k)=>a.setAttribute('aria-current',String(k===i)));$('count').textContent=(i+1)+' / '+chs.length;$('prog').style.width=(100*(i+1)/chs.length)+'%';
+ const n=chs[i].querySelector('aside.notes');$('notes').textContent=n?n.textContent:'';try{history.replaceState(null,'','#'+chs[i].id)}catch(e){}
+ const id=chs[i].id;if(!seen.has(id)){seen.add(id);if(id==='s3')minnBuild();if(id==='s4')mqInit()}
+ requestAnimationFrame(()=>{coverDraw();if(id==='s3')minnDraw();if(id==='s4')mqDraw();if(id==='s2'&&band.phase)bandTick()})}
+links.forEach((a,k)=>a.onclick=e=>{e.preventDefault();show(k)});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;
+ if(e.key===' '||e.key==='PageDown'||e.key==='ArrowRight'){e.preventDefault();if(document.activeElement)document.activeElement.blur();show(cur+1)}
+ if(e.key==='PageUp'||e.key==='ArrowLeft'){e.preventDefault();show(cur-1)}
+ if(e.key==='Home')show(0);if(e.key==='End')show(chs.length-1);
+ if(e.key==='n'||e.key==='N')$('notesBtn').click()});
+let tx=null;$('deck').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('deck').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60&&e.target.tagName!=='INPUT')show(cur+(dx<0?1:-1));tx=null},{passive:true});
+$('notesBtn').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));$('notes').hidden=!on};
+$('fsBtn').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{coverDraw();minnDraw();if(MQ.det)mqDraw();if(band.phase)bandTick()},120)});
+function vis(el){return el.closest('.ch')===chs[cur]}
+function loop(){if(vis($('cvCover'))){coverK=still?N:coverK+5;if(coverK>N+120)coverNew();coverDraw()}
+ if(vis($('cvBand'))&&(band.phase===0||band.dp<N)){if(still){while(band.phase===0)bandTick();band.dp=N}bandTick()}
+ if(minnRun&&vis($('cvMinn'))){minnP=still?1:Math.min(1,minnP+.012);minnDraw();if(minnP>=1)minnRun=false}
+ requestAnimationFrame(loop)}
+rates();const h0=location.hash.slice(1),i0=chs.findIndex(c=>c.id===h0);show(i0>0?i0:0);requestAnimationFrame(loop);
+
+}
+</script>
+</body>
+</html>

@@ -2,21 +2,20 @@
 
 **Open it:** https://claude.ai/artifact/SGobVw6huB9RruXXAywiai (private to Anusha until shared from the page's Share menu). The same page is `index.html` here; open it in any browser (no extra files needed).
 
-**Current version (2026-12-07): a 5-slide interactive HTML deck** (DECISIONS E6–E8): one slide at a time, pitch order (problem → solution → proof → why it matters), each headline a claim, at most three points per slide. Older versions: `archive/v1_12_slides/` (12 slides) and `archive/v2_scroll_story/` (one-page scroll story).
+**Current version (2026-12-07, DECISIONS E14): a 5-slide temperature-only research update, presented as work in progress.** No mosquito model and no result numbers (the professor has not yet seen the mosquito work). Older versions are in `archive/` (`v1_12_slides`, `v2_scroll_story`, `v3_five_slides_with_mosquito`).
 
 ## How to present
 - **→ / Space / PageDown / clicker** = next slide; **← / PageUp** = back; **Home / End** = first / last. Back and Next buttons bottom right; swipe on a phone.
 - The **slide bar** on top jumps to any slide. **Speaker notes** button (or `N`) shows the script. **Full screen** button.
-- Each slide has a link (`#s3` and so on). After the talk, people can open the same link and play with everything.
 
 ## Slides
-| # | Headline (the claim) | Live element |
+| # | Title | Live element |
 |---|---|---|
-| 1 | A Stochastic Temperature Model for Dhaka and Its Effect on Mosquito Populations (title + Motivation) | real Dhaka data vs smooth curve, our model drawing a random year live; dengue 2023: 321,179 hospitalisations, 1,705 deaths (DGHS) |
-| 2 | The Stochastic Temperature Model | click T<sub>m</sub>, A(t), B(t); 200 runs build the 95% band live (93%) |
-| 3 | Math-Model Informed Neural Network (MINN) | 2024 test-error chart builds on arrival; loss formula; 0.08% |
-| 4 | Effect on Mosquito Populations | temperature slider → rates; live mosquito simulation, smooth vs random |
-| 5 | Conclusions and Future Work | 93% · 0.08% · 7%; three future-work items; Thank you · Questions? |
+| 1 | A Stochastic Temperature Model for Dhaka (+ Motivation) | real Dhaka data vs smooth curve, our model drawing a random year |
+| 2 | The Stochastic Temperature Model | click T<sub>m</sub>, A(t), B(t); 200 simulated years, then the real data |
+| 3 | Fitting the Model to Dhaka Data | build the model on the data step by step (real data → + mean → + seasonal cycle → + randomness); 9 fitted parameters |
+| 4 | Math-Model Informed Neural Network (MINN) | click Input → Network → Output → Loss in the diagram |
+| 5 | Work in Progress and Future Work | — |
 
 Sources for slide 1: DGHS figures as reported by The Business Standard ("Dengue deaths in 2023 double the total toll in 23 years") and The Financial Express (2022: 62,423 cases, 281 deaths); daily temperature swings linked to dengue in Dhaka: PMC4498835.
 
