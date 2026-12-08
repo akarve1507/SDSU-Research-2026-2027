@@ -267,6 +267,7 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 - `test_presentation.js` (3 KB, tests the temperature-only lab update deck)
 - `test_presentation_clicker.js` (simulates the presenter clicker)
 - `test_presentation_slide2_steps.js` (screenshots slide 2 at each step)
+- `test_presentation_full_audit.js` (every step of every slide, 2 screen sizes)
 - `test_presentation_back_steps.js` (going back through build steps)
 - `test_presentation_slide5_steps.js` (screenshots the roadmap at each step)
 - `test_presentation_slide4_steps.js` (screenshots slide 4 at each step)

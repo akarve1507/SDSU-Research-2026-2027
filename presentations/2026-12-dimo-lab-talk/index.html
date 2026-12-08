@@ -449,7 +449,7 @@ coverNew();
 
 
 /* ---------- chapter 2: equation ---------- */
-const EX={m:'<b>T<sub>m</sub> = 27.1 °C</b>, the average Dhaka temperature over 2022–2024.',
+const EX={m:'<b>T<sub>m</sub> = 27.11 °C</b>, the average Dhaka temperature over 2022–2024.',
  a:'<b>A(t)</b>: the seasonal wave (summer and winter). Its size wanders around <b>4.5 °C</b>, is pulled back at <b>0.11 per day</b>, with random kicks of <b>1.04 °C</b> per √day.',
  b:'<b>B(t)</b>: the day–night wave. Its size wanders around <b>3.9 °C</b> (half the daily max − min), is pulled back at <b>0.28 per day</b>, with random kicks of <b>0.88 °C</b> per √day; peak at 3 PM.'};
 function term(k){document.querySelectorAll('.term').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.k===k)));document.querySelectorAll('.terms li[data-k]').forEach(l=>l.classList.toggle('sel',l.dataset.k===k))}
@@ -524,7 +524,7 @@ function panel(x,L,top,h,W,lo,hi,ticks,label,col){x.font=FONT;x.fillStyle=COL.in
 function curve(x,n,X,Y,f,col,lw,p,dash){const m=Math.max(2,Math.floor(n*p));x.strokeStyle=col;x.lineWidth=lw;x.setLineDash(dash||[]);x.beginPath();for(let i=0;i<m;i++){const v=f(i);i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v))}x.stroke();x.setLineDash([])}
 function stepDraw(){const cv=$('cvStep'),{x,W,H}=canvas(cv);const L=56,p=mP,e=t=>1-Math.pow(1-t,3);
  if(mK===1||mK===2){const rows=mK===1?3:2,g=22,h=(H-g*(rows-1))/rows-4;let top=0;
-  if(mK===1){const Y=panel(x,L,top,h,W,20,34,[20,27,34],'Normal level = 27.1 °C');const X=i=>L+i/(N-1)*(W-L);curve(x,N,X,Y,()=>Tm,COL.ink,3,e(p));top+=h+g}
+  if(mK===1){const Y=panel(x,L,top,h,W,20,34,[20,27,34],'Normal level = 27.11 °C');const X=i=>L+i/(N-1)*(W-L);curve(x,N,X,Y,()=>Tm,COL.ink,3,e(p));top+=h+g}
   {const lab=mK===1?'Summer–winter swing, 2022–2024':'Summer–winter swing: its size is 4.54 °C';const Y=panel(x,L,top,h,W,-7,7,[-5,0,5],lab);const X=i=>L+i/(N-1)*(W-L);
    if(mK===2){curve(x,N,X,Y,()=>em,COL.pen,1.6,1,[6,6]);curve(x,N,X,Y,()=>-em,COL.pen,1.6,1,[6,6])}
    curve(x,N,X,Y,i=>em*Math.sin(w*(i+pm)),COL.model,2.6,e(p));x.fillStyle=COL.soft;x.font=FONT;[['2022',0],['2023',365],['2024',730]].forEach(([y,i])=>x.fillText(y,X(i),top+h+2));top+=h+g}

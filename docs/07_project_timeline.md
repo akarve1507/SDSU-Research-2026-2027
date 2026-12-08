@@ -57,5 +57,6 @@ A condensed history of the work done with Claude, so nothing is lost.
 42. Bug found by Anusha: after reaching slide 4 step 5 and going back, the 2024 chart stayed on top of the diagram (hide rule existed only for slide 2 charts). Fixed; new test tools/test_presentation_back_steps.js.
 43. Slide 5 rebuilt as a roadmap (3 done → mosquito model → both together → dengue risk). All 5 slides now reviewed in plain words (DECISIONS E21–E25).
 44. Slide 4 step 4: loss corrected to match docs/09 — the day–night term (dεd/ds − rd(ε̄d − εd))² was missing; added on the list, the diagram box and the caption.
+45. Full audit of the 5-slide talk (every build step, laptop + small laptop): nothing cut off, no errors, clicker forward and back OK, all numbers match docs/02 and docs/09; one mismatch fixed (slide 2 said 27.1 °C, now 27.11 °C as on slide 3). New test tools/test_presentation_full_audit.js.
 37. Official project title (project form): "Data-Driven Stochastic Mosquito Dynamic Model for Predicting Dengue Risk"; used on slide 1 of the lab talk (DECISIONS E16).
 36. Note for the next meeting with the professor: show him the coupled temperature–mosquito work (docs/04, docs/05) before it appears in any talk or the paper.
