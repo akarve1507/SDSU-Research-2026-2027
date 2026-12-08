@@ -12,7 +12,7 @@
 ## Slides
 | # | Headline (the claim) | Live element |
 |---|---|---|
-| 1 | Dengue depends on daily temperature, but models use a smooth average | real Dhaka data vs smooth curve, our model drawing a random year live; dengue 2023: 321,179 hospitalised, 1,705 deaths (DGHS); "Our aim" |
+| 1 | A Stochastic Temperature Model for Dhaka and Its Effect on Mosquito Populations (title + Motivation) | real Dhaka data vs smooth curve, our model drawing a random year live; dengue 2023: 321,179 hospitalisations, 1,705 deaths (DGHS) |
 | 2 | A stochastic model that captures Dhaka's real variability | click T<sub>m</sub>, A(t), B(t); 200 runs build the 95% band live (93%) |
 | 3 | MINN: a neural network trained by the equation itself | 2024 test-error chart builds on arrival; loss formula; 0.08% |
 | 4 | Ignoring variability overestimates mosquitoes by 7% | temperature slider → rates; live mosquito simulation, smooth vs random |
