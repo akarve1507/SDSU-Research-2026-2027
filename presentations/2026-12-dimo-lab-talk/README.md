@@ -14,7 +14,7 @@
 | # | Title | Live element |
 |---|---|---|
 | 1 | Data-Driven Stochastic Mosquito Dynamic Model for Predicting Dengue Risk (official project title; "Progress update · This talk: Part 1") + Motivation | real Dhaka data vs smooth curve, our model drawing a random year |
-| 2 | The Stochastic Temperature Model | click T<sub>m</sub>, A(t), B(t); 200 simulated years, then the real data |
+| 2 | The Stochastic Temperature Model | 4 clicker steps building the equations (T = T<sub>m</sub>+A+B → waves → mean-reverting sizes → stochastic dA); 200 simulated years, then the real data |
 | 3 | Fitting the Model to Dhaka Data | build the model on the data step by step (real data → + mean → + seasonal cycle → + randomness); 9 fitted parameters |
 | 4 | Math-Model Informed Neural Network (MINN) | click Input → Network → Output → Loss in the diagram |
 | 5 | Work in Progress and Future Work | — |

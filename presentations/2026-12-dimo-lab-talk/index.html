@@ -212,10 +212,10 @@ h2{max-width:none}
 .fsteps{margin:0;padding-left:1.5em;display:grid;gap:clamp(4px,1vh,10px);font-size:clamp(15px,1.2vw,19px)}
 .fsteps li{border-left:3px solid transparent;padding:4px 10px;margin-left:-12px;border-radius:4px;opacity:.38;transition:opacity .25s,background .25s}
 .fsteps li::marker{color:var(--pentext);font-weight:700}
-.fsteps li span{display:block;font-size:.92em;color:var(--soft)}
+.fsteps li>span{display:block;font-size:.92em;color:var(--soft)}
 .fsteps li.done{opacity:.8}
 .fsteps li.sel{opacity:1;border-left-color:var(--pen);background:rgba(226,87,42,.07)}
-.fsteps li.sel span{color:var(--ink)}
+.fsteps li.sel>span{color:var(--ink)}
 .ctitle{margin:0;font-weight:600;color:var(--nink);font-size:clamp(15px,1.2vw,19px)}
 .key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:clamp(13px,1vw,16px);color:var(--nsoft)}
 .key span{display:inline-flex;align-items:center;gap:7px}
@@ -239,6 +239,11 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 .night{animation:drift 60s linear infinite}
 @keyframes drift{to{background-position:32px 64px,64px 32px}}
 @media (prefers-reduced-motion:reduce){.ch,.ch.on{transition:opacity .2s!important;transform:none!important;filter:none!important}.ch .rv{opacity:1}.ch.on .rv{animation:none}.night{animation:none}}
+.msteps{gap:clamp(12px,3vh,30px)!important;font-size:clamp(17px,1.5vw,25px)!important}
+.msteps .eqn{font-size:1.05em;color:var(--ink)!important;font-weight:600;margin:3px 0}
+.msteps li.sel .eqn{color:var(--pentext)!important}
+#s2 .two{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)!important}
+@media (max-height:800px) and (min-width:861px){.msteps{font-size:clamp(16px,1.35vw,21px)!important;gap:clamp(10px,2.4vh,22px)!important}}
 </style>
 </head>
 <body>
@@ -277,14 +282,12 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 <h2>The Stochastic Temperature Model</h2>
 <div class="two">
 <div class="side">
-<div class="eq" role="group" aria-label="Click a part of the equation"><span>T(t) =</span><button class="term" data-k="m" aria-pressed="true">T<sub>m</sub></button><span>+</span><button class="term" data-k="a">A(t)</button><span>+</span><button class="term" data-k="b">B(t)</button></div>
-<ul class="pts dark terms">
-<li data-k="m"><b>T<sub>m</sub></b>: mean temperature<span class="more">One number: the average temperature of Dhaka.</span></li>
-<li data-k="a"><b>A(t)</b>: seasonal cycle (summer and winter)<span class="more">A sine wave whose size changes randomly from day to day but is always pulled back to its normal size.</span></li>
-<li data-k="b"><b>B(t)</b>: day–night cycle<span class="more">A sine wave over 24 hours; its size also changes randomly and is pulled back to normal.</span></li>
-</ul>
-<p class="de">dA = [ r<sub>m</sub> <span class="ob">ε</span><sub>m</sub> sin θ<sub>m</sub> − r<sub>m</sub> A + (2π/365) A cos θ<sub>m</sub> / sin θ<sub>m</sub> ] dt + σ<sub>m</sub> dW<sub>m</sub></p>
-<p class="cap" style="font-size:clamp(14px,1.1vw,17px)">The random part σ dW makes every simulated year different. We also have the analytical solution of these equations.</p>
+<ol class="fsteps msteps">
+<li data-s="1"><b>Split temperature into three parts</b><span class="eqn">T(t) = T<sub>m</sub> + A(t) + B(t)</span><span>mean + seasonal cycle + day–night cycle</span></li>
+<li data-s="2"><b>Each cycle is a wave with a size</b><span class="eqn">A(t) = ε<sub>m</sub>(t) sin θ<sub>m</sub>(t), &nbsp; B(t) = ε<sub>d</sub>(t) sin θ<sub>d</sub>(t)</span><span>ε = size of the wave, θ = where we are in the year / day</span></li>
+<li data-s="3"><b>The sizes are pulled back to normal</b><span class="eqn">dε<sub>m</sub> = r<sub>m</sub> (<span class="ob">ε</span><sub>m</sub> − ε<sub>m</sub>) dt, &nbsp; dε<sub>d</sub> = r<sub>d</sub> (<span class="ob">ε</span><sub>d</sub> − ε<sub>d</sub>) dt</span><span>r = how fast the size returns to its normal value <span class="ob">ε</span></span></li>
+<li data-s="4"><b>Add randomness → stochastic equations</b><span class="eqn">dA = [ r<sub>m</sub> <span class="ob">ε</span><sub>m</sub> sin θ<sub>m</sub> − r<sub>m</sub> A + (2π/365) A cos θ<sub>m</sub> / sin θ<sub>m</sub> ] dt + σ<sub>m</sub> dW<sub>m</sub></span><span>same form for dB; σ dW = random kicks. We also found the analytical solution.</span></li>
+</ol>
 </div>
 <div class="side">
 <div class="fig"><canvas id="cvBand" aria-label="200 simulated years from the model, then the real Dhaka data drawn on top"></canvas></div>
@@ -292,7 +295,7 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 </div>
 </div>
 </div>
-<aside class="notes">The model is simple. Temperature is the mean, plus a seasonal cycle A, plus a day–night cycle B. Click each part to see what it is. The size of each cycle changes randomly but is always pulled back to its normal size. Written as an equation, this gives the stochastic differential equation for A at the bottom; the sigma dW part is the randomness. We also worked out its analytical solution. On the right, the model simulates 200 different years, and then the real Dhaka data is drawn on top, so you can see the model and the data side by side.</aside>
+<aside class="notes">Here is how we built the model, step by step. First, we split temperature into three parts: the mean, a seasonal cycle A, and a day–night cycle B. Second, each cycle is a wave with a size: A is epsilon m times sine theta m, and B is epsilon d times sine theta d. Third, the sizes do not stay fixed; they are always pulled back to their normal values, at rates r m and r d. Fourth, we add randomness, random kicks sigma dW, and this gives the stochastic differential equation for A, and the same form for B. We also found the analytical solution. On the right, the model simulates 200 different years, and then the real Dhaka data is drawn on top, so you can see the model and the data together.</aside>
 </section>
 
 <section class="ch" id="s3" aria-label="Slide 3: Fitting the model to Dhaka data">
@@ -461,16 +464,17 @@ function show(i){i=Math.max(0,Math.min(chs.length-1,i));if(i===cur)return;cur=i;
  try{history.replaceState(null,'','#'+chs[i].id)}catch(e){}
  const id=chs[i].id; requestAnimationFrame(()=>{coverDraw();if(id==='s3')buildDraw();if(id==='s2'&&band.phase)bandTick()})}
 
-const RV='h1,h2,.by,.part,.rule,.kick,.stat,.pts>li,.steps>li,.fsteps>li,.lead2,.ptab,.ctitle,.fig,.key,.row,.cap,.eq,.de,.lossbox,.sofar,.wa .col>div,.thanks';
+const RV='h1,h2,.by,.part,.rule,.kick,.stat,.pts>li,.steps>li,.fsteps,.lead2,.ptab,.ctitle,.fig,.key,.row,.cap,.eq,.de,.lossbox,.sofar,.wa .col>div,.thanks';
 function stagger(sec){const els=[...sec.querySelectorAll(RV)].filter(e=>!e.closest('aside'));els.forEach(e=>e.classList.remove('rv'));void sec.offsetWidth;els.forEach((e,k)=>{e.style.setProperty('--d',(0.12+k*0.08).toFixed(2)+'s');e.classList.add('rv')})}
 function countUp(){const el=$('bigN');if(!el)return;if(still){el.textContent='321,179';return}const t0=performance.now(),D=1600,T=321179;(function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=Math.round(T*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(t0)}
+function mstep(k){document.querySelectorAll('.msteps li').forEach(l=>{const j=+l.dataset.s;l.classList.toggle('sel',j===k);l.classList.toggle('done',j<k)})}
 /* clicker steps: forward first plays the slide's build steps, then moves on */
-const STEPS={s2:['m','a','b'].map(k=>()=>term(k)),s3:[1,2,3,4].map(k=>()=>{bStep=k;buildDraw()}),s4:['in','net','out','loss'].map(k=>()=>minnStep(k))};
+const STEPS={s2:[1,2,3,4].map(k=>()=>mstep(k)),s3:[1,2,3,4].map(k=>()=>{bStep=k;buildDraw()}),s4:['in','net','out','loss'].map(k=>()=>minnStep(k))};
 let st=0;
 function enterSlide(i,atEnd){i=Math.max(0,Math.min(chs.length-1,i));show(i);const S=STEPS[chs[i].id];st=S?(atEnd?S.length-1:0):0;if(S)S[st]()}
 function next(){const S=STEPS[chs[cur].id];if(S&&st<S.length-1){st++;S[st]()}else if(cur<chs.length-1)enterSlide(cur+1,false)}
 function prev(){const S=STEPS[chs[cur].id];if(S&&st>0){st--;S[st]()}else if(cur>0)enterSlide(cur-1,true)}
-document.querySelectorAll('.term').forEach((b,k)=>b.addEventListener('click',()=>{st=k}));
+
 document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{st=+b.dataset.b-1}));
 document.querySelectorAll('[data-m]').forEach((b,k)=>b.addEventListener('click',()=>{st=k}));
 links.forEach((a,k)=>a.onclick=e=>{e.preventDefault();enterSlide(k,false)});

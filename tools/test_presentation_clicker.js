@@ -3,7 +3,7 @@ const path=require('path');const { chromium } = require('playwright');
 (async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1280,height:720}});const errs=[];p.on('pageerror',e=>errs.push(e.message));
  await p.goto('file://'+path.resolve(process.argv[2]));await p.waitForTimeout(800);
  const state=()=>p.evaluate(()=>{const c=document.querySelector('.ch.on').id;let s='';
-  if(c==='s2')s=[...document.querySelectorAll('.term')].find(b=>b.getAttribute('aria-pressed')==='true').dataset.k;
+  if(c==='s2')s='step'+document.querySelector('.msteps li.sel').dataset.s;
   if(c==='s3')s=document.getElementById('buildCap').textContent.slice(0,14);
   if(c==='s4')s=[...document.querySelectorAll('[data-m]')].find(b=>b.getAttribute('aria-pressed')==='true').dataset.m;
   return c+(s?':'+s:'')});
