@@ -42,7 +42,7 @@ p{margin:0}
 /* chapters */
 .deck{position:fixed;inset:56px 0 0 0;overflow:clip}
 .ch{overflow-x:clip}
-@media (max-height:800px) and (min-width:861px){#s1 h1.ttl{font-size:clamp(30px,3vw,44px)}h2{font-size:clamp(28px,3vw,42px)}.in{gap:12px}.stat .num,#s1 .stat .num{font-size:clamp(36px,3.6vw,54px)}.fig{height:42vh;min-height:220px}.pts{font-size:clamp(15px,1.15vw,18px);gap:6px}.take{gap:12px}.take p{font-size:clamp(16px,1.4vw,21px)}.take .num{font-size:clamp(28px,2.8vw,42px)}.q{padding:10px 16px;font-size:clamp(16px,1.3vw,20px)}.rates .num{font-size:clamp(24px,2.4vw,34px)}.ch{padding-bottom:64px}}
+@media (max-height:800px) and (min-width:861px){#s1 h1.ttl{font-size:clamp(30px,3vw,44px)}h2{font-size:clamp(28px,3vw,42px)}.in{gap:12px}.stat .num,#s1 .stat .num{font-size:clamp(36px,3.6vw,54px)}.fig{height:42vh;min-height:220px}.pts{font-size:clamp(15px,1.15vw,18px);gap:6px}.take{gap:12px}.take p{font-size:clamp(16px,1.4vw,21px)}.take .num{font-size:clamp(28px,2.8vw,42px)}.q{padding:10px 16px;font-size:clamp(16px,1.3vw,20px)}.rates .num{font-size:clamp(24px,2.4vw,34px)}.ch{padding-bottom:80px}}
 .ch{position:absolute;inset:0;padding:clamp(14px,3vh,34px) max(4vw,16px) 76px;display:flex;overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
 .ch.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
 .ch.left{transform:translateX(-40px)}
@@ -204,6 +204,9 @@ h2{max-width:none}
 @media (max-width:860px){.wa,.wa.two2{grid-template-columns:minmax(0,1fr)}}
 @media (max-height:800px) and (min-width:861px){.steps{font-size:clamp(15px,1.15vw,18px)}.ptab td{padding:4px 6px}.mg .t2{font-size:14px}}
 .ob{text-decoration:overline;text-decoration-thickness:1.5px}
+.part{margin:0;font-size:clamp(16px,1.35vw,21px);color:var(--nink);border-left:3px solid #F4A07E;padding:4px 12px}
+.part b{color:#F4A07E}
+@media (max-height:800px) and (min-width:861px){.ch{padding-bottom:78px}}
 </style>
 </head>
 <body>
@@ -223,8 +226,9 @@ h2{max-width:none}
 <main class="deck" id="deck">
 <section class="ch night" id="s1" aria-label="Slide 1: Title and motivation">
 <div class="in">
-<h1 class="ttl">A Stochastic Temperature Model for Dhaka</h1>
-<p class="by">Anusha A. Karve · Advisor: Prof. Naveen K. Vaidya<br>DiMo Lab, San Diego State University · Research update (work in progress)</p>
+<h1 class="ttl">A Stochastic Temperature Model for Dhaka<br>and Its Effect on Mosquito Populations</h1>
+<p class="by">Anusha A. Karve · Advisor: Prof. Naveen K. Vaidya · DiMo Lab, San Diego State University</p>
+<p class="part"><b>Progress update</b> · This talk: Part 1, the stochastic temperature model and MINN</p>
 <hr class="rule">
 <p class="kick">Motivation</p>
 <div class="two">
@@ -238,11 +242,12 @@ h2{max-width:none}
 </div>
 <div class="side">
 <div class="fig"><canvas id="cvCover" aria-label="Real Dhaka daily temperature 2022 to 2024, the smooth average curve, and a random year from our model"></canvas></div>
-<div class="row"><button class="btn" id="coverNew">Draw another random year</button><span class="cap">Grey: real Dhaka data · dashed: smooth average · orange: our model</span></div>
+<p class="cap" style="margin:0">Grey: real Dhaka data · dashed: smooth average · orange: our model</p>
+<div class="row"><button class="btn" id="coverNew">Draw another random year</button></div>
 </div>
 </div>
 </div>
-<aside class="notes">Hi everyone. This is a short update on my research with Professor Vaidya: a stochastic temperature model for Dhaka. Why temperature? In 2023 Bangladesh had its worst dengue year on record. Dengue is spread by Aedes mosquitoes, and how they breed and survive depends on temperature. Dhaka's temperature, the grey line, goes up and down randomly every day, but most models use a smooth average, the dashed line. So we are building a model that keeps this randomness; the orange line is one year drawn by our model.</aside>
+<aside class="notes">Hi everyone. This is a progress update on my research with Professor Vaidya. The full project is a stochastic temperature model for Dhaka and its effect on mosquito populations; today I will talk about part one, the temperature model and the neural network, MINN. Why temperature? In 2023 Bangladesh had its worst dengue year on record. Dengue is spread by Aedes mosquitoes, and how they breed and survive depends on temperature. Dhaka's temperature, the grey line, goes up and down randomly every day, but most models use a smooth average, the dashed line. So we are building a model that keeps this randomness; the orange line is one year drawn by our model.</aside>
 </section>
 
 <section class="ch" id="s2" aria-label="Slide 2: The stochastic temperature model">
