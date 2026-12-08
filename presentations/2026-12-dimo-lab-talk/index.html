@@ -263,27 +263,28 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 <div class="in">
 <h1 class="ttl">Data-Driven Stochastic Mosquito Dynamic Model<br>for Predicting Dengue Risk</h1>
 <p class="by">Anusha A. Karve · Advisor: Prof. Naveen K. Vaidya · DiMo Lab, San Diego State University</p>
-<p class="part"><b>Progress update</b> · This talk: Part 1, the stochastic temperature model and MINN for the temperature model</p>
+<p class="part"><b>Progress update</b> · Today: Part 1, a model of Dhaka’s temperature, and a neural network that predicts it</p>
 <hr class="rule">
-<p class="kick">Motivation</p>
+<p class="kick">Why we care</p>
 <div class="two">
 <div class="side">
-<div class="stat"><div class="num" id="bigN" style="color:#F4A07E">321,179</div><p style="color:var(--nsoft)">dengue hospitalisations in Bangladesh in 2023, the worst year on record (1,705 deaths). Source: Directorate General of Health Services (DGHS).</p></div>
+<div class="stat"><div class="num" id="bigN" style="color:#F4A07E">321,179</div><p style="color:var(--nsoft)">people went to hospital with dengue in Bangladesh in 2023, the worst year on record. (Source: Bangladesh health department, DGHS)</p></div>
 <ul class="pts">
-<li>Dengue is spread by mosquitoes, and mosquitoes depend on temperature.</li>
-<li>Dhaka’s daily temperature changes randomly from day to day.</li>
-<li>A smooth curve misses these changes, so we model temperature as a <b>stochastic</b> (random) process.</li>
+<li>Dengue spreads through mosquito bites.</li>
+<li>How many mosquitoes there are depends on how hot it is.</li>
+<li>In Dhaka, the temperature jumps up and down every day; it is not a smooth curve.</li>
+<li>Most models use a smooth average and miss these jumps. <b>Our model includes them.</b></li>
 </ul>
 </div>
 <div class="side">
-<p class="ctitle">Dhaka daily temperature, 2022–2024</p>
+<p class="ctitle">Temperature in Dhaka, 2022–2024</p>
 <div class="fig"><canvas id="cvCover" aria-label="Real Dhaka daily temperature 2022 to 2024, the smooth seasonal curve, and a random year from our stochastic model"></canvas></div>
-<div class="key"><span><i class="k1"></i>Real data</span><span><i class="k2"></i>Smooth seasonal curve</span><span><i class="k3"></i>Our stochastic model (live)</span></div>
+<div class="key"><span><i class="k1"></i>Real temperature</span><span><i class="k2"></i>Smooth average</span><span><i class="k3"></i>Our model</span></div>
 </div>
 </div>
 </div>
 </div>
-<aside class="notes">Hi everyone. This is a progress update on my research with Professor Vaidya. The full project is a data-driven stochastic mosquito dynamic model for predicting dengue risk. Today is part one: the stochastic temperature model, and MINN for the temperature model. Why temperature? In 2023 Bangladesh had its worst dengue year on record, more than 320 thousand hospitalisations. Dengue is spread by mosquitoes, and mosquitoes depend on temperature. The chart shows Dhaka's daily temperature from 2022 to 2024: the grey line is the real data, and it changes randomly from day to day. The dashed line is a smooth seasonal curve, which misses these random changes. So we model temperature as a stochastic process; the orange line is our model, drawing a new random year each time.</aside>
+<aside class="notes">Hi everyone. This is a progress update on my project with Professor Vaidya: a data-driven model to predict dengue risk. Today is part one: a model of Dhaka's temperature, and a neural network that predicts it. Why do we care? In 2023, more than 320 thousand people in Bangladesh went to hospital with dengue, the worst year on record. Dengue spreads through mosquito bites, and how many mosquitoes there are depends on how hot it is. Look at the chart: the grey line is the real temperature in Dhaka, and it jumps up and down every day. Most models use a smooth average, the dashed line, and miss these jumps. Our model, the orange line, includes them.</aside>
 </section>
 
 <section class="ch" id="s2" aria-label="Slide 2: The stochastic temperature model">
