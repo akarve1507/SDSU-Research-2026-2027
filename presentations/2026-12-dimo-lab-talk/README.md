@@ -16,7 +16,7 @@
 | 1 | Data-Driven Stochastic Mosquito Dynamic Model for Predicting Dengue Risk (official project title; "Progress update · This talk: Part 1") + Motivation | real Dhaka data vs smooth curve, our model drawing a random year |
 | 2 | How We Model Dhaka's Temperature | 4 clicker steps building the equations (T = T<sub>m</sub>+A+B → waves → mean-reverting sizes → stochastic dA); 200 simulated years, then the real data |
 | 3 | Fitting the Model to Dhaka Data | 5 clicker steps, each with a real-data figure: data → mean → seasonal sine fit → regression scatter (slope rm) → daily day–night size εd,i |
-| 4 | Math-Model Informed Neural Network (MINN) | click Input → Network → Output → Loss in the diagram |
+| 4 | MINN for the Temperature Model | 5 clicker steps: Input → Network → Output → Check (diagram boxes light up) → example: MINN's real 2024 predictions (7 days ahead) over the real temperature |
 | 5 | Work in Progress and Future Work | — |
 
 Sources for slide 1: DGHS figures as reported by The Business Standard ("Dengue deaths in 2023 double the total toll in 23 years") and The Financial Express (2022: 62,423 cases, 281 deaths); daily temperature swings linked to dengue in Dhaka: PMC4498835.

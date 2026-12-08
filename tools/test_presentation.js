@@ -10,7 +10,7 @@ const PAGE=process.argv[2]||path.join(__dirname,'..','presentations','2026-12-di
    await p.evaluate(k=>window.deckGo(k),i-1);
    await p.waitForTimeout(i===2?6000:1500);
    if(i===3){for(let k=0;k<4;k++){await p.keyboard.press('PageDown');await p.waitForTimeout(150)}await p.waitForTimeout(2500)}
-   if(i===4){await p.mouse.move(vp.width*0.7,vp.height*0.3);await p.click('[data-m="loss"]');await p.waitForTimeout(400)}
+   if(i===4){for(let k=0;k<4;k++){await p.keyboard.press('PageDown');await p.waitForTimeout(150)}await p.waitForTimeout(3000)}
    await p.mouse.move(vp.width/2,vp.height/2);await p.waitForTimeout(100);
    await p.screenshot({path:`/tmp/talk_shot_${name}_s${i}.png`});
    const r=await p.evaluate(()=>{const c=document.querySelector('.ch.on');return {id:c.id,count:document.getElementById('count').textContent,scroll:c.scrollHeight>c.clientHeight+2,wide:document.documentElement.scrollWidth>innerWidth}});
@@ -19,6 +19,6 @@ const PAGE=process.argv[2]||path.join(__dirname,'..','presentations','2026-12-di
   if(name==='laptop'){await p.keyboard.press('PageUp');await p.waitForTimeout(600);console.log('after PageUp from slide 5:',await p.textContent('#count'));
    await p.evaluate(()=>window.deckGo(1));await p.waitForTimeout(600);console.log('bar jump:',await p.textContent('#count'),await p.textContent('#covLive'));
    console.log('top bar gone:',await p.evaluate(()=>!document.querySelector('.bar')));
-   await p.mouse.move(300,20);await p.evaluate(()=>window.deckGo(2));await p.waitForTimeout(600);await p.keyboard.press('PageDown');await p.waitForTimeout(300);console.log('build cap:',await p.textContent('#buildCap'));await p.evaluate(()=>window.deckGo(3));await p.waitForTimeout(600);await p.mouse.move(vp.width*0.7,vp.height*0.3);await p.click('[data-m="out"]');console.log('minn cap:',await p.textContent('#minnCap'));}
+   await p.mouse.move(300,20);await p.evaluate(()=>window.deckGo(2));await p.waitForTimeout(600);await p.keyboard.press('PageDown');await p.waitForTimeout(300);console.log('build cap:',await p.textContent('#buildCap'));await p.evaluate(()=>window.deckGo(3));await p.waitForTimeout(600);await p.keyboard.press('PageDown');await p.keyboard.press('PageDown');await p.waitForTimeout(300);console.log('minn cap:',await p.textContent('#minnCap'));}
   await p.close()}
  console.log('ERRORS:',errs.length?errs:'none');await b.close()})();

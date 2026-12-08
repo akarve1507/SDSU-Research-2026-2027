@@ -257,6 +257,12 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 .msteps .eqn{font-size:.82em!important;font-weight:500!important}
 .fit5>li>b{display:block;font-size:1.04em;line-height:1.3}
 .fit5 .eqn{font-size:.8em!important;font-weight:500!important}
+.hidsvg{visibility:hidden}
+#cvPred{position:absolute;inset:0;width:100%;height:100%}
+.mdef{margin:0;font-size:clamp(15px,1.2vw,19px);color:var(--soft)}
+.mdef b{color:var(--ink)}
+.donetag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:12px;background:#E6F4EC;color:#1F6B45;font-weight:600;font-size:.92em}
+.m4{gap:clamp(8px,2.2vh,22px)!important}
 </style>
 </head>
 <body>
@@ -335,43 +341,41 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 <aside class="notes">Now, how we get the numbers in the model from real data. Step one: we use three years of real temperatures in Dhaka, 1,096 days. Step two: the normal level is simply the average of all those days, 27.11 degrees. Step three: we fit a smooth wave through the data; that gives the summer–winter swing, with a size of 4.54 degrees. Step four: we measure how fast the temperature goes back to normal, and how big the random kicks are. In this picture each dot is one day: across, how far that day is below the smooth wave; up, how much it moves by the next day. Days far below the wave tend to move up, and the line shows that pull back. The spread of the dots tells us how big the random kicks are. Step five: the day–night swing is half the gap between each day's highest and lowest temperature; on average that is 3.86 degrees.</aside>
 </section>
 
-<section class="ch" id="s4" aria-label="Slide 4: Math-model informed neural network">
+<section class="ch" id="s4" aria-label="Slide 4: MINN for the temperature model">
 <div class="in">
-<h2>Math-Model Informed Neural Network (MINN)</h2>
+<h2>MINN for the Temperature Model</h2>
+<p class="mdef"><b>MINN</b> = Math-model Informed Neural Network: a neural network that learns from our temperature equation (slide 2), not only from data. <span class="donetag">Done: built and trained for temperature</span></p>
 <div class="two">
 <div class="side">
-<ul class="pts dark">
-<li><b>Goal:</b> predict Dhaka temperature 1 and 7 days ahead, quickly.</li>
-<li><b>Idea:</b> the network is trained by the model’s equation, not only by data.</li>
-<li>The loss is small only when the network follows the equation.</li>
-<li><b>Status:</b> built for the temperature model; testing in progress.</li>
-</ul>
-<div class="lossbox"><p class="kick">Training loss</p>
-<p class="lterm">( d<i>A</i>/d<i>s</i> − model drift )²</p>
-<p class="lterm">+ ( start value − real start )²</p>
-<p class="lterm">+ λ ( model − data )²</p></div>
+<ol class="fsteps msteps m4">
+<li data-s="1"><b>Input: a day in Dhaka and its temperature</b><span class="eqn">how far it is from the normal level (A), the day–night size (ε<sub>d</sub>), and how many days ahead (s)</span></li>
+<li data-s="2"><b>A neural network turns this into a prediction</b><span class="eqn">a flexible formula with many adjustable numbers</span></li>
+<li data-s="3"><b>Output: the predicted temperature 1 and 7 days ahead</b><span class="eqn">daily average, highest and lowest</span></li>
+<li data-s="4"><b>Check: does the prediction follow our equation from slide 2?</b><span class="eqn">loss = (dA/ds − right side of the dA equation)² + (start − real start)² + λ (prediction − data)²; training adjusts the numbers until the loss is small. Data, if used: 2022–2023 only.</span></li>
+<li data-s="5"><b>Example: MINN’s predictions for 2024 over the real temperature</b><span class="eqn">7 days ahead; this MINN was trained with the equation only (no real temperatures in its loss)</span></li>
+</ol>
 </div>
 <div class="side">
-<div class="row" role="group" aria-label="Walk through MINN"><button class="btn sm2" data-m="in" aria-pressed="true">1 Input</button><button class="btn sm2" data-m="net">2 Network</button><button class="btn sm2" data-m="out">3 Output</button><button class="btn sm2" data-m="loss">4 Loss</button></div>
 <div class="fig figsvg">
-<svg id="minnSvg" viewBox="0 0 560 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="MINN diagram: input, neural network, output, loss">
+<svg id="minnSvg" viewBox="0 0 560 470" preserveAspectRatio="xMidYMid meet" role="img" aria-label="MINN diagram: input, neural network, output, check against the equation">
 <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#4A5A6A"/></marker></defs>
-<g class="mg" data-g="in"><rect x="40" y="10" width="480" height="76" rx="12"/><text x="280" y="42" class="t1">Input</text><text x="280" y="68" class="t2">start day t₀ · today’s temperature · time ahead s</text></g>
+<g class="mg" data-g="in"><rect x="40" y="10" width="480" height="76" rx="12"/><text x="280" y="42" class="t1">Input</text><text x="280" y="68" class="t2">a day in Dhaka · its temperature (A, εd) · days ahead s</text></g>
 <path d="M280 88 V118" class="arw" marker-end="url(#ar)"/>
 <g class="mg" data-g="net"><rect x="40" y="122" width="480" height="110" rx="12"/><text x="280" y="148" class="t1">Neural network</text>
-<g class="nodes"><circle cx="170" cy="190" r="11"/><circle cx="170" cy="216" r="0"/><circle cx="240" cy="176" r="11"/><circle cx="240" cy="206" r="11"/><circle cx="320" cy="176" r="11"/><circle cx="320" cy="206" r="11"/><circle cx="390" cy="190" r="11"/></g>
+<g class="nodes"><circle cx="170" cy="190" r="11"/><circle cx="240" cy="176" r="11"/><circle cx="240" cy="206" r="11"/><circle cx="320" cy="176" r="11"/><circle cx="320" cy="206" r="11"/><circle cx="390" cy="190" r="11"/></g>
 <g class="links"><path d="M181 190L229 176M181 190L229 206M251 176L309 176M251 176L309 206M251 206L309 176M251 206L309 206M331 176L379 190M331 206L379 190"/></g></g>
 <path d="M280 234 V264" class="arw" marker-end="url(#ar)"/>
-<g class="mg" data-g="out"><rect x="40" y="268" width="480" height="76" rx="12"/><text x="280" y="300" class="t1">Output: the predicted temperature</text><text x="280" y="326" class="t2">A(s), ε<tspan baseline-shift="sub" font-size="12">d</tspan>(s) → its derivative dA/ds</text></g>
+<g class="mg" data-g="out"><rect x="40" y="268" width="480" height="76" rx="12"/><text x="280" y="300" class="t1">Output: predicted temperature</text><text x="280" y="326" class="t2">daily average, highest, lowest · 1 and 7 days ahead</text></g>
 <path d="M280 346 V376" class="arw" marker-end="url(#ar)"/>
-<g class="mg" data-g="loss"><rect x="40" y="380" width="480" height="80" rx="12"/><text x="280" y="412" class="t1">Loss: check against the equation</text><text x="280" y="440" class="t2">(dA/ds − model drift)² + (start)² + λ(model − data)²</text></g>
+<g class="mg" data-g="loss"><rect x="40" y="380" width="480" height="80" rx="12"/><text x="280" y="412" class="t1">Check: follows our equation?</text><text x="280" y="440" class="t2">(dA/ds − equation)² + (start)² + λ(prediction − data)²</text></g>
 </svg>
+<canvas id="cvPred" class="hid" aria-label="MINN predicted daily average temperature for 2024, 7 days ahead, over the real temperature"></canvas>
 </div>
 <p class="cap" id="minnCap" aria-live="polite"></p>
 </div>
 </div>
 </div>
-<aside class="notes">To predict temperature quickly, we are building a math-model informed neural network, MINN, as Professor Vaidya described. Let me walk through it with the steps on the right. Input: the start day, today's temperature, and how far ahead we want to go. The network then outputs the predicted temperature, and from it we compute its derivative. The loss checks this against our equation: the derivative minus the model's drift, squared, plus the starting value, and optionally the data. The loss is small only when the network follows the equation. We have built it for the temperature model, and testing is in progress.</aside>
+<aside class="notes">Now the second part of the work: MINN, a math-model informed neural network, for our temperature model. It is a neural network that learns from our temperature equation, not only from data, and it is built and trained. Step one, the input: a day in Dhaka and its temperature, how far it is from the normal level and the day–night size, and how many days ahead we want. Step two, a neural network, a flexible formula with many adjustable numbers, turns this into a prediction. Step three, the output: the predicted daily average, highest and lowest temperature, one and seven days ahead. Step four, the check: we test whether the prediction follows our equation from slide 2; if it breaks the equation, the loss is large, and training adjusts the numbers until the loss is small. We can also add the data from 2022 and 2023. Step five, an example: here are MINN's predictions for 2024, seven days ahead, drawn over the real temperature; this version was trained with the equation only, so no real temperatures were in its loss; it learned only from our equation.</aside>
 </section>
 
 <section class="ch night" id="s5" aria-label="Slide 5: Work in progress and future work">
@@ -474,10 +478,18 @@ function buildDraw(){const cv=$('cvBuild'),{x,W,H}=canvas(cv);const L=56,p=bP,e=
  $('buildCap').textContent=BCAP[bStep]}
 function fitStep(k){bStep=k;bP=still?1:0;buildDraw()}
 
-/* ---------- slide 4: MINN walk-through ---------- */
-const MCAP={in:'Input: the start day, today’s temperature, and how many days ahead (s).',net:'The neural network turns the input into a prediction.',out:'Output: the predicted temperature path; we take its derivative dA/ds from the network.',loss:'Loss: compare dA/ds with the right-hand side of our equation, plus the start value and the data. Training makes this small.'};
-function minnStep(k){document.querySelectorAll('.mg').forEach(g=>g.classList.toggle('hl',g.dataset.g===k));document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.m===k)));$('minnCap').textContent=MCAP[k]}
-document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>minnStep(b.dataset.m));minnStep('in');
+/* ---------- slide 4: MINN for temperature ---------- */
+const MP="3e3d3f3g3g3f34342v2w2z2v363836322z2x2m2o2o2w2m2j2u362z2w2g2p2v33352z3332383f3h3j3h3g3i3j3j3c3c3h3l3o3p3r3x3x3s3s3w3y463z3u3z3u3w3y4244464548454a44444647474c4i4n4k4m4o4m4o4l4c4b4e4l4i4o4o4p4o4q4u4s535258595a5i5851575c5g5p5q5q5x5p5i5m606a60626367686360666c666c675v5z5q4v55555c5h575c5k5u5x64635g5l5e5q5s5y68665p595i5x5z5t5y5z5t5p5s5o5p5t5t5k5y5z5o5l5u5w5y5s5k5f5p5q5w5x5y5s5u5p5o5l5k5h5j5k5k5p5t5t5q5u5p5j5o5t5w5t5w635x5u5q5n5m5p5s5t5v5u5p5l5o5b585e5k5j5k5k5j5h5i5h5h5k5n5n5f5c5a555d58555a5e5655595b5h5h5g5c5b565c595a5d5e5c585b5f594u4u5054575b5f4z5354504t4q4t4w4x4x4w4x4p4r4l4z4x4x4r4u4x4w504y4v4w4r4k4q4o4q4x4p474j4r4s4u4r4v4v4r4m4j4j4h42494b49494c4d4645423y3u3r3t3r3q3q3s3o3l3k3m3o3v3r3p3n3n3i3i3c3a383738312q2z3033353a39373736353838";const MPV=[];for(let i=0;i<MP.length;i+=2)MPV.push((parseInt(MP.substr(i,2),36)+100)/10);
+let m4=1,m4P=1;const M4K={1:'in',2:'net',3:'out',4:'loss'};
+const MCAP={1:'Input: a day in Dhaka, its temperature (A, εd), and how many days ahead (s).',2:'The neural network turns the input into a prediction.',3:'Output: the predicted daily average, highest and lowest temperature, 1 and 7 days ahead.',4:'Check: the derivative of the prediction must match the right side of our dA equation; training makes this loss small.',5:'Grey: the real daily average temperature in Dhaka, 2024. Orange: MINN’s prediction made 7 days earlier (average of 5 trained networks; trained with the equation only, no real temperatures in its loss).'};
+function predDraw(){const cv=$('cvPred'),{x,W,H}=canvas(cv);const L=56,n=MPV.length,Y=axisT(x,W,H,L,12,36,COL.soft,[15,20,25,30,35]),X=i=>L+i/(n-1)*(W-L),e=t=>1-Math.pow(1-t,3);
+ x.fillStyle=COL.soft;x.font=FONT;[['Jan',0],['Apr',91],['Jul',182],['Oct',274],['Dec',335]].forEach(([m,i])=>x.fillText(m+' 2024',X(i)-10,H-8));
+ path(x,OBS.slice(N-n),X,Y,'rgba(74,90,106,.75)',1.4);path(x,MPV.slice(0,Math.max(2,Math.floor(n*e(m4P)))),X,Y,COL.pen,2.4);
+ tag(x,'real temperature',L+12,Y(13.4),'#4A5A6A');tag(x,'MINN prediction (7 days ahead)',L+160,Y(13.4),COL.pentext)}
+function minnStep(k){m4=k;m4P=still?1:0;document.querySelectorAll('.m4 li').forEach(l=>{const j=+l.dataset.s;l.classList.toggle('sel',j===k);l.classList.toggle('done',j<k)});
+ const five=k===5;$('minnSvg').classList.toggle('hidsvg',five);$('cvPred').classList.toggle('hid',!five);
+ document.querySelectorAll('.mg').forEach(g=>g.classList.toggle('hl',!five&&g.dataset.g===M4K[k]));$('minnCap').textContent=MCAP[k];if(five)predDraw()}
+
 /* ---------- slides, keys ---------- */
 const chs=[...document.querySelectorAll('.ch')],links=[...document.querySelectorAll('#chaps a')];let cur=-1;const seen=new Set();
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -518,14 +530,14 @@ function mstep(k){mK=k;mP=still?1:0;document.querySelectorAll('.msteps li').forE
  const four=k===4;$('cvStep').classList.toggle('hid',four);$('cvBand').classList.toggle('hid',!four);$('bandRow').classList.toggle('hid2',!four);
  if(four){bandReset();$('stepCap').textContent=SCAP[4]}else stepDraw()}
 /* clicker steps: forward first plays the slide's build steps, then moves on */
-const STEPS={s2:[1,2,3,4].map(k=>()=>mstep(k)),s3:[1,2,3,4,5].map(k=>()=>fitStep(k)),s4:['in','net','out','loss'].map(k=>()=>minnStep(k))};
+const STEPS={s2:[1,2,3,4].map(k=>()=>mstep(k)),s3:[1,2,3,4,5].map(k=>()=>fitStep(k)),s4:[1,2,3,4,5].map(k=>()=>minnStep(k))};
 let st=0;
 function enterSlide(i,atEnd){i=Math.max(0,Math.min(chs.length-1,i));show(i);const S=STEPS[chs[i].id];st=S?(atEnd?S.length-1:0):0;if(S)S[st]()}
 function next(){const S=STEPS[chs[cur].id];if(S&&st<S.length-1){st++;S[st]()}else if(cur<chs.length-1)enterSlide(cur+1,false)}
 function prev(){const S=STEPS[chs[cur].id];if(S&&st>0){st--;S[st]()}else if(cur>0)enterSlide(cur-1,true)}
 
 
-document.querySelectorAll('[data-m]').forEach((b,k)=>b.addEventListener('click',()=>{st=k}));
+
 links.forEach((a,k)=>a.onclick=e=>{e.preventDefault();enterSlide(k,false)});
 $('prev').onclick=prev;$('next').onclick=next;
 const black=document.createElement('div');black.id='black';black.hidden=true;document.body.appendChild(black);
@@ -542,10 +554,11 @@ let tx=null;$('deck').addEventListener('touchstart',e=>{tx=e.touches[0].clientX}
 $('deck').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60&&e.target.tagName!=='INPUT')(dx<0?next():prev());tx=null},{passive:true});
 
 
-let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{coverDraw();buildDraw();if(mK<4)stepDraw();else if(band.phase)bandTick()},120)});
+let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{coverDraw();buildDraw();if(m4===5)predDraw();if(mK<4)stepDraw();else if(band.phase)bandTick()},120)});
 function vis(el){return el.closest('.ch')===chs[cur]}
 function loop(){if(vis($('cvCover'))){coverK=still?N:coverK+5;if(coverK>N+120)coverNew();coverDraw()}
  if(vis($('cvBuild'))&&bP<1){bP=Math.min(1,bP+.02);buildDraw()}
+ if(vis($('cvPred'))&&m4===5&&m4P<1){m4P=Math.min(1,m4P+.015);predDraw()}
  if(vis($('cvStep'))&&mK<4&&mP<1){mP=Math.min(1,mP+.02);stepDraw()}
  if(vis($('cvBand'))&&mK===4&&(band.phase===0||band.dp<N)){if(still){while(band.phase===0)bandTick();band.dp=N}bandTick()}
  requestAnimationFrame(loop)}

@@ -5,7 +5,7 @@ const path=require('path');const { chromium } = require('playwright');
  const state=()=>p.evaluate(()=>{const c=document.querySelector('.ch.on').id;let s='';
   if(c==='s2')s='step'+document.querySelector('.msteps li.sel').dataset.s;
   if(c==='s3')s=document.getElementById('buildCap').textContent.slice(0,14);
-  if(c==='s4')s=[...document.querySelectorAll('[data-m]')].find(b=>b.getAttribute('aria-pressed')==='true').dataset.m;
+  if(c==='s4')s='step'+document.querySelector('.m4 li.sel').dataset.s;
   return c+(s?':'+s:'')});
  const seq=[await state()];for(let i=0;i<14;i++){await p.keyboard.press('PageDown');await p.waitForTimeout(250);seq.push(await state())}
  console.log('PageDown x14:',seq.join(' > '));
