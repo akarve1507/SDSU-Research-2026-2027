@@ -56,5 +56,6 @@ A condensed history of the work done with Claude, so nothing is lost.
 41. Slide 4 rebuilt: MINN shown on the temperature model, status done, 5 clicker steps, plus MINN's real 2024 predictions (7 days ahead, model-only, mean of 5 runs) as a picture; predictions checked against docs/09.
 42. Bug found by Anusha: after reaching slide 4 step 5 and going back, the 2024 chart stayed on top of the diagram (hide rule existed only for slide 2 charts). Fixed; new test tools/test_presentation_back_steps.js.
 43. Slide 5 rebuilt as a roadmap (3 done → mosquito model → both together → dengue risk). All 5 slides now reviewed in plain words (DECISIONS E21–E25).
+44. Slide 4 step 4: loss corrected to match docs/09 — the day–night term (dεd/ds − rd(ε̄d − εd))² was missing; added on the list, the diagram box and the caption.
 37. Official project title (project form): "Data-Driven Stochastic Mosquito Dynamic Model for Predicting Dengue Risk"; used on slide 1 of the lab talk (DECISIONS E16).
 36. Note for the next meeting with the professor: show him the coupled temperature–mosquito work (docs/04, docs/05) before it appears in any talk or the paper.
