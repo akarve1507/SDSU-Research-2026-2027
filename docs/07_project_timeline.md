@@ -50,4 +50,5 @@ A condensed history of the work done with Claude, so nothing is lost.
 33. Anusha did not like scrolling: rebuilt as a 5-slide interactive deck (one slide at a time), with short, professional, persuasive copy in pitch order. Scroll version archived.
 34. Slide-by-slide review with Anusha (DECISIONS E9–E13): professional titles (project title + Motivation; The Stochastic Temperature Model; Math-Model Informed Neural Network (MINN); Effect on Mosquito Populations; Conclusions and Future Work), no empty space on any slide, current font kept.
 35. Anusha: the professor has not seen the mosquito work yet, so the lab talk must cover only the temperature section, as work in progress, with no results. Deck rebuilt (DECISIONS E14): motivation, the model, fitting to Dhaka data, MINN, work in progress and future work.
+37. Official project title (project form): "Data-Driven Stochastic Mosquito Dynamic Model for Predicting Dengue Risk"; used on slide 1 of the lab talk (DECISIONS E16).
 36. Note for the next meeting with the professor: show him the coupled temperature–mosquito work (docs/04, docs/05) before it appears in any talk or the paper.

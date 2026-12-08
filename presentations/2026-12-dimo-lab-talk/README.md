@@ -11,7 +11,7 @@
 ## Slides
 | # | Title | Live element |
 |---|---|---|
-| 1 | A Stochastic Temperature Model for Dhaka and Its Effect on Mosquito Populations (full project title; "Progress update · This talk: Part 1") + Motivation | real Dhaka data vs smooth curve, our model drawing a random year |
+| 1 | Data-Driven Stochastic Mosquito Dynamic Model for Predicting Dengue Risk (official project title; "Progress update · This talk: Part 1") + Motivation | real Dhaka data vs smooth curve, our model drawing a random year |
 | 2 | The Stochastic Temperature Model | click T<sub>m</sub>, A(t), B(t); 200 simulated years, then the real data |
 | 3 | Fitting the Model to Dhaka Data | build the model on the data step by step (real data → + mean → + seasonal cycle → + randomness); 9 fitted parameters |
 | 4 | Math-Model Informed Neural Network (MINN) | click Input → Network → Output → Loss in the diagram |

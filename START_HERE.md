@@ -11,6 +11,7 @@ This file is the **starter file**. If a chat with Claude restarts, upload or lin
 | **Student** | Anusha A. Karve, graduate student, San Diego State University (master's, computational science / data science) |
 | **Supervisor** | Professor Naveen K. Vaidya (SDSU) |
 | **Project** | Graduation research (COMP 798 Special Study, finishing Spring 2027) |
+| **Official project title** | **Data-Driven Stochastic Mosquito Dynamic Model for Predicting Dengue Risk** (from the project form; `notes/official/`) |
 | **Topic** | Data-driven **stochastic temperature model** for **Dhaka, Bangladesh** (2022–2024), coupled with a **temperature-dependent mosquito population model**, plus a neural-network prediction method called **MMNN (Math Model Neural Network) prediction** |
 | **Reference papers** | Vaidya & Wang 2021 (DCDS-B), periodic dengue model · Allen 2017, primer on stochastic epidemic models · Han, Jentzen & E 2018 (PNAS), deep learning for high-dimensional PDEs. All are in `references/`. |
 
