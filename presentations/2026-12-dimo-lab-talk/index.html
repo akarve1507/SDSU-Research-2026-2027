@@ -89,7 +89,16 @@ input[type=range]{width:100%;height:44px;accent-color:var(--pen)}
 /* chapter 1 */
 #s1 .stat .num{font-size:clamp(44px,5vw,80px)}
 #s1 h1.ttl{font-size:clamp(34px,3.6vw,58px);max-width:none}
-#s1 .in,#s2 .in{min-height:100%;margin:0 auto}
+#s1 .in,#s2 .in,#s3 .in{min-height:100%;margin:0 auto}
+#s3 .two{flex:1;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+#s3 .two>.side:first-child{justify-content:center;gap:clamp(16px,2.6vh,30px)}
+#s3 .two>.side:last-child .fig{flex:1;height:auto;min-height:260px}
+#s3 .stat p{max-width:none}
+#s3 h2{max-width:none}
+#s3 .pts{font-size:clamp(17px,1.4vw,22px);gap:clamp(8px,1.4vh,14px)}
+.lossbox{background:rgba(19,41,61,.05);border-left:3px solid var(--pen);border-radius:6px;padding:12px 16px}
+.lossbox .kick{margin-bottom:6px}
+.lterm{font-size:clamp(18px,1.6vw,26px);font-weight:600;margin:2px 0}
 #s2 .two{flex:1;align-items:stretch}
 #s2 .two>.side:first-child{justify-content:center;gap:clamp(16px,2.6vh,30px)}
 #s2 .stat p{max-width:none}
@@ -203,27 +212,29 @@ aside.notes{display:none}
 <aside class="notes">This is the stochastic temperature model. Temperature is the mean, 27.1 degrees, plus a seasonal cycle A and a day–night cycle B. The amplitude of each cycle changes randomly but is pulled back to its average; that is what mean-reverting means. You can click each term for its fitted values. We fitted the model to 1,096 days of Dhaka data. To validate it, 200 runs of the model build this 95 percent band, and then the real data is drawn on top: 93 percent of real days fall inside the band, so the model captures the right amount of variability.</aside>
 </section>
 
-<section class="ch" id="s3" aria-label="Slide 3: MINN">
+<section class="ch" id="s3" aria-label="Slide 3: Math-model informed neural network">
 <div class="in">
-<p class="kick">Our solution · step 2</p>
-<h2>MINN: a neural network trained by the equation itself</h2>
+<h2>Math-Model Informed Neural Network (MINN)</h2>
 <div class="two">
 <div class="side">
-<div class="fig"><canvas id="cvMinn" aria-label="Prediction error on unseen 2024 days for daily mean, max and min, 1 and 7 days ahead"></canvas></div>
-<div class="row"><button class="btn" id="minnAgain">Build the chart again</button><span class="cap">2024 never used in training · 5 runs each</span></div>
+<div class="lossbox"><p class="kick">Training loss</p>
+<p class="lterm">( d<i>A</i>/d<i>s</i> − model drift )²</p>
+<p class="lterm">+ ( initial condition )²</p>
+<p class="lterm">+ λ ( model − data )²</p></div>
+<ul class="pts dark">
+<li>The network outputs the solution; the equation is enforced in the loss.</li>
+<li>Data term uses 2022–2023 only; 2024 is held out for testing.</li>
+<li>Same accuracy as the stochastic model on unseen 2024 data.</li>
+</ul>
+<div class="stat"><div class="num pen">0.08%</div><p>difference from the stochastic model’s prediction, 1 day ahead</p></div>
 </div>
 <div class="side">
-<p class="loss">loss = ( dA/ds − right-hand side )² + ( start − real start )² + λ ( model − data )²</p>
-<ul class="pts dark">
-<li>The network outputs the solution; the equation is enforced in the loss. No simulation needed.</li>
-<li>Matches the model’s accuracy on unseen 2024 data.</li>
-<li>Adding data improves only the daily minimum.</li>
-</ul>
-<div class="stat"><div class="num pen">0.08%</div><p>from the exact model prediction, 1 day ahead (previous network: 0.27%)</p></div>
+<div class="fig"><canvas id="cvMinn" aria-label="Prediction error on unseen 2024 days for daily mean, max and min, 1 and 7 days ahead, for the stochastic equations, MINN, and MINN with data"></canvas></div>
+<div class="row"><button class="btn" id="minnAgain">Build the chart again</button><span class="cap">Mean of 5 training runs</span></div>
 </div>
 </div>
 </div>
-<aside class="notes">Step two: prediction. MINN, a math-model informed neural network. The network outputs the temperature, and we train it by forcing the equation: its derivative minus the right-hand side, squared, plus the starting value, and optionally the data. No random simulations are needed. On 2024, which the network never saw, it is as accurate as the model itself, blue squares on black circles, and it is 0.08 percent from the exact model prediction, better than our previous network.</aside>
+<aside class="notes">To predict temperature quickly we use a math-model informed neural network, MINN. The network outputs the temperature itself, and the training loss enforces the equation: the derivative of the network minus the model's drift, squared, plus the initial condition, and optionally the difference from data. The data term uses only 2022 and 2023, so 2024 is a fair test. The chart shows the error on 2024: the blue squares, MINN, sit right next to the black circles, the stochastic model, so the network is as accurate as the model, and its prediction is within 0.08 percent of the model's. Adding data, the orange triangles, helps only the daily minimum.</aside>
 </section>
 
 <section class="ch" id="s4" aria-label="Slide 4: Impact on mosquitoes">
@@ -338,7 +349,7 @@ function minnDraw(){const {x,W,H}=canvas($('cvMinn'));const L=56,lo=1,hi=2.8,top
  for(const v of [1,1.5,2,2.5]){x.strokeStyle=COL.grid;x.beginPath();x.moveTo(L,Y(v));x.lineTo(W,Y(v));x.stroke();x.fillStyle=COL.soft;x.fillText(v.toFixed(1)+' °C',0,Y(v)+5)}
  const gw=(W-L)/6,Xc=i=>L+gw*(i+.5),names=['mean','max','min','mean','max','min'],sp=Math.min(18,gw/4);
  
- const sets=[['se','c',COL.ink,'Stochastic equations'],['mo','s',COL.model,'MINN, model only'],['md','t',COL.pen,'MINN, model + data']];
+ const sets=[['se','c',COL.ink,'Stochastic model'],['mo','s',COL.model,'MINN'],['md','t',COL.pen,'MINN + data']];
  for(let i=0;i<6;i++){sets.forEach(([k,m,col],j)=>{const a=Math.max(0,Math.min(1,minnP*18-(j*6+i)));if(a>0)marker(x,m,Xc(i)+(j-1)*sp,Y(MR[k][i])-(1-a)*14,col,a)});x.fillStyle=COL.soft;x.textAlign='center';x.fillText(names[i],Xc(i),H-28)}
  x.fillStyle=COL.ink;x.font='600 15px "Instrument Sans", Arial, sans-serif';x.fillText('1 day ahead',L+gw*1.5,H-6);x.fillText('7 days ahead',L+gw*4.5,H-6);x.textAlign='left';x.font=FONT;
  let lx=L,ly=16;sets.forEach(([k,m,col,lab])=>{const wd=x.measureText(lab).width+46;if(lx+wd>W){lx=L;ly+=22}marker(x,m,lx+8,ly,col,1);x.fillStyle=COL.ink;x.fillText(lab,lx+22,ly+5);lx+=wd});
