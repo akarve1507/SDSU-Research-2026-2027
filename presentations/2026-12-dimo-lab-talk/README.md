@@ -15,7 +15,7 @@
 | 1 | A Stochastic Temperature Model for Dhaka and Its Effect on Mosquito Populations (title + Motivation) | real Dhaka data vs smooth curve, our model drawing a random year live; dengue 2023: 321,179 hospitalisations, 1,705 deaths (DGHS) |
 | 2 | The Stochastic Temperature Model | click T<sub>m</sub>, A(t), B(t); 200 runs build the 95% band live (93%) |
 | 3 | Math-Model Informed Neural Network (MINN) | 2024 test-error chart builds on arrival; loss formula; 0.08% |
-| 4 | Ignoring variability overestimates mosquitoes by 7% | temperature slider → rates; live mosquito simulation, smooth vs random |
+| 4 | Effect on Mosquito Populations | temperature slider → rates; live mosquito simulation, smooth vs random |
 | 5 | Mosquito and dengue models need the real temperature variability | 93% · 0.08% · 7%; next steps |
 
 Sources for slide 1: DGHS figures as reported by The Business Standard ("Dengue deaths in 2023 double the total toll in 23 years") and The Financial Express (2022: 62,423 cases, 281 deaths); daily temperature swings linked to dengue in Dhaka: PMC4498835.

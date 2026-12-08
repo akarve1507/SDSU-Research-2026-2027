@@ -89,7 +89,15 @@ input[type=range]{width:100%;height:44px;accent-color:var(--pen)}
 /* chapter 1 */
 #s1 .stat .num{font-size:clamp(44px,5vw,80px)}
 #s1 h1.ttl{font-size:clamp(34px,3.6vw,58px);max-width:none}
-#s1 .in,#s2 .in,#s3 .in{min-height:100%;margin:0 auto}
+#s1 .in,#s2 .in,#s3 .in,#s4 .in{min-height:100%;margin:0 auto}
+#s4 .two{flex:1;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+#s4 .two>.side:first-child{justify-content:center;gap:clamp(12px,2.2vh,24px)}
+#s4 .two>.side:last-child .fig{flex:1;height:auto;min-height:260px}
+#s4 .stat p{max-width:none}
+#s4 h2{max-width:none}
+#s4 .pts{font-size:clamp(17px,1.4vw,22px)}
+.tbox{background:rgba(19,41,61,.05);border-radius:10px;padding:10px 14px;display:grid;gap:6px}
+.tbox input[type=range]{height:34px}
 #s3 .two{flex:1;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
 #s3 .two>.side:first-child{justify-content:center;gap:clamp(16px,2.6vh,30px)}
 #s3 .two>.side:last-child .fig{flex:1;height:auto;min-height:260px}
@@ -237,18 +245,17 @@ aside.notes{display:none}
 <aside class="notes">To predict temperature quickly we use a math-model informed neural network, MINN. The network outputs the temperature itself, and the training loss enforces the equation: the derivative of the network minus the model's drift, squared, plus the initial condition, and optionally the difference from data. The data term uses only 2022 and 2023, so 2024 is a fair test. The chart shows the error on 2024: the blue squares, MINN, sit right next to the black circles, the stochastic model, so the network is as accurate as the model, and its prediction is within 0.08 percent of the model's. Adding data, the orange triangles, helps only the daily minimum.</aside>
 </section>
 
-<section class="ch" id="s4" aria-label="Slide 4: Impact on mosquitoes">
+<section class="ch" id="s4" aria-label="Slide 4: Effect on mosquito populations">
 <div class="in">
-<p class="kick">Result</p>
-<h2>Ignoring variability overestimates mosquitoes by 7%</h2>
+<h2>Effect on Mosquito Populations</h2>
 <div class="two">
 <div class="side">
-<div class="row" role="group" aria-label="Temperature used"><button class="btn" id="mqSmooth" aria-pressed="true">Smooth temperature</button><button class="btn" id="mqRand" aria-pressed="false">Random temperature</button><button class="btn" id="mqMore" hidden>Add 10 runs</button></div>
-<div class="fig"><canvas id="cvMosq" aria-label="Adult female mosquitoes over 2022 to 2024 with smooth temperature and with random temperature runs"></canvas></div>
-<p class="cap" id="mqRandLab">Switch on random temperature to see it live.</p>
-</div>
-<div class="side">
-<label for="tSlider" class="tl">Temperature: <b class="num"><span id="tVal">27.1</span> °C</b></label>
+<ul class="pts dark">
+<li>Coupled with the Vaidya–Wang <i>Aedes</i> model, solved hourly.</li>
+<li>Temperature sets egg-laying, development and death.</li>
+</ul>
+<div class="tbox">
+<label for="tSlider" class="tl">Temperature <b class="num"><span id="tVal">27.1</span> °C</b></label>
 <input type="range" id="tSlider" min="12" max="36" step="0.1" value="27.1" aria-label="Temperature in degrees Celsius">
 <div class="row"><button class="btn sm2" data-t="15">15 °C</button><button class="btn sm2" data-t="27.1" aria-pressed="true">Dhaka mean</button><button class="btn sm2" data-t="33">33 °C</button></div>
 <div class="rates">
@@ -256,15 +263,17 @@ aside.notes{display:none}
 <div class="stat"><div class="num" id="rGrow">8</div><p>days egg → adult</p></div>
 <div class="stat"><div class="num" id="rLife">36</div><p>days adult life</p></div>
 </div>
-<ul class="pts dark">
-<li>Coupled to the Vaidya–Wang mosquito model, hour by hour.</li>
-<li>Random temperature: 32,738 adults vs <span id="mqDet">35,258</span> with a smooth curve (200 runs).</li>
-<li>MINN predicts the mosquito model within 0.03%.</li>
-</ul>
+</div>
+<div class="stat"><div class="num pen">7% fewer</div><p>adults with random temperature: 32,738 vs <span id="mqDet">35,258</span> with a smooth curve (200 runs)</p></div>
+<p class="cap" style="font-size:clamp(14px,1.1vw,17px)">MINN predicts the mosquito model within 0.03% (1 day ahead).</p>
+</div>
+<div class="side">
+<div class="fig"><canvas id="cvMosq" aria-label="Adult female mosquitoes over 2022 to 2024 with smooth temperature and with random temperature runs"></canvas></div>
+<div class="row" role="group" aria-label="Temperature used"><button class="btn" id="mqSmooth" aria-pressed="true">Smooth temperature</button><button class="btn" id="mqRand" aria-pressed="false">Random temperature</button><button class="btn" id="mqMore" hidden>Add 10 runs</button><span class="cap" id="mqRandLab">Switch on random temperature to see it live.</span></div>
 </div>
 </div>
 </div>
-<aside class="notes">Now what this means for mosquitoes. Drag the temperature: at 15 degrees an adult lays half an egg a day; at Dhaka's 27 degrees, seven and a half. We coupled our temperature model to the Vaidya–Wang mosquito model. With the smooth curve we get about 35 thousand adults. Switch on random temperature: about 32.7 thousand, 7 percent fewer. So a model that ignores the variability overestimates the mosquitoes. And the same network predicts the mosquito model within 0.03 percent.</aside>
+<aside class="notes">Next, the effect on mosquito populations. We coupled the temperature model with the Vaidya–Wang model for Aedes mosquitoes and solved it hourly. Temperature sets how many eggs an adult lays, how fast an egg becomes an adult, and how long adults live. With the slider: at 15 degrees an adult lays about half an egg a day; at Dhaka's mean, 27 degrees, seven and a half eggs, and an egg becomes an adult in 8 days. On the right, the smooth temperature gives the dashed curve. With random temperature, the average is 32,738 adults instead of 35,258: 7 percent fewer. So a model that uses a smooth average overestimates the mosquito population. MINN also predicts the mosquito model within 0.03 percent.</aside>
 </section>
 
 <section class="ch night" id="s5" aria-label="Slide 5: Why it matters">
