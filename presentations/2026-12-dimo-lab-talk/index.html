@@ -247,6 +247,12 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 #cvBand.hid,#cvStep.hid{visibility:hidden}
 .hid2{display:none!important}
 #stepCap{font-size:clamp(14px,1.1vw,17px);color:var(--ink);margin:0}
+.fit5{gap:clamp(10px,2.8vh,28px)!important;font-size:clamp(17px,1.5vw,24px)!important}
+@media (max-height:800px) and (min-width:861px){.fit5{font-size:clamp(15px,1.3vw,19px)!important;gap:clamp(8px,2vh,16px)!important}}
+.fit5 .eqn{font-weight:600;color:var(--ink)!important;margin:2px 0}
+.fit5 li.sel .eqn{color:var(--pentext)!important}
+#s3 .two{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)!important}
+#buildCap{font-size:clamp(14px,1.1vw,17px);color:var(--ink);margin:0}
 </style>
 </head>
 <body>
@@ -307,27 +313,21 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 <h2>Fitting the Model to Dhaka Data</h2>
 <div class="two">
 <div class="side">
-<p class="lead2">Daily mean, maximum and minimum temperature for Dhaka, 2022–2024 (1,096 days).</p>
-<ol class="steps">
-<li><b>Mean</b> T<sub>m</sub>: average of all days</li>
-<li><b>Seasonal cycle</b>: size <span class="ob">ε</span><sub>m</sub> and timing φ<sub>m</sub> from a sine fit</li>
-<li><b>Day–night swing</b> <span class="ob">ε</span><sub>d</sub>: half of (max − min)</li>
-<li><b>Pull-back speeds</b> r<sub>m</sub>, r<sub>d</sub> and <b>noise sizes</b> σ<sub>m</sub>, σ<sub>d</sub>: from how the data changes day to day</li>
+<ol class="fsteps fit5">
+<li data-s="1"><b>Data</b><span>Dhaka daily mean, max and min temperature, 2022–2024 (1,096 days)</span></li>
+<li data-s="2"><b>Mean</b><span class="eqn">T<sub>m</sub> = average of all days = 27.11 °C</span></li>
+<li data-s="3"><b>Seasonal cycle: sine fit</b><span class="eqn">T<sub>i</sub> ≈ β<sub>0</sub> + β<sub>1</sub> sin(ω t<sub>i</sub>) + β<sub>2</sub> cos(ω t<sub>i</sub>)</span><span><span class="ob">ε</span><sub>m</sub> = 4.54 °C (average of the 3 yearly fits), φ<sub>m</sub> = 268.4 days</span></li>
+<li data-s="4"><b>Pull-back rate r<sub>m</sub> and noise σ<sub>m</sub></b><span>regression of the day-to-day changes of A on Eq. 4</span><span class="eqn">slope r<sub>m</sub> = 0.111 /day, &nbsp;spread σ<sub>m</sub> = 1.037</span></li>
+<li data-s="5"><b>Day–night cycle</b><span class="eqn">ε<sub>d,i</sub> = (T<sub>i</sub><sup>max</sup> − T<sub>i</sub><sup>min</sup>) / 2 each day</span><span><span class="ob">ε</span><sub>d</sub> = 3.86 °C, r<sub>d</sub> = 0.278 /day, σ<sub>d</sub> = 0.884; φ<sub>d</sub> = 0.625 day (peak at 3 PM, assumed)</span></li>
 </ol>
-<table class="ptab" aria-label="Fitted parameters">
-<tr><td>T<sub>m</sub></td><td>27.11 °C</td><td><span class="ob">ε</span><sub>m</sub></td><td>4.54 °C</td><td><span class="ob">ε</span><sub>d</sub></td><td>3.86 °C</td></tr>
-<tr><td>r<sub>m</sub></td><td>0.111 /day</td><td>σ<sub>m</sub></td><td>1.037</td><td>r<sub>d</sub></td><td>0.278 /day</td></tr>
-<tr><td>φ<sub>m</sub></td><td>268.4 days</td><td>σ<sub>d</sub></td><td>0.884</td><td>φ<sub>d</sub></td><td>0.625 day</td></tr>
-</table>
 </div>
 <div class="side">
-<div class="row" role="group" aria-label="Build the model step by step"><button class="btn sm2" data-b="1">Real data</button><button class="btn sm2" data-b="2">+ Mean</button><button class="btn sm2" data-b="3">+ Seasonal cycle</button><button class="btn sm2" data-b="4">+ Randomness</button></div>
-<div class="fig"><canvas id="cvBuild" aria-label="Real Dhaka data with the model built up step by step: mean, seasonal cycle, and one random run"></canvas></div>
-<p class="cap" id="buildCap">Click the steps to build the model on top of the data.</p>
+<div class="fig"><canvas id="cvBuild" aria-label="Figure for the current fitting step, drawn from the real Dhaka data"></canvas></div>
+<p class="cap" id="buildCap"></p>
 </div>
 </div>
 </div>
-<aside class="notes">Next, how we fitted the model. We have daily mean, maximum and minimum temperatures for Dhaka from 2022 to 2024, 1,096 days. We estimate the parameters one by one: the mean is the average of all days; the size and timing of the seasonal cycle come from a sine fit; the day–night swing is half of max minus min; and how fast each cycle is pulled back, and how big the random kicks are, come from how the data changes from one day to the next. On the right I build the model on top of the data: the mean, then the seasonal cycle, then the randomness.</aside>
+<aside class="notes">Next, how we fitted the model to Dhaka data, step by step. Step one, the data: daily mean, maximum and minimum temperature for 2022 to 2024, 1,096 days. Step two, the mean is just the average of all days, 27.11 degrees. Step three, the seasonal cycle: we fit a sine and cosine to the data; the size, 4.54 degrees, is the average of the three yearly fits, and the fit also gives the timing. Step four, the pull-back rate and the noise of A: for each pair of days we compare the change in A with how far A is from the smooth wave; each dot is one day; the slope of the line through the origin is r m, 0.111 per day, and the spread of the dots around the line gives sigma m. Days where sine theta is close to zero, around April and October, are left out. Step five, the day–night cycle: each day, half of max minus min is the size of the day–night wave; its average is 3.86 degrees, and the same regression gives r d and sigma d. The timing of the day–night wave is assumed, with the peak at 3 PM.</aside>
 </section>
 
 <section class="ch" id="s4" aria-label="Slide 4: Math-model informed neural network">
@@ -397,7 +397,7 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 const D="2w2r302y2p2r3g3h3d3n3n3b3i2v2z302w30302p2t2v323430302t2m212b2q2s393b2m2r2f2n2t302j2u2v343a3l3i3d3i3l3b3g3i3q47404f4g4f4j4j4i4i4n4u4t4w5353595353575d5e5d5i5i5n5f5e5s5r5r5i5e5j5c5i5l5l5q5o5t5u5q5x5s5s5o5q5m5v5r5w5p5q5u624c4o55595s625y66646b5s5q5j4w4x5f545d5t5g4x4r515e5g5w5t5v615u5i575i5v5r595h5j5m5n5c5k5c5e58575o5x5o5v515g5q60605u5i5n4o4k5858565g5g5t5n5p605q5g515i5w5r5n5s595s5p605s5x5x646562615x5w5s5c5r5x5y5454545q5p5u5o5l5e5e5n5b5w5m5x5u5m5b5k5k5e4z5l5s5r645j5m5s5t5m5j5j5s5t5i5p5z5x5z5r58585c545n5h5t5j5f4x4n4j5d5o5m585j5l5s5r5d5d5d5d5f5g5f5t5q524w595i5q5m5q5j5l5j52575b5g5k5l5h5e5f5k5l5240434z4y4s4r4u515a584t4k4o4u4u4r4s4n4m4k4d4d494d494a414a4f473z424b4c4d484c4p4c46413u3s3r3q3r3o3s3w3m3l3j3l3a3a363a3i3h3g3c363d3k3d372r2j2e2g2r2o1y1t1q1t1s2p342u2b2h2t342y2m2h2j2q2t2x323e3i3d3o3k333d3n3q36363936343a3j3t3q3s413s3g3e3g3k3u43444b4m4p4t4n4f4i4i4s4n4w4r4y51524y514y4y5258534w4y4h4g3x4a4e4e4k4g4k4w4u4z4k4s4j484h4z595g5i5q5o5o5t5t5w65686j6k6b6867675n5c4v505n5t5n595h5f575j5c535n5m5w6e6d625z5y5s5a5h5e4v4t5c5o5m5g544z595i515e5w676a6c6b686b6d6k6f5q4y535b535h5v5s5t5l545c525e5h5i5m5i594s4q4p4z4r585j5y5n5d5d5g5l5l5j5m5k5n5e565i5s605x5w5v5w62605v5m5i5q5y615o585b535f544y4x5856535f4w525d5a5q5x5j5s5t5b5b5754575h5n5l5z5m5l5o5m5l5x5q5m595g5l5i5h5m5f5l5p5v595351565a56595h5j5n5z5t5j5m5j524w4r4o5b5i5i5e5i5l5h5d5c575859545753554n4r524z4z4x4u4t4w575b54534y4r4l4n4o4h4i4k4o4o4o4d3k434f4l4i47403z3z434c4h4c494e4a48464441343b3n382v2s312r2p2w303330333b3b39393b393c3e3f3e2p2n24252c242q2w2q2h2b251l1n1n211j1c1v2m251z151m1x2c2f222b2a2k303537332z3236342m2m2w353d3d3h3v3u3j3g3q3v4d3u3h3r3e3h3l3w40433z453y4a3t3s3v3w3v464l524o4u514t4z4n3p3h3q4d404m4p4q4h4n5c4v5l5j5q5m5g5u564t525b5g5u5t5v655o5h5m686h696b6c6g6g6a666e6m6f6k6g5w635o474p4o525b4q515e5v606a68545d4z5n5q606e6c5j4n565w5y5n5y605o5h5m5f5g5o5m535x5y5e565n5s5v5i524r5e5e5s5u5v5h5m5b5a53504u4z51525c5n5n5g5o5d4z5b5m5t5n5v6a5x5r5i5b595g5q5s5w5v5k5b5i4r4m4x5b595c5c5a585958585g5p5q58514w4n544u4p515c4t4r53585q5q5o5g5e515j5d5i5p5u5r5h5s625q4g4h515j5v666e595r5z5o4r4h4t5e5g5d5a594o4s4h5753534u5156545c5954574y4p504y515e50484t56585c585d5c58524y4z4x494l4p4m4n4s4t4j4i4c473z3u3x3u3s3u3x3r3l3j3n3s453y3v3q3q3h3i35302x2v2y2j1w2e2g2m2q31302v2v2t2q2w2w343b3634343a2f";
 const OBS=[];for(let i=0;i<D.length;i+=2)OBS.push((parseInt(D.substr(i,2),36)+100)/10);
 const N=OBS.length,Tm=27.114659,em=4.541995,pm=268.3952,rm=0.111365,sm=1.037413,ed=3.858957,pd=0.625,rd=0.277695,sd=0.883995,w=2*Math.PI/365,K=0.5,C=10000;
-const COL={ink:'#13293D',soft:'#4A5A6A',pen:'#E2572A',model:'#2A78D6',grid:'rgba(19,41,61,.10)',nink:'#EEF2F6',nsoft:'#B3C3D3'};
+const COL={pentext:'#B8441B',ink:'#13293D',soft:'#4A5A6A',pen:'#E2572A',model:'#2A78D6',grid:'rgba(19,41,61,.10)',nink:'#EEF2F6',nsoft:'#B3C3D3'};
 const FONT='14px "Instrument Sans", Arial, sans-serif';
 const $=id=>document.getElementById(id);
 function rng(seed){let s=seed>>>0;return()=>{s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
@@ -443,17 +443,31 @@ function bandTick(){const cv=$('cvBand'),{x,W,H}=canvas(cv);const L=48,Y=axisT(x
 $('bandAgain').onclick=bandReset;bandReset();
 
 
-/* ---------- slide 3: build the model on the data ---------- */
-let bStep=1,bRun=null,bSeed=31;
-const BCAP={1:'Real Dhaka daily mean temperature, 2022–2024.',2:'+ Mean T_m: one flat line at the average temperature.',3:'+ Seasonal cycle: the smooth sine wave (what most models use).',4:'+ Randomness: one simulated year from our stochastic model. Click again for another.'};
-function buildDraw(){const cv=$('cvBuild'),{x,W,H}=canvas(cv);const L=48,Y=axisT(x,W,H,L,12,38,COL.soft,[15,20,25,30,35]),X=i=>L+i/(N-1)*(W-L);years(x,W,H,L,N,COL.soft);
- path(x,OBS,X,Y,bStep>=4?'rgba(74,90,106,.35)':COL.soft,1.2);
- if(bStep>=2){const flat=new Float32Array(N).fill(Tm);path(x,flat,X,Y,COL.ink,2,[6,6])}
- if(bStep>=3){const sm=Array.from({length:N},(_,i)=>smooth(i));path(x,sm,X,Y,COL.ink,2.4)}
- if(bStep>=4){if(!bRun)bRun=runTemp(rng(bSeed),N);path(x,bRun,X,Y,COL.pen,1.6)}
- document.querySelectorAll('[data-b]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.b<=bStep)));
- $('buildCap').textContent=BCAP[bStep].replace('T_m','Tₘ')}
-document.querySelectorAll('[data-b]').forEach(b=>b.onclick=()=>{const k=+b.dataset.b;if(k===4&&bStep===4){bSeed++;bRun=null}bStep=k;buildDraw()});
+/* ---------- slide 3: fitting, one real-data figure per step ---------- */
+const ED="dwb4dwcifadwfadwdzdwb45kb46y9qb4cidwcidwb4b4b49t9q9q9qcidwfadwfafacib4ci9qcicici6yb4dwcigofadwgofagocifddwdwgocicidwfadwdwb4dwb4gogofadwjgjggofafagofagogofacidwcifadw8c8c8cdwcifadwb4bt9q9qb48ca4b4al8c8c8q8cbwci9q8c9q9qb4b4b4gob4b4b7clb48cdwb49q5k8c9q6ydwb446465k8c8c6y9q9q8cb49q8c6y9q8c8c8cdw9q9q8c8c9q5k6y8c469q6y8c6yb49q5k715k8c8c5k6y6y6y6y496y5k9q9q6y6y5k6y2s5n8i8f898c9q6y5v9t8c7c9q9n8c796y7v6y6c3v6y9c6y5k5k5k6y8c8c6y5k6y4v8c697n9q9q8c8y5k7q9n912s9q8n4v9f8t8i8c71bf867999535n9q9c8y8fb49q6f991s9qa7ay7n6y5k33338f6s715k8c8c8c8f745y6y867c6y5qa76k8f5k9q9c9q8na4698n8q468n9w8q9t9t7q8q97749w3h8nb7c7acaqblbzbf9t9n6nbzbz9tdobfacafctaq8idwe2ciddbqbzfgb7afbtc4e7f7dqfg8qbzdtbzaldad4ggbic1dte2dwc4dddfcab4badlfoe7ef9ycfedgofg8197cfbzc1c1efcc5e9k9wdqdwiji2edfafidqdwcibif7gofrglgofifdedfdc1dwbihoe76ycifdiuiaiogoe2cfezeadwdwhjcidqh2g5dqdzacclcibqdzf7g7grhgh5dzgogdfagodzcwcif7dweffo9cb48cc14y9qa4c7ciedcfe2ccco76dlea84ayeidadtctd1h2hugohlighohzhrglcodwdwdwdag58cfwetgoi2gohlglcfeibi94fabicodtfactgodw996kd7ct9ye79tana4fofgayd1d79qdqczczcob4blb4atdwci9y8k9t8f8c7kbnba9qbcda518t8c816y9t998c431k4k26bw668q8caf865k6y7q8c8k63698c8f6y5n8n8v9q9q8f7f8c8iaq6y6k9c8caybcbc3n6c5y5y465n5k8q6v466c2s5e915qbz97948y864c694v5q6s9c9f8kaw697q81bway9t9c8c697h697t5n9q7n8t9ibi946k4p6q8951669c7n7h9n849q8q6y56533h237h9c947qb4a9bib46yataib19ya9co9q81798y94afc7dabqdfbtb1b19qa4d1ead7cweiddcweoedea693yaqafbw9qa7btd7d1fledclanblezbac7b45h61516yaiaf9f8qcidfd7c7d7d7ccf4elctbwcab4b4c1d1ddda8tc19wb4e2atfae2cia9dw8t5k6y5k9q5n63d7dfcibn8cfdezcicieih2h5hacta7bqdigufw9ca9dlgagdhrf2idefbqczdogaezbwbqb4b7coa7f2e7g2effdgugdatcodlhlilgahai5jgdl9qgicwfabwfa6n94doflelfwdibnb4b49qdwfacfbqb46yb45k5kgoefeiedfaeoefi2d4fddzgrciciczeafdeidwdweodwftcigodwi2a9dzcod4cib7btbab4acbtat8f9w9cczb4bidwd18c2scc6c5v5k9q9qafanaqbnbqdi565va986c4865n89745s8c6yat5sac99a76c79716y6y6y46465k498994866n7k997h6n6y7f498taq6y5n6y4y5k7f8f8f7y8c6h46974633799q6c6y816y7v4k4h5n7c948c817n5y2s8f391x5v7k5n5q7h5qalb779795y9qac769fb49q7ka98can913e2sanba8v9q9c8cdf8v8t2v336kaw8y4ybl9f2s8f2s7t8f9ta99qac8f9w9f8c8c6674999c9wbz6y6qb494a1accf997y9caq9kblbqc1bnbabwcfdqbqbwbfbqbaetdwdwdwdwdic1bnc4bwedf2didzcidfdfe7codlftfzdtbnd47ydlbqfdiukueifadwc4efftelcifaflfgfde79q";const EDV=[];for(let i=0;i<ED.length;i+=2)EDV.push(parseInt(ED.substr(i,2),36)/100);
+let bStep=1,bP=1;
+const BCAP={1:'Real data: Dhaka daily mean temperature, 2022–2024.',2:'Dashed line: the mean Tm = 27.11 °C.',3:'Smooth curve: the fitted seasonal sine (size 4.54 °C).',4:'Each dot is one day (1,026 days; days near April and October, where sin θm ≈ 0, are left out). The slope of the line through the origin is rm = 0.111 per day; the spread of the dots around it gives σm.',5:'Daily day–night size εd,i = (max − min)/2 from the data; dashed line: its average, 3.86 °C.'};
+function tag(x,t,px,py,col){x.font='600 14px "Instrument Sans", Arial, sans-serif';const w2=x.measureText(t).width;x.fillStyle='rgba(255,255,255,.92)';x.fillRect(px-6,py-15,w2+12,21);x.strokeStyle=col;x.lineWidth=1;x.strokeRect(px-6,py-15,w2+12,21);x.fillStyle=col;x.fillText(t,px,py);x.font=FONT}
+function fitXY(){const X=[],Y=[];for(let i=0;i<N-1;i++){const th=w*(i+pm),sn=Math.sin(th),cs=Math.cos(th);if(Math.abs(sn)<=0.1)continue;const A0=OBS[i]-Tm,A1=OBS[i+1]-Tm;Y.push((A1-A0)-w*A0*cs/sn);X.push(em*sn-A0)}return[X,Y]}
+const FXY=fitXY();
+function buildDraw(){const cv=$('cvBuild'),{x,W,H}=canvas(cv);const L=56,p=bP,e=t=>1-Math.pow(1-t,3);x.font=FONT;
+ if(bStep<=3){const Y=axisT(x,W,H,L,12,38,COL.soft,[15,20,25,30,35]),X=i=>L+i/(N-1)*(W-L);years(x,W,H,L,N,COL.soft);
+  path(x,bStep===1?OBS.slice(0,Math.max(2,Math.floor(N*e(p)))):OBS,X,Y,bStep===1?COL.ink:'rgba(74,90,106,.55)',1.2);
+  if(bStep>=2){const k=Math.max(2,Math.floor(N*(bStep===2?e(p):1)));path(x,new Float32Array(k).fill(Tm),X,Y,COL.pen,2.4,[8,6]);tag(x,'mean Tm = 27.11 °C',L+12,Y(13.6),COL.pentext)}
+  if(bStep>=3){const k=Math.max(2,Math.floor(N*e(p)));path(x,Array.from({length:k},(_,i)=>smooth(i)),X,Y,COL.model,3);tag(x,'fitted seasonal sine',L+190,Y(13.6),COL.model)}}
+ else if(bStep===4){const [XA,YA]=FXY,lo=-6,hi=7,ylo=-4.6,yhi=3.5,B=34,Xp=v=>L+(v-lo)/(hi-lo)*(W-L-8),Yp=v=>10+(yhi-v)/(yhi-ylo)*(H-10-B-14);
+  x.strokeStyle=COL.grid;x.lineWidth=1;for(const v of [-4,-2,0,2]){x.beginPath();x.moveTo(L,Yp(v));x.lineTo(W,Yp(v));x.stroke();x.fillStyle=COL.soft;x.fillText(v,L-24,Yp(v)+5)}
+  for(const v of [-6,-3,0,3,6]){x.fillStyle=COL.soft;x.fillText(v,Xp(v)-6,H-B)}
+  x.strokeStyle='rgba(19,41,61,.35)';x.beginPath();x.moveTo(Xp(0),Yp(yhi));x.lineTo(Xp(0),Yp(ylo));x.moveTo(L,Yp(0));x.lineTo(W,Yp(0));x.stroke();
+  const n=Math.floor(XA.length*Math.min(1,p*1.6));x.fillStyle='rgba(42,120,214,.45)';for(let i=0;i<n;i++){x.beginPath();x.arc(Xp(XA[i]),Yp(YA[i]),2.4,0,7);x.fill()}
+  if(p>0.6){x.strokeStyle=COL.pen;x.lineWidth=3;x.beginPath();x.moveTo(Xp(lo),Yp(rm*lo));x.lineTo(Xp(hi),Yp(rm*hi));x.stroke();tag(x,'line through the origin: slope rm = 0.111 per day',L+12,Yp(ylo)+4,COL.pentext)}
+  x.fillStyle=COL.ink;x.textAlign='right';x.fillText('Xi: how far A is below the smooth wave (°C)',W,H-8);x.textAlign='left';x.save();x.translate(14,Yp(ylo));x.rotate(-Math.PI/2);x.fillText('Yi: change in A next day, wave part removed (°C/day)',0,0);x.restore()}
+ else{const Y=T=>8+(8-T)/8*(H-36),X=i=>L+i/(N-1)*(W-L);x.strokeStyle=COL.grid;for(const v of [0,2,4,6,8]){x.beginPath();x.moveTo(L,Y(v));x.lineTo(W,Y(v));x.stroke();x.fillStyle=COL.soft;x.fillText(v+' °C',0,Y(v)+5)}years(x,W,H,L,N,COL.soft);
+  path(x,EDV.slice(0,Math.max(2,Math.floor(N*e(p)))),X,Y,'rgba(42,120,214,.85)',1.2);path(x,new Float32Array(N).fill(ed),X,Y,COL.pen,2.4,[8,6]);
+  tag(x,'dashed: average = 3.86 °C',L+12,Y(0.45),COL.pentext)}
+ document.querySelectorAll('.fit5 li').forEach(l=>{const k=+l.dataset.s;l.classList.toggle('sel',k===bStep);l.classList.toggle('done',k<bStep)});
+ $('buildCap').textContent=BCAP[bStep]}
+function fitStep(k){bStep=k;bP=still?1:0;buildDraw()}
 
 /* ---------- slide 4: MINN walk-through ---------- */
 const MCAP={in:'Input: the start day, today’s temperature, and how many days ahead (s).',net:'The neural network turns the input into a prediction.',out:'Output: the predicted temperature path; we take its derivative dA/ds from the network.',loss:'Loss: compare dA/ds with the right-hand side of our equation, plus the start value and the data. Training makes this small.'};
@@ -499,13 +513,13 @@ function mstep(k){mK=k;mP=still?1:0;document.querySelectorAll('.msteps li').forE
  const four=k===4;$('cvStep').classList.toggle('hid',four);$('cvBand').classList.toggle('hid',!four);$('bandRow').classList.toggle('hid2',!four);
  if(four){bandReset();$('stepCap').textContent=SCAP[4]}else stepDraw()}
 /* clicker steps: forward first plays the slide's build steps, then moves on */
-const STEPS={s2:[1,2,3,4].map(k=>()=>mstep(k)),s3:[1,2,3,4].map(k=>()=>{bStep=k;buildDraw()}),s4:['in','net','out','loss'].map(k=>()=>minnStep(k))};
+const STEPS={s2:[1,2,3,4].map(k=>()=>mstep(k)),s3:[1,2,3,4,5].map(k=>()=>fitStep(k)),s4:['in','net','out','loss'].map(k=>()=>minnStep(k))};
 let st=0;
 function enterSlide(i,atEnd){i=Math.max(0,Math.min(chs.length-1,i));show(i);const S=STEPS[chs[i].id];st=S?(atEnd?S.length-1:0):0;if(S)S[st]()}
 function next(){const S=STEPS[chs[cur].id];if(S&&st<S.length-1){st++;S[st]()}else if(cur<chs.length-1)enterSlide(cur+1,false)}
 function prev(){const S=STEPS[chs[cur].id];if(S&&st>0){st--;S[st]()}else if(cur>0)enterSlide(cur-1,true)}
 
-document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{st=+b.dataset.b-1}));
+
 document.querySelectorAll('[data-m]').forEach((b,k)=>b.addEventListener('click',()=>{st=k}));
 links.forEach((a,k)=>a.onclick=e=>{e.preventDefault();enterSlide(k,false)});
 $('prev').onclick=prev;$('next').onclick=next;
@@ -526,11 +540,12 @@ $('deck').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changed
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{coverDraw();buildDraw();if(mK<4)stepDraw();else if(band.phase)bandTick()},120)});
 function vis(el){return el.closest('.ch')===chs[cur]}
 function loop(){if(vis($('cvCover'))){coverK=still?N:coverK+5;if(coverK>N+120)coverNew();coverDraw()}
+ if(vis($('cvBuild'))&&bP<1){bP=Math.min(1,bP+.02);buildDraw()}
  if(vis($('cvStep'))&&mK<4&&mP<1){mP=Math.min(1,mP+.02);stepDraw()}
  if(vis($('cvBand'))&&mK===4&&(band.phase===0||band.dp<N)){if(still){while(band.phase===0)bandTick();band.dp=N}bandTick()}
  requestAnimationFrame(loop)}
 let idleT;function wake(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)}addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});addEventListener('keydown',()=>{clearTimeout(idleT);document.body.classList.add('idle')});wake();
-window.deckGo=k=>enterSlide(k,false);
+window.deckGo=k=>enterSlide(k,false);window.deckFit=()=>{const [X,Y]=FXY;let a=0,b=0;for(let i=0;i<X.length;i++){a+=X[i]*Y[i];b+=X[i]*X[i]}const r=a/b;let ss=0;for(let i=0;i<X.length;i++){const d=Y[i]-r*X[i];ss+=d*d}const n=X.length;let edm=0;for(const v of EDV)edm+=v;return{n,r:+r.toFixed(4),sigma:+Math.sqrt(ss/(n-1)).toFixed(3),edbar:+(edm/EDV.length).toFixed(3)}};
 const h0=location.hash.slice(1),i0=chs.findIndex(c=>c.id===h0);enterSlide(i0>0?i0:0,false);requestAnimationFrame(loop);
 }
 </script>
