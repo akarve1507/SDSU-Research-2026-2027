@@ -39,3 +39,7 @@ A condensed history of the work done with Claude, so nothing is lost.
 24. Everything was organized into this GitHub repo.
 25. Verified before the first push (two rounds): all 5 notebooks run from the repo files (`tools/verify_notebooks.py`); every number in `docs/` checked against the notebook outputs; all PDFs, images and the zip open; reference titles checked against the PDFs. Fixed: the `nn` variable in Step 8C of the temperature MMNN notebook (now `mmnn`).
 26. Standing rule added: save every conversation's work to the repo, but verify twice before committing (`CLAUDE.md`).
+
+## Phase 7: DiMo Lab presentation (2026-12-07)
+27. The lab sent a PowerPoint template (outline: background, methods, results, conclusions). Anusha chose the title and navy + heat colours, then asked for something smart and interactive that does not look AI-made, not limited to PowerPoint.
+28. Built a 12-slide interactive HTML presentation with live simulations of the real model, audience votes and speaker notes (`presentations/2026-12-dimo-lab-talk/`). Tested on laptop and phone sizes with `tools/test_presentation.js`. (An empty Slides-type deck was also created during this step and left unused.)

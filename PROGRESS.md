@@ -14,10 +14,11 @@ Last updated: **2026-12-07**
 | 6 | Error regression line (perfect = slope 0) + t-test for temperature | same notebook, Steps 8C–8D |
 | 7 | Rename the method everywhere to "MMNN prediction" (old name kept only in archive files) | `DECISIONS.md` C6 |
 | 8 | Handout PDF for the Professor's talk (17 → 18 equations, all plots) | `presentations/2026-11-handout/` |
-| 9 | Mosquito rate functions over Dhaka temperatures | `figures/mosquito/01_...png`, `docs/04_mosquito_model.md` |
+| 9 | Mosquito rate functions over Dhaka temperatures | `figures/mosquito/01_mosquito_rates_vs_temperature.png`, `docs/04_mosquito_model.md` |
 | 10 | Combined temperature + mosquito model (deterministic + 200 stochastic runs) | `notebooks/03_mosquito_combined/` |
 | 11 | MMNN prediction for mosquitoes, regression, t-test, hidden layers | `notebooks/04_mmnn_mosquito/`, `docs/05_mmnn_mosquito.md` |
 | 12 | Plots PDF + plain speaking notes (temperature regression/t-test + whole mosquito section) | `presentations/2026-12-speaking-notes/` |
+| 13 | Interactive 10-minute DiMo Lab presentation (HTML, 12 slides, live model, votes, speaker notes) | `presentations/2026-12-dimo-lab-talk/` · https://claude.ai/artifact/SGobVw6huB9RruXXAywiai |
 
 ## Open questions for Professor Vaidya ❓
 
@@ -45,3 +46,4 @@ Last updated: **2026-12-07**
 | 2026-11-30 | Meeting notes (handwritten): regression line with slope & intercept; t-test between x and best-fit y (large p means not different); rename to MMNN prediction; repeat everything for the mosquito part. |
 | 2026-12-01 | Mosquito combined model + mosquito MMNN completed; plots and speaking notes PDFs made. |
 | 2026-12-07 | GitHub repo created and organized; everything verified (all notebooks run from the repo); save-and-verify rule added. |
+| 2026-12-07 | Interactive presentation for the informal DiMo Lab meeting built (outline from the lab template). |

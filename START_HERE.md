@@ -35,6 +35,7 @@ See `DECISIONS.md` for every decision and why.
 - Combined temperature + mosquito model: deterministic, stochastic, 200-run bands. (`docs/04_mosquito_model.md`)
 - MMNN prediction for mosquitoes: tables, regression line, t-test (p = 0.999, 0.987), hidden-layer test. (`docs/05_mmnn_mosquito.md`)
 - Presentation PDFs and speaking notes. (`presentations/`)
+- Interactive 10-minute DiMo Lab presentation (HTML): `presentations/2026-12-dimo-lab-talk/`, https://claude.ai/artifact/SGobVw6huB9RruXXAywiai
 
 **Open questions for the professor**
 - **Carrying capacity C**: no value in our paper or in Vaidya–Wang. We use **C = 10,000** as a working value. *Ask the professor.*

@@ -58,3 +58,13 @@ Every decision made during the project, why it was made, and who decided. Newest
 | D6 | **No real mosquito counts exist** in the dataset, so for the mosquito MMNN the starting states come from the mosquito model **driven by the actual Dhaka temperature**. "Actual data" rows are therefore model-based, not measured. | Honest labelling: "driven by actual temperature". | Claude, accepted |
 | D7 | Mosquito MMNN predicts **today's number + the change** (start value = current mosquito numbers + network output). | Without this the network was no better than "tomorrow = today". With it, it is about 16× more accurate. | Claude, accepted |
 | D8 | Mosquito MMNN state X = (A_temp, ε_d, A_aq, M_s), 6 noises (2 temperature + 4 mosquito events); targets M_s and A_aq in thousands. | | Claude |
+
+## E. Presentations
+
+| # | Decision | Why / notes | By |
+|---|---|---|---|
+| E1 | DiMo Lab talk: **10 minutes, informal but important**; use only the **outline** of the lab template (background → methods → results → conclusions). | Lab template `presentations/2026-12-dimo-lab-talk/DiMo_Lab_Slides_Template.pptx`. | Anusha |
+| E2 | Title: **"A Stochastic Temperature Model for Dhaka and Its Effect on Mosquitoes"**. | Chosen from 3 options. | Anusha |
+| E3 | Colours: **navy + heat orange** (matches the plot colours). | Chosen from 4 rendered theme samples. | Anusha |
+| E4 | Must not look like a generic AI deck; must be **smart and interactive** → build a **custom interactive HTML presentation**, not PowerPoint. | "we are not bound to give a ppt". Design idea: thermograph chart paper, the model as the pen. | Anusha |
+| E5 | Interactive parts run the **real model and real data** (live random years, 200-run band, temperature slider for mosquito rates, randomness slider, futures/average, live mosquito simulation) plus **audience votes** before answers and **speaker notes** (N key). | Live numbers checked against the notebooks (35,258 exactly; ~93% coverage). | Claude, accepted |

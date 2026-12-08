@@ -1,13 +1,14 @@
 # File index
 
-Every file in this repo, by folder (sizes rounded). Generated on 2026-12-07; regenerate after adding files.
+Every file in this repo, by folder (sizes rounded). Regenerate after adding files.
 
 ## `(root)`
 
 - `.gitignore` (0 KB)
 - `CLAUDE.md` (2 KB)
-- `DECISIONS.md` (8 KB)
-- `PROGRESS.md` (3 KB)
+- `DECISIONS.md` (9 KB)
+- `FILE_INDEX.md` (7 KB)
+- `PROGRESS.md` (4 KB)
 - `README.md` (3 KB)
 - `START_HERE.md` (5 KB)
 - `requirements.txt` (0 KB)
@@ -25,7 +26,7 @@ Every file in this repo, by folder (sizes rounded). Generated on 2026-12-07; reg
 - `04_mosquito_model.md` (4 KB)
 - `05_mmnn_mosquito.md` (4 KB)
 - `06_glossary_simple.md` (3 KB)
-- `07_project_timeline.md` (4 KB)
+- `07_project_timeline.md` (5 KB)
 - `08_how_to_run.md` (1 KB)
 
 ## `figures`
@@ -206,6 +207,15 @@ Every file in this repo, by folder (sizes rounded). Generated on 2026-12-07; reg
 - `v1_paper_style_summary_REJECTED.pdf` (2.6 MB)
 - `v2_handout_before_MMNN_rename.pdf` (2.6 MB)
 
+## `presentations/2026-12-dimo-lab-talk`
+
+- `DiMo_Lab_Slides_Template.pptx` (47 KB)
+- `README.md` (3 KB)
+- `index.html` (43 KB)
+- `mosq_mmnn_7day.png` (112 KB)
+- `reg_vs_data.png` (133 KB)
+- `reg_vs_equations.png` (120 KB)
+
 ## `presentations/2026-12-speaking-notes`
 
 - `Combined_Model_Plots_and_Speaking_Notes.pdf` (724 KB)
@@ -244,4 +254,5 @@ Every file in this repo, by folder (sizes rounded). Generated on 2026-12-07; reg
 
 ## `tools`
 
+- `test_presentation.js` (3 KB)
 - `verify_notebooks.py` (4 KB)
