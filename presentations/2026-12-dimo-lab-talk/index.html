@@ -89,7 +89,19 @@ input[type=range]{width:100%;height:44px;accent-color:var(--pen)}
 /* chapter 1 */
 #s1 .stat .num{font-size:clamp(44px,5vw,80px)}
 #s1 h1.ttl{font-size:clamp(34px,3.6vw,58px);max-width:none}
-#s1 .in,#s2 .in,#s3 .in,#s4 .in{min-height:100%;margin:0 auto}
+#s1 .in,#s2 .in,#s3 .in,#s4 .in,#s5 .in{min-height:100%;margin:0 auto}
+#s5 h2{max-width:none}
+.cf{flex:1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:stretch}
+.cf>div{display:flex;flex-direction:column;gap:12px}
+.concl,.fw{flex:1;display:grid;grid-auto-rows:1fr;gap:clamp(10px,1.8vh,18px)}
+.concl>div{display:grid;grid-template-columns:clamp(150px,15vw,240px) minmax(0,1fr);align-items:center;gap:22px;border-top:1px solid rgba(238,242,246,.2);padding-top:clamp(8px,1.4vh,14px)}
+.concl .num{font-size:clamp(40px,4.4vw,72px);color:#F4A07E}
+.concl p{font-size:clamp(18px,1.6vw,26px);color:var(--nink)}
+.fw>div{display:flex;align-items:center;gap:16px;border:1.5px solid rgba(238,242,246,.28);border-radius:14px;padding:clamp(12px,2vh,22px) 18px}
+.fw b{font-family:"Sofia Sans Condensed",Arial,sans-serif;font-size:clamp(28px,2.6vw,40px);color:#F4A07E;line-height:1}
+.fw p{font-size:clamp(17px,1.45vw,23px);color:var(--nink)}
+.thanks{font:800 clamp(24px,2.4vw,38px)/1.1 "Sofia Sans Condensed",Arial,sans-serif;color:var(--nink);border-top:1px solid rgba(238,242,246,.2);padding-top:clamp(10px,2vh,20px)}
+@media (max-width:860px){.cf{grid-template-columns:minmax(0,1fr)}.concl>div{grid-template-columns:minmax(0,1fr);gap:4px}}
 #s4 .two{flex:1;align-items:stretch;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
 #s4 .two>.side:first-child{justify-content:center;gap:clamp(12px,2.2vh,24px)}
 #s4 .two>.side:last-child .fig{flex:1;height:auto;min-height:260px}
@@ -160,11 +172,11 @@ aside.notes{display:none}
 <body>
 <nav class="bar" aria-label="Slides">
 <div class="chaps" id="chaps">
-<a href="#s1"><b>1</b><span>Problem</span></a>
+<a href="#s1"><b>1</b><span>Motivation</span></a>
 <a href="#s2"><b>2</b><span>Model</span></a>
 <a href="#s3"><b>3</b><span>MINN</span></a>
-<a href="#s4"><b>4</b><span>Impact</span></a>
-<a href="#s5"><b>5</b><span>Why it matters</span></a>
+<a href="#s4"><b>4</b><span>Mosquitoes</span></a>
+<a href="#s5"><b>5</b><span>Conclusions</span></a>
 </div>
 <button class="btn" id="notesBtn" aria-pressed="false"><span class="lg">Speaker notes</span><span class="sm">Notes</span></button>
 <button class="btn" id="fsBtn">Full screen</button>
@@ -276,23 +288,30 @@ aside.notes{display:none}
 <aside class="notes">Next, the effect on mosquito populations. We coupled the temperature model with the Vaidya–Wang model for Aedes mosquitoes and solved it hourly. Temperature sets how many eggs an adult lays, how fast an egg becomes an adult, and how long adults live. With the slider: at 15 degrees an adult lays about half an egg a day; at Dhaka's mean, 27 degrees, seven and a half eggs, and an egg becomes an adult in 8 days. On the right, the smooth temperature gives the dashed curve. With random temperature, the average is 32,738 adults instead of 35,258: 7 percent fewer. So a model that uses a smooth average overestimates the mosquito population. MINN also predicts the mosquito model within 0.03 percent.</aside>
 </section>
 
-<section class="ch night" id="s5" aria-label="Slide 5: Why it matters">
+<section class="ch night" id="s5" aria-label="Slide 5: Conclusions and future work">
 <div class="in">
-<p class="kick">Why it matters</p>
-<h2>Mosquito and dengue models need the real temperature variability</h2>
-<div class="take">
-<p><span class="num">93%</span>Our stochastic model reproduces Dhaka’s real temperature variability.</p>
-<p><span class="num">0.08%</span>MINN predicts it as accurately as the model, without simulations.</p>
-<p><span class="num">7%</span>Using a smooth curve overestimates the mosquito population.</p>
+<h2>Conclusions and Future Work</h2>
+<div class="cf">
+<div>
+<p class="kick">Conclusions</p>
+<div class="concl">
+<div><span class="num">93%</span><p>The stochastic model captures Dhaka’s daily temperature variability.</p></div>
+<div><span class="num">0.08%</span><p>MINN predicts temperature as accurately as the model, without simulations.</p></div>
+<div><span class="num">7%</span><p>A smooth temperature curve overestimates the mosquito population.</p></div>
 </div>
-<div class="next">
-<div><b>Next</b>MINN with the residual loss for the mosquito model</div>
-<div><b>Next</b>Link the predictions to Dhaka’s dengue cases</div>
-<div><b>Next</b>Confirm the carrying capacity C</div>
 </div>
-<p class="lead">Thank you. Questions?</p>
+<div>
+<p class="kick">Future work</p>
+<div class="fw">
+<div><b>1</b><p>MINN with the residual loss for the mosquito model</p></div>
+<div><b>2</b><p>Link the predictions to Dhaka dengue case data</p></div>
+<div><b>3</b><p>Confirm the carrying capacity <i>C</i></p></div>
 </div>
-<aside class="notes">To close: mosquito and dengue models are only as good as the temperature you feed them. Our model reproduces Dhaka's real variability, 93 percent. MINN predicts it as accurately as the model, without simulations. And the variability changes the answer: a smooth curve overestimates mosquitoes by 7 percent. Next we build the residual-loss MINN for mosquitoes and link the predictions to Dhaka's dengue cases. Thank you, happy to take questions.</aside>
+</div>
+</div>
+<p class="thanks">Thank you · Questions?</p>
+</div>
+<aside class="notes">To conclude. First, the stochastic model captures Dhaka's daily temperature variability: 93 percent of real days fall inside its band. Second, MINN predicts temperature as accurately as the model, within 0.08 percent, without running simulations. Third, a smooth temperature curve overestimates the mosquito population by about 7 percent. For future work, we will build the residual-loss MINN for the mosquito model, link the predictions to Dhaka's dengue case data, and confirm the carrying capacity. Thank you, I am happy to take questions.</aside>
 </section>
 </main>
 <div class="navb"><button class="btn" id="prev" aria-label="Previous slide">‹ Back</button><span id="count" class="num">1 / 5</span><button class="btn" id="next" aria-label="Next slide">Next ›</button></div>
