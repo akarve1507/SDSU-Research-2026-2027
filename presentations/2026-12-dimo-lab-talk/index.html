@@ -255,6 +255,8 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 #buildCap{font-size:clamp(14px,1.1vw,17px);color:var(--ink);margin:0}
 .msteps>li>b{display:block;font-size:1.08em;line-height:1.3}
 .msteps .eqn{font-size:.82em!important;font-weight:500!important}
+.fit5>li>b{display:block;font-size:1.04em;line-height:1.3}
+.fit5 .eqn{font-size:.8em!important;font-weight:500!important}
 </style>
 </head>
 <body>
@@ -317,11 +319,11 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 <div class="two">
 <div class="side">
 <ol class="fsteps fit5">
-<li data-s="1"><b>Data</b><span>Dhaka daily mean, max and min temperature, 2022–2024 (1,096 days)</span></li>
-<li data-s="2"><b>Mean</b><span class="eqn">T<sub>m</sub> = average of all days = 27.11 °C</span></li>
-<li data-s="3"><b>Seasonal cycle: sine fit</b><span class="eqn">T<sub>i</sub> ≈ β<sub>0</sub> + β<sub>1</sub> sin(ω t<sub>i</sub>) + β<sub>2</sub> cos(ω t<sub>i</sub>)</span><span><span class="ob">ε</span><sub>m</sub> = 4.54 °C (average of the 3 yearly fits), φ<sub>m</sub> = 268.4 days</span></li>
-<li data-s="4"><b>Pull-back rate r<sub>m</sub> and noise σ<sub>m</sub></b><span>regression of the day-to-day changes of A on Eq. 4</span><span class="eqn">slope r<sub>m</sub> = 0.111 /day, &nbsp;spread σ<sub>m</sub> = 1.037</span></li>
-<li data-s="5"><b>Day–night cycle</b><span class="eqn">ε<sub>d,i</sub> = (T<sub>i</sub><sup>max</sup> − T<sub>i</sub><sup>min</sup>) / 2 each day</span><span><span class="ob">ε</span><sub>d</sub> = 3.86 °C, r<sub>d</sub> = 0.278 /day, σ<sub>d</sub> = 0.884; φ<sub>d</sub> = 0.625 day (peak at 3 PM, assumed)</span></li>
+<li data-s="1"><b>We use 3 years of real Dhaka temperatures (1,096 days)</b><span class="eqn">figure: each day’s average temperature (each day’s highest and lowest are used in step 5)</span></li>
+<li data-s="2"><b>The normal level is just the average of all days: 27.11&nbsp;°C</b><span class="eqn">T<sub>m</sub> = average of all T<sub>i</sub></span></li>
+<li data-s="3"><b>We fit a smooth wave through the data to get the summer–winter swing</b><span class="eqn">T<sub>i</sub> ≈ β<sub>0</sub> + β<sub>1</sub> sin(ω t<sub>i</sub>) + β<sub>2</sub> cos(ω t<sub>i</sub>) → size 4.54 °C; highest point each year in early July (φ<sub>m</sub> = 268.4 days)</span></li>
+<li data-s="4"><b>We measure how fast the temperature returns to normal, and how big the random kicks are</b><span class="eqn">line: return speed r<sub>m</sub> = 0.111 per day; spread of the dots: kick size σ<sub>m</sub> = 1.037</span></li>
+<li data-s="5"><b>The day–night swing is half the gap between each day’s highest and lowest temperature</b><span class="eqn">ε<sub>d,i</sub> = (T<sub>i</sub><sup>max</sup> − T<sub>i</sub><sup>min</sup>)/2 → average 3.86 °C; same method as step 4: r<sub>d</sub> = 0.278, σ<sub>d</sub> = 0.884. Hottest time of day (3 PM) is assumed.</span></li>
 </ol>
 </div>
 <div class="side">
@@ -330,7 +332,7 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 </div>
 </div>
 </div>
-<aside class="notes">Next, how we fitted the model to Dhaka data, step by step. Step one, the data: daily mean, maximum and minimum temperature for 2022 to 2024, 1,096 days. Step two, the mean is just the average of all days, 27.11 degrees. Step three, the seasonal cycle: we fit a sine and cosine to the data; the size, 4.54 degrees, is the average of the three yearly fits, and the fit also gives the timing. Step four, the pull-back rate and the noise of A: for each pair of days we compare the change in A with how far A is from the smooth wave; each dot is one day; the slope of the line through the origin is r m, 0.111 per day, and the spread of the dots around the line gives sigma m. Days where sine theta is close to zero, around April and October, are left out. Step five, the day–night cycle: each day, half of max minus min is the size of the day–night wave; its average is 3.86 degrees, and the same regression gives r d and sigma d. The timing of the day–night wave is assumed, with the peak at 3 PM.</aside>
+<aside class="notes">Now, how we get the numbers in the model from real data. Step one: we use three years of real temperatures in Dhaka, 1,096 days. Step two: the normal level is simply the average of all those days, 27.11 degrees. Step three: we fit a smooth wave through the data; that gives the summer–winter swing, with a size of 4.54 degrees. Step four: we measure how fast the temperature goes back to normal, and how big the random kicks are. In this picture each dot is one day: across, how far that day is below the smooth wave; up, how much it moves by the next day. Days far below the wave tend to move up, and the line shows that pull back. The spread of the dots tells us how big the random kicks are. Step five: the day–night swing is half the gap between each day's highest and lowest temperature; on average that is 3.86 degrees.</aside>
 </section>
 
 <section class="ch" id="s4" aria-label="Slide 4: Math-model informed neural network">
@@ -449,25 +451,25 @@ $('bandAgain').onclick=bandReset;bandReset();
 /* ---------- slide 3: fitting, one real-data figure per step ---------- */
 const ED="dwb4dwcifadwfadwdzdwb45kb46y9qb4cidwcidwb4b4b49t9q9q9qcidwfadwfafacib4ci9qcicici6yb4dwcigofadwgofagocifddwdwgocicidwfadwdwb4dwb4gogofadwjgjggofafagofagogofacidwcifadw8c8c8cdwcifadwb4bt9q9qb48ca4b4al8c8c8q8cbwci9q8c9q9qb4b4b4gob4b4b7clb48cdwb49q5k8c9q6ydwb446465k8c8c6y9q9q8cb49q8c6y9q8c8c8cdw9q9q8c8c9q5k6y8c469q6y8c6yb49q5k715k8c8c5k6y6y6y6y496y5k9q9q6y6y5k6y2s5n8i8f898c9q6y5v9t8c7c9q9n8c796y7v6y6c3v6y9c6y5k5k5k6y8c8c6y5k6y4v8c697n9q9q8c8y5k7q9n912s9q8n4v9f8t8i8c71bf867999535n9q9c8y8fb49q6f991s9qa7ay7n6y5k33338f6s715k8c8c8c8f745y6y867c6y5qa76k8f5k9q9c9q8na4698n8q468n9w8q9t9t7q8q97749w3h8nb7c7acaqblbzbf9t9n6nbzbz9tdobfacafctaq8idwe2ciddbqbzfgb7afbtc4e7f7dqfg8qbzdtbzaldad4ggbic1dte2dwc4dddfcab4badlfoe7ef9ycfedgofg8197cfbzc1c1efcc5e9k9wdqdwiji2edfafidqdwcibif7gofrglgofifdedfdc1dwbihoe76ycifdiuiaiogoe2cfezeadwdwhjcidqh2g5dqdzacclcibqdzf7g7grhgh5dzgogdfagodzcwcif7dweffo9cb48cc14y9qa4c7ciedcfe2ccco76dlea84ayeidadtctd1h2hugohlighohzhrglcodwdwdwdag58cfwetgoi2gohlglcfeibi94fabicodtfactgodw996kd7ct9ye79tana4fofgayd1d79qdqczczcob4blb4atdwci9y8k9t8f8c7kbnba9qbcda518t8c816y9t998c431k4k26bw668q8caf865k6y7q8c8k63698c8f6y5n8n8v9q9q8f7f8c8iaq6y6k9c8caybcbc3n6c5y5y465n5k8q6v466c2s5e915qbz97948y864c694v5q6s9c9f8kaw697q81bway9t9c8c697h697t5n9q7n8t9ibi946k4p6q8951669c7n7h9n849q8q6y56533h237h9c947qb4a9bib46yataib19ya9co9q81798y94afc7dabqdfbtb1b19qa4d1ead7cweiddcweoedea693yaqafbw9qa7btd7d1fledclanblezbac7b45h61516yaiaf9f8qcidfd7c7d7d7ccf4elctbwcab4b4c1d1ddda8tc19wb4e2atfae2cia9dw8t5k6y5k9q5n63d7dfcibn8cfdezcicieih2h5hacta7bqdigufw9ca9dlgagdhrf2idefbqczdogaezbwbqb4b7coa7f2e7g2effdgugdatcodlhlilgahai5jgdl9qgicwfabwfa6n94doflelfwdibnb4b49qdwfacfbqb46yb45k5kgoefeiedfaeoefi2d4fddzgrciciczeafdeidwdweodwftcigodwi2a9dzcod4cib7btbab4acbtat8f9w9cczb4bidwd18c2scc6c5v5k9q9qafanaqbnbqdi565va986c4865n89745s8c6yat5sac99a76c79716y6y6y46465k498994866n7k997h6n6y7f498taq6y5n6y4y5k7f8f8f7y8c6h46974633799q6c6y816y7v4k4h5n7c948c817n5y2s8f391x5v7k5n5q7h5qalb779795y9qac769fb49q7ka98can913e2sanba8v9q9c8cdf8v8t2v336kaw8y4ybl9f2s8f2s7t8f9ta99qac8f9w9f8c8c6674999c9wbz6y6qb494a1accf997y9caq9kblbqc1bnbabwcfdqbqbwbfbqbaetdwdwdwdwdic1bnc4bwedf2didzcidfdfe7codlftfzdtbnd47ydlbqfdiukueifadwc4efftelcifaflfgfde79q";const EDV=[];for(let i=0;i<ED.length;i+=2)EDV.push(parseInt(ED.substr(i,2),36)/100);
 let bStep=1,bP=1;
-const BCAP={1:'Real data: Dhaka daily mean temperature, 2022–2024.',2:'Dashed line: the mean Tm = 27.11 °C.',3:'Smooth curve: the fitted seasonal sine (size 4.54 °C).',4:'Each dot is one day (1,026 days; days near April and October, where sin θm ≈ 0, are left out). The slope of the line through the origin is rm = 0.111 per day; the spread of the dots around it gives σm.',5:'Daily day–night size εd,i = (max − min)/2 from the data; dashed line: its average, 3.86 °C.'};
+const BCAP={1:'The real daily average temperature in Dhaka, 2022–2024.',2:'Dashed line: the normal level, 27.11 °C (the average of all days).',3:'Blue curve: the smooth wave fitted through the data. Its size is 4.54 °C, and its highest point each year is in early July (dots).',4:'Each dot is one day. Across: how far that day is below the smooth wave. Up: how much it moves by the next day. Days far below the wave tend to move up; the line shows this pull back (0.111 per day). How widely the dots spread gives the size of the random kicks. (Days around April and October are left out.)',5:'Blue: the day–night swing for each day, half of (highest − lowest). Dashed line: its average, 3.86 °C. Its return speed and kick size come from the same method as step 4.'};
 function tag(x,t,px,py,col){x.font='600 14px "Instrument Sans", Arial, sans-serif';const w2=x.measureText(t).width;x.fillStyle='rgba(255,255,255,.92)';x.fillRect(px-6,py-15,w2+12,21);x.strokeStyle=col;x.lineWidth=1;x.strokeRect(px-6,py-15,w2+12,21);x.fillStyle=col;x.fillText(t,px,py);x.font=FONT}
 function fitXY(){const X=[],Y=[];for(let i=0;i<N-1;i++){const th=w*(i+pm),sn=Math.sin(th),cs=Math.cos(th);if(Math.abs(sn)<=0.1)continue;const A0=OBS[i]-Tm,A1=OBS[i+1]-Tm;Y.push((A1-A0)-w*A0*cs/sn);X.push(em*sn-A0)}return[X,Y]}
 const FXY=fitXY();
 function buildDraw(){const cv=$('cvBuild'),{x,W,H}=canvas(cv);const L=56,p=bP,e=t=>1-Math.pow(1-t,3);x.font=FONT;
  if(bStep<=3){const Y=axisT(x,W,H,L,12,38,COL.soft,[15,20,25,30,35]),X=i=>L+i/(N-1)*(W-L);years(x,W,H,L,N,COL.soft);
   path(x,bStep===1?OBS.slice(0,Math.max(2,Math.floor(N*e(p)))):OBS,X,Y,bStep===1?COL.ink:'rgba(74,90,106,.55)',1.2);
-  if(bStep>=2){const k=Math.max(2,Math.floor(N*(bStep===2?e(p):1)));path(x,new Float32Array(k).fill(Tm),X,Y,COL.pen,2.4,[8,6]);tag(x,'mean Tm = 27.11 °C',L+12,Y(13.6),COL.pentext)}
-  if(bStep>=3){const k=Math.max(2,Math.floor(N*e(p)));path(x,Array.from({length:k},(_,i)=>smooth(i)),X,Y,COL.model,3);tag(x,'fitted seasonal sine',L+190,Y(13.6),COL.model)}}
+  if(bStep>=2){const k=Math.max(2,Math.floor(N*(bStep===2?e(p):1)));path(x,new Float32Array(k).fill(Tm),X,Y,COL.pen,2.4,[8,6]);tag(x,'normal level = 27.11 °C',L+12,Y(13.6),COL.pentext)}
+  if(bStep>=3){const k=Math.max(2,Math.floor(N*e(p)));path(x,Array.from({length:k},(_,i)=>smooth(i)),X,Y,COL.model,3);tag(x,'smooth wave fitted to the data',L+210,Y(13.6),COL.model);if(p>=1){const pk=[187.9,552.9,917.9];pk.forEach(d=>{x.fillStyle=COL.model;x.beginPath();x.arc(X(d),Y(Tm+em),5.5,0,7);x.fill()});tag(x,'highest point: early July',X(552.9)-70,Y(Tm+em)-14,COL.model)}}}
  else if(bStep===4){const [XA,YA]=FXY,lo=-6,hi=7,ylo=-4.6,yhi=3.5,B=34,Xp=v=>L+(v-lo)/(hi-lo)*(W-L-8),Yp=v=>10+(yhi-v)/(yhi-ylo)*(H-10-B-14);
   x.strokeStyle=COL.grid;x.lineWidth=1;for(const v of [-4,-2,0,2]){x.beginPath();x.moveTo(L,Yp(v));x.lineTo(W,Yp(v));x.stroke();x.fillStyle=COL.soft;x.fillText(v,L-24,Yp(v)+5)}
   for(const v of [-6,-3,0,3,6]){x.fillStyle=COL.soft;x.fillText(v,Xp(v)-6,H-B)}
   x.strokeStyle='rgba(19,41,61,.35)';x.beginPath();x.moveTo(Xp(0),Yp(yhi));x.lineTo(Xp(0),Yp(ylo));x.moveTo(L,Yp(0));x.lineTo(W,Yp(0));x.stroke();
-  const n=Math.floor(XA.length*Math.min(1,p*1.6));x.fillStyle='rgba(42,120,214,.45)';for(let i=0;i<n;i++){x.beginPath();x.arc(Xp(XA[i]),Yp(YA[i]),2.4,0,7);x.fill()}
-  if(p>0.6){x.strokeStyle=COL.pen;x.lineWidth=3;x.beginPath();x.moveTo(Xp(lo),Yp(rm*lo));x.lineTo(Xp(hi),Yp(rm*hi));x.stroke();tag(x,'line through the origin: slope rm = 0.111 per day',L+12,Yp(ylo)+4,COL.pentext)}
-  x.fillStyle=COL.ink;x.textAlign='right';x.fillText('Xi: how far A is below the smooth wave (°C)',W,H-8);x.textAlign='left';x.save();x.translate(14,Yp(ylo));x.rotate(-Math.PI/2);x.fillText('Yi: change in A next day, wave part removed (°C/day)',0,0);x.restore()}
+  x.save();x.beginPath();x.rect(L,Yp(yhi),W-L,Yp(ylo)-Yp(yhi));x.clip();const n=Math.floor(XA.length*Math.min(1,p*1.6));x.fillStyle='rgba(42,120,214,.45)';for(let i=0;i<n;i++){x.beginPath();x.arc(Xp(XA[i]),Yp(YA[i]),2.4,0,7);x.fill()}
+  if(p>0.6){x.strokeStyle=COL.pen;x.lineWidth=3;x.beginPath();x.moveTo(Xp(lo),Yp(rm*lo));x.lineTo(Xp(hi),Yp(rm*hi));x.stroke()}x.restore();if(p>0.6){tag(x,'line: pull back 0.111 per day',L+14,Yp(yhi)+18,COL.pentext);tag(x,'spread of dots: kick size 1.037',L+14,Yp(yhi)+46,COL.model)}
+  x.fillStyle=COL.ink;x.textAlign='right';x.fillText('how far the day is below the smooth wave (°C)',W,H-8);x.textAlign='left';x.save();x.translate(14,Yp(ylo));x.rotate(-Math.PI/2);x.fillText('change by the next day, wave part removed (°C)',0,0);x.restore()}
  else{const Y=T=>8+(8-T)/8*(H-36),X=i=>L+i/(N-1)*(W-L);x.strokeStyle=COL.grid;for(const v of [0,2,4,6,8]){x.beginPath();x.moveTo(L,Y(v));x.lineTo(W,Y(v));x.stroke();x.fillStyle=COL.soft;x.fillText(v+' °C',0,Y(v)+5)}years(x,W,H,L,N,COL.soft);
   path(x,EDV.slice(0,Math.max(2,Math.floor(N*e(p)))),X,Y,'rgba(42,120,214,.85)',1.2);path(x,new Float32Array(N).fill(ed),X,Y,COL.pen,2.4,[8,6]);
-  tag(x,'dashed: average = 3.86 °C',L+12,Y(0.45),COL.pentext)}
+  tag(x,'average = 3.86 °C',L+12,Y(0.45),COL.pentext);{const t='step 4 method: rd = 0.278, σd = 0.884';x.font='600 14px "Instrument Sans", Arial, sans-serif';const tw=x.measureText(t).width;tag(x,t,Math.min(L+190,W-tw-10),Y(0.45),COL.model)}}
  document.querySelectorAll('.fit5 li').forEach(l=>{const k=+l.dataset.s;l.classList.toggle('sel',k===bStep);l.classList.toggle('done',k<bStep)});
  $('buildCap').textContent=BCAP[bStep]}
 function fitStep(k){bStep=k;bP=still?1:0;buildDraw()}
