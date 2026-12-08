@@ -41,6 +41,7 @@ MMNN prediction (neural network) of temperature and mosquitoes 1 & 7 days ahead
 6. [Glossary in simple words](docs/06_glossary_simple.md)
 7. [Project timeline](docs/07_project_timeline.md)
 8. [How to run the code](docs/08_how_to_run.md)
+9. [MINN prediction for temperature, residual loss](docs/09_minn_residual_temperature.md)
 
 ## Repository layout
 

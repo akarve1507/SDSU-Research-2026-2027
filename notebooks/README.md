@@ -7,6 +7,7 @@
 | `02_mmnn_temperature/` | `MMNN_temperature_data.ipynb` | MMNN prediction for temperature: Tables 1–3, plots, error regression (8C), t-test (8D), hidden layers (9). **Skip the old Step 6 cell.** |
 | `03_mosquito_combined/` | `Mosquito_temperature_model.ipynb` | Combined temperature + mosquito model (deterministic + 200 stochastic runs) |
 | `04_mmnn_mosquito/` | `MMNN_mosquito.ipynb` | MMNN prediction for mosquitoes: tables, plots, regression, t-test, hidden layers |
+| `05_minn_residual_temperature/` | `MINN_residual_temperature.ipynb` | **MINN prediction with the professor's residual loss** (equation residual² + start² + optional data²), model only vs model + data, 2024 as test year. See `docs/09`. |
 | `archive/` | v1–v5 | Earlier versions of the temperature neural-network notebook, kept so nothing is lost (made before the rename to MMNN) |
 
 Run order and tips: `docs/08_how_to_run.md`. Quick check that all run: `python tools/verify_notebooks.py`.

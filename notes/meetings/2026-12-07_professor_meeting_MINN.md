@@ -30,4 +30,4 @@ His own talk slides used Anusha's work:
 **Conclusion:** our network *is* informed by the math model (trained only from the equations), but its loss function is **not** the residual-squared + data form the professor presented. To match what he said, we need a **MINN version** (residual loss + data loss), or we must tell him clearly that ours uses a different loss (the end-value loss of Han, Jentzen & E).
 
 ## Name
-His slides say **MINN = Math-model Informed Neural Network** (the handwritten note read "MINM"; we used "MMNN = Math Model Neural Network"). → Decision pending: rename to MINN (see DECISIONS.md).
+His slides say **MINN = Math-model Informed Neural Network** (the handwritten note read "MINM"; we used "MMNN = Math Model Neural Network"). → Decided: rename to MINN, build the residual-loss version and keep the old one (DECISIONS F1–F2). Result: `docs/09_minn_residual_temperature.md`.

@@ -28,10 +28,16 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 - `06_glossary_simple.md` (3 KB)
 - `07_project_timeline.md` (5 KB)
 - `08_how_to_run.md` (1 KB)
+- `09_minn_residual_temperature.md` (6 KB)
 
 ## `figures`
 
 - `README.md` (1 KB)
+
+## `figures/minn_temperature`
+
+- `minn_residual_rmse_2024.png`
+- `minn_residual_temperature_results.csv`
 
 ## `figures/mmnn_mosquito`
 
@@ -87,6 +93,10 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 ## `notebooks/04_mmnn_mosquito`
 
 - `MMNN_mosquito.ipynb` (731 KB)
+
+## `notebooks/05_minn_residual_temperature`
+
+- `MINN_residual_temperature.ipynb` (new, 2026-12-07)
 
 ## `notebooks/archive`
 

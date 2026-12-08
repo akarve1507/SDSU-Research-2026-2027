@@ -19,10 +19,12 @@ Last updated: **2026-12-07**
 | 11 | MMNN prediction for mosquitoes, regression, t-test, hidden layers | `notebooks/04_mmnn_mosquito/`, `docs/05_mmnn_mosquito.md` |
 | 12 | Plots PDF + plain speaking notes (temperature regression/t-test + whole mosquito section) | `presentations/2026-12-speaking-notes/` |
 | 13 | Interactive 10-minute DiMo Lab presentation (HTML, 12 slides, live model, votes, speaker notes) | `presentations/2026-12-dimo-lab-talk/` · https://claude.ai/artifact/SGobVw6huB9RruXXAywiai |
+| 14 | Meeting video 2026-12-07 analysed: professor's MINN (residual + data loss) | `notes/meetings/` |
+| 15 | **MINN prediction for temperature with the professor's residual loss** (model only; model + data), 1 & 7 days, 5 runs, 2024 as test year | `notebooks/05_minn_residual_temperature/`, `docs/09_minn_residual_temperature.md`, `figures/minn_temperature/` |
 
 ## Open questions for Professor Vaidya ❓
 
-0. **NEW (2026-12-07 meeting):** the professor described a **MINN (Math-model Informed Neural Network)** with loss = (equation residual)² + (model − data)², and wants us to verify we did this. Our current network uses a different loss (end-value loss of Han, Jentzen & E, no data). See `notes/meetings/2026-12-07_professor_meeting_MINN.md`. Decide: build the MINN version and/or rename MMNN → MINN.
+0. **Decided 2026-12-07 (see DECISIONS F1–F3):** rename to MINN; build the residual-loss MINN (temperature, then mosquitoes) and keep the current network; make the 5-slide talk after that. Still to ask the professor: is the D_M ΔM movement term wanted for our mosquito model?
 
 1. **Carrying capacity C** for Dhaka (currently 10,000). If it changes, edit `C = 10_000` in `notebooks/03_mosquito_combined` (cell M1) and `notebooks/04_mmnn_mosquito` (Step 1), then rerun.
 2. **Paper title.**
@@ -32,6 +34,7 @@ Last updated: **2026-12-07**
 
 ## Next steps ▶️
 
+0. **MINN follow-ups (DECISIONS F1–F3):** (a) residual-loss MINN for the mosquito model; (b) rename "MMNN" → "MINN" in all notebooks, plots, docs and the paper (old files stay in `archive/`); (c) then cut the talk to 5 slides with the MINN results.
 1. Ask the professor the questions above (C first).
 2. Paper: add the MMNN method (equations 13–18 of the handout) to Section 6, and the MMNN results (tables, regression, t-test, plots) to Section 7.1, using **only the name "MMNN prediction"**.
 3. Paper: add the mosquito model results to Section 7.2 (combined model plots, bands, MMNN mosquito tables).
