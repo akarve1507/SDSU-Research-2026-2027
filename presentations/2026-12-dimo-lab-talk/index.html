@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dhaka Temperature, MINN and Mosquitoes</title>
-<meta name="claude:search" content="An interactive scroll story about a stochastic temperature model for Dhaka, Bangladesh, a math-model informed neural network (MINN) that predicts it, and how temperature drives mosquitoes. Five chapters on one page with live simulations, sliders and a chapter bar. Also called a talk, interactive deck or lab presentation.">
+<meta name="claude:search" content="An interactive slide deck about a stochastic temperature model for Dhaka, Bangladesh, a math-model informed neural network (MINN) that predicts it, and how temperature drives mosquitoes. Five slides moved with arrow keys or buttons, each with a live simulation or chart. Also called a talk, pitch or lab presentation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Condensed:wght@600;800&family=Instrument+Sans:wght@400;600&display=swap">
 <style>
@@ -16,7 +16,7 @@
 :root{color-scheme:light;--paper:#fff;--ink:#13293D;--soft:#4A5A6A;--pen:#E2572A;--pentext:#B8441B;--model:#2A78D6;--grid:rgba(19,41,61,.07);--night:#13293D;--nink:#EEF2F6;--nsoft:#B3C3D3}
 :root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:56px}
+html,body{height:100%;overflow:hidden}
 html,body{margin:0}
 body{background:var(--paper);color:var(--ink);font:clamp(16px,1.2vw,19px)/1.5 "Instrument Sans",Arial,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:32px 32px}
 h1,h2,.num,.chno{font-family:"Sofia Sans Condensed","Arial Narrow",Arial,sans-serif;font-weight:800;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
@@ -40,7 +40,22 @@ p{margin:0}
 @media (max-width:700px){.chaps a span{display:none}#fsBtn{display:none}.lg{display:none}.sm{display:inline}}
 
 /* chapters */
-.ch{min-height:100vh;padding:calc(56px + clamp(14px,3vh,34px)) max(4vw,16px) clamp(20px,4vh,44px);display:flex;position:relative}
+.deck{position:fixed;inset:56px 0 0 0;overflow:clip}
+.ch{overflow-x:clip}
+@media (max-height:800px) and (min-width:861px){h2{font-size:clamp(28px,3vw,42px)}.in{gap:12px}.stat .num,#s1 .stat .num{font-size:clamp(36px,3.6vw,54px)}.fig{height:42vh;min-height:220px}#s1 .fig{height:28vh}.pts{font-size:clamp(15px,1.15vw,18px);gap:6px}.take{gap:12px}.take p{font-size:clamp(16px,1.4vw,21px)}.take .num{font-size:clamp(28px,2.8vw,42px)}.q{padding:10px 16px;font-size:clamp(16px,1.3vw,20px)}.rates .num{font-size:clamp(24px,2.4vw,34px)}.ch{padding-bottom:64px}}
+.ch{position:absolute;inset:0;padding:clamp(14px,3vh,34px) max(4vw,16px) 76px;display:flex;overflow-y:auto;opacity:0;visibility:hidden;transform:translateX(40px);transition:opacity .45s ease,transform .45s ease,visibility 0s .45s}
+.ch.on{opacity:1;visibility:visible;transform:none;transition:opacity .45s ease,transform .45s ease}
+.ch.left{transform:translateX(-40px)}
+.ch .in{margin:auto}
+.navb{position:fixed;right:max(2vw,12px);bottom:14px;z-index:9;display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.92);border-radius:26px;padding:4px 6px;box-shadow:0 2px 10px rgba(19,41,61,.15)}
+.navb .num{font-size:17px;padding:0 6px}
+.navb .btn{min-height:42px;padding:6px 16px;font-size:15px;color:var(--ink)}
+.pts{margin:0;padding-left:1.2em;display:grid;gap:8px;font-size:clamp(16px,1.3vw,21px);color:var(--nink)}
+.pts.dark{color:var(--ink)}
+.pts li::marker{color:var(--pen)}
+.loss{font-size:clamp(15px,1.2vw,19px);background:rgba(19,41,61,.05);border-radius:12px;padding:12px 14px;margin:0}
+.tl{font-size:clamp(17px,1.3vw,20px)}.tl .num{font-size:clamp(24px,2.4vw,34px)}
+.btn.sm2{min-height:40px;padding:6px 14px;font-size:15px}
 .in{max-width:1240px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:clamp(14px,2.2vh,26px)}
 .chno{position:absolute;top:calc(56px + 14px);right:max(3vw,14px);font-size:clamp(70px,10vw,150px);color:rgba(19,41,61,.07);pointer-events:none}
 .night{background:var(--night);color:var(--nink);background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:32px 32px}
@@ -51,7 +66,7 @@ p{margin:0}
 .night .lead{color:var(--nsoft)}
 .two{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(18px,3vw,44px);align-items:stretch}
 .side{display:flex;flex-direction:column;gap:16px}
-.fig{position:relative;min-height:300px;height:50vh}
+.fig{position:relative;min-height:260px;height:46vh}
 .fig>canvas{position:absolute;inset:0;width:100%;height:100%}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .btn{min-height:44px;padding:8px 18px;border:1.5px solid currentColor;border-radius:22px;background:transparent;color:inherit;font:600 16px "Instrument Sans",Arial,sans-serif;cursor:pointer}
@@ -72,8 +87,9 @@ input[type=range]{width:100%;height:44px;accent-color:var(--pen)}
 @media (max-width:860px){.two{grid-template-columns:minmax(0,1fr)}.fig{height:46vh;min-height:280px}}
 
 /* chapter 1 */
-#c1 h1{font-size:clamp(32px,3.6vw,56px);max-width:28ch}
-#c1 .fig{height:30vh;min-height:200px}
+#s1 .stat .num{font-size:clamp(44px,5vw,80px)}
+#s1 h2{max-width:40ch}
+#s1 .fig{height:34vh;min-height:200px}
 .chain{margin:0;padding-left:1.3em;display:grid;gap:8px;color:var(--nink);font-size:clamp(16px,1.25vw,20px)}
 .chain b{color:#fff}
 .q{border:2px solid var(--pen);border-radius:14px;padding:14px 18px;font-size:clamp(17px,1.5vw,23px);max-width:70ch;color:var(--nink)}
@@ -107,138 +123,141 @@ aside.notes{display:none}
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="Chapters">
+<nav class="bar" aria-label="Slides">
 <div class="chaps" id="chaps">
-<a href="#c1"><b>1</b><span>The problem</span></a>
-<a href="#c2"><b>2</b><span>Weather model</span></a>
-<a href="#c3"><b>3</b><span>MINN</span></a>
-<a href="#c4"><b>4</b><span>Mosquitoes</span></a>
-<a href="#c5"><b>5</b><span>Takeaways</span></a>
+<a href="#s1"><b>1</b><span>Problem</span></a>
+<a href="#s2"><b>2</b><span>Model</span></a>
+<a href="#s3"><b>3</b><span>MINN</span></a>
+<a href="#s4"><b>4</b><span>Impact</span></a>
+<a href="#s5"><b>5</b><span>Why it matters</span></a>
 </div>
 <button class="btn" id="notesBtn" aria-pressed="false"><span class="lg">Speaker notes</span><span class="sm">Notes</span></button>
 <button class="btn" id="fsBtn">Full screen</button>
 <div class="prog" id="prog"></div>
 </nav>
 
-<main>
-<section class="ch night" id="c1" aria-label="Chapter 1: The problem">
-<div class="chno" aria-hidden="true">1</div>
-<div class="in" style="justify-content:center">
-<p class="kick">1 · The problem &nbsp;·&nbsp; Anusha A. Karve with Prof. Naveen K. Vaidya, DiMo Lab, SDSU</p>
-<h1>A stochastic temperature model for Dhaka and its effect on mosquitoes</h1>
+<main class="deck" id="deck">
+<section class="ch night" id="s1" aria-label="Slide 1: The problem">
+<div class="in">
+<p class="kick">Stochastic temperature model for Dhaka · Anusha A. Karve · Prof. Naveen K. Vaidya · DiMo Lab, SDSU</p>
+<h2>Dengue depends on daily temperature, but models use a smooth average</h2>
 <div class="two">
 <div class="side">
-<div class="stat"><div class="num" style="color:#F4A07E">321,179</div><p style="color:var(--nsoft);max-width:40ch">people hospitalised with dengue in Bangladesh in 2023, and 1,705 deaths: the worst year on record (2022: 62,423 cases, 281 deaths). Source: DGHS.</p></div>
-<ol class="chain">
-<li><b>Dengue</b> is spread by <i>Aedes</i> mosquitoes.</li>
-<li><b>Mosquitoes run on temperature</b>: egg-laying, growing up and dying all change with it.</li>
-<li><b>Dhaka’s temperature is random</b> from day to day, and in Dhaka the daily swings, not only the average, are linked to dengue.</li>
-<li><b>But most models use a smooth average temperature.</b></li>
-</ol>
+<div class="stat"><div class="num" style="color:#F4A07E">321,179</div><p style="color:var(--nsoft);max-width:44ch">dengue hospitalisations and 1,705 deaths in Bangladesh in 2023, the worst year on record (2022: 62,423 cases, 281 deaths). Source: DGHS.</p></div>
+<ul class="pts">
+<li><i>Aedes</i> breeding, development and survival are all driven by temperature.</li>
+<li>In Dhaka, daily temperature swings, not only the mean, are linked to dengue.</li>
+<li>Standard models use a smooth seasonal curve and miss these swings.</li>
+</ul>
 </div>
 <div class="side">
-<div class="fig"><canvas id="cvCover" aria-label="Real Dhaka daily temperature 2022 to 2024, the smooth average curve, and a live random year drawn by our model"></canvas></div>
-<div class="row"><button class="btn" id="coverNew">Draw another random year</button></div>
-<p class="cap">Grey: real Dhaka daily means, 2022–2024. Dashed: the smooth average most models use. Orange: our model, drawing live.</p>
+<div class="fig"><canvas id="cvCover" aria-label="Real Dhaka daily temperature 2022 to 2024, the smooth average curve, and a live random year from our model"></canvas></div>
+<div class="row"><button class="btn" id="coverNew">Draw another random year</button><span class="cap">Grey: real Dhaka data · dashed: smooth average · orange: our model, live</span></div>
 </div>
 </div>
-<div class="q"><b>Our question:</b> how random is Dhaka’s temperature, can a neural network predict it, and what does that randomness do to the mosquitoes?</div>
-<a class="cue" href="#c2"><i aria-hidden="true"></i>Scroll, or press Space</a>
+<div class="q"><b>Our aim:</b> model Dhaka’s real temperature variability, predict it quickly, and measure what it does to mosquito numbers.</div>
 </div>
-<aside class="notes">Hi everyone, I'm Anusha, I work with Professor Vaidya. Why this matters: in 2023 Bangladesh had its worst dengue year ever, more than 320 thousand people in hospital and 1,705 deaths. Dengue is spread by Aedes mosquitoes, and mosquitoes run on temperature. Dhaka's temperature is not a smooth curve, it jumps from day to day, and a study in Dhaka found that these daily swings are linked to dengue. But most models feed the mosquitoes a smooth average. So my question: how random is Dhaka's temperature, can we predict it, and what does the randomness do to the mosquitoes? This page stays live, so you can play with everything afterwards.</aside>
+<aside class="notes">In 2023 Bangladesh had its worst dengue year on record: more than 320 thousand people in hospital and 1,705 deaths. Dengue is spread by Aedes mosquitoes, and everything about these mosquitoes, laying eggs, growing up, dying, depends on temperature. In Dhaka, studies show the daily swings in temperature matter, not just the average. Yet most models feed the mosquitoes a smooth seasonal curve, the dashed line. The real data, in grey, is nothing like it. So our aim: model the real variability, predict it quickly, and measure its effect on mosquitoes.</aside>
 </section>
 
-<section class="ch" id="c2" aria-label="Chapter 2: The model">
-<div class="chno" aria-hidden="true">2</div>
+<section class="ch" id="s2" aria-label="Slide 2: The model">
 <div class="in">
-<p class="kick">2 · Step one: build Dhaka’s weather</p>
-<h2>An average plus two random waves, and it fits Dhaka</h2>
+<p class="kick">Our solution · step 1</p>
+<h2>A stochastic model that captures Dhaka’s real variability</h2>
 <div class="two">
 <div class="side">
-<div class="fig"><canvas id="cvBand" aria-label="200 runs of the model pile up into a 95 percent band, then the real Dhaka data is drawn on top"></canvas></div>
+<div class="fig"><canvas id="cvBand" aria-label="200 runs of the model build a 95 percent band, then the real Dhaka data is drawn on top"></canvas></div>
 <div class="row"><button class="btn" id="bandAgain">Run 200 again</button><span id="covLive" class="cap" aria-live="polite">This live run: computing…</span></div>
 </div>
 <div class="side">
 <div class="eq" role="group" aria-label="Click a part of the equation"><span>T(t) =</span><button class="term" data-k="m" aria-pressed="true">T<sub>m</sub></button><span>+</span><button class="term" data-k="a">A(t)</button><span>+</span><button class="term" data-k="b">B(t)</button></div>
 <div class="explain" id="explain" aria-live="polite"></div>
-<p class="de">dA = [ r<sub>m</sub> ε̄<sub>m</sub> sin θ<sub>m</sub> − r<sub>m</sub> A + (2π/365) A cos θ<sub>m</sub> / sin θ<sub>m</sub> ] dt + σ<sub>m</sub> dW<sub>m</sub></p>
-<div class="stat"><div class="num pen">93%</div><p>of the 1,096 real days fall inside the 95% band of 200 runs (paper: 92.97%)</p></div>
-<p class="cap">Below the band: the January 2024 cold spell (14 °C). Wider bands in April and October, where sin θ<sub>m</sub> is near zero.</p>
+<ul class="pts dark">
+<li>Mean + seasonal wave + daily wave, each with a random, mean-reverting size.</li>
+<li>9 parameters fitted to 1,096 days of Dhaka data (2022–2024).</li>
+</ul>
+<div class="stat"><div class="num pen">93%</div><p>of real days fall inside the model’s 95% band</p></div>
 </div>
 </div>
 </div>
-<aside class="notes">The model is simple: temperature is an average, 27 degrees, plus a seasonal wave A, plus a day–night wave B. Click each part for its numbers. The size of each wave wanders randomly and is pulled back to its average, which gives this equation for A. Is the randomness the right size? On the left, 200 runs of the model pile up into a band, and then the real data lands on top: 93 percent of real days are inside the 95 percent band. The January 2024 cold spell goes below it.</aside>
+<aside class="notes">Our first step is the temperature model. Temperature is a mean, 27 degrees, plus a seasonal wave and a day–night wave, and the size of each wave changes randomly but is pulled back to its average. Click each part for its numbers. We fitted nine parameters to three years of Dhaka data. Then the test: 200 runs of the model build this band, and the real data lands on top. 93 percent of real days are inside the 95 percent band, so the model has the right amount of randomness.</aside>
 </section>
 
-<section class="ch" id="c3" aria-label="Chapter 3: MINN">
-<div class="chno" aria-hidden="true">3</div>
+<section class="ch" id="s3" aria-label="Slide 3: MINN">
 <div class="in">
-<p class="kick">3 · Step two: predict it with MINN, a math-model informed neural network</p>
-<h2>The network learns by obeying the equation</h2>
+<p class="kick">Our solution · step 2</p>
+<h2>MINN: a neural network trained by the equation itself</h2>
 <div class="two">
 <div class="side">
-<div class="fig"><canvas id="cvMinn" aria-label="Error of the predictions on unseen 2024 days for daily mean, max and min, 1 and 7 days ahead, for the stochastic equations, MINN model only, and MINN model plus data"></canvas></div>
-<div class="row"><button class="btn" id="minnAgain">Build the chart again</button><span class="cap">2024 was never used in training. 5 runs each.</span></div>
+<div class="fig"><canvas id="cvMinn" aria-label="Prediction error on unseen 2024 days for daily mean, max and min, 1 and 7 days ahead"></canvas></div>
+<div class="row"><button class="btn" id="minnAgain">Build the chart again</button><span class="cap">2024 never used in training · 5 runs each</span></div>
 </div>
 <div class="side">
-<div class="card"><span class="tag">BEFORE · end-value loss</span><h3>Match where random futures end</h3><p>Simulate many random futures; the network’s value at the end must match where each one ended.</p><p class="f">loss = ( Y<sub>end</sub> − T<sub>end of path</sub> )²</p></div>
-<div class="card now"><span class="tag">NOW · residual loss (Prof. Vaidya’s MINN)</span><h3>Force the equation itself</h3><p>The network outputs A and ε<sub>d</sub>; its own derivative must equal the right-hand side.</p><p class="f">loss = ( dA/ds − right side )² + ( start − real start )² + λ ( model − data )²</p></div>
-<div class="row" style="gap:28px"><div class="stat"><div class="num pen">0.08%</div><p>gap to the stochastic equations, 1 day ahead (before: 0.27%)</p></div></div>
+<p class="loss">loss = ( dA/ds − right-hand side )² + ( start − real start )² + λ ( model − data )²</p>
+<ul class="pts dark">
+<li>The network outputs the solution; the equation is enforced in the loss. No simulation needed.</li>
+<li>Matches the model’s accuracy on unseen 2024 data.</li>
+<li>Adding data improves only the daily minimum.</li>
+</ul>
+<div class="stat"><div class="num pen">0.08%</div><p>from the exact model prediction, 1 day ahead (previous network: 0.27%)</p></div>
 </div>
 </div>
 </div>
-<aside class="notes">Now the neural network, MINN, a math-model informed neural network. Before, we trained it on simulated random futures: its end value had to match where each future ended. Now, as Professor Vaidya described, the network outputs the solution, we take its derivative, and the loss is the equation itself: derivative minus right-hand side, squared. Optionally we add model minus data, squared. The chart is the error on 2024, which the network never saw. Model only, blue squares, is as good as the stochastic equations, and closer to them than before: 0.08 percent. Adding data, orange triangles, only helps the daily minimum.</aside>
+<aside class="notes">Step two: prediction. MINN, a math-model informed neural network. The network outputs the temperature, and we train it by forcing the equation: its derivative minus the right-hand side, squared, plus the starting value, and optionally the data. No random simulations are needed. On 2024, which the network never saw, it is as accurate as the model itself, blue squares on black circles, and it is 0.08 percent from the exact model prediction, better than our previous network.</aside>
 </section>
 
-<section class="ch" id="c4" aria-label="Chapter 4: Mosquitoes">
-<div class="chno" aria-hidden="true">4</div>
+<section class="ch" id="s4" aria-label="Slide 4: Impact on mosquitoes">
 <div class="in">
-<p class="kick">4 · Step three: what the randomness does to mosquitoes</p>
-<h2>Temperature drives the mosquitoes</h2>
+<p class="kick">Result</p>
+<h2>Ignoring variability overestimates mosquitoes by 7%</h2>
 <div class="two">
 <div class="side">
 <div class="row" role="group" aria-label="Temperature used"><button class="btn" id="mqSmooth" aria-pressed="true">Smooth temperature</button><button class="btn" id="mqRand" aria-pressed="false">Random temperature</button><button class="btn" id="mqMore" hidden>Add 10 runs</button></div>
-<div class="fig"><canvas id="cvMosq" aria-label="Adult female mosquitoes over 2022 to 2024, with smooth temperature as a dashed line and random temperature runs"></canvas></div>
-<p class="cap">Vaidya–Wang model, every hour: temperature → egg-laying, growing up, death. Carrying capacity C = 10,000 for now.</p>
+<div class="fig"><canvas id="cvMosq" aria-label="Adult female mosquitoes over 2022 to 2024 with smooth temperature and with random temperature runs"></canvas></div>
+<p class="cap" id="mqRandLab">Switch on random temperature to see it live.</p>
 </div>
 <div class="side">
-<label for="tSlider">Drag the temperature: <b class="num" style="font-size:clamp(24px,2.4vw,34px)"><span id="tVal">27.1</span> °C</b></label>
+<label for="tSlider" class="tl">Temperature: <b class="num"><span id="tVal">27.1</span> °C</b></label>
 <input type="range" id="tSlider" min="12" max="36" step="0.1" value="27.1" aria-label="Temperature in degrees Celsius">
-<div class="row"><button class="btn" data-t="15">15 °C</button><button class="btn" data-t="27.1" aria-pressed="true">Dhaka average</button><button class="btn" data-t="33">33 °C</button></div>
+<div class="row"><button class="btn sm2" data-t="15">15 °C</button><button class="btn sm2" data-t="27.1" aria-pressed="true">Dhaka mean</button><button class="btn sm2" data-t="33">33 °C</button></div>
 <div class="rates">
-<div class="stat"><div class="num" id="rEgg">7.5</div><p>eggs per adult per day</p></div>
+<div class="stat"><div class="num" id="rEgg">7.5</div><p>eggs / adult / day</p></div>
 <div class="stat"><div class="num" id="rGrow">8</div><p>days egg → adult</p></div>
-<div class="stat"><div class="num" id="rLife">36</div><p>days an adult lives</p></div>
+<div class="stat"><div class="num" id="rLife">36</div><p>days adult life</p></div>
 </div>
-<div class="stat"><div class="num pen">7% fewer</div><p>adults with random temperature (32,738) than with the smooth curve (<span id="mqDet">35,258</span>), 200 runs</p></div>
-<p class="cap" id="mqRandLab">Switch on random temperature to see it live.</p>
-<p class="cap">MINN for mosquitoes (end-value loss): 0.03% from the stochastic equations 1 day ahead, 0.2% at 7 days; t-test p = 0.999.</p>
+<ul class="pts dark">
+<li>Coupled to the Vaidya–Wang mosquito model, hour by hour.</li>
+<li>Random temperature: 32,738 adults vs <span id="mqDet">35,258</span> with a smooth curve (200 runs).</li>
+<li>MINN predicts the mosquito model within 0.03%.</li>
+</ul>
 </div>
 </div>
 </div>
-<aside class="notes">Now the mosquitoes. Drag the temperature: at a cold 15 degrees an adult lays about half an egg a day; at Dhaka's 27 degrees seven and a half, and it grows up in 8 days. So Dhaka is close to the best temperature for mosquitoes. On the left, the mosquito model runs live. Smooth temperature gives this dashed curve. Switch on random temperature: the average comes out about 7 percent lower, because a cold day costs the mosquitoes more than a warm day gives back. The network predicts mosquitoes too, within 0.03 percent.</aside>
+<aside class="notes">Now what this means for mosquitoes. Drag the temperature: at 15 degrees an adult lays half an egg a day; at Dhaka's 27 degrees, seven and a half. We coupled our temperature model to the Vaidya–Wang mosquito model. With the smooth curve we get about 35 thousand adults. Switch on random temperature: about 32.7 thousand, 7 percent fewer. So a model that ignores the variability overestimates the mosquitoes. And the same network predicts the mosquito model within 0.03 percent.</aside>
 </section>
 
-<section class="ch night" id="c5" aria-label="Chapter 5: Takeaways">
-<div class="chno" aria-hidden="true">5</div>
-<div class="in" style="justify-content:center">
-<p class="kick">5 · Back to the question</p>
+<section class="ch night" id="s5" aria-label="Slide 5: Why it matters">
+<div class="in">
+<p class="kick">Why it matters</p>
+<h2>Mosquito and dengue models need the real temperature variability</h2>
 <div class="take">
-<p><span class="num">93%</span>How random? A simple random temperature model has the right amount of randomness for three years of Dhaka data.</p>
-<p><span class="num">0.08%</span>Can we predict it? Yes: MINN, trained only by forcing the equation, predicts unseen 2024 days as well as the stochastic equations.</p>
-<p><span class="num">7% fewer</span>What does it do to mosquitoes? Random temperature lowers the population, so a smooth curve overestimates it. For dengue planning, the randomness has to be in the model.</p>
+<p><span class="num">93%</span>Our stochastic model reproduces Dhaka’s real temperature variability.</p>
+<p><span class="num">0.08%</span>MINN predicts it as accurately as the model, without simulations.</p>
+<p><span class="num">7%</span>Using a smooth curve overestimates the mosquito population.</p>
 </div>
 <div class="next">
-<div><b>Next 1</b>MINN with the residual loss for the mosquito model</div>
-<div><b>Next 2</b>Link mosquitoes to real dengue cases in Dhaka</div>
-<div><b>Next 3</b>Confirm the carrying capacity C</div>
+<div><b>Next</b>MINN with the residual loss for the mosquito model</div>
+<div><b>Next</b>Link the predictions to Dhaka’s dengue cases</div>
+<div><b>Next</b>Confirm the carrying capacity C</div>
 </div>
-<p class="lead">Thank you. Questions? This page stays live: open it and try everything yourself.</p>
+<p class="lead">Thank you. Questions?</p>
 </div>
-<aside class="notes">Back to my question. How random is Dhaka's temperature? The model has the right amount of randomness. Can we predict it? Yes, the MINN does it as well as the stochastic equations. And what does it do to mosquitoes? It lowers them by about 7 percent, so a smooth curve gets the mosquito numbers wrong, and that matters for dengue planning. To sum up. One: a simple random temperature model fits three years of Dhaka data. Two: the MINN, trained only by forcing the equation, predicts unseen 2024 as well as the stochastic equations. Three: random temperature lowers the mosquito population by about 7 percent. Next: the residual-loss MINN for mosquitoes, linking to real dengue cases, and confirming the carrying capacity. Thank you, happy to take questions.</aside>
+<aside class="notes">To close: mosquito and dengue models are only as good as the temperature you feed them. Our model reproduces Dhaka's real variability, 93 percent. MINN predicts it as accurately as the model, without simulations. And the variability changes the answer: a smooth curve overestimates mosquitoes by 7 percent. Next we build the residual-loss MINN for mosquitoes and link the predictions to Dhaka's dengue cases. Thank you, happy to take questions.</aside>
 </section>
 </main>
+<div class="navb"><button class="btn" id="prev" aria-label="Previous slide">‹ Back</button><span id="count" class="num">1 / 5</span><button class="btn" id="next" aria-label="Next slide">Next ›</button></div>
 <div id="notes" hidden aria-live="polite"></div>
+
 
 <script>
 {
@@ -336,29 +355,34 @@ function rates(){const T=+tS.value;$('tVal').textContent=T.toFixed(1);$('rEgg').
  document.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',String(Math.abs(+b.dataset.t-T)<.05)))}
 tS.oninput=rates;document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{tS.value=b.dataset.t;rates()});
 
-/* ---------- chapters, progress, keys ---------- */
-const chs=[...document.querySelectorAll('.ch')],links=[...document.querySelectorAll('#chaps a')];let cur=0;const seen=new Set();
-function enter(i){cur=i;links.forEach((a,k)=>a.setAttribute('aria-current',String(k===i)));const n=chs[i].querySelector('aside.notes');$('notes').textContent=n?n.textContent:'';
- const id=chs[i].id;if(!seen.has(id)){seen.add(id);if(id==='c3')minnBuild();if(id==='c4')mqInit()}
- if(id==='c3')minnDraw();if(id==='c4')mqDraw()}
-const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting)enter(chs.indexOf(e.target))},{rootMargin:'-45% 0px -45% 0px'});chs.forEach(c=>io.observe(c));
-function go(i){i=Math.max(0,Math.min(chs.length-1,i));chs[i].scrollIntoView({behavior:still?'auto':'smooth',block:'start'})}
-links.forEach((a,k)=>a.onclick=e=>{e.preventDefault();go(k)});document.querySelector('.cue').onclick=e=>{e.preventDefault();go(1)};
-addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&e.key!==' ')return;if(e.key===' '&&document.activeElement)document.activeElement.blur();
- if(e.key===' '||e.key==='PageDown'||e.key==='ArrowRight'){e.preventDefault();go(cur+1)}
- if(e.key==='PageUp'||e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}
+/* ---------- slides, keys ---------- */
+const chs=[...document.querySelectorAll('.ch')],links=[...document.querySelectorAll('#chaps a')];let cur=-1;const seen=new Set();
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function show(i){i=Math.max(0,Math.min(chs.length-1,i));if(i===cur)return;cur=i;
+ chs.forEach((c,k)=>{c.classList.toggle('on',k===i);c.classList.toggle('left',k<i);c.setAttribute('aria-hidden',String(k!==i));c.inert=k!==i});
+ links.forEach((a,k)=>a.setAttribute('aria-current',String(k===i)));$('count').textContent=(i+1)+' / '+chs.length;$('prog').style.width=(100*(i+1)/chs.length)+'%';
+ const n=chs[i].querySelector('aside.notes');$('notes').textContent=n?n.textContent:'';try{history.replaceState(null,'','#'+chs[i].id)}catch(e){}
+ const id=chs[i].id;if(!seen.has(id)){seen.add(id);if(id==='s3')minnBuild();if(id==='s4')mqInit()}
+ requestAnimationFrame(()=>{coverDraw();if(id==='s3')minnDraw();if(id==='s4')mqDraw();if(id==='s2'&&band.phase)bandTick()})}
+links.forEach((a,k)=>a.onclick=e=>{e.preventDefault();show(k)});
+$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;
+ if(e.key===' '||e.key==='PageDown'||e.key==='ArrowRight'){e.preventDefault();if(document.activeElement)document.activeElement.blur();show(cur+1)}
+ if(e.key==='PageUp'||e.key==='ArrowLeft'){e.preventDefault();show(cur-1)}
+ if(e.key==='Home')show(0);if(e.key==='End')show(chs.length-1);
  if(e.key==='n'||e.key==='N')$('notesBtn').click()});
-addEventListener('scroll',()=>{const m=document.documentElement.scrollHeight-innerHeight;$('prog').style.width=(m>0?100*scrollY/m:0)+'%'},{passive:true});
+let tx=null;$('deck').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
+$('deck').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60&&e.target.tagName!=='INPUT')show(cur+(dx<0?1:-1));tx=null},{passive:true});
 $('notesBtn').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));$('notes').hidden=!on};
 $('fsBtn').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{coverDraw();minnDraw();if(MQ.det)mqDraw();if(band.phase)bandTick()},120)});
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function vis(el){const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}
+function vis(el){return el.closest('.ch')===chs[cur]}
 function loop(){if(vis($('cvCover'))){coverK=still?N:coverK+5;if(coverK>N+120)coverNew();coverDraw()}
  if(vis($('cvBand'))&&(band.phase===0||band.dp<N)){if(still){while(band.phase===0)bandTick();band.dp=N}bandTick()}
  if(minnRun&&vis($('cvMinn'))){minnP=still?1:Math.min(1,minnP+.012);minnDraw();if(minnP>=1)minnRun=false}
  requestAnimationFrame(loop)}
-rates();enter(0);requestAnimationFrame(loop);
+rates();const h0=location.hash.slice(1),i0=chs.findIndex(c=>c.id===h0);show(i0>0?i0:0);requestAnimationFrame(loop);
+
 }
 </script>
 </body>

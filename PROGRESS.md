@@ -18,7 +18,7 @@ Last updated: **2026-12-07**
 | 10 | Combined temperature + mosquito model (deterministic + 200 stochastic runs) | `notebooks/03_mosquito_combined/` |
 | 11 | MMNN prediction for mosquitoes, regression, t-test, hidden layers | `notebooks/04_mmnn_mosquito/`, `docs/05_mmnn_mosquito.md` |
 | 12 | Plots PDF + plain speaking notes (temperature regression/t-test + whole mosquito section) | `presentations/2026-12-speaking-notes/` |
-| 13 | Interactive DiMo Lab talk, now a **5-chapter scroll story** starting from the dengue problem (old 12-slide version in `archive/`) | `presentations/2026-12-dimo-lab-talk/` · https://claude.ai/artifact/SGobVw6huB9RruXXAywiai |
+| 13 | Interactive DiMo Lab talk, now a **5-slide interactive HTML deck** in pitch order, starting from the dengue problem (older versions in `archive/`) | `presentations/2026-12-dimo-lab-talk/` · https://claude.ai/artifact/SGobVw6huB9RruXXAywiai |
 | 14 | Meeting video 2026-12-07 analysed: professor's MINN (residual + data loss) | `notes/meetings/` |
 | 15 | **MINN prediction for temperature with the professor's residual loss** (model only; model + data), 1 & 7 days, 5 runs, 2024 as test year | `notebooks/05_minn_residual_temperature/`, `docs/09_minn_residual_temperature.md`, `figures/minn_temperature/` |
 

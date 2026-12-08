@@ -2,24 +2,23 @@
 
 **Open it:** https://claude.ai/artifact/SGobVw6huB9RruXXAywiai (private to Anusha until shared from the page's Share menu). The same page is `index.html` here; open it in any browser (no extra files needed).
 
-**Current version (2026-12-07): a one-page interactive scroll story in 5 chapters** (DECISIONS E6–E7). The older 12-slide version is kept in `archive/v1_12_slides/` (with its 3 PNG files).
+**Current version (2026-12-07): a 5-slide interactive HTML deck** (DECISIONS E6–E8): one slide at a time, pitch order (problem → solution → proof → why it matters), each headline a claim, at most three points per slide. Older versions: `archive/v1_12_slides/` (12 slides) and `archive/v2_scroll_story/` (one-page scroll story).
 
 ## How to present
-- Scroll, or press **Space** / → / PageDown for the next chapter (← / PageUp for the previous one). Clickers work.
-- The **chapter bar** on top jumps to any chapter and shows where you are (orange line = progress).
-- **Speaker notes** button (or the `N` key) shows the script for the current chapter. **Full screen** button.
-- Each chapter has a link (`#c3` and so on). After the talk, people can open the same link and play with everything.
+- **→ / Space / PageDown / clicker** = next slide; **← / PageUp** = back; **Home / End** = first / last. Back and Next buttons bottom right; swipe on a phone.
+- The **slide bar** on top jumps to any slide. **Speaker notes** button (or `N`) shows the script. **Full screen** button.
+- Each slide has a link (`#s3` and so on). After the talk, people can open the same link and play with everything.
 
-## Chapters and what you can click
-| # | Chapter | Story step | Interaction |
-|---|---|---|---|
-| 1 | The problem | Dengue 2023 (321,179 hospitalised, 1,705 deaths; DGHS) → mosquitoes run on temperature → Dhaka's temperature is random → most models use a smooth average → our question | real Dhaka data, smooth curve and a live random year; "Draw another random year" |
-| 2 | Weather model | Step one: build Dhaka's weather | click T<sub>m</sub>, A(t), B(t); 200 runs build the 95% band live, then the real data (93%); "Run 200 again" |
-| 3 | MINN | Step two: predict it | before (end-value loss) vs now (professor's residual loss); chart of 2024 test error builds on arrival; "Build the chart again" |
-| 4 | Mosquitoes | Step three: what randomness does to mosquitoes | temperature slider + presets → rates; live mosquito simulation, smooth vs random, add runs; 7% fewer |
-| 5 | Takeaways | Back to the question: 93%, 0.08%, 7% fewer; next steps | — |
+## Slides
+| # | Headline (the claim) | Live element |
+|---|---|---|
+| 1 | Dengue depends on daily temperature, but models use a smooth average | real Dhaka data vs smooth curve, our model drawing a random year live; dengue 2023: 321,179 hospitalised, 1,705 deaths (DGHS); "Our aim" |
+| 2 | A stochastic model that captures Dhaka's real variability | click T<sub>m</sub>, A(t), B(t); 200 runs build the 95% band live (93%) |
+| 3 | MINN: a neural network trained by the equation itself | 2024 test-error chart builds on arrival; loss formula; 0.08% |
+| 4 | Ignoring variability overestimates mosquitoes by 7% | temperature slider → rates; live mosquito simulation, smooth vs random |
+| 5 | Mosquito and dengue models need the real temperature variability | 93% · 0.08% · 7%; next steps |
 
-Sources for chapter 1: DGHS figures as reported by The Business Standard ("Dengue deaths in 2023 double the total toll in 23 years") and The Financial Express (2022: 62,423 cases, 281 deaths); daily temperature swings linked to dengue in Dhaka: PMC4498835.
+Sources for slide 1: DGHS figures as reported by The Business Standard ("Dengue deaths in 2023 double the total toll in 23 years") and The Financial Express (2022: 62,423 cases, 281 deaths); daily temperature swings linked to dengue in Dhaka: PMC4498835.
 
 All live parts run the real model with the fitted Dhaka parameters and the real 2022–2024 daily data (embedded in the page). Checked: the live mosquito simulation gives exactly 35,258 average adults with smooth temperature (same as the Python notebook), and the live 200-run band covers about 93% of real days.
 

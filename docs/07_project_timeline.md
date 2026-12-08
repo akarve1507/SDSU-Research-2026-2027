@@ -47,3 +47,4 @@ A condensed history of the work done with Claude, so nothing is lost.
 30. Decisions F1–F3: rename to MINN; build the professor's residual-loss MINN and keep the old network; 5-slide talk after the MINN results.
 31. Residual-loss MINN for temperature built and run (`notebooks/05_minn_residual_temperature/`, `docs/09`). Model only: 0.08–0.12 % from the stochastic equations at 1 day, 0.50–0.64 % at 7 days. Model + data: better on the training years, not clearly better on the 2024 test year (only daily min improves).
 32. Talk rebuilt as a one-page 5-chapter interactive scroll story (not a PPT, not slide-by-slide), starting from the problem (dengue 2023 in Bangladesh) and returning to the question at the end; uses MINN and the new results. Same link; 12-slide version archived.
+33. Anusha did not like scrolling: rebuilt as a 5-slide interactive deck (one slide at a time), with short, professional, persuasive copy in pitch order. Scroll version archived.
