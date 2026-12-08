@@ -295,11 +295,11 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 <div class="side">
 <div class="fig"><canvas id="cvStep" aria-label="Figure for the current step of the model"></canvas><canvas id="cvBand" class="hid" aria-label="200 simulated years from the model, then the real Dhaka data drawn on top"></canvas></div>
 <p class="cap" id="stepCap"></p>
-<div class="row hid2" id="bandRow"><button class="btn" id="bandAgain">Simulate 200 years again</button><span id="covLive" class="cap" aria-live="polite">Simulating…</span></div>
+<div class="row hid2" id="bandRow"><button class="btn" id="bandAgain">Run the 200 simulations again</button><span id="covLive" class="cap" aria-live="polite">Simulating…</span></div>
 </div>
 </div>
 </div>
-<aside class="notes">Here is how we built the model, step by step. First, we split temperature into three parts: the mean, a seasonal cycle A, and a day–night cycle B. Second, each cycle is a wave with a size: A is epsilon m times sine theta m, and B is epsilon d times sine theta d. Third, the sizes do not stay fixed; they are always pulled back to their normal values, at rates r m and r d. Fourth, we add randomness, random kicks sigma dW, and this gives the stochastic differential equation for A, and the same form for B. We also found the analytical solution. On the right, the model simulates 200 different years, and then the real Dhaka data is drawn on top, so you can see the model and the data together.</aside>
+<aside class="notes">Here is how we built the model, step by step. First, we split temperature into three parts: the mean, a seasonal cycle A, and a day–night cycle B. Second, each cycle is a wave with a size: A is epsilon m times sine theta m, and B is epsilon d times sine theta d. Third, the sizes do not stay fixed; they are always pulled back to their normal values, at rates r m and r d. Fourth, we add randomness, random kicks sigma dW, and this gives the stochastic differential equation for A, and the same form for B. We also found the analytical solution. For each step the figure on the right shows it: the three parts; the waves with their sizes; sizes being pulled back to normal; and finally 200 runs of the stochastic model for 2022 to 2024, with the band where 95 percent of the runs fall and the real Dhaka data on top.</aside>
 </section>
 
 <section class="ch" id="s3" aria-label="Slide 3: Fitting the model to Dhaka data">
@@ -437,9 +437,9 @@ document.querySelectorAll('.term').forEach(b=>b.onclick=()=>term(b.dataset.k));t
 let band={runs:[],lo:null,hi:null,dp:0,seed:2024,phase:0};
 function bandReset(){band={runs:[],lo:null,hi:null,dp:0,seed:band.seed+1,phase:0,r:rng(band.seed+1)};$('covLive').textContent='Simulating…'}
 function bandTick(){const cv=$('cvBand'),{x,W,H}=canvas(cv);const L=48,Y=axisT(x,W,H,L,12,40,COL.soft,[15,20,25,30,35]),X=i=>L+i/(N-1)*(W-L);years(x,W,H,L,N,COL.soft);
- if(band.phase===0){for(let k=0;k<8&&band.runs.length<200;k++)band.runs.push(runTemp(band.r,N));for(const p of band.runs)path(x,p,X,Y,'rgba(42,120,214,.05)',1.5);x.fillStyle=COL.ink;x.fillText('simulated years: '+band.runs.length+' / 200',L+4,18);
+ if(band.phase===0){for(let k=0;k<8&&band.runs.length<200;k++)band.runs.push(runTemp(band.r,N));for(const p of band.runs)path(x,p,X,Y,'rgba(42,120,214,.05)',1.5);x.fillStyle=COL.ink;x.fillText('stochastic runs (2022–2024): '+band.runs.length+' / 200',L+4,18);
   if(band.runs.length>=200){const lo=new Float32Array(N),hi=new Float32Array(N),c=new Float32Array(200);let inside=0;for(let i=0;i<N;i++){for(let r=0;r<200;r++)c[r]=band.runs[r][i];c.sort();lo[i]=c[4];hi[i]=c[195];if(OBS[i]>=lo[i]&&OBS[i]<=hi[i])inside++}band.lo=lo;band.hi=hi;band.phase=1;$('covLive').textContent=''}}
- else{x.fillStyle='rgba(42,120,214,.30)';x.beginPath();for(let i=0;i<N;i++)x.lineTo(X(i),Y(band.hi[i]));for(let i=N-1;i>=0;i--)x.lineTo(X(i),Y(band.lo[i]));x.fill();band.dp=Math.min(N,band.dp+10);path(x,OBS.slice(0,band.dp),X,Y,COL.ink,1.8);x.fillStyle=COL.ink;x.fillText('blue: 200 simulated years   navy: real data',L+4,18)}}
+ else{x.fillStyle='rgba(42,120,214,.30)';x.beginPath();for(let i=0;i<N;i++)x.lineTo(X(i),Y(band.hi[i]));for(let i=N-1;i>=0;i--)x.lineTo(X(i),Y(band.lo[i]));x.fill();band.dp=Math.min(N,band.dp+10);path(x,OBS.slice(0,band.dp),X,Y,COL.ink,1.8);x.fillStyle=COL.ink;x.fillText('blue band: 95% of the 200 runs   navy: real data',L+4,18)}}
 $('bandAgain').onclick=bandReset;bandReset();
 
 
@@ -474,25 +474,25 @@ function countUp(){const el=$('bigN');if(!el)return;if(still){el.textContent='32
 
 /* ---------- slide 2: one figure per step ---------- */
 let mK=1,mP=1;
-const SCAP={1:'Three parts: the mean (flat), the seasonal cycle A(t) over 3 years, the day–night cycle B(t) over one week.',2:'Each cycle is a wave; its size is ε (dashed lines at ± size).',3:'If the size starts too high or too low, it is pulled back to its normal value ε̄ (here: seasonal size, r = 0.111 per day; day–night size, r = 0.278 per day).',4:'Randomness: 200 simulated years from the stochastic equations, then the real Dhaka data on top.'};
+const SCAP={1:'Three parts: the mean (flat), the seasonal cycle A(t) over 3 years, the day–night cycle B(t) over one week.',2:'Each cycle is a wave; its size is ε (dashed lines at ± size).',3:'Example: a size that starts too high or too low is pulled back to its normal value (dashed). The day–night size returns faster (r = 0.278 per day) than the seasonal size (r = 0.111 per day).',4:'Daily mean temperature (Tm + A): 200 runs of the stochastic model for 2022–2024. When they finish, the blue band is where 95% of the runs fall, and the real Dhaka data (navy) is drawn on top.'};
 function panel(x,L,top,h,W,lo,hi,ticks,label,col){x.font=FONT;x.fillStyle=COL.ink;x.font='600 14px "Instrument Sans", Arial, sans-serif';x.fillText(label,L,top+14);x.font=FONT;
- const Y=v=>top+24+(hi-v)/(hi-lo)*(h-30);x.strokeStyle=COL.grid;x.lineWidth=1;for(const v of ticks){x.beginPath();x.moveTo(L,Y(v));x.lineTo(W,Y(v));x.stroke();x.fillStyle=COL.soft;x.fillText(v,0,Y(v)+5)}return Y}
+ const Y=v=>top+24+(hi-v)/(hi-lo)*(h-30);x.strokeStyle=COL.grid;x.lineWidth=1;for(const v of ticks){x.beginPath();x.moveTo(L,Y(v));x.lineTo(W,Y(v));x.stroke();x.fillStyle=COL.soft;x.fillText(v+' °C',0,Y(v)+5)}return Y}
 function curve(x,n,X,Y,f,col,lw,p,dash){const m=Math.max(2,Math.floor(n*p));x.strokeStyle=col;x.lineWidth=lw;x.setLineDash(dash||[]);x.beginPath();for(let i=0;i<m;i++){const v=f(i);i?x.lineTo(X(i),Y(v)):x.moveTo(X(i),Y(v))}x.stroke();x.setLineDash([])}
 function stepDraw(){const cv=$('cvStep'),{x,W,H}=canvas(cv);const L=56,p=mP,e=t=>1-Math.pow(1-t,3);
- if(mK===1||mK===2){const rows=mK===1?3:2,g=14,h=(H-g*(rows-1))/rows;let top=0;
-  if(mK===1){const Y=panel(x,L,top,h,W,20,34,[20,27,34],'Tₘ: mean temperature = 27.1 °C');const X=i=>L+i/(N-1)*(W-L);curve(x,N,X,Y,()=>Tm,COL.ink,3,e(p));top+=h+g}
-  {const lab=mK===1?'A(t): seasonal cycle, 2022–2024':'A(t) = εₘ sin θₘ   (size εₘ = 4.54 °C)';const Y=panel(x,L,top,h,W,-7,7,[-5,0,5],lab);const X=i=>L+i/(N-1)*(W-L);
+ if(mK===1||mK===2){const rows=mK===1?3:2,g=22,h=(H-g*(rows-1))/rows-4;let top=0;
+  if(mK===1){const Y=panel(x,L,top,h,W,20,34,[20,27,34],'Tm: mean temperature = 27.1 °C');const X=i=>L+i/(N-1)*(W-L);curve(x,N,X,Y,()=>Tm,COL.ink,3,e(p));top+=h+g}
+  {const lab=mK===1?'A(t): seasonal cycle, 2022–2024':'A(t) = εm sin θm   (size εm = 4.54 °C)';const Y=panel(x,L,top,h,W,-7,7,[-5,0,5],lab);const X=i=>L+i/(N-1)*(W-L);
    if(mK===2){curve(x,N,X,Y,()=>em,COL.pen,1.6,1,[6,6]);curve(x,N,X,Y,()=>-em,COL.pen,1.6,1,[6,6])}
-   curve(x,N,X,Y,i=>em*Math.sin(w*(i+pm)),COL.model,2.6,e(p));top+=h+g}
+   curve(x,N,X,Y,i=>em*Math.sin(w*(i+pm)),COL.model,2.6,e(p));x.fillStyle=COL.soft;x.font=FONT;[['2022',0],['2023',365],['2024',730]].forEach(([y,i])=>x.fillText(y,X(i),top+h+2));top+=h+g}
   {const n=7*48,lab=mK===1?'B(t): day–night cycle, one week':'B(t) = εd sin θd   (size εd = 3.86 °C)';const Y=panel(x,L,top,h,W,-6,6,[-4,0,4],lab);const X=i=>L+i/(n-1)*(W-L);
    if(mK===2){curve(x,n,X,Y,()=>ed,COL.pen,1.6,1,[6,6]);curve(x,n,X,Y,()=>-ed,COL.pen,1.6,1,[6,6])}
    curve(x,n,X,Y,i=>ed*Math.sin(2*Math.PI*(i/48+pd)),COL.model,2.4,e(p));
    x.fillStyle=COL.soft;x.font=FONT;['day 1','day 4','day 7'].forEach((t,k)=>x.fillText(t,L+[0,3,6][k]/7*(W-L),top+h+2))}
  }else if(mK===3){const g=18,h=(H-g)/2,D=40;
-  const rowsDef=[['εₘ(t): seasonal size (pulled back at rₘ = 0.111 / day)',em,rm,[1,em,8],[0,9],[0,3,6,9]],['εd(t): day–night size (pulled back at rd = 0.278 / day)',ed,rd,[0.8,ed,7],[0,8],[0,2,4,6,8]]];
+  const rowsDef=[['εm(t): seasonal size (pulled back at rm = 0.111 / day)',em,rm,[1,em,8],[0,9],[0,3,6,9]],['εd(t): day–night size (pulled back at rd = 0.278 / day)',ed,rd,[0.8,ed,7],[0,8],[0,2,4,6,8]]];
   rowsDef.forEach(([lab,bar,r,starts,[lo,hi],ticks],k)=>{const top=k*(h+g);const Y=panel(x,L,top,h-16,W,lo,hi,ticks,lab);const X=t=>L+t/D*(W-L);
-   curve(x,D+1,X,Y,()=>bar,COL.ink,2,1,[7,6]);x.fillStyle=COL.ink;x.font=FONT;x.fillText('normal size ε̄ = '+bar.toFixed(2)+' °C',W-200,Y(bar)-8);
-   starts.forEach((s0,j)=>curve(x,D*10+1,t=>X(t/10),Y,t=>bar+(s0-bar)*Math.exp(-r*t/10),j===1?COL.model:COL.pen,2.4,e(p)));
+   curve(x,D+1,X,Y,()=>bar,COL.ink,2,1,[7,6]);x.fillStyle=COL.ink;x.font=FONT;{const ly=Y(lo+(hi-lo)*0.12),lx=W-200;x.strokeStyle=COL.ink;x.lineWidth=2;x.setLineDash([7,6]);x.beginPath();x.moveTo(lx,ly-4);x.lineTo(lx+26,ly-4);x.stroke();x.setLineDash([]);x.fillStyle=COL.ink;x.fillText('normal size = '+bar.toFixed(2)+' °C',lx+32,ly)}
+   starts.filter((s0,j)=>j!==1).forEach(s0=>curve(x,D*10+1,t=>X(t/10),Y,t=>bar+(s0-bar)*Math.exp(-r*t/10),COL.pen,2.4,e(p)));x.fillStyle=COL.pentext||'#B8441B';x.font='600 13px "Instrument Sans", Arial, sans-serif';x.fillText('starts too high',X(1.2),Y(starts[2])+4);x.fillText('starts too low',X(1.2),Y(starts[0])+16);x.font=FONT;
    x.fillStyle=COL.soft;[0,10,20,30,40].forEach(d=>x.fillText(d+' d',Math.min(X(d)-6,W-36),top+h-2))})}
  $('stepCap').textContent=SCAP[mK]}
 function mstep(k){mK=k;mP=still?1:0;document.querySelectorAll('.msteps li').forEach(l=>{const j=+l.dataset.s;l.classList.toggle('sel',j===k);l.classList.toggle('done',j<k)});
