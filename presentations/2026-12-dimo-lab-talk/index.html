@@ -207,47 +207,69 @@ h2{max-width:none}
 .part{margin:0;font-size:clamp(16px,1.35vw,21px);color:var(--nink);border-left:3px solid #F4A07E;padding:4px 12px}
 .part b{color:#F4A07E}
 @media (max-height:800px) and (min-width:861px){.ch{padding-bottom:78px}}
+#black{position:fixed;inset:0;background:#000;z-index:50}
+#black[hidden]{display:none}
+.fsteps{margin:0;padding-left:1.5em;display:grid;gap:clamp(4px,1vh,10px);font-size:clamp(15px,1.2vw,19px)}
+.fsteps li{border-left:3px solid transparent;padding:4px 10px;margin-left:-12px;border-radius:4px;opacity:.38;transition:opacity .25s,background .25s}
+.fsteps li::marker{color:var(--pentext);font-weight:700}
+.fsteps li span{display:block;font-size:.92em;color:var(--soft)}
+.fsteps li.done{opacity:.8}
+.fsteps li.sel{opacity:1;border-left-color:var(--pen);background:rgba(226,87,42,.07)}
+.fsteps li.sel span{color:var(--ink)}
+.ctitle{margin:0;font-weight:600;color:var(--nink);font-size:clamp(15px,1.2vw,19px)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:clamp(13px,1vw,16px);color:var(--nsoft)}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{display:inline-block;width:22px;height:0;border-top:3px solid}
+.key .k1{border-color:rgba(179,195,211,.8)}.key .k2{border-top-style:dashed;border-color:#EEF2F6}.key .k3{border-color:#E2572A}
+body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
+.navb{transition:opacity .4s}
+@media (max-height:800px) and (min-width:861px){#s1 .stat .num{font-size:clamp(36px,3.4vw,50px)}#s1 .pts{font-size:clamp(16px,1.35vw,20px);gap:8px}#s1 .two>.side:first-child{gap:14px}#s1 .stat p{font-size:15px}}
+.key{padding-right:clamp(0px,16vw,240px)}
+
+/* v8: no top bar, cinematic motion */
+.deck{inset:0!important}
+.prog{position:fixed;top:0;left:0;height:3px;background:var(--pen);z-index:12;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.ch{opacity:0;visibility:hidden;transform:scale(1.045);filter:blur(8px);transition:opacity .75s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter .75s ease,visibility 0s .75s}
+.ch.on{opacity:1;visibility:visible;transform:none;filter:none;transition:opacity .75s ease,transform 1s cubic-bezier(.2,.7,.2,1),filter .75s ease}
+.ch.left{transform:scale(.955)}
+.ch{padding-top:clamp(18px,4vh,44px)}
+.ch .rv{opacity:0}
+.ch.on .rv{animation:rise .85s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.night{animation:drift 60s linear infinite}
+@keyframes drift{to{background-position:32px 64px,64px 32px}}
+@media (prefers-reduced-motion:reduce){.ch,.ch.on{transition:opacity .2s!important;transform:none!important;filter:none!important}.ch .rv{opacity:1}.ch.on .rv{animation:none}.night{animation:none}}
 </style>
 </head>
 <body>
-<nav class="bar" aria-label="Slides">
-<div class="chaps" id="chaps">
-<a href="#s1"><b>1</b><span>Motivation</span></a>
-<a href="#s2"><b>2</b><span>Model</span></a>
-<a href="#s3"><b>3</b><span>Fitting</span></a>
-<a href="#s4"><b>4</b><span>MINN</span></a>
-<a href="#s5"><b>5</b><span>Next steps</span></a>
-</div>
-<button class="btn" id="notesBtn" aria-pressed="false"><span class="lg">Speaker notes</span><span class="sm">Notes</span></button>
-<button class="btn" id="fsBtn">Full screen</button>
-<div class="prog" id="prog"></div>
-</nav>
+<div class="prog" id="prog" aria-hidden="true"></div>
 
 <main class="deck" id="deck">
 <section class="ch night" id="s1" aria-label="Slide 1: Title and motivation">
 <div class="in">
 <h1 class="ttl">Data-Driven Stochastic Mosquito Dynamic Model<br>for Predicting Dengue Risk</h1>
 <p class="by">Anusha A. Karve · Advisor: Prof. Naveen K. Vaidya · DiMo Lab, San Diego State University</p>
-<p class="part"><b>Progress update</b> · This talk: Part 1, the stochastic temperature model and MINN</p>
+<p class="part"><b>Progress update</b> · This talk: Part 1, the stochastic temperature model and MINN for the temperature model</p>
 <hr class="rule">
 <p class="kick">Motivation</p>
 <div class="two">
 <div class="side">
-<div class="stat"><div class="num" style="color:#F4A07E">321,179</div><p style="color:var(--nsoft)">dengue hospitalisations in Bangladesh in 2023, the worst year on record (1,705 deaths). Source: DGHS.</p></div>
+<div class="stat"><div class="num" id="bigN" style="color:#F4A07E">321,179</div><p style="color:var(--nsoft)">dengue hospitalisations in Bangladesh in 2023, the worst year on record (1,705 deaths). Source: Directorate General of Health Services (DGHS).</p></div>
 <ul class="pts">
-<li>Dengue is spread by <i>Aedes</i> mosquitoes, whose breeding and survival depend on temperature.</li>
-<li>Dhaka’s daily temperature goes up and down randomly.</li>
-<li>Most models use a smooth seasonal average instead.</li>
+<li>Dengue is spread by mosquitoes, and mosquitoes depend on temperature.</li>
+<li>Dhaka’s daily temperature changes randomly from day to day.</li>
+<li>A smooth curve misses these changes, so we model temperature as a <b>stochastic</b> (random) process.</li>
 </ul>
 </div>
 <div class="side">
-<div class="fig"><canvas id="cvCover" aria-label="Real Dhaka daily temperature 2022 to 2024, the smooth average curve, and a random year from our model"></canvas></div>
-<p class="cap" style="margin:0">Grey: real Dhaka data · dashed: smooth average · orange: our model</p>
-<div class="row"><button class="btn" id="coverNew">Draw another random year</button></div>
+<p class="ctitle">Dhaka daily temperature, 2022–2024</p>
+<div class="fig"><canvas id="cvCover" aria-label="Real Dhaka daily temperature 2022 to 2024, the smooth seasonal curve, and a random year from our stochastic model"></canvas></div>
+<div class="key"><span><i class="k1"></i>Real data</span><span><i class="k2"></i>Smooth seasonal curve</span><span><i class="k3"></i>Our stochastic model (live)</span></div>
 </div>
 </div>
 </div>
-<aside class="notes">Hi everyone. This is a progress update on my research with Professor Vaidya. The full project is a data-driven stochastic mosquito dynamic model for predicting dengue risk. Mosquitoes depend on temperature, so the first part is a stochastic temperature model for Dhaka; today I will talk about this part one, the temperature model and the neural network, MINN. Why temperature? In 2023 Bangladesh had its worst dengue year on record. Dengue is spread by Aedes mosquitoes, and how they breed and survive depends on temperature. Dhaka's temperature, the grey line, goes up and down randomly every day, but most models use a smooth average, the dashed line. So we are building a model that keeps this randomness; the orange line is one year drawn by our model.</aside>
+</div>
+<aside class="notes">Hi everyone. This is a progress update on my research with Professor Vaidya. The full project is a data-driven stochastic mosquito dynamic model for predicting dengue risk. Today is part one: the stochastic temperature model, and MINN for the temperature model. Why temperature? In 2023 Bangladesh had its worst dengue year on record, more than 320 thousand hospitalisations. Dengue is spread by mosquitoes, and mosquitoes depend on temperature. The chart shows Dhaka's daily temperature from 2022 to 2024: the grey line is the real data, and it changes randomly from day to day. The dashed line is a smooth seasonal curve, which misses these random changes. So we model temperature as a stochastic process; the orange line is our model, drawing a new random year each time.</aside>
 </section>
 
 <section class="ch" id="s2" aria-label="Slide 2: The stochastic temperature model">
@@ -362,7 +384,7 @@ h2{max-width:none}
 </section>
 </main>
 <div class="navb"><button class="btn" id="prev" aria-label="Previous slide">‹ Back</button><span id="count" class="num">1 / 5</span><button class="btn" id="next" aria-label="Next slide">Next ›</button></div>
-<div id="notes" hidden aria-live="polite"></div>
+
 <script>
 {
 const D="2w2r302y2p2r3g3h3d3n3n3b3i2v2z302w30302p2t2v323430302t2m212b2q2s393b2m2r2f2n2t302j2u2v343a3l3i3d3i3l3b3g3i3q47404f4g4f4j4j4i4i4n4u4t4w5353595353575d5e5d5i5i5n5f5e5s5r5r5i5e5j5c5i5l5l5q5o5t5u5q5x5s5s5o5q5m5v5r5w5p5q5u624c4o55595s625y66646b5s5q5j4w4x5f545d5t5g4x4r515e5g5w5t5v615u5i575i5v5r595h5j5m5n5c5k5c5e58575o5x5o5v515g5q60605u5i5n4o4k5858565g5g5t5n5p605q5g515i5w5r5n5s595s5p605s5x5x646562615x5w5s5c5r5x5y5454545q5p5u5o5l5e5e5n5b5w5m5x5u5m5b5k5k5e4z5l5s5r645j5m5s5t5m5j5j5s5t5i5p5z5x5z5r58585c545n5h5t5j5f4x4n4j5d5o5m585j5l5s5r5d5d5d5d5f5g5f5t5q524w595i5q5m5q5j5l5j52575b5g5k5l5h5e5f5k5l5240434z4y4s4r4u515a584t4k4o4u4u4r4s4n4m4k4d4d494d494a414a4f473z424b4c4d484c4p4c46413u3s3r3q3r3o3s3w3m3l3j3l3a3a363a3i3h3g3c363d3k3d372r2j2e2g2r2o1y1t1q1t1s2p342u2b2h2t342y2m2h2j2q2t2x323e3i3d3o3k333d3n3q36363936343a3j3t3q3s413s3g3e3g3k3u43444b4m4p4t4n4f4i4i4s4n4w4r4y51524y514y4y5258534w4y4h4g3x4a4e4e4k4g4k4w4u4z4k4s4j484h4z595g5i5q5o5o5t5t5w65686j6k6b6867675n5c4v505n5t5n595h5f575j5c535n5m5w6e6d625z5y5s5a5h5e4v4t5c5o5m5g544z595i515e5w676a6c6b686b6d6k6f5q4y535b535h5v5s5t5l545c525e5h5i5m5i594s4q4p4z4r585j5y5n5d5d5g5l5l5j5m5k5n5e565i5s605x5w5v5w62605v5m5i5q5y615o585b535f544y4x5856535f4w525d5a5q5x5j5s5t5b5b5754575h5n5l5z5m5l5o5m5l5x5q5m595g5l5i5h5m5f5l5p5v595351565a56595h5j5n5z5t5j5m5j524w4r4o5b5i5i5e5i5l5h5d5c575859545753554n4r524z4z4x4u4t4w575b54534y4r4l4n4o4h4i4k4o4o4o4d3k434f4l4i47403z3z434c4h4c494e4a48464441343b3n382v2s312r2p2w303330333b3b39393b393c3e3f3e2p2n24252c242q2w2q2h2b251l1n1n211j1c1v2m251z151m1x2c2f222b2a2k303537332z3236342m2m2w353d3d3h3v3u3j3g3q3v4d3u3h3r3e3h3l3w40433z453y4a3t3s3v3w3v464l524o4u514t4z4n3p3h3q4d404m4p4q4h4n5c4v5l5j5q5m5g5u564t525b5g5u5t5v655o5h5m686h696b6c6g6g6a666e6m6f6k6g5w635o474p4o525b4q515e5v606a68545d4z5n5q606e6c5j4n565w5y5n5y605o5h5m5f5g5o5m535x5y5e565n5s5v5i524r5e5e5s5u5v5h5m5b5a53504u4z51525c5n5n5g5o5d4z5b5m5t5n5v6a5x5r5i5b595g5q5s5w5v5k5b5i4r4m4x5b595c5c5a585958585g5p5q58514w4n544u4p515c4t4r53585q5q5o5g5e515j5d5i5p5u5r5h5s625q4g4h515j5v666e595r5z5o4r4h4t5e5g5d5a594o4s4h5753534u5156545c5954574y4p504y515e50484t56585c585d5c58524y4z4x494l4p4m4n4s4t4j4i4c473z3u3x3u3s3u3x3r3l3j3n3s453y3v3q3q3h3i35302x2v2y2j1w2e2g2m2q31302v2v2t2q2w2w343b3634343a2f";
@@ -394,7 +416,7 @@ function coverDraw(){const cv=$('cvCover'),{x,W,H}=canvas(cv);const Y=T=>6+(37-T
  path(x,OBS,X,Y,'rgba(179,195,211,.45)',1.2);const sm=Array.from({length:N},(_,i)=>smooth(i));path(x,sm,X,Y,'rgba(238,242,246,.85)',2,[8,8]);
  path(x,coverRun.slice(0,Math.min(coverK,N)),X,Y,COL.pen,2.5);
  if(coverK<N&&coverK>0){const i=coverK-1;x.fillStyle='#F6B48F';x.beginPath();x.arc(X(i),Y(coverRun[i]),5,0,7);x.fill()}}
-$('coverNew').onclick=()=>{coverNew()};coverNew();
+coverNew();
 
 
 /* ---------- chapter 2: equation ---------- */
@@ -433,28 +455,48 @@ document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>minnStep(b.datase
 /* ---------- slides, keys ---------- */
 const chs=[...document.querySelectorAll('.ch')],links=[...document.querySelectorAll('#chaps a')];let cur=-1;const seen=new Set();
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-function show(i){i=Math.max(0,Math.min(chs.length-1,i));if(i===cur)return;cur=i;
+function show(i){i=Math.max(0,Math.min(chs.length-1,i));if(i===cur)return;cur=i;stagger(chs[i]);if(chs[i].id==='s1')setTimeout(countUp,500);
  chs.forEach((c,k)=>{c.classList.toggle('on',k===i);c.classList.toggle('left',k<i);c.setAttribute('aria-hidden',String(k!==i));c.inert=k!==i});
  links.forEach((a,k)=>a.setAttribute('aria-current',String(k===i)));$('count').textContent=(i+1)+' / '+chs.length;$('prog').style.width=(100*(i+1)/chs.length)+'%';
- const n=chs[i].querySelector('aside.notes');$('notes').textContent=n?n.textContent:'';try{history.replaceState(null,'','#'+chs[i].id)}catch(e){}
+ try{history.replaceState(null,'','#'+chs[i].id)}catch(e){}
  const id=chs[i].id; requestAnimationFrame(()=>{coverDraw();if(id==='s3')buildDraw();if(id==='s2'&&band.phase)bandTick()})}
-links.forEach((a,k)=>a.onclick=e=>{e.preventDefault();show(k)});
-$('prev').onclick=()=>show(cur-1);$('next').onclick=()=>show(cur+1);
+
+const RV='h1,h2,.by,.part,.rule,.kick,.stat,.pts>li,.steps>li,.fsteps>li,.lead2,.ptab,.ctitle,.fig,.key,.row,.cap,.eq,.de,.lossbox,.sofar,.wa .col>div,.thanks';
+function stagger(sec){const els=[...sec.querySelectorAll(RV)].filter(e=>!e.closest('aside'));els.forEach(e=>e.classList.remove('rv'));void sec.offsetWidth;els.forEach((e,k)=>{e.style.setProperty('--d',(0.12+k*0.08).toFixed(2)+'s');e.classList.add('rv')})}
+function countUp(){const el=$('bigN');if(!el)return;if(still){el.textContent='321,179';return}const t0=performance.now(),D=1600,T=321179;(function f(t){const p=Math.min(1,(t-t0)/D),e=1-Math.pow(1-p,3);el.textContent=Math.round(T*e).toLocaleString('en-US');if(p<1)requestAnimationFrame(f)})(t0)}
+/* clicker steps: forward first plays the slide's build steps, then moves on */
+const STEPS={s2:['m','a','b'].map(k=>()=>term(k)),s3:[1,2,3,4].map(k=>()=>{bStep=k;buildDraw()}),s4:['in','net','out','loss'].map(k=>()=>minnStep(k))};
+let st=0;
+function enterSlide(i,atEnd){i=Math.max(0,Math.min(chs.length-1,i));show(i);const S=STEPS[chs[i].id];st=S?(atEnd?S.length-1:0):0;if(S)S[st]()}
+function next(){const S=STEPS[chs[cur].id];if(S&&st<S.length-1){st++;S[st]()}else if(cur<chs.length-1)enterSlide(cur+1,false)}
+function prev(){const S=STEPS[chs[cur].id];if(S&&st>0){st--;S[st]()}else if(cur>0)enterSlide(cur-1,true)}
+document.querySelectorAll('.term').forEach((b,k)=>b.addEventListener('click',()=>{st=k}));
+document.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{st=+b.dataset.b-1}));
+document.querySelectorAll('[data-m]').forEach((b,k)=>b.addEventListener('click',()=>{st=k}));
+links.forEach((a,k)=>a.onclick=e=>{e.preventDefault();enterSlide(k,false)});
+$('prev').onclick=prev;$('next').onclick=next;
+const black=document.createElement('div');black.id='black';black.hidden=true;document.body.appendChild(black);
+function fsOn(){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'&&(e.key==='ArrowLeft'||e.key==='ArrowRight'))return;
- if(e.key===' '||e.key==='PageDown'||e.key==='ArrowRight'){e.preventDefault();if(document.activeElement)document.activeElement.blur();show(cur+1)}
- if(e.key==='PageUp'||e.key==='ArrowLeft'){e.preventDefault();show(cur-1)}
- if(e.key==='Home')show(0);if(e.key==='End')show(chs.length-1);
- if(e.key==='n'||e.key==='N')$('notesBtn').click()});
+ const k=e.key;
+ if(k===' '||k==='PageDown'||k==='ArrowRight'||k==='ArrowDown'||k==='Enter'){e.preventDefault();if(document.activeElement)document.activeElement.blur();if(!black.hidden){black.hidden=true;return}next()}
+ else if(k==='PageUp'||k==='ArrowLeft'||k==='ArrowUp'||k==='Backspace'){e.preventDefault();if(!black.hidden){black.hidden=true;return}prev()}
+ else if(k==='F5'){e.preventDefault();fsOn()}
+ else if(k==='.'||k==='b'||k==='B'){e.preventDefault();black.hidden=!black.hidden}
+ else if(k==='Home')enterSlide(0,false);else if(k==='End')enterSlide(chs.length-1,false);
+ });
 let tx=null;$('deck').addEventListener('touchstart',e=>{tx=e.touches[0].clientX},{passive:true});
-$('deck').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60&&e.target.tagName!=='INPUT')show(cur+(dx<0?1:-1));tx=null},{passive:true});
-$('notesBtn').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',String(on));$('notes').hidden=!on};
-$('fsBtn').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('deck').addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60&&e.target.tagName!=='INPUT')(dx<0?next():prev());tx=null},{passive:true});
+
+
 let rT;addEventListener('resize',()=>{clearTimeout(rT);rT=setTimeout(()=>{coverDraw();buildDraw();if(band.phase)bandTick()},120)});
 function vis(el){return el.closest('.ch')===chs[cur]}
 function loop(){if(vis($('cvCover'))){coverK=still?N:coverK+5;if(coverK>N+120)coverNew();coverDraw()}
  if(vis($('cvBand'))&&(band.phase===0||band.dp<N)){if(still){while(band.phase===0)bandTick();band.dp=N}bandTick()}
  requestAnimationFrame(loop)}
-const h0=location.hash.slice(1),i0=chs.findIndex(c=>c.id===h0);show(i0>0?i0:0);requestAnimationFrame(loop);
+let idleT;function wake(){document.body.classList.remove('idle');clearTimeout(idleT);idleT=setTimeout(()=>document.body.classList.add('idle'),2500)}addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});addEventListener('keydown',()=>{clearTimeout(idleT);document.body.classList.add('idle')});wake();
+window.deckGo=k=>enterSlide(k,false);
+const h0=location.hash.slice(1),i0=chs.findIndex(c=>c.id===h0);enterSlide(i0>0?i0:0,false);requestAnimationFrame(loop);
 }
 </script>
 </body>

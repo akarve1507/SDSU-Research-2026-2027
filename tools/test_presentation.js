@@ -1,5 +1,5 @@
 // Browser test of the DiMo Lab talk (5-slide temperature-only lab update deck): screenshots, errors, keys, controls.
-// Usage from the repo root: NODE_PATH=$(npm root -g) node tools/test_presentation.js [path/to/index.html]  (temperature-only lab update)
+// Usage from the repo root: NODE_PATH=$(npm root -g) node tools/test_presentation.js [path/to/index.html]
 const path=require('path');const { chromium } = require('playwright');
 const PAGE=process.argv[2]||path.join(__dirname,'..','presentations','2026-12-dimo-lab-talk','index.html');
 (async()=>{const b=await chromium.launch();const errs=[];
@@ -7,16 +7,18 @@ const PAGE=process.argv[2]||path.join(__dirname,'..','presentations','2026-12-di
   const p=await b.newPage({viewport:vp});p.on('pageerror',e=>errs.push(name+': '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(name+' console: '+m.text())});
   await p.goto('file://'+path.resolve(PAGE));await p.waitForTimeout(1500);
   for(let i=1;i<=5;i++){
-   await p.waitForTimeout(i===2?6000:i===3?2500:1200);
-   if(i===3){await p.click('[data-b="4"]');await p.waitForTimeout(400)}if(i===4){await p.click('[data-m="loss"]');await p.waitForTimeout(400)}
+   await p.evaluate(k=>window.deckGo(k),i-1);
+   await p.waitForTimeout(i===2?6000:1500);
+   if(i===3){await p.mouse.move(vp.width*0.7,vp.height*0.3);await p.click('[data-b="4"]');await p.waitForTimeout(400)}
+   if(i===4){await p.mouse.move(vp.width*0.7,vp.height*0.3);await p.click('[data-m="loss"]');await p.waitForTimeout(400)}
+   await p.mouse.move(vp.width/2,vp.height/2);await p.waitForTimeout(100);
    await p.screenshot({path:`/tmp/talk_shot_${name}_s${i}.png`});
    const r=await p.evaluate(()=>{const c=document.querySelector('.ch.on');return {id:c.id,count:document.getElementById('count').textContent,scroll:c.scrollHeight>c.clientHeight+2,wide:document.documentElement.scrollWidth>innerWidth}});
    console.log(name,JSON.stringify(r));
-   if(i<5){if(i%2)await p.keyboard.press('ArrowRight');else await p.click('#next')}
   }
-  if(name==='laptop'){await p.keyboard.press('ArrowLeft');await p.waitForTimeout(600);console.log('after left:',await p.textContent('#count'));
-   await p.click('#chaps a[href="#s2"]');await p.waitForTimeout(600);console.log('bar jump:',await p.textContent('#count'),await p.textContent('#covLive'));
-   await p.keyboard.press('n');await p.waitForTimeout(300);console.log('notes:',await p.evaluate(()=>!document.getElementById('notes').hidden&&document.getElementById('notes').textContent.slice(0,40)));
-   await p.click('#chaps a[href="#s3"]');await p.waitForTimeout(600);await p.click('[data-b="2"]');console.log('build cap:',await p.textContent('#buildCap'));await p.click('#chaps a[href="#s4"]');await p.waitForTimeout(600);await p.click('[data-m="out"]');console.log('minn cap:',await p.textContent('#minnCap'));}
+  if(name==='laptop'){await p.keyboard.press('PageUp');await p.waitForTimeout(600);console.log('after PageUp from slide 5:',await p.textContent('#count'));
+   await p.evaluate(()=>window.deckGo(1));await p.waitForTimeout(600);console.log('bar jump:',await p.textContent('#count'),await p.textContent('#covLive'));
+   console.log('top bar gone:',await p.evaluate(()=>!document.querySelector('.bar')));
+   await p.mouse.move(300,20);await p.evaluate(()=>window.deckGo(2));await p.waitForTimeout(600);await p.mouse.move(vp.width*0.7,vp.height*0.3);await p.click('[data-b="2"]');console.log('build cap:',await p.textContent('#buildCap'));await p.evaluate(()=>window.deckGo(3));await p.waitForTimeout(600);await p.mouse.move(vp.width*0.7,vp.height*0.3);await p.click('[data-m="out"]');console.log('minn cap:',await p.textContent('#minnCap'));}
   await p.close()}
  console.log('ERRORS:',errs.length?errs:'none');await b.close()})();

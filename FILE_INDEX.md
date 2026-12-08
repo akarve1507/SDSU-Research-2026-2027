@@ -265,6 +265,7 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 ## `tools`
 
 - `test_presentation.js` (3 KB, tests the temperature-only lab update deck)
+- `test_presentation_clicker.js` (simulates the presenter clicker)
 - `archive/test_presentation_v3_five_slides_with_mosquito.js`
 - `archive/test_presentation_v2_scroll_story.js`
 - `archive/test_presentation_v1_12_slides.js`

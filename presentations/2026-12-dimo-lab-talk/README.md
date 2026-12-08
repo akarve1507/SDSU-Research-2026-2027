@@ -4,9 +4,11 @@
 
 **Current version (2026-12-07, DECISIONS E14): a 5-slide temperature-only research update, presented as work in progress.** No mosquito model and no result numbers (the professor has not yet seen the mosquito work). Older versions are in `archive/` (`v1_12_slides`, `v2_scroll_story`, `v3_five_slides_with_mosquito`).
 
-## How to present
-- **→ / Space / PageDown / clicker** = next slide; **← / PageUp** = back; **Home / End** = first / last. Back and Next buttons bottom right; swipe on a phone.
-- The **slide bar** on top jumps to any slide. **Speaker notes** button (or `N`) shows the script. **Full screen** button.
+## How to present (clicker, no mouse; DECISIONS E17)
+- **Forward** (Page Down / → / Space): plays the next build step on the slide; when the steps are done, goes to the next slide. **Back** (Page Up / ←): one step back.
+- **F5**: full screen. **"." or B**: blackout (press again or Forward to return). Home / End: first / last slide.
+- The Back/Next buttons and the mouse pointer hide while presenting; move the mouse to show them. No top bar and no speaker-notes button (notes are on the speaker's own device; the notes text is still inside each slide's `<aside class="notes">`).
+- Tests: `tools/test_presentation.js` (layout, all slides, 3 screen sizes) and `tools/test_presentation_clicker.js` (clicker sequence).
 
 ## Slides
 | # | Title | Live element |
