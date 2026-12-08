@@ -4,6 +4,9 @@
 
 **Current version (2026-12-07, DECISIONS E14): a 5-slide temperature-only research update, presented as work in progress.** No mosquito model and no result numbers (the professor has not yet seen the mosquito work). Older versions are in `archive/` (`v1_12_slides`, `v2_scroll_story`, `v3_five_slides_with_mosquito`).
 
+## PowerPoint version
+`Dhaka_temperature_talk.pptx`: the same 5 slides as static PowerPoint slides (same wording, native editable charts from the real data and MINN's saved 2024 predictions; no animations or clicker steps). Built by `tools/pptx/build_talk_pptx.js` from data made from `data/dhaka_weather_dengue_2022_2024.xlsx`.
+
 ## How to present (clicker, no mouse; DECISIONS E17)
 - **Forward** (Page Down / → / Space): plays the next build step on the slide; when the steps are done, goes to the next slide. **Back** (Page Up / ←): one step back.
 - **F5**: full screen. **"." or B**: blackout (press again or Forward to return). Home / End: first / last slide.
