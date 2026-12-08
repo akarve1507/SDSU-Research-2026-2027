@@ -268,6 +268,7 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 - `test_presentation_clicker.js` (simulates the presenter clicker)
 - `test_presentation_slide2_steps.js` (screenshots slide 2 at each step)
 - `test_presentation_back_steps.js` (going back through build steps)
+- `test_presentation_slide5_steps.js` (screenshots the roadmap at each step)
 - `test_presentation_slide4_steps.js` (screenshots slide 4 at each step)
 - `test_presentation_slide3_steps.js` (recomputes the slide 3 fit from the page's data; screenshots each step)
 - `archive/test_presentation_v3_five_slides_with_mosquito.js`

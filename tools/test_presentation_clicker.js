@@ -6,9 +6,10 @@ const path=require('path');const { chromium } = require('playwright');
   if(c==='s2')s='step'+document.querySelector('.msteps li.sel').dataset.s;
   if(c==='s3')s=document.getElementById('buildCap').textContent.slice(0,14);
   if(c==='s4')s='step'+document.querySelector('.m4 li.sel').dataset.s;
+  if(c==='s5')s='shown'+document.querySelectorAll('.road .st.on').length;
   return c+(s?':'+s:'')});
- const seq=[await state()];for(let i=0;i<14;i++){await p.keyboard.press('PageDown');await p.waitForTimeout(250);seq.push(await state())}
- console.log('PageDown x14:',seq.join(' > '));
+ const seq=[await state()];for(let i=0;i<20;i++){await p.keyboard.press('PageDown');await p.waitForTimeout(250);seq.push(await state())}
+ console.log('PageDown x20:',seq.join(' > '));
  const back=[];for(let i=0;i<5;i++){await p.keyboard.press('PageUp');await p.waitForTimeout(250);back.push(await state())}
  console.log('PageUp x5:',back.join(' < '));
  await p.keyboard.press('.');console.log('blackout on:',await p.evaluate(()=>!document.getElementById('black').hidden));

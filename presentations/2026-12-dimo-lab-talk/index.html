@@ -263,6 +263,24 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 .mdef b{color:var(--ink)}
 .donetag{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:12px;background:#E6F4EC;color:#1F6B45;font-weight:600;font-size:.92em}
 .m4{gap:clamp(8px,2.2vh,22px)!important}
+
+.road{--c:clamp(66px,7.6vw,108px);--g:clamp(10px,1.4vw,22px);flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g);align-content:center;align-items:start}
+.st{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:10px;padding:0 4px;opacity:.28;transition:opacity .6s ease}
+.st::after{content:"";position:absolute;top:calc(var(--c)/2 - 2px);left:50%;width:calc(100% + var(--g));height:4px;background:rgba(238,242,246,.35);z-index:0}
+.st.done::after{background:#7FD1A8}
+.st:last-child::after{display:none}
+.st.on{opacity:1}
+.st.on.cur{animation:pop .6s cubic-bezier(.2,.7,.2,1)}
+@keyframes pop{from{transform:scale(.94)}to{transform:none}}
+.st i{font-style:normal;display:grid;place-items:center;width:var(--c);height:var(--c);border-radius:50%;font:800 calc(var(--c)*.46)/1 "Sofia Sans Condensed",Arial,sans-serif;background:var(--night);border:3px solid rgba(238,242,246,.6);color:var(--nink);position:relative;z-index:1}
+.st.done i{background:#7FD1A8;border-color:#7FD1A8;color:#13293D}
+.st.goal i{border-color:#F4A07E;color:#F4A07E}
+.st .tg{margin:8px 0 0;font:600 clamp(13px,1vw,16px) "Instrument Sans",Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#F4A07E}
+.st.done .tg{color:#7FD1A8}
+.st h3{margin:0;font:800 clamp(22px,2.3vw,38px)/1.08 "Sofia Sans Condensed",Arial,sans-serif;color:var(--nink)}
+.st p:last-child{margin:0;font-size:clamp(15px,1.35vw,22px);color:var(--nsoft);line-height:1.4}
+.st.on.cur i{box-shadow:0 0 0 10px rgba(244,160,126,.25)}
+@media (max-width:860px){.road{grid-template-columns:repeat(2,minmax(0,1fr))}.st::after{display:none}}
 </style>
 </head>
 <body>
@@ -378,25 +396,20 @@ body.idle .navb{opacity:0;pointer-events:none}body.idle{cursor:none}
 <aside class="notes">Now the second part of the work: MINN, a math-model informed neural network, for our temperature model. It is a neural network that learns from our temperature equation, not only from data, and it is built and trained. Step one, the input: a day in Dhaka and its temperature, how far it is from the normal level and the day–night size, and how many days ahead we want. Step two, a neural network, a flexible formula with many adjustable numbers, turns this into a prediction. Step three, the output: the predicted daily average, highest and lowest temperature, one and seven days ahead. Step four, the check: we test whether the prediction follows our equation from slide 2; if it breaks the equation, the loss is large, and training adjusts the numbers until the loss is small. We can also add the data from 2022 and 2023. Step five, an example: here are MINN's predictions for 2024, seven days ahead, drawn over the real temperature; this version was trained with the equation only, so no real temperatures were in its loss; it learned only from our equation.</aside>
 </section>
 
-<section class="ch night" id="s5" aria-label="Slide 5: Work in progress and future work">
+<section class="ch night" id="s5" aria-label="Slide 5: Where we are and what's next">
 <div class="in">
-<h2>Work in Progress and Future Work</h2>
-<p class="sofar"><b>So far:</b> stochastic temperature model built (equations and analytical solution), fitted to Dhaka data and simulated; MINN set up for the temperature model.</p>
-<div class="wa two2">
-<div class="col prog2"><p class="kick">Work in progress</p>
-<div><b>1</b><p>Testing MINN predictions 1 and 7 days ahead</p></div>
-<div><b>2</b><p>Comparing MINN trained with and without data</p></div>
-<div><b>3</b><p>Writing the method and model sections of the paper</p></div>
-</div>
-<div class="col nxt"><p class="kick">Future work</p>
-<div><b>1</b><p>Check the model and MINN on new or longer temperature data</p></div>
-<div><b>2</b><p>Use the temperature model as input to mosquito population models</p></div>
-<div><b>3</b><p>Link to dengue risk in Dhaka</p></div>
-</div>
+<h2>Where We Are and What’s Next</h2>
+<div class="road" role="list">
+<div class="st done" data-g="1" role="listitem"><i>✓</i><p class="tg">Done</p><h3>Temperature model</h3><p>A model of Dhaka’s temperature with its random daily jumps</p></div>
+<div class="st done" data-g="1" role="listitem"><i>✓</i><p class="tg">Done</p><h3>Fitted to Dhaka data</h3><p>All its numbers come from 3 years of real temperatures</p></div>
+<div class="st done" data-g="1" role="listitem"><i>✓</i><p class="tg">Done</p><h3>MINN for temperature</h3><p>A neural network that predicts temperature and follows our equation</p></div>
+<div class="st" data-g="2" role="listitem"><i>4</i><p class="tg">Next</p><h3>Mosquito model</h3><p>How temperature changes the number of mosquitoes</p></div>
+<div class="st" data-g="3" role="listitem"><i>5</i><p class="tg">Then</p><h3>Both together</h3><p>Join the temperature and mosquito models into one</p></div>
+<div class="st goal" data-g="4" role="listitem"><i>★</i><p class="tg">Goal</p><h3>Dengue risk</h3><p>Predict dengue risk in Dhaka</p></div>
 </div>
 <p class="thanks">Thank you · Questions and suggestions welcome</p>
 </div>
-<aside class="notes">To wrap up with where the work stands. So far, the stochastic temperature model is built, with its equations and analytical solution, it is fitted to Dhaka data and simulated, and the MINN is set up for the temperature model. Work in progress: we are testing the MINN predictions one and seven days ahead, comparing MINN trained with and without data, and writing the method and model sections of the paper. For future work, we want to check the model and MINN on new or longer data, use the temperature model as input to mosquito population models, and finally link it to dengue risk in Dhaka. Thank you, I would really appreciate your questions and suggestions.</aside>
+<aside class="notes">To sum up where we are. Done: we built a model of Dhaka's temperature with its random daily jumps; we fitted it to three years of real data; and we built MINN, a neural network that predicts temperature while following our equation. Next, in the coming months, the mosquito model: how temperature changes the number of mosquitoes. Then we put both together: we join the temperature and mosquito models into one. And the goal of the project: predicting dengue risk in Dhaka. Thank you; I would be happy to take questions and suggestions.</aside>
 </section>
 </main>
 <div class="navb"><button class="btn" id="prev" aria-label="Previous slide">‹ Back</button><span id="count" class="num">1 / 5</span><button class="btn" id="next" aria-label="Next slide">Next ›</button></div>
@@ -529,8 +542,9 @@ function stepDraw(){const cv=$('cvStep'),{x,W,H}=canvas(cv);const L=56,p=mP,e=t=
 function mstep(k){mK=k;mP=still?1:0;document.querySelectorAll('.msteps li').forEach(l=>{const j=+l.dataset.s;l.classList.toggle('sel',j===k);l.classList.toggle('done',j<k)});
  const four=k===4;$('cvStep').classList.toggle('hid',four);$('cvBand').classList.toggle('hid',!four);$('bandRow').classList.toggle('hid2',!four);
  if(four){bandReset();$('stepCap').textContent=SCAP[4]}else stepDraw()}
+function roadStep(k){document.querySelectorAll('.road .st').forEach(e=>{const g=+e.dataset.g;e.classList.toggle('on',g<=k);e.classList.toggle('cur',g===k)})}
 /* clicker steps: forward first plays the slide's build steps, then moves on */
-const STEPS={s2:[1,2,3,4].map(k=>()=>mstep(k)),s3:[1,2,3,4,5].map(k=>()=>fitStep(k)),s4:[1,2,3,4,5].map(k=>()=>minnStep(k))};
+const STEPS={s5:[1,2,3,4].map(k=>()=>roadStep(k)),s2:[1,2,3,4].map(k=>()=>mstep(k)),s3:[1,2,3,4,5].map(k=>()=>fitStep(k)),s4:[1,2,3,4,5].map(k=>()=>minnStep(k))};
 let st=0;
 function enterSlide(i,atEnd){i=Math.max(0,Math.min(chs.length-1,i));show(i);const S=STEPS[chs[i].id];st=S?(atEnd?S.length-1:0):0;if(S)S[st]()}
 function next(){const S=STEPS[chs[cur].id];if(S&&st<S.length-1){st++;S[st]()}else if(cur<chs.length-1)enterSlide(cur+1,false)}
