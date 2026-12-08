@@ -1,0 +1,619 @@
+\documentclass[10pt,twoside]{article}
+
+% ============================================================
+% Layout and style matched to the research paper draft
+% (Vaidya and Wang, DCDS-B style)
+% ============================================================
+\usepackage[letterpaper,
+            textwidth=360bp,
+            textheight=577pt,
+            top=123.3pt,
+            headheight=8pt,
+            headsep=14.6pt,
+            footskip=27.3pt,
+            hcentering]{geometry}
+\linespread{1.05}
+
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage[labelfont=sc,labelsep=period,font=normalsize,margin=10pt,skip=6pt]{caption}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\usepackage[colorlinks=true,linkcolor=red,citecolor=red,urlcolor=blue]{hyperref}
+
+\setlength{\parindent}{12pt}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{3em}
+
+\newcommand{\boldtitle}[1]{\textbf{#1.}}
+\newcommand{\italtitle}[1]{\textit{#1.}}
+\titleformat{\section}[runin]{\normalfont}{\thesection.}{0.5em}{\boldtitle}
+\titleformat{\subsection}[runin]{\normalfont}{\thesubsection.}{0.5em}{\boldtitle}
+\titleformat{\subsubsection}[runin]{\normalfont}{\thesubsubsection.}{0.5em}{\italtitle}
+\titlespacing*{\section}{0pt}{12pt plus 4pt minus 2pt}{0.5em}
+\titlespacing*{\subsection}{0pt}{10pt plus 3pt minus 2pt}{0.5em}
+\titlespacing*{\subsubsection}{0pt}{8pt plus 2pt minus 2pt}{0.5em}
+
+\numberwithin{equation}{section}
+\numberwithin{figure}{section}
+\numberwithin{table}{section}
+
+\newcommand{\headfont}{\fontsize{7}{8}\selectfont}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[CE]{\headfont ANUSHA A. KARVE AND NAVEEN K. VAIDYA}
+\fancyhead[CO]{\headfont STOCHASTIC TEMPERATURE MODEL AND DEEP BSDE: SUMMARY OF RESULTS}
+\fancyhead[LE,RO]{\headfont\thepage}
+\renewcommand{\headrulewidth}{0pt}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\headfont\thepage}\renewcommand{\headrulewidth}{0pt}}
+
+\newcommand{\tb}{\theta_m}
+\newcommand{\td}{\theta_d}
+
+\begin{document}
+\thispagestyle{plain}
+
+\begin{center}
+\vspace*{20pt}
+{\bfseries
+DATA-DRIVEN STOCHASTIC TEMPERATURE MODEL\\
+AND DEEP BSDE IMPLEMENTATION FOR DHAKA, BANGLADESH:\\
+SUMMARY OF EQUATIONS, PARAMETERS, AND RESULTS
+\par}
+\vspace{18pt}
+{\scshape Anusha A. Karve\par}
+\vspace{3pt}
+{\fontsize{8}{10.5}\selectfont
+Department of Computational Science with Data Science, San Diego State University\\
+San Diego, CA 92182, USA\par}
+\vspace{10pt}
+{\scshape Naveen K. Vaidya\par}
+\vspace{3pt}
+{\fontsize{8}{10.5}\selectfont
+Department of Mathematics and Statistics, San Diego State University\\
+San Diego, CA 92182, USA\par}
+\end{center}
+
+\vspace{14pt}
+
+\begingroup
+\fontsize{8}{10.5}\selectfont
+\leftskip=36bp
+\rightskip=36bp
+\noindent\textsc{Summary.}
+This document collects the equations, estimated parameters, numerical methods, and results of the temperature part of the project, for use in a presentation. Environmental temperature in Dhaka, Bangladesh, is modeled as the sum of a mean temperature, a seasonal component \(A(t)\), and a diurnal component \(B(t)\), each governed by a stochastic differential equation with mean-reverting amplitude. All parameters are estimated from daily temperature records for 2022--2024. The calibrated model reproduces the observed mean, maximum, minimum, and diurnal amplitude of temperature, and \(93.0\%\) of observed days fall inside the \(95\%\) band of a 200-member stochastic ensemble. The deep BSDE method of Han, Jentzen, and E \cite{Han2018} is then applied to the stochastic temperature model to predict the temperature 1 and 7 days ahead from each observed day. The neural network reproduces the predictions of the stochastic equations with a relative error of \(0.25\%\)--\(0.49\%\), and predicts the observed daily mean temperature with a root mean squared error of \(1.03\,^\circ\)C one day ahead and \(1.88\,^\circ\)C seven days ahead, compared with \(2.36\,^\circ\)C for the deterministic seasonal profile.
+\par
+\endgroup
+
+\vspace{8pt}
+
+% ============================================================
+\section{Data}
+\label{sec:data}
+% ============================================================
+
+The model is calibrated using daily weather records for Dhaka, Bangladesh, from 1 January 2022 to 31 December 2024, giving \(n=1096\) days. For each day \(t_i\) (\(t_i=0,1,\dots,1095\) days, with \(t_0\) = 1 January 2022), the data contain the daily mean temperature \(T_{\mathrm{obs}}(t_i)\) and the daily maximum and minimum temperatures \(T_{\max}(t_i)\) and \(T_{\min}(t_i)\). Temperatures are converted from degrees Fahrenheit to degrees Celsius,
+\[
+T^{(^\circ\mathrm{C})}=\tfrac{5}{9}\left(T^{(^\circ\mathrm{F})}-32\right).
+\]
+
+% ============================================================
+\section{Stochastic temperature model}
+\label{sec:model}
+% ============================================================
+
+\subsection{Temperature profile}
+Following Vaidya and Wang \cite{VaidyaWang2021}, temperature is written as a mean value plus an annual (seasonal) oscillation and a daily (diurnal) oscillation,
+\begin{equation}
+T(t)=T_m+\varepsilon_m(t)\sin\!\left(\frac{2\pi}{\tau_m}(t+\phi_m)\right)+\varepsilon_d(t)\sin\!\left(\frac{2\pi}{\tau_d}(t+\phi_d)\right),
+\label{eq:profile}
+\end{equation}
+where \(T_m\) is the mean temperature, \(\varepsilon_m(t)\) and \(\varepsilon_d(t)\) are the seasonal and diurnal amplitudes, \(\phi_m\) and \(\phi_d\) are phase shifts, and \(\tau_m=365\) days and \(\tau_d=1\) day are the periods. We write
+\[
+\tb(t)=\frac{2\pi}{\tau_m}(t+\phi_m),\qquad \td(t)=\frac{2\pi}{\tau_d}(t+\phi_d),\qquad \omega_m=\frac{2\pi}{\tau_m},\qquad \omega_d=\frac{2\pi}{\tau_d}.
+\]
+
+\subsection{Seasonal and diurnal components}
+The seasonal and diurnal components are
+\begin{equation}
+A(t)=\varepsilon_m(t)\sin\tb(t),\qquad B(t)=\varepsilon_d(t)\sin\td(t),
+\label{eq:AB}
+\end{equation}
+so that
+\begin{equation}
+T(t)=T_m+A(t)+B(t).
+\label{eq:T}
+\end{equation}
+
+\subsection{Mean-reverting amplitudes}
+The amplitudes revert toward long-term mean values \(\overline{\varepsilon}_m\) and \(\overline{\varepsilon}_d\) at rates \(r_m\) and \(r_d\),
+\begin{equation}
+d\varepsilon_m=r_m\left(\overline{\varepsilon}_m-\varepsilon_m\right)dt,\qquad
+d\varepsilon_d=r_d\left(\overline{\varepsilon}_d-\varepsilon_d\right)dt.
+\label{eq:amp}
+\end{equation}
+
+\subsection{Derivation of the component equations}
+By the product rule applied to \eqref{eq:AB}, using \eqref{eq:amp},
+\[
+dA=\left[r_m\left(\overline{\varepsilon}_m-\varepsilon_m\right)\sin\tb+\omega_m\,\varepsilon_m\cos\tb\right]dt.
+\]
+Substituting \(\varepsilon_m=A/\sin\tb\) and adding random environmental variation \(\sigma_m\,dW_m(t)\), where \(W_m\) is a Wiener process, gives equation \eqref{eq:dA} below. The same steps for \(B(t)\), with \(\varepsilon_d=B/\sin\td\) and noise \(\sigma_d\,dW_d(t)\), give equation \eqref{eq:dB}.
+
+\subsection{Complete stochastic temperature model}
+The complete model consists of equation \eqref{eq:T} together with
+\begin{equation}
+\begin{aligned}
+dA(t)
+&=\Bigg[r_m\overline{\varepsilon}_m\sin\!\left(\frac{2\pi}{\tau_m}(t+\phi_m)\right)-r_mA(t)\\
+&\qquad+\frac{2\pi}{\tau_m}A(t)\frac{\cos\!\left(\frac{2\pi}{\tau_m}(t+\phi_m)\right)}{\sin\!\left(\frac{2\pi}{\tau_m}(t+\phi_m)\right)}\Bigg]dt+\sigma_m\,dW_m(t),
+\end{aligned}
+\label{eq:dA}
+\end{equation}
+\begin{equation}
+\begin{aligned}
+dB(t)
+&=\Bigg[r_d\overline{\varepsilon}_d\sin\!\left(\frac{2\pi}{\tau_d}(t+\phi_d)\right)-r_dB(t)\\
+&\qquad+\frac{2\pi}{\tau_d}B(t)\frac{\cos\!\left(\frac{2\pi}{\tau_d}(t+\phi_d)\right)}{\sin\!\left(\frac{2\pi}{\tau_d}(t+\phi_d)\right)}\Bigg]dt+\sigma_d\,dW_d(t),
+\end{aligned}
+\label{eq:dB}
+\end{equation}
+with independent Wiener processes \(W_m\) and \(W_d\), so that \(\operatorname{Var}[dT]=(\sigma_m^2+\sigma_d^2)\,dt\).
+
+\subsection{Analytical solution}
+Equation \eqref{eq:dA} is linear in \(A\). Since \(\frac{d}{dt}\ln|\sin\tb|=\omega_m\cos\tb/\sin\tb\), the integrating factor is \(e^{r_mt}/\sin\tb(t)\), and
+\begin{equation}
+\begin{aligned}
+A(t)=\sin\tb(t)\Bigg[&\frac{A(0)}{\sin\tb(0)}e^{-r_mt}+\overline{\varepsilon}_m\left(1-e^{-r_mt}\right)\\
+&+\sigma_m\int_0^t\frac{e^{-r_m(t-s)}}{\sin\tb(s)}\,dW_m(s)\Bigg].
+\end{aligned}
+\label{eq:Asol}
+\end{equation}
+With \(A(0)=\overline{\varepsilon}_m\sin\tb(0)\), the first two terms reduce to \(\overline{\varepsilon}_m\). The solution for \(B(t)\) has the same form with \(r_d\), \(\overline{\varepsilon}_d\), \(\sigma_d\), \(\td\), and \(W_d\). Since the It\^{o} integrals have zero mean, the expected temperature is the deterministic profile
+\begin{equation}
+E[T(t)]=T_{\mathrm{det}}(t)=T_m+\overline{\varepsilon}_m\sin\tb(t)+\overline{\varepsilon}_d\sin\td(t).
+\label{eq:Tdet}
+\end{equation}
+The solution holds between consecutive zeros of \(\sin\tb\) (about April and October) and \(\sin\td\) (twice each day), where the factor \(1/\sin\) amplifies the noise.
+
+% ============================================================
+\section{Parameter estimation}
+\label{sec:estimation}
+% ============================================================
+
+\subsection{Mean temperature} \(T_m=\frac{1}{n}\sum_{i}T_{\mathrm{obs}}(t_i)\), and the observed seasonal deviation is \(A_{\mathrm{obs}}(t_i)=T_{\mathrm{obs}}(t_i)-T_m\).
+
+\subsection{Seasonal amplitude and phase} The model \(T=c_0+\beta_1\sin(\omega_mt)+\beta_2\cos(\omega_mt)\) is fitted by least squares. The amplitude \(\sqrt{\beta_1^2+\beta_2^2}\) is computed for each calendar year and averaged to give \(\overline{\varepsilon}_m\); the phase is \(\phi_m=\operatorname{atan2}(\beta_2,\beta_1)/\omega_m \pmod{365}\) from a fit to the full record.
+
+\subsection{Diurnal amplitude and phase} Since \(B(t)\) varies between \(-\varepsilon_d\) and \(+\varepsilon_d\), the daily range equals \(2\varepsilon_d\), so
+\begin{equation}
+\varepsilon_d(t_i)=\frac{T_{\max}(t_i)-T_{\min}(t_i)}{2},\qquad \overline{\varepsilon}_d=\frac{1}{n}\sum_i\varepsilon_d(t_i).
+\label{eq:epsd}
+\end{equation}
+Daily data do not record the time of the maximum, so \(\phi_d=0.625\) day is assumed, placing the peak at 15:00 and the minimum at 03:00.
+
+\subsection{Seasonal rate and noise} With \(\Delta t=1\) day, the discretized equation \eqref{eq:dA} gives the regression
+\[
+\underbrace{\frac{\Delta A_{\mathrm{obs},i}}{\Delta t}-\omega_mA_{\mathrm{obs},i}\frac{\cos\tb(t_i)}{\sin\tb(t_i)}}_{Y_i}
+=r_m\underbrace{\left[\overline{\varepsilon}_m\sin\tb(t_i)-A_{\mathrm{obs},i}\right]}_{X_i}+e_i,
+\]
+so \(r_m=\sum X_iY_i/\sum X_i^2\) and \(\sigma_m=\operatorname{SD}(e)\sqrt{\Delta t}\). Days with \(|\sin\tb(t_i)|<0.1\) are excluded to avoid division by values near zero.
+
+\subsection{Diurnal rate and noise} The daily amplitude series is treated as mean-reverting: \(\Delta\varepsilon_{d,i}/\Delta t=r_d(\overline{\varepsilon}_d-\varepsilon_d(t_i))+e_{d,i}\), giving \(r_d\) by least squares and \(\sigma_d=\operatorname{SD}(e_d)\sqrt{\Delta t}\).
+
+\subsection{Estimated parameters} The estimated values are listed in Table~\ref{tab:params}. The yearly seasonal amplitudes were \(4.3132\), \(4.2577\), and \(5.0552\,^\circ\)C for 2022, 2023, and 2024. The seasonal regression used 1026 of 1095 daily changes (69 excluded).
+
+\begin{table}[H]
+\centering
+\caption{Estimated parameters of the stochastic temperature model (Dhaka, 2022--2024).}
+\label{tab:params}
+\begin{tabular}{c l c c}
+\hline\hline
+Parameter & Description & Value & Source \\
+\hline
+\(T_m\) & Mean temperature & \(27.1147\,^\circ\)C & Data fitting \\
+\(\overline{\varepsilon}_m\) & Mean seasonal amplitude & \(4.5420\,^\circ\)C & Data fitting \\
+\(\phi_m\) & Seasonal phase shift & \(268.3952\) days & Data fitting \\
+\(r_m\) & Seasonal mean-reversion rate & \(0.1114\) d\(^{-1}\) & Data fitting \\
+\(\sigma_m\) & Seasonal noise intensity & \(1.0374\,^\circ\)C d\(^{-1/2}\) & Data fitting \\
+\(\tau_m\) & Seasonal period & \(365\) days & Fixed \\
+\(\overline{\varepsilon}_d\) & Mean diurnal amplitude & \(3.8590\,^\circ\)C & Data fitting \\
+\(\phi_d\) & Diurnal phase shift & \(0.625\) day & Assumed \\
+\(r_d\) & Diurnal mean-reversion rate & \(0.2777\) d\(^{-1}\) & Data fitting \\
+\(\sigma_d\) & Diurnal noise intensity & \(0.8840\,^\circ\)C d\(^{-1/2}\) & Data fitting \\
+\(\tau_d\) & Diurnal period & \(1\) day & Fixed \\
+\hline
+\end{tabular}
+\end{table}
+
+With these values, the deterministic profile \eqref{eq:Tdet} is
+\[
+T_{\mathrm{det}}(t)=27.1147+4.5420\sin\!\left(\tfrac{2\pi}{365}(t+268.3952)\right)+3.8590\sin\!\left(2\pi(t+0.625)\right),
+\]
+which ranges from about \(22.6\,^\circ\)C in early January to \(31.7\,^\circ\)C in early July, before the diurnal cycle is added.
+
+% ============================================================
+\section{Numerical simulation}
+\label{sec:numerics}
+% ============================================================
+
+Equations \eqref{eq:dA}--\eqref{eq:dB} are simulated with the Euler--Maruyama method, using \(\Delta W=\sqrt{\Delta t}\,Z\), \(Z\sim N(0,1)\).
+
+\subsection{Seasonal component} With \(\Delta t=1\) day and \(A_0=\overline{\varepsilon}_m\sin\tb(0)\),
+\[
+A_{n+1}=A_n+\left[r_m\overline{\varepsilon}_m\sin\tb(t_n)-r_mA_n+\omega_mA_n\frac{\cos\tb(t_n)}{\sin\tb(t_n)}\right]\Delta t+\sigma_m\sqrt{\Delta t}\,Z_{m,n},
+\]
+where \(|\sin\tb|\) is bounded below by \(0.1\) in the denominator.
+
+\subsection{Diurnal component} Because \(\sin\td\) vanishes twice each day, direct integration of \eqref{eq:dB} makes the simulated diurnal cycle collapse (the simulated daily amplitude fell to \(1.58\,^\circ\)C against an observed \(3.86\,^\circ\)C). The diurnal component is therefore computed from its amplitude representation \eqref{eq:AB}, which has the same drift, with an hourly step \(\Delta t_h=1/24\) day:
+\[
+\varepsilon_{d,n+1}=\varepsilon_{d,n}+r_d\left(\overline{\varepsilon}_d-\varepsilon_{d,n}\right)\Delta t_h+\sigma_d\sqrt{\Delta t_h}\,Z_{d,n},\qquad
+B_n=\varepsilon_{d,n}\sin\td(t_n),
+\]
+with \(\varepsilon_{d,0}=\overline{\varepsilon}_d\). In this form the noise enters through the amplitude.
+
+\subsection{Complete temperature and ensemble} The daily values of \(A\) are interpolated to the hourly grid and \(T_n=T_m+A(t_n)+B_n\). For uncertainty bands, \(N=200\) independent simulations are generated and, for each day, the \(2.5\)/\(97.5\), \(5\)/\(95\), and \(7.5\)/\(92.5\) percentiles of the simulated daily mean temperature give \(95\%\), \(90\%\), and \(85\%\) bands.
+
+% ============================================================
+\section{Results: stochastic temperature model}
+\label{sec:temp_results}
+% ============================================================
+
+\subsection{Seasonal component}
+The analytical mean seasonal profile matches the timing of the annual cycle in all three years (Figure~\ref{fig:seasonal}), with an RMSE of \(2.364\,^\circ\)C against the observed daily mean. A single stochastic simulation fluctuates around it (RMSE \(3.345\,^\circ\)C), as expected, since its random fluctuations are not synchronized with the observed weather. The winter minima of January 2023 (\(16.2\,^\circ\)C) and January 2024 (\(14.1\,^\circ\)C) are colder than the single-harmonic profile.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_seasonal.png}
+\caption{Seasonal component: observed daily mean temperature, one stochastic simulation of equation~\eqref{eq:dA}, and the analytical mean.}
+\label{fig:seasonal}
+\end{figure}
+
+\subsection{Diurnal component}
+The simulated diurnal component reproduces the size and day-to-day variability of the observed day--night cycle (Figure~\ref{fig:diurnal}, Table~\ref{tab:diurnal}). The observed amplitude is larger in the dry season (about \(4.5\)--\(5.0\,^\circ\)C, December--April) than in the monsoon (about \(2.6\)--\(3.0\,^\circ\)C, June--September); this seasonal pattern is not captured because \(\overline{\varepsilon}_d\) is constant.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_diurnal.png}
+\caption{Diurnal component. (a) Simulated and analytical \(B(t)\) with the observed daily range \(\pm\varepsilon_d\). (b) Distribution of the daily diurnal amplitude.}
+\label{fig:diurnal}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Observed and simulated daily diurnal amplitude (\(^\circ\)C).}
+\label{tab:diurnal}
+\begin{tabular}{l c c}
+\hline\hline
+Quantity & Observed & Simulated \\
+\hline
+Mean & \(3.86\) & \(3.94\) \\
+Standard deviation & \(1.28\) & \(1.10\) \\
+5th / 50th / 95th percentile & \(1.85\) / \(3.88\) / \(6.00\) & \(2.16\) / \(3.97\) / \(5.73\) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Complete temperature}
+The complete model \(T(t)=T_m+A(t)+B(t)\) reproduces the observed daily mean, maximum, minimum, and diurnal amplitude (Figure~\ref{fig:complete}, Table~\ref{tab:summary}). The deterministic profile explains about \(65\%\) of the variation in the observed daily mean temperature (Table~\ref{tab:fit}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_complete.png}
+\caption{Complete temperature model. (a) Hourly simulated and analytical temperature with the observed daily range. (b) Daily mean temperature over the full period.}
+\label{fig:complete}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Observed temperature and one stochastic simulation (\(^\circ\)C).}
+\label{tab:summary}
+\begin{tabular}{l c c}
+\hline\hline
+Quantity & Observed & Simulated \\
+\hline
+Mean of daily mean & \(27.11\) & \(27.46\) \\
+Mean of daily maximum & \(31.28\) & \(31.40\) \\
+Mean of daily minimum & \(23.56\) & \(23.49\) \\
+Mean diurnal amplitude & \(3.86\) & \(3.94\) \\
+Standard deviation of daily mean & \(3.99\) & \(4.12\) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Fit of the daily mean temperature to observations.}
+\label{tab:fit}
+\begin{tabular}{l c c}
+\hline\hline
+Model & RMSE (\(^\circ\)C) & \(R^2\) \\
+\hline
+Deterministic profile \eqref{eq:Tdet} & \(2.364\) & \(0.649\) \\
+Single stochastic simulation & \(3.309\) & \(0.312\) \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{Sample paths}
+Individual stochastic realizations start on the deterministic profile and spread apart as random fluctuations accumulate, while all follow the observed seasonal pattern (Figure~\ref{fig:paths}).
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_paths.png}
+\caption{Three stochastic sample paths of \(T(t)\), the deterministic profile, and the observed data.}
+\label{fig:paths}
+\end{figure}
+
+\subsection{Stochastic ensemble and percentile bands}
+For the 200-member ensemble, the proportion of observed days inside each band is close to the nominal band width (Table~\ref{tab:coverage}, Figure~\ref{fig:bands}), so the size of the model's random variability matches the observed variability. A \(95\%\) band of the observed data, from a centred 31-day moving window, has an average width of \(5.09\,^\circ\)C, compared with \(9.37\,^\circ\)C for the model band, which covers \(92.8\%\) of the observed band on average (Figure~\ref{fig:databand}). The model band widens around April and October, where \(\sin\tb\approx0\) amplifies the seasonal noise, and the January cold spells fall below it.
+
+\begin{table}[H]
+\centering
+\caption{Observed days inside the percentile bands of the stochastic ensemble (\(N=200\)).}
+\label{tab:coverage}
+\begin{tabular}{c c c}
+\hline\hline
+Percentiles & Nominal band & Observed days inside band \\
+\hline
+\(2.5\)th--\(97.5\)th & \(95\%\) & \(93.0\%\) \\
+\(5\)th--\(95\)th & \(90\%\) & \(88.8\%\) \\
+\(7.5\)th--\(92.5\)th & \(85\%\) & \(84.1\%\) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_bands.png}
+\caption{Percentile bands of the 200-member stochastic ensemble, the deterministic profile, and the observed daily mean temperature.}
+\label{fig:bands}
+\end{figure}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/fig_databand.png}
+\caption{\(95\%\) band of the observed data and \(95\%\) band of the stochastic model.}
+\label{fig:databand}
+\end{figure}
+
+% ============================================================
+\section{Deep BSDE method for the temperature model}
+\label{sec:bsde}
+% ============================================================
+
+\subsection{Forward process} The state is \(X_t=(A(t),\varepsilon_d(t))\), with \(B(t)=\varepsilon_d(t)\sin\td(t)\) as in Section~\ref{sec:numerics}:
+\begin{equation}
+dX_t=\mu(t,X_t)\,dt+\Sigma\,dW_t,\qquad
+\mu=\begin{pmatrix}\text{drift of }\eqref{eq:dA}\\ r_d(\overline{\varepsilon}_d-\varepsilon_d)\end{pmatrix},\qquad
+\Sigma=\begin{pmatrix}\sigma_m&0\\0&\sigma_d\end{pmatrix}.
+\label{eq:forward}
+\end{equation}
+
+\subsection{Quantity computed} Starting from the observed state of a day \(t_0\), \(X_{t_0}=(A_{\mathrm{obs}}(t_0),\varepsilon_d(t_0))\), the method computes the expected temperature \(h\) days later,
+\begin{equation}
+u(t_0,x)=E\left[g(X_{t_0+h})\,\middle|\,X_{t_0}=x\right],\qquad
+g(A,\varepsilon_d)=\begin{pmatrix}T_m+A\\ T_m+A+\varepsilon_d\\ T_m+A-\varepsilon_d\end{pmatrix},
+\label{eq:target}
+\end{equation}
+that is, the predicted daily mean, maximum, and minimum temperature, for \(h=1\) and \(h=7\) days. By the Feynman--Kac formula, \(u\) solves
+\[
+\frac{\partial u}{\partial t}+\mu\cdot\nabla u+\tfrac12\operatorname{Tr}\!\left(\Sigma\Sigma^{T}\nabla^2u\right)=0,\qquad u(t_0+h,x)=g(x).
+\]
+
+\subsection{BSDE and discretization} Following Han, Jentzen, and E \cite{Han2018}, with \(Y_t=u(t,X_t)\) and \(Z_t=\Sigma^{T}\nabla u(t,X_t)\), the solution satisfies the backward SDE \(dY_t=Z_t^{T}\,dW_t\) with \(Y_{t_0+h}=g(X_{t_0+h})\). On a grid of \(N\) steps of size \(\Delta t=h/N\),
+\begin{equation}
+X_{n+1}=X_n+\mu(t_n,X_n)\Delta t+\Sigma\Delta W_n,\qquad
+Y_{n+1}=Y_n+Z_n\,\Delta W_n,
+\label{eq:bsde_disc}
+\end{equation}
+where \(Y_0=\mathcal{U}_{\theta_0}(t_0,X_0)\) and \(Z_n=\mathcal{N}_{\theta_n}(t_n,X_n)\) are neural networks. The parameters are trained to minimize
+\begin{equation}
+L(\theta)=E\left[\left|Y_N-g(X_N)\right|^2\right].
+\label{eq:loss}
+\end{equation}
+Since the starting day varies, \(Y_0\) is a network of the starting state rather than a single number, so that one trained network gives a prediction for every observed day.
+
+\subsection{Network and training} Figure~\ref{fig:network} shows the architecture. Each small network takes the inputs \((A/5,\ (\varepsilon_d-\overline{\varepsilon}_d)/1.3,\ \sin\tb,\ \cos\tb)\) and has two hidden layers of 14 neurons with batch normalization and ReLU activation. The settings are listed in Table~\ref{tab:settings}. The reference prediction of the stochastic equations is computed by Monte Carlo, averaging 2000 simulated paths from each observed starting day; the exact solution \eqref{eq:Asol} is not used as a reference because it divides by \(\sin\tb\), which vanishes in April and October.
+
+\begin{figure}[H]
+\centering
+\begin{tikzpicture}[
+  font=\small,
+  st/.style={draw, rounded corners=2pt, minimum width=13mm, minimum height=7mm, fill=gray!8},
+  nn/.style={draw, rounded corners=2pt, minimum width=13mm, minimum height=7mm, fill=blue!10},
+  yy/.style={draw, rounded corners=2pt, minimum width=13mm, minimum height=7mm, fill=orange!15},
+  ar/.style={-{Stealth[length=2mm]}, thick},
+  da/.style={-{Stealth[length=2mm]}, thick, dashed}
+]
+\node[st] (x0) at (0,0) {\(X_0\)};
+\node[st] (x1) at (2.6,0) {\(X_1\)};
+\node[st] (x2) at (5.2,0) {\(X_2\)};
+\node      (xd) at (7.0,0) {\(\cdots\)};
+\node[st] (xN) at (8.8,0) {\(X_N\)};
+
+\node[nn] (u0) at (0,-1.5) {\(\mathcal{U}_{\theta_0}\)};
+\node[nn] (n1) at (2.6,-1.5) {\(\mathcal{N}_{\theta_1}\)};
+\node[nn] (n2) at (5.2,-1.5) {\(\mathcal{N}_{\theta_2}\)};
+
+\node[yy] (y0) at (0,-3.0) {\(Y_0,Z_0\)};
+\node[yy] (y1) at (2.6,-3.0) {\(Y_1,Z_1\)};
+\node[yy] (y2) at (5.2,-3.0) {\(Y_2,Z_2\)};
+\node      (yd) at (7.0,-3.0) {\(\cdots\)};
+\node[yy] (yN) at (8.8,-3.0) {\(Y_N\)};
+\node[st, fill=green!12] (g) at (8.8,-1.5) {\(g(X_N)\)};
+
+\draw[ar] (x0) -- node[above]{\scriptsize \(\Delta W_0\)} (x1);
+\draw[ar] (x1) -- node[above]{\scriptsize \(\Delta W_1\)} (x2);
+\draw[ar] (x2) -- (xd); \draw[ar] (xd) -- (xN);
+\draw[ar] (x0) -- (u0); \draw[ar] (x1) -- (n1); \draw[ar] (x2) -- (n2);
+\draw[ar] (u0) -- (y0); \draw[ar] (n1) -- (y1); \draw[ar] (n2) -- (y2);
+\draw[ar] (y0) -- (y1); \draw[ar] (y1) -- (y2); \draw[ar] (y2) -- (yd); \draw[ar] (yd) -- (yN);
+\draw[ar] (xN) -- (g);
+\draw[da] (g) -- node[right]{\scriptsize loss \(|Y_N-g(X_N)|^2\)} (yN);
+\end{tikzpicture}
+\caption{Deep BSDE network. The forward temperature paths \(X_n\) (top) are simulated from equation~\eqref{eq:forward}. At each time step a small network gives \(Z_n\) (and \(Y_0\) at the start), and \(Y\) is advanced by equation~\eqref{eq:bsde_disc}. Training makes \(Y_N\) match \(g(X_N)\); after training, \(Y_0\) is the prediction.}
+\label{fig:network}
+\end{figure}
+
+\begin{table}[H]
+\centering
+\caption{Deep BSDE settings.}
+\label{tab:settings}
+\begin{tabular}{l l}
+\hline\hline
+Setting & Value \\
+\hline
+Prediction horizons \(h\) & 1 day and 7 days \\
+Time steps \(N\) & 24 (1 hour) for \(h=1\); 28 (6 hours) for \(h=7\) \\
+Hidden layers per network & 2, each with 14 neurons \\
+Activation and normalization & ReLU, batch normalization \\
+Optimizer & Adam \\
+Learning rate & \(10^{-2}\), then \(10^{-3}\) after 1800 of 3000 iterations \\
+Batch size & 256 random paths per iteration \\
+Independent runs & 5 for each horizon \\
+Monte Carlo reference & 2000 paths per starting day \\
+\hline
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Results: deep BSDE}
+\label{sec:bsde_results}
+% ============================================================
+
+\subsection{Agreement with the stochastic equations}
+The network reproduces the Monte Carlo prediction of the stochastic equations with a mean relative error between \(0.25\%\) and \(0.49\%\), and the five runs differ by less than \(0.07\%\) (Table~\ref{tab:bsde_mc}, Figure~\ref{fig:bsde_scatter}). The error is slightly higher for the 7-day horizon.
+
+\begin{table}[H]
+\centering
+\caption{Relative error of the deep BSDE network against the stochastic equations (Monte Carlo), mean and SD over 5 runs.}
+\label{tab:bsde_mc}
+\begin{tabular}{c l c c c}
+\hline\hline
+Horizon & Quantity & Mean (\%) & SD (\%) & Runtime per run (s) \\
+\hline
+1 day & Daily mean & \(0.267\) & \(0.045\) & \(173.4\) \\
+1 day & Daily max & \(0.251\) & \(0.032\) & \(173.4\) \\
+1 day & Daily min & \(0.354\) & \(0.045\) & \(173.4\) \\
+7 days & Daily mean & \(0.346\) & \(0.049\) & \(195.8\) \\
+7 days & Daily max & \(0.355\) & \(0.041\) & \(195.8\) \\
+7 days & Daily min & \(0.485\) & \(0.061\) & \(195.8\) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/bsde_scatter.png}
+\caption{Predicted daily mean temperature: deep BSDE network against the stochastic equations (Monte Carlo). Each point is one starting day.}
+\label{fig:bsde_scatter}
+\end{figure}
+
+\subsection{Training}
+The relative error falls from about \(13\%\) to below \(1\%\) within 200 iterations and decreases further after the learning rate is reduced at iteration 1800 (Figure~\ref{fig:bsde_error}). The final errors are \(0.291\%\pm0.037\%\) (1 day) and \(0.395\%\pm0.049\%\) (7 days), averaged over the daily mean, maximum, and minimum.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/bsde_error.png}
+\caption{Relative error of the deep BSDE network against the stochastic equations during training (mean \(\pm\) SD of 5 runs).}
+\label{fig:bsde_error}
+\end{figure}
+
+\subsection{Comparison with the observed data}
+Starting from the observed temperature of each day, the stochastic model, solved by Monte Carlo or by the deep BSDE network, predicts the next day's mean temperature with an RMSE of about \(1.03\,^\circ\)C, compared with \(2.36\,^\circ\)C for the deterministic profile, which does not use the current observation (Table~\ref{tab:bsde_data}). The error grows to about \(1.9\,^\circ\)C for 7 days ahead. The daily maximum and minimum test the diurnal component \(B(t)\), which averages to zero in the daily mean. Seven-day predictions follow the seasonal pattern but are smoother than the observations and do not capture the January cold spells (Figure~\ref{fig:bsde_ts}).
+
+\begin{table}[H]
+\centering
+\caption{Prediction error against the observed Dhaka data: RMSE (\(^\circ\)C) and mean relative error (\%).}
+\label{tab:bsde_data}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{c l c c c}
+\hline\hline
+Horizon & Quantity & Deterministic & Stochastic eqs. & Deep BSDE \\
+\hline
+1 day & Daily mean & \(2.364\) (\(7.55\%\)) & \(1.030\) (\(2.92\%\)) & \(1.027\) (\(2.91\%\)) \\
+1 day & Daily max & \(2.936\) (\(7.68\%\)) & \(1.657\) (\(4.13\%\)) & \(1.652\) (\(4.13\%\)) \\
+1 day & Daily min & \(2.470\) (\(9.43\%\)) & \(1.207\) (\(4.15\%\)) & \(1.203\) (\(4.16\%\)) \\
+7 days & Daily mean & \(2.365\) (\(7.54\%\)) & \(1.897\) (\(5.75\%\)) & \(1.883\) (\(5.71\%\)) \\
+7 days & Daily max & \(2.940\) (\(7.69\%\)) & \(2.469\) (\(6.38\%\)) & \(2.459\) (\(6.35\%\)) \\
+7 days & Daily min & \(2.465\) (\(9.37\%\)) & \(2.042\) (\(7.56\%\)) & \(2.028\) (\(7.51\%\)) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{figs/bsde_timeseries.png}
+\caption{Observed daily mean temperature and predictions 1 day ahead (top) and 7 days ahead (bottom) by the stochastic equations (Monte Carlo) and the deep BSDE network.}
+\label{fig:bsde_ts}
+\end{figure}
+
+\subsection{Effect of the number of hidden layers}
+Varying the number of hidden layers per network from 0 to 4 (1-day horizon, 3 runs each) changes the relative error only between \(0.27\%\) and \(0.33\%\), differences comparable to the run-to-run SD, and leaves the RMSE against the data at \(1.03\,^\circ\)C (Table~\ref{tab:layers}, Figure~\ref{fig:layers}). Runtime increases with depth. Two hidden layers give a good balance of accuracy and cost for this two-dimensional problem.
+
+\begin{table}[H]
+\centering
+\caption{Effect of the number of hidden layers (1 day ahead, 3 runs each).}
+\label{tab:layers}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{c c c c c c}
+\hline\hline
+Hidden & Total & Rel. error & SD & RMSE vs data & Runtime \\
+layers & layers & (\%) & (\%) & (\(^\circ\)C) & (s) \\
+\hline
+0 & 25 & \(0.318\) & \(0.036\) & \(1.027\) & \(86.6\) \\
+1 & 50 & \(0.328\) & \(0.004\) & \(1.030\) & \(112.1\) \\
+2 & 75 & \(0.289\) & \(0.042\) & \(1.029\) & \(146.0\) \\
+3 & 100 & \(0.266\) & \(0.041\) & \(1.028\) & \(177.7\) \\
+4 & 125 & \(0.278\) & \(0.025\) & \(1.030\) & \(203.3\) \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.75\textwidth]{figs/bsde_layers.png}
+\caption{Relative error against the number of hidden layers per network (mean \(\pm\) SD of 3 runs).}
+\label{fig:layers}
+\end{figure}
+
+% ============================================================
+\section{Key findings}
+% ============================================================
+
+\begin{enumerate}
+\item The stochastic temperature model \(T=T_m+A+B\), calibrated to Dhaka data, reproduces the observed mean (\(27.1\,^\circ\)C), daily maximum and minimum, and diurnal amplitude (\(3.86\) observed, \(3.94\,^\circ\)C simulated).
+\item The model's randomness has the right size: \(93.0\%\), \(88.8\%\), and \(84.1\%\) of observed days fall in the \(95\%\), \(90\%\), and \(85\%\) ensemble bands.
+\item The deep BSDE network reproduces the stochastic equations to within \(0.25\%\)--\(0.49\%\).
+\item Starting from the observed temperature, the model predicts the next day's mean temperature within about \(1.0\,^\circ\)C and the temperature a week ahead within about \(1.9\,^\circ\)C, against \(2.4\,^\circ\)C for the deterministic profile.
+\item Limitations: winter cold spells are colder than the single-harmonic profile, the diurnal amplitude does not vary by season, and the seasonal noise is amplified near the zeros of \(\sin\tb\) in April and October.
+\end{enumerate}
+
+\titleformat{\section}[block]{\normalfont\footnotesize\centering}{}{0pt}{\MakeUppercase}
+\titlespacing*{\section}{0pt}{18pt}{8pt}
+\renewcommand{\refname}{References}
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{Allen2017}
+L. J. S. Allen,
+A primer on stochastic epidemic models: Formulation, numerical simulation, and analysis,
+\textit{Infect. Dis. Model.}, \textbf{2} (2017), 128--142.
+
+\bibitem{Han2018}
+J. Han, A. Jentzen and W. E,
+Solving high-dimensional partial differential equations using deep learning,
+\textit{Proc. Natl. Acad. Sci. USA}, \textbf{115} (2018), 8505--8510.
+
+\bibitem{VaidyaWang2021}
+N. K. Vaidya and F.-B. Wang,
+Persistence of mosquito vector and dengue: Impact of seasonal and diurnal temperature variations,
+\textit{Discrete Contin. Dyn. Syst. Ser. B}, (2021), doi:10.3934/dcdsb.2021048.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,411 @@
+% ============================================================
+\section{Numerical Simulation Framework}
+\label{sec:numerical}
+% ============================================================
+
+\subsection{Simulation of the Temperature Process}
+
+The stochastic temperature model in equations~\eqref{eq:final_T}--\eqref{eq:final_B} is simulated numerically using the Euler--Maruyama method. Wiener increments are approximated by
+
+\[
+\Delta W
+=
+\sqrt{\Delta t}\,Z,
+\qquad
+Z
+\sim
+N(0,1),
+\]
+
+with independent standard normal variables for each process and each time step.
+
+\paragraph{Seasonal component.}
+The seasonal equation~\eqref{eq:final_A} is integrated with a daily time step \(\Delta t=1\) day,
+
+\begin{equation}
+A_{n+1}
+=
+A_n
++
+\left[
+r_m\overline{\varepsilon}_m\sin\left(\theta_m(t_n)\right)
+-
+r_mA_n
++
+\omega_m A_n
+\frac{
+\cos\left(\theta_m(t_n)\right)
+}{
+\sin\left(\theta_m(t_n)\right)
+}
+\right]\Delta t
++
+\sigma_m\sqrt{\Delta t}\,Z_{m,n},
+\label{eq:A_EM}
+\end{equation}
+
+with \(A_0=\overline{\varepsilon}_m\sin\left(\theta_m(0)\right)\). When \(\left|\sin\left(\theta_m(t_n)\right)\right|<0.1\), the denominator is replaced by \(\pm0.1\), with the sign of \(\sin\left(\theta_m(t_n)\right)\), to prevent numerical overflow. Because \(\sin\left(\theta_m\right)\) vanishes only twice per year, this adjustment affects a small number of time steps.
+
+\paragraph{Diurnal component.}
+The diurnal phase \(\sin\left(\theta_d\right)\) vanishes twice every day. Direct Euler--Maruyama integration of equation~\eqref{eq:final_B} therefore encounters the singular ratio \(\cos\left(\theta_d\right)/\sin\left(\theta_d\right)\) at every half day, and the accumulated numerical error causes the simulated diurnal cycle to collapse toward zero. To avoid this, the diurnal component is computed from the amplitude representation of equation~\eqref{eq:B_def}, from which equation~\eqref{eq:final_B} was derived. The diurnal amplitude is integrated with an hourly time step \(\Delta t_h=1/24\) day,
+
+\begin{equation}
+\varepsilon_{d,n+1}
+=
+\varepsilon_{d,n}
++
+r_d
+\left(
+\overline{\varepsilon}_d
+-
+\varepsilon_{d,n}
+\right)\Delta t_h
++
+\sigma_d\sqrt{\Delta t_h}\,Z_{d,n},
+\qquad
+\varepsilon_{d,0}
+=
+\overline{\varepsilon}_d,
+\label{eq:epsd_EM}
+\end{equation}
+
+and the diurnal component is then obtained as
+
+\begin{equation}
+B_n
+=
+\varepsilon_{d,n}
+\sin\left(\theta_d(t_n)\right).
+\label{eq:B_EM}
+\end{equation}
+
+This representation has the same drift as equation~\eqref{eq:final_B} and avoids division by \(\sin\left(\theta_d\right)\). In this representation, the environmental noise enters through the diurnal amplitude, which is the quantity from which \(r_d\) and \(\sigma_d\) are estimated in equation~\eqref{eq:rd_sigmad_est}.
+
+\paragraph{Complete temperature.}
+The daily seasonal values \(A_n\) are linearly interpolated onto the hourly grid, and the complete temperature is
+
+\begin{equation}
+T_n
+=
+T_m
++
+A(t_n)
++
+B_n.
+\label{eq:T_EM}
+\end{equation}
+
+Daily mean, maximum, and minimum simulated temperatures are obtained from the 24 hourly values of each day.
+
+\paragraph{Ensemble simulation.}
+To characterize the variability of the stochastic model, \(N=200\) independent simulations are generated. For each day, the \(2.5\)th and \(97.5\)th, \(5\)th and \(95\)th, and \(7.5\)th and \(92.5\)th percentiles of the simulated daily mean temperature are computed across the ensemble, giving \(95\%\), \(90\%\), and \(85\%\) bands, respectively.
+
+\subsection{Simulation of Mosquito Dynamics}
+
+At each simulation time, the current environmental temperature is substituted into the mosquito life-cycle functions
+
+\[
+\delta(T(t)),
+\qquad
+\theta(T(t)),
+\qquad
+\mu_a(T(t)),
+\qquad
+\mu_m(T(t)).
+\]
+
+These quantities determine the event rates
+
+\[
+\lambda_1(t),
+\qquad
+\lambda_2(t),
+\qquad
+\lambda_3(t),
+\qquad
+\lambda_4(t).
+\]
+
+The mosquito Wiener increments are approximated by
+
+\[
+\Delta W_i
+=
+\sqrt{\Delta t}\,Z_i,
+\]
+
+where the \(Z_i\) are independent standard normal random variables.
+
+The state variables \(A(t)\) and \(M_s(t)\) are then updated using the Euler--Maruyama approximations corresponding to equations~\eqref{eq:aquatic_sde} and \eqref{eq:adult_sde}.
+
+The complete computational sequence can therefore be summarized as
+
+\[
+\text{temperature data}
+\longrightarrow
+T(t)
+\longrightarrow
+\delta(T),\theta(T),\mu_a(T),\mu_m(T)
+\longrightarrow
+\lambda_1,\lambda_2,\lambda_3,\lambda_4
+\longrightarrow
+A(t),M_s(t).
+\]
+
+% ============================================================
+\section{Results: Environmental Temperature Model}
+\label{sec:temperature_results}
+% ============================================================
+
+\subsection{Estimated Temperature Parameters}
+
+Applying the calibration procedure of Section~\ref{sec:calibration} to the Dhaka temperature record gives the parameter values in Table~\ref{tab:temperature_parameters}.
+
+\begin{table}[H]
+\centering
+\caption{
+Estimated parameters of the stochastic temperature model for Dhaka, Bangladesh (1 January 2022 -- 31 December 2024).
+}
+\label{tab:temperature_parameters}
+\begin{tabular}{l l r l}
+\toprule
+\textbf{Parameter}
+&
+\textbf{Description}
+&
+\textbf{Value}
+&
+\textbf{Unit}
+\\
+\midrule
+\(T_m\) & Mean temperature & \(27.1147\) & \(^\circ\)C \\
+\(\overline{\varepsilon}_m\) & Long-term mean seasonal amplitude & \(4.5420\) & \(^\circ\)C \\
+\(\phi_m\) & Seasonal phase shift & \(268.3952\) & days \\
+\(r_m\) & Seasonal mean-reversion rate & \(0.1114\) & day\(^{-1}\) \\
+\(\sigma_m\) & Seasonal noise intensity & \(1.0374\) & \(^\circ\)C\,day\(^{-1/2}\) \\
+\(\tau_m\) & Seasonal period & \(365\) & days \\
+\midrule
+\(\overline{\varepsilon}_d\) & Long-term mean diurnal amplitude & \(3.8590\) & \(^\circ\)C \\
+\(\phi_d\) & Diurnal phase shift (assumed) & \(0.625\) & days \\
+\(r_d\) & Diurnal mean-reversion rate & \(0.2777\) & day\(^{-1}\) \\
+\(\sigma_d\) & Diurnal noise intensity & \(0.8840\) & \(^\circ\)C\,day\(^{-1/2}\) \\
+\(\tau_d\) & Diurnal period & \(1\) & day \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The yearly seasonal amplitudes were \(4.3132\,^\circ\)C in 2022, \(4.2577\,^\circ\)C in 2023, and \(5.0552\,^\circ\)C in 2024. The seasonal regression used \(1026\) of the \(1095\) day-to-day changes; the remaining \(69\) observations, close to the zeros of \(\sin\left(\theta_m\right)\), were excluded.
+
+With these values, the deterministic temperature profile of equation~\eqref{eq:T_det} is
+
+\[
+T_{\mathrm{det}}(t)
+=
+27.1147
++
+4.5420
+\sin\left(
+\frac{2\pi}{365}(t+268.3952)
+\right)
++
+3.8590
+\sin\left(
+2\pi(t+0.625)
+\right),
+\]
+
+which ranges from approximately \(22.6\,^\circ\)C in early January to approximately \(31.7\,^\circ\)C in early July, before the diurnal cycle is added.
+
+\subsection{Seasonal Component}
+
+% ---------------- FIGURE PLACEHOLDER ----------------
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{0.9\textwidth}{\centering
+Figure placeholder: seasonal component \(A(t)\)}}
+\caption{
+Caption to be added.
+}
+\label{fig:seasonal_component}
+\end{figure}
+% ----------------------------------------------------
+
+The deterministic seasonal profile \(T_m+\overline{\varepsilon}_m\sin\left(\theta_m(t)\right)\) reproduces the timing of the annual cycle in all three years, with temperatures rising from January toward a maximum in June--July and decreasing toward the following winter. The root mean squared error between the observed daily mean temperature and the deterministic seasonal profile is \(2.364\,^\circ\)C. A single stochastic realization of the seasonal equation~\eqref{eq:final_A} fluctuates around the deterministic profile, giving a root mean squared error of \(3.345\,^\circ\)C. The larger error of the stochastic realization is expected, because its random fluctuations are not synchronized with the observed day-to-day weather.
+
+The observed winter minima in January 2023 and January 2024, which reached approximately \(14\)--\(17\,^\circ\)C, are lower than the minimum of the single-harmonic seasonal profile. These cold spells are not captured by a single sinusoidal seasonal component.
+
+\subsection{Diurnal Component}
+
+% ---------------- FIGURE PLACEHOLDER ----------------
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{0.9\textwidth}{\centering
+Figure placeholder: diurnal component \(B(t)\)}}
+\caption{
+Caption to be added.
+}
+\label{fig:diurnal_component}
+\end{figure}
+% ----------------------------------------------------
+
+The simulated diurnal component reproduces the magnitude and variability of the observed day--night temperature cycle. Table~\ref{tab:diurnal_comparison} compares the observed daily diurnal amplitude, computed from equation~\eqref{eq:diurnal_amp_est}, with the daily amplitude of the simulated diurnal component.
+
+\begin{table}[H]
+\centering
+\caption{
+Observed and simulated daily diurnal amplitude.
+}
+\label{tab:diurnal_comparison}
+\begin{tabular}{l r r}
+\toprule
+\textbf{Quantity}
+&
+\textbf{Observed}
+&
+\textbf{Simulated}
+\\
+\midrule
+Mean diurnal amplitude (\(^\circ\)C) & \(3.86\) & \(3.94\) \\
+Standard deviation (\(^\circ\)C) & \(1.28\) & \(1.10\) \\
+5th percentile (\(^\circ\)C) & \(1.85\) & \(2.16\) \\
+50th percentile (\(^\circ\)C) & \(3.88\) & \(3.97\) \\
+95th percentile (\(^\circ\)C) & \(6.00\) & \(5.73\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The observed diurnal amplitude also shows a seasonal pattern, with larger amplitudes of approximately \(5\)--\(6\,^\circ\)C during the dry winter months and smaller amplitudes of approximately \(2\)--\(3\,^\circ\)C during the monsoon season. Because the long-term mean diurnal amplitude \(\overline{\varepsilon}_d\) is constant in the present formulation, the simulated diurnal amplitude does not follow this seasonal pattern.
+
+\subsection{Complete Temperature Model}
+
+% ---------------- FIGURE PLACEHOLDER ----------------
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{0.9\textwidth}{\centering
+Figure placeholder: complete temperature \(T(t)=T_m+A(t)+B(t)\)}}
+\caption{
+Caption to be added.
+}
+\label{fig:complete_temperature}
+\end{figure}
+% ----------------------------------------------------
+
+Table~\ref{tab:temperature_summary} compares summary statistics of the observed temperature with those of a stochastic simulation of the complete temperature model.
+
+\begin{table}[H]
+\centering
+\caption{
+Summary comparison of observed temperature and the stochastic temperature model.
+}
+\label{tab:temperature_summary}
+\begin{tabular}{l r r}
+\toprule
+\textbf{Quantity}
+&
+\textbf{Observed}
+&
+\textbf{Simulated}
+\\
+\midrule
+Mean of daily mean temperature (\(^\circ\)C) & \(27.11\) & \(27.46\) \\
+Mean of daily maximum temperature (\(^\circ\)C) & \(31.28\) & \(31.40\) \\
+Mean of daily minimum temperature (\(^\circ\)C) & \(23.56\) & \(23.49\) \\
+Mean diurnal amplitude (\(^\circ\)C) & \(3.86\) & \(3.94\) \\
+Standard deviation of daily mean temperature (\(^\circ\)C) & \(3.99\) & \(4.12\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The fit of the daily mean temperature is summarized in Table~\ref{tab:temperature_fit}. The deterministic profile of equation~\eqref{eq:T_det} explains approximately \(65\%\) of the variation in observed daily mean temperature. The lower \(R^2\) of a single stochastic realization reflects random fluctuations that are not synchronized with the observed weather, rather than a systematic bias, since the summary statistics in Table~\ref{tab:temperature_summary} closely match the observations.
+
+\begin{table}[H]
+\centering
+\caption{
+Fit of daily mean temperature to observations.
+}
+\label{tab:temperature_fit}
+\begin{tabular}{l r r}
+\toprule
+\textbf{Model}
+&
+\textbf{RMSE (\(^\circ\)C)}
+&
+\(R^2\)
+\\
+\midrule
+Deterministic profile, equation~\eqref{eq:T_det} & \(2.364\) & \(0.649\) \\
+Single stochastic realization & \(3.309\) & \(0.312\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Stochastic Ensemble and Percentile Bands}
+
+% ---------------- FIGURE PLACEHOLDER ----------------
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{0.9\textwidth}{\centering
+Figure placeholder: stochastic sample paths and deterministic solution}}
+\caption{
+Caption to be added.
+}
+\label{fig:sample_paths}
+\end{figure}
+% ----------------------------------------------------
+
+% ---------------- FIGURE PLACEHOLDER ----------------
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{0.9\textwidth}{\centering
+Figure placeholder: percentile bands of the stochastic ensemble}}
+\caption{
+Caption to be added.
+}
+\label{fig:percentile_bands}
+\end{figure}
+% ----------------------------------------------------
+
+Individual realizations of the stochastic temperature model begin on the deterministic profile and gradually diverge as random fluctuations accumulate, while all realizations follow the same seasonal pattern as the observations. This behavior is analogous to the sample paths of stochastic epidemic models shown by Allen \cite{Allen2017}.
+
+The calibration of the stochastic variability was assessed using the ensemble of \(N=200\) simulations. Table~\ref{tab:band_coverage} reports the proportion of observed days whose daily mean temperature falls within each percentile band.
+
+\begin{table}[H]
+\centering
+\caption{
+Proportion of observed days within the percentile bands of the stochastic ensemble (\(N=200\) simulations).
+}
+\label{tab:band_coverage}
+\begin{tabular}{c c c}
+\toprule
+\textbf{Percentiles}
+&
+\textbf{Nominal band}
+&
+\textbf{Observed days inside band}
+\\
+\midrule
+\(2.5\)th -- \(97.5\)th & \(95\%\) & \(93.0\%\) \\
+\(5\)th -- \(95\)th & \(90\%\) & \(88.8\%\) \\
+\(7.5\)th -- \(92.5\)th & \(85\%\) & \(84.1\%\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For all three bands, the proportion of observed days inside the band is close to the nominal band width. This indicates that the magnitude of the stochastic variability in the model is consistent with the variability of observed temperature in Dhaka.
+
+% ---------------- FIGURE PLACEHOLDER ----------------
+\begin{figure}[H]
+\centering
+\fbox{\parbox[c][6cm][c]{0.9\textwidth}{\centering
+Figure placeholder: 95\% band of observed data and 95\% band of the stochastic model}}
+\caption{
+Caption to be added.
+}
+\label{fig:data_band}
+\end{figure}
+% ----------------------------------------------------
+
+To compare the spread of the model with the spread of the observations, a \(95\%\) band of the observed data was also constructed from the \(2.5\)th and \(97.5\)th percentiles of observed daily mean temperature within a centred \(31\)-day moving window. The average width of the observed \(95\%\) band is \(5.09\,^\circ\)C, compared with \(9.37\,^\circ\)C for the \(95\%\) band of the stochastic model, and the stochastic band covers on average \(92.8\%\) of the observed band.
+
+The stochastic band is wider than the observed band mainly because it widens markedly for several weeks around April and October of each year. These periods coincide with the zeros of \(\sin\left(\theta_m\right)\), where the factor \(1/\sin\left(\theta_m\right)\) in the solution~\eqref{eq:A_solution} amplifies the seasonal noise. In addition, the observed winter cold spells of January 2023 and January 2024 fall below the lower edge of the stochastic band.
+

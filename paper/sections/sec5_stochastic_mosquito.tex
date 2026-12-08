@@ -1,0 +1,315 @@
+% ============================================================
+\section{Data-Driven Temperature Calibration Framework}
+% ============================================================
+
+\subsection{Observed Temperature Data}
+
+The temperature model is calibrated using daily weather records for Dhaka, Bangladesh, from 1 January 2022 to 31 December 2024, giving \(n=1096\) daily observations. Let
+
+\[
+T_{\mathrm{obs}}(t_i)
+\]
+
+denote observed daily mean temperature at time \(t_i\), where \(t_i=0,1,\dots,1095\) days, with \(t_0\) corresponding to 1 January 2022. Let
+
+\[
+T_{\max}(t_i)
+\qquad\text{and}\qquad
+T_{\min}(t_i)
+\]
+
+denote the corresponding daily maximum and minimum temperatures.
+
+The recorded temperatures are reported in degrees Fahrenheit and are converted to degrees Celsius before model fitting,
+
+\[
+T^{(^\circ\mathrm{C})}
+=
+\frac{5}{9}
+\left(
+T^{(^\circ\mathrm{F})}-32
+\right),
+\]
+
+so that they are consistent with the temperature-dependent mosquito life-cycle functions of Section~4.
+
+\subsection{Estimation of the Mean Temperature}
+
+The baseline temperature is estimated as the mean of the observed daily mean temperature,
+
+\begin{equation}
+T_m
+=
+\frac{1}{n}
+\sum_{i=1}^{n}
+T_{\mathrm{obs}}(t_i).
+\label{eq:Tm_est}
+\end{equation}
+
+The observed seasonal deviation from this baseline is
+
+\[
+A_{\mathrm{obs}}(t_i)
+=
+T_{\mathrm{obs}}(t_i)
+-
+T_m.
+\]
+
+\subsection{Estimation of Seasonal Amplitude and Phase}
+
+For parameter estimation, the seasonal model
+
+\[
+T(t)
+=
+c_0
++
+\varepsilon_m
+\sin\left(
+\omega_m(t+\phi_m)
+\right)
+\]
+
+is written in the equivalent linear form
+
+\[
+T(t)
+=
+c_0
++
+\beta_1\sin(\omega_m t)
++
+\beta_2\cos(\omega_m t),
+\]
+
+and the coefficients \(c_0\), \(\beta_1\), and \(\beta_2\) are estimated by least squares.
+
+To obtain a representative long-term amplitude, the fit is performed separately for each calendar year \(y\), giving a yearly amplitude
+
+\begin{equation}
+\varepsilon_{m,y}
+=
+\sqrt{\beta_{1,y}^2+\beta_{2,y}^2}.
+\label{eq:seasonal_amp_est}
+\end{equation}
+
+The long-term mean seasonal amplitude is the average over the \(N_y\) years of data,
+
+\[
+\overline{\varepsilon}_m
+=
+\frac{1}{N_y}
+\sum_{y}
+\varepsilon_{m,y}.
+\]
+
+The seasonal phase is estimated from a single fit to the complete record,
+
+\begin{equation}
+\phi_m
+=
+\frac{
+\operatorname{atan2}(\beta_2,\beta_1)
+}{
+\omega_m
+}
+\pmod{365}.
+\label{eq:seasonal_phase_est}
+\end{equation}
+
+\subsection{Estimation of Diurnal Amplitude and Phase}
+
+Daily mean temperature does not contain sufficient information to identify the complete within-day temperature cycle. However, daily maximum and minimum temperatures provide information about the magnitude of diurnal variation.
+
+The daily midpoint is defined as
+
+\[
+T_{\mathrm{mid}}(t_i)
+=
+\frac{
+T_{\max}(t_i)+T_{\min}(t_i)
+}{2}.
+\]
+
+Since the diurnal component \(B(t)\) varies between \(-\varepsilon_d\) and \(+\varepsilon_d\), the daily temperature range \(T_{\max}-T_{\min}\) corresponds to \(2\varepsilon_d\). The daily diurnal amplitude is therefore estimated as half the daily range,
+
+\begin{equation}
+\varepsilon_d(t_i)
+=
+\frac{
+T_{\max}(t_i)-T_{\min}(t_i)
+}{2},
+\label{eq:diurnal_amp_est}
+\end{equation}
+
+and the long-term mean diurnal amplitude is
+
+\[
+\overline{\varepsilon}_d
+=
+\frac{1}{n}
+\sum_{i=1}^{n}
+\varepsilon_d(t_i).
+\]
+
+The diurnal phase cannot be identified from daily maximum and minimum values alone, because these values do not record the time of day at which they occur. The diurnal phase is therefore specified as a modeling assumption. We set \(\phi_d=0.625\) days, so that the diurnal component peaks at \(t=0.625\) days, corresponding to 15:00, and reaches its minimum twelve hours later, at 03:00. This is consistent with typical mid-afternoon temperature maxima.
+
+\subsection{Estimation of Seasonal Mean-Reversion Rate and Noise Intensity}
+
+The seasonal parameters \(r_m\) and \(\sigma_m\) are estimated directly from equation~\eqref{eq:final_A}. With a daily time step \(\Delta t=1\) day, the Euler--Maruyama discretization of equation~\eqref{eq:final_A} applied to the observed seasonal deviation gives
+
+\[
+\frac{\Delta A_{\mathrm{obs},i}}{\Delta t}
+-
+\omega_m
+A_{\mathrm{obs},i}
+\frac{
+\cos\left(\theta_m(t_i)\right)
+}{
+\sin\left(\theta_m(t_i)\right)
+}
+=
+r_m
+\left[
+\overline{\varepsilon}_m
+\sin\left(\theta_m(t_i)\right)
+-
+A_{\mathrm{obs},i}
+\right]
++
+e_i,
+\]
+
+where
+
+\[
+\Delta A_{\mathrm{obs},i}
+=
+A_{\mathrm{obs}}(t_{i+1})
+-
+A_{\mathrm{obs}}(t_i),
+\]
+
+and \(e_i\) is a residual. Writing the left-hand side as \(Y_i\) and the bracketed term as \(X_i\), the mean-reversion rate is obtained by least squares through the origin,
+
+\begin{equation}
+r_m
+=
+\frac{
+\sum_i X_iY_i
+}{
+\sum_i X_i^2
+}.
+\label{eq:rm_est}
+\end{equation}
+
+Since the Euler--Maruyama noise term satisfies \(\sigma_m\Delta W_m/\Delta t\sim N\left(0,\sigma_m^2/\Delta t\right)\), the noise intensity is estimated from the residuals as
+
+\begin{equation}
+\sigma_m
+=
+\operatorname{SD}(e)\sqrt{\Delta t}.
+\label{eq:sigma_m_est}
+\end{equation}
+
+Near the zeros of \(\sin\left(\theta_m\right)\), the ratio \(\cos\left(\theta_m\right)/\sin\left(\theta_m\right)\) becomes very large, and a small number of such observations would dominate the least-squares fit. Observations with \(\left|\sin\left(\theta_m(t_i)\right)\right|<0.1\) are therefore excluded from the regression to avoid numerical instability near the zeros of \(\sin\left(\theta_m\right)\).
+
+\subsection{Estimation of Diurnal Mean-Reversion Rate and Noise Intensity}
+
+The diurnal parameters are estimated from the observed daily amplitude series of equation~\eqref{eq:diurnal_amp_est}. Treating the daily amplitude as a mean-reverting process with noise intensity \(\sigma_d\), the discretized relation is
+
+\[
+\frac{\Delta\varepsilon_{d,i}}{\Delta t}
+=
+r_d
+\left(
+\overline{\varepsilon}_d
+-
+\varepsilon_d(t_i)
+\right)
++
+e_{d,i},
+\]
+
+where
+
+\[
+\Delta\varepsilon_{d,i}
+=
+\varepsilon_d(t_{i+1})
+-
+\varepsilon_d(t_i).
+\]
+
+The mean-reversion rate and noise intensity are obtained as
+
+\begin{equation}
+r_d
+=
+\frac{
+\sum_i X_{d,i}Y_{d,i}
+}{
+\sum_i X_{d,i}^2
+},
+\qquad
+\sigma_d
+=
+\operatorname{SD}(e_d)\sqrt{\Delta t},
+\label{eq:rd_sigmad_est}
+\end{equation}
+
+where \(X_{d,i}=\overline{\varepsilon}_d-\varepsilon_d(t_i)\) and \(Y_{d,i}=\Delta\varepsilon_{d,i}/\Delta t\).
+
+\subsection{Model Evaluation}
+
+The deterministic temperature profile is given by equation~\eqref{eq:T_det}. To resolve the diurnal cycle, the model is evaluated on an hourly time grid, and modeled temperatures are aggregated to daily means, maxima, and minima before comparison with the daily observations.
+
+Residuals are defined by
+
+\begin{equation}
+R_i
+=
+T_{\mathrm{obs},i}
+-
+T_{\mathrm{model},i}.
+\label{eq:residual}
+\end{equation}
+
+Model fit is evaluated using the root mean squared error,
+
+\[
+\mathrm{RMSE}
+=
+\sqrt{
+\frac{1}{n}
+\sum_{i=1}^{n}
+R_i^2
+},
+\]
+
+and the coefficient of determination,
+
+\[
+R^2
+=
+1-
+\frac{
+\sum_i
+\left(
+T_{\mathrm{obs},i}
+-
+T_{\mathrm{model},i}
+\right)^2
+}{
+\sum_i
+\left(
+T_{\mathrm{obs},i}
+-
+\overline{T}_{\mathrm{obs}}
+\right)^2
+}.
+\]
+
+Because individual stochastic simulations are not expected to reproduce the observed weather day by day, the stochastic model is also evaluated through an ensemble of simulations. For each day, percentile bands are computed across the ensemble, and the proportion of observed days falling inside each band is compared with the nominal band width.
+

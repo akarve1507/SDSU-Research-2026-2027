@@ -1,0 +1,60 @@
+# Decisions log
+
+Every decision made during the project, why it was made, and who decided. Newest decisions are at the bottom of each section. "Prof" = Professor Vaidya.
+
+## A. Temperature model
+
+| # | Decision | Why / notes | By |
+|---|---|---|---|
+| A1 | Temperature model is $T(t)=T_m+A(t)+B(t)$, with $A=\varepsilon_m(t)\sin\theta_m$ (seasonal) and $B=\varepsilon_d(t)\sin\theta_d$ (day–night). | Extends the Vaidya–Wang smooth profile with random amplitudes. | Prof + Anusha |
+| A2 | Final equations stay in **sin/cos form**, not cot form. | Prof's instruction. The boxed equations image (`notes/professor_handwritten/final_boxed_temperature_equations.png`) is final. | Prof |
+| A3 | Keep the names **A(t) and B(t)** even though A(t) is also the aquatic mosquito population. | Prof said keep both for now. In code we use `A_temp` and `A_aq` to avoid mixing them up. | Prof |
+| A4 | Amplitudes are mean-reverting: $d\varepsilon=r(\bar\varepsilon-\varepsilon)\,dt$, with noise added as $\sigma\,dW$. | Gives the final dA and dB equations. | Prof + Anusha |
+| A5 | Analytical solution by integrating factor; it is valid **between zeros of $\sin\theta$**. | It divides by $\sin\theta$. | Claude, accepted |
+| A6 | $\phi_d=0.625$ is **assumed** (daily peak at 3 PM). | Data has only daily mean/max/min, no hourly data. | Claude, accepted |
+| A7 | Diurnal amplitude $\varepsilon_d=(T_{\max}-T_{\min})/2$ (**half** the daily range). | B swings from $-\varepsilon_d$ to $+\varepsilon_d$. Plots say "diurnal amplitude". | Anusha agreed |
+| A8 | In the $r_m$ regression, days with $\lvert\sin\theta_m\rvert<0.1$ are **excluded** (69 of 1095). | Avoid dividing by almost zero (near April and October). | Claude, accepted |
+| A9 | Simulate $A$ with Euler–Maruyama (1-day step), $\sin\theta_m$ clipped at ±0.1 in the denominator. | Same zero problem. | Claude |
+| A10 | Simulate B through its amplitude: step $\varepsilon_d$ hourly, then $B=\varepsilon_d\sin\theta_d$. | Direct simulation of the dB equation collapsed the day–night swing to 1.58 °C (should be about 3.86 °C). Prof had said the day–night graph was too close to the average. | Claude, accepted |
+| A11 | Uncertainty bands from **200 runs**: 2.5–97.5, 5–95, 7.5–92.5 percentiles (95/90/85%). | Prof asked for "97.5th, 95th, 92.5th". | Prof |
+| A12 | Also show the **data's own 95% band** (31-day rolling window) vs the model band. | Prof's drawing. | Prof |
+| A13 | Plot style: data, stochastic, deterministic and "mimic" on one plot; Allen-style sample paths. | Prof asked. | Prof |
+
+## B. Paper
+
+| # | Decision | Why / notes | By |
+|---|---|---|---|
+| B1 | **No dengue term.** The infection part is removed, and the dengue case data line is removed from the paper. | Focus is temperature + mosquitoes only. | Prof |
+| B2 | Format follows Vaidya & Wang 2021 (spacing, fonts, run-in headings); no boxes around equations. | Anusha's request. | Anusha |
+| B3 | Discussion and conclusion **left empty** for now. | Prof's instruction. | Prof |
+| B4 | Title: **pending** Prof's decision. | | Prof |
+| B5 | Section order: 1 Intro, 2 Data, 3 Temperature model, 4 Mosquito model, 5 Stochastic mosquito, 6 Parameter estimation & numerics, 7 Results (7.1 temperature, 7.2 mosquito: empty), 8 Discussion & conclusion (empty). | | Anusha + Claude |
+| B6 | MSC codes suggested: 60H10, 65C30, 92D25, 92D30 (to be confirmed by Prof). | | Claude, pending |
+
+## C. MMNN prediction (neural network)
+
+| # | Decision | Why / notes | By |
+|---|---|---|---|
+| C1 | Use the neural-network method of Han, Jentzen & E (2018) on **our temperature model and the real dataset only** (no mosquito targets in the first version). | Anusha: "we just want it for the stochastic equation and the actual dataset… not the mosquito part for now". | Prof/Anusha |
+| C2 | Predict **daily mean, max, min** at **1 day and 7 days** ahead, starting from **each real day**. | Mean alone only tests A(t); max/min also test the day–night part. | Claude, accepted |
+| C3 | Reference answer = **Monte Carlo**, 2000 paths per start day (not the analytical formula). | The analytical formula divides by $\sin\theta_m$. | Claude |
+| C4 | Network: one small network per time step; 2 hidden layers of width 14 (= inputs + 10); BatchNorm + ReLU; Adam, lr 0.01 then 0.001 at 60% of 3000 steps; batch 256; 5 runs; float64. | Same design as Han et al. | Claude |
+| C5 | Add a **hidden-layer test** (0–4 layers, 3 runs each), like Han et al. Table 1. | Anusha: "yes we will do that". | Anusha |
+| C6 | **Rename the method to "MMNN prediction" (Math Model Neural Network prediction). There must be NO "BSDE" anywhere.** | Prof's instruction (2026-11-30). The notebook, handout, plots and tables are all renamed. Older files with the old name are kept only in `archive/` folders. | Prof |
+| C7 | Add an **error regression line**: plot error = MMNN − true value against the true value; **perfect = slope 0, intercept 0**. Not perfect is "better for us". | Prof's handwritten note (`notes/professor_handwritten/2026-11-30_regression_line_slope_intercept.jpg`). Prof said a perfect match would look suspicious; a small deviation shows an honest prediction. | Prof |
+| C8 | Add a **t-test**: fit $y=mx+c$ (x = stochastic value, y = MMNN), compute y on the line, t-test between x and the line values; **large p means not statistically different**. | Prof's note (`notes/professor_handwritten/2026-11-30_ttest_best_fit_line_MMNN.jpg`). | Prof |
+| C9 | Report the **two-sample (Welch) t-test**. The paired t-test is also computed, but it gives tiny p-values because ~1095 days detect a 0.01 °C difference. | Two-sample matches the professor's note; paired is mentioned only if asked. | Claude, accepted |
+| C10 | The t-test and regression are also done against the **actual data** (extra rows). | Extra check. | Claude, accepted |
+
+## D. Mosquito model
+
+| # | Decision | Why / notes | By |
+|---|---|---|---|
+| D1 | **Next phase:** combine the temperature model with the mosquito model, and **repeat everything** done for temperature (simulation, bands, MMNN, tables, regression, t-test, hidden layers). | Prof's email after Thanksgiving + meeting. | Prof |
+| D2 | Mosquito model = Vaidya–Wang vector-only model: aquatic $A$ and adult females $M_s$, with $N_M=M_s$ (no dengue). | No infection part (B1). | Claude, accepted |
+| D3 | **Carrying capacity C = 10,000** (working value). | No value in our paper or Vaidya–Wang (they only compute reproduction numbers). **Ask Prof.** | Anusha |
+| D4 | Hourly time step (Euler / Euler–Maruyama); one **warm-up year** (2021) so starting values don't matter. | | Claude |
+| D5 | Stochastic mosquito equations use Allen's method: noise $\sqrt{\lambda_i}\,dW_i$ for the 4 events, clipped at zero. | Matches paper Section 5. | Claude |
+| D6 | **No real mosquito counts exist** in the dataset, so for the mosquito MMNN the starting states come from the mosquito model **driven by the actual Dhaka temperature**. "Actual data" rows are therefore model-based, not measured. | Honest labelling: "driven by actual temperature". | Claude, accepted |
+| D7 | Mosquito MMNN predicts **today's number + the change** (start value = current mosquito numbers + network output). | Without this the network was no better than "tomorrow = today". With it, it is about 16× more accurate. | Claude, accepted |
+| D8 | Mosquito MMNN state X = (A_temp, ε_d, A_aq, M_s), 6 noises (2 temperature + 4 mosquito events); targets M_s and A_aq in thousands. | | Claude |

@@ -1,0 +1,41 @@
+# 07. Project timeline (what happened in the chat, in order)
+
+A condensed history of the work done with Claude, so nothing is lost.
+
+## Phase 1: temperature model (Oct–early Nov 2026)
+1. Anusha shared the reference papers (Vaidya–Wang, Allen), the Dhaka dataset, draft papers and notes.
+2. The professor fixed the temperature equations in **sin/cos form** (not cot). The final boxed equations are in `notes/professor_handwritten/final_boxed_temperature_equations.png`. Claude initially re-derived instead of using the given equations, and was corrected: use the final equations as given.
+3. Claude explained the analytical solution (integrating factor) and how to simulate.
+4. Problem: the day–night graph was too close to the average. Simulating dB directly collapsed the swing (1.58 °C). **Fix:** simulate the amplitude ε_d hourly, then B = ε_d sin θ_d.
+5. New Colab notebook built cell by cell (`notebooks/01_temperature/Temperature_code_with_new_method.ipynb`). Explanations covered: excluded points (|sin θ_m| < 0.1), why φ_d is assumed, "diurnal amplitude" (half swing), curves instead of dots.
+6. Plots requested by the professor: data vs stochastic vs deterministic vs mimic on one plot; 95/90/85% bands from 200 runs (97.5/95/92.5 percentiles); Allen-style sample paths; the data's own 95% band.
+
+## Phase 2: paper draft (Nov 2026)
+7. Paper rebuilt in Vaidya–Wang format (spacing, font, run-in headings), boxes removed, dengue data removed, index/TOC added. Versions 5 → 18 in `paper/`. MSC codes suggested.
+
+## Phase 3: neural network for temperature (Nov 2026)
+8. The Han, Jentzen & E paper was explained in simple words.
+9. First notebook used mosquito-based targets; Anusha said: only the stochastic temperature equation + the actual data. Rebuilt with targets daily mean/max/min, 1 and 7 days ahead, from each real day.
+10. Colab NameErrors (session resets) were fixed with self-contained cells and the rule "rerun Steps 1–5, skip old Step 6".
+11. Tables vs stochastic equations and vs actual data; hidden-layer test (Han Table 1 style); error-during-training plot (Step 8B).
+12. 2026-11-10 meeting: speaking scripts were made (rule: say "predicted", don't compare with the paper).
+13. 2026-11-15: the professor's Wednesday talk. A handout PDF was made (first paper style, **rejected**; then a simple handout with each equation and plot labelled), extended to 17 equations (full solution with A(0), estimation equations, Euler–Maruyama, Feynman–Kac PDE, error formulas).
+
+## Phase 4: regression, t-test, rename (2026-11-30 to 12-01)
+14. The professor's notes: regression line with slope & intercept ("1 & 0 → perfect, if not then deviate"). Anusha's version: **0 means perfect**, so the error-regression plot was made (error vs true; perfect = slope 0, intercept 0). The professor said "if not perfect, it is better for us".
+15. The professor's note: rename to **MMNN prediction**, best-fit line y = mx + c, t-test between x and the line values, large p means not statistically different.
+16. Everything renamed (notebook, plots, handout). A bug was fixed: Step 8C used `nn` as a variable and overwrote `torch.nn` (fix: `import torch.nn as nn`, rename the variable to `mmnn`).
+17. t-test results: p = 0.946, 0.928 (vs stochastic eqs), 0.856, 0.391 (vs actual data).
+
+## Phase 5: mosquito part (2026-12-01)
+18. The professor's email: keep working on combining the mosquito and temperature models; do for the mosquitoes what was done for temperature (simulation, MMNN, tables, regression, t-test).
+19. Mosquito rate graphs + speaking notes. C is not given anywhere, so C = 10,000 for now (ask the professor).
+20. Combined model notebook: deterministic + 200 stochastic runs. Finding: random temperature lowers the adult average by about 7%.
+21. Mosquito MMNN notebook (tested here at full length before sending). The network learns "today + change". Results: 0.03% / 0.2% error, p = 0.999 / 0.987, the hidden-layer test shows at least 1 layer is needed.
+22. Final PDFs: plots-only PDF (temperature regression → temperature t-test → whole mosquito section) + plain speaking notes with x/y axes for each plot.
+23. Code walkthrough Q&A: where the loss is, what Y_end is, where the model is defined (Step 5 `class MMNN`, `forward`) and called (Step 6 NEW). See `03_mmnn_temperature.md` §3.
+
+## Phase 6: repo (2026-12-07)
+24. Everything was organized into this GitHub repo.
+25. Verified before the first push (two rounds): all 5 notebooks run from the repo files (`tools/verify_notebooks.py`); every number in `docs/` checked against the notebook outputs; all PDFs, images and the zip open; reference titles checked against the PDFs. Fixed: the `nn` variable in Step 8C of the temperature MMNN notebook (now `mmnn`).
+26. Standing rule added: save every conversation's work to the repo, but verify twice before committing (`CLAUDE.md`).

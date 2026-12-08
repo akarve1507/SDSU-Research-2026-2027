@@ -1,0 +1,9 @@
+Section
+1	Introduction
+2	Data (2.1 Temperature data; dengue case data to be added later)
+3	Environmental temperature model (T(t), A(t), B(t), derivation, the 3 boxed equations, analytical solution)
+4	Temperature-dependent mosquito model (state variables, rates, deterministic system, life-cycle functions, parameter table, Figure 4.1)
+5	Stochastic mosquito model (event rates, SDEs, matrix form, covariance)
+6	Parameter estimation and numerical methods
+7	Results (7.1 temperature model, done; 7.2 mosquito dynamics, empty for now)
+8	Discussion and conclusion (empty)

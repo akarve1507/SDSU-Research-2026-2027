@@ -1,0 +1,4 @@
+Error
+Black–Scholes	Finance (price based on 100 stocks)	0.46%
+Hamilton–Jacobi–Bellman	Control (cheapest way to steer a system)	0.17%
+Allen–Cahn	Physics (two materials separating)	0.30%

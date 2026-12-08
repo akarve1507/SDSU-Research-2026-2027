@@ -1,0 +1,1586 @@
+\documentclass[11pt]{article}
+
+% ============================================================
+% Packages
+% ============================================================
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{longtable}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{setspace}
+\usepackage{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.7em}
+\onehalfspacing
+
+% ============================================================
+% Title
+% ============================================================
+
+\title{
+Data-Driven Stochastic Mosquito Dynamics Model for Predictive Dengue Risk:
+Insights from Dengue Outbreaks in Bangladesh
+}
+
+\author{
+Anusha A. Karve \\
+Department of Computational Science with Data Science \\
+San Diego State University
+\and
+Naveen K. Vaidya \\
+Department of Mathematics and Statistics \\
+San Diego State University
+}
+
+\date{}
+
+% ============================================================
+% Document
+% ============================================================
+
+\begin{document}
+
+\maketitle
+
+% ============================================================
+% Abstract
+% ============================================================
+
+\begin{abstract}
+
+Dengue is a mosquito-borne disease whose transmission potential is strongly influenced by environmental conditions, particularly temperature. Temperature affects several mosquito life-cycle processes, including oviposition, aquatic-stage mortality, emergence from the aquatic stage, and adult mosquito mortality. Motivated by the temperature-dependent mosquito and dengue framework of Vaidya and Wang \cite{VaidyaWang2021}, we develop a temperature-driven stochastic formulation for the mosquito vector subsystem and construct a data-driven environmental temperature model containing seasonal and diurnal components.
+
+The mosquito subsystem consists of an aquatic mosquito population and an adult female mosquito population. A deterministic temperature-dependent mosquito model is first formulated, after which environmental temperature is represented through annual seasonal variation and within-day diurnal variation. Environmental stochasticity is incorporated through a stochastic differential equation for the complete temperature process, while mosquito demographic stochasticity is introduced using the event-rate stochastic differential equation construction described by Allen \cite{Allen2017}.
+
+Observed daily temperature data are used to estimate the baseline temperature, seasonal amplitude, seasonal phase, and diurnal amplitude. Residual and day-to-day temperature changes are then used to construct preliminary expressions for stochastic variability. The resulting stochastic temperature process is incorporated into temperature-dependent mosquito life-cycle functions. Finally, aquatic mosquito production, maturation, aquatic mortality, and adult mosquito mortality are expressed as biological events and used to derive a system of stochastic differential equations for mosquito population dynamics. This framework provides the mathematical and computational basis for subsequent stochastic simulation and data-driven dengue risk prediction.
+
+\end{abstract}
+
+\textbf{Keywords:}
+mosquito population dynamics;
+dengue risk prediction;
+stochastic differential equations;
+environmental variability;
+seasonal temperature;
+diurnal temperature;
+event-rate model;
+data-driven modeling.
+
+% ============================================================
+\section{Introduction}
+% ============================================================
+
+Dengue fever is an important mosquito-borne viral disease in tropical and subtropical regions. Its transmission is closely related to the abundance, survival, and development of mosquito vectors. Environmental conditions influence each of these processes, and temperature is particularly important because mosquito reproduction, aquatic development, emergence, and adult survival are all temperature sensitive.
+
+Mathematical models provide a useful framework for describing the effects of environmental variation on mosquito populations and mosquito-borne disease transmission. Many deterministic mosquito models incorporate temperature by allowing biological parameters to vary according to a prescribed periodic environmental profile. Such models capture predictable seasonal and diurnal patterns, but observed temperature also contains substantial irregular variation that is not represented by a completely deterministic forcing function.
+
+Vaidya and Wang \cite{VaidyaWang2021} developed a temperature-dependent periodic model for investigating the effects of seasonal and diurnal temperature variation on mosquito-vector persistence and dengue dynamics. Their framework relates environmental temperature to mosquito oviposition, aquatic-stage mortality, maturation from the aquatic stage to the adult stage, and adult mosquito mortality. These temperature-sensitive biological functions form the biological basis of the present model.
+
+The present work focuses on the temperature-driven mosquito vector subsystem. The primary objective is to construct a stochastic environmental temperature model and use it to drive the temperature-sensitive mosquito life-cycle processes. Environmental stochasticity and mosquito demographic stochasticity are treated separately. Environmental stochasticity modifies the temperature forcing, whereas demographic stochasticity represents random fluctuations associated with biological mosquito events.
+
+The stochastic mosquito formulation follows the event-rate methodology described by Allen \cite{Allen2017}. In this approach, the stochastic system is constructed from biologically meaningful events, the changes produced by those events, and the corresponding event rates. The magnitude of the diffusion term associated with each event is proportional to the square root of its rate.
+
+The analysis is organized as follows. The temperature-dependent mosquito vector model is first introduced. The seasonal--diurnal environmental temperature model and its stochastic differential formulation are then developed. Temperature-dependent mosquito life-cycle functions are described, followed by a data-driven calibration procedure for the environmental model. The mosquito event-rate structure is subsequently used to derive the stochastic mosquito population equations. Finally, a numerical simulation framework is presented for implementing the complete model.
+
+% ============================================================
+\section{Temperature-Dependent Mosquito Population Model}
+% ============================================================
+
+\subsection{State Variables}
+
+Let
+
+\[
+A(t)
+=
+\text{aquatic mosquito population at time }t,
+\]
+
+and
+
+\[
+M_s(t)
+=
+\text{adult female mosquito population at time }t.
+\]
+
+The aquatic class includes the immature mosquito stages, including eggs, larvae, and pupae. The adult class \(M_s(t)\) represents female mosquitoes produced by maturation from the aquatic stage.
+
+The mosquito state vector is written as
+
+\[
+X(t)
+=
+\begin{pmatrix}
+A(t)\\
+M_s(t)
+\end{pmatrix}.
+\]
+
+\subsection{Temperature-Dependent Biological Rates}
+
+Following Vaidya and Wang \cite{VaidyaWang2021}, four principal mosquito life-cycle rates are taken to depend on environmental temperature:
+
+\[
+\delta(T(t))
+=
+\text{oviposition rate},
+\]
+
+\[
+\theta(T(t))
+=
+\text{maturation rate from aquatic to adult stage},
+\]
+
+\[
+\mu_a(T(t))
+=
+\text{aquatic mosquito mortality rate},
+\]
+
+and
+
+\[
+\mu_m(T(t))
+=
+\text{adult mosquito mortality rate}.
+\]
+
+The oviposition rate regulates production of new aquatic mosquitoes, the maturation rate controls emergence from the aquatic stage, and the mortality functions determine losses from the aquatic and adult populations. Since these rates depend explicitly on \(T(t)\), environmental temperature acts as a time-dependent forcing on mosquito population dynamics.
+
+\subsection{Deterministic Mosquito Vector System}
+
+The temperature-dependent mosquito vector subsystem is
+
+\begin{equation}
+\frac{dA}{dt}
+=
+k\delta(T(t))
+\left(
+1-\frac{A}{C}
+\right)N_M
+-
+\left[
+\theta(T(t))+\mu_a(T(t))
+\right]A,
+\label{eq:aquatic_det}
+\end{equation}
+
+and
+
+\begin{equation}
+\frac{dM_s}{dt}
+=
+\theta(T(t))A
+-
+\mu_m(T(t))M_s.
+\label{eq:adult_det}
+\end{equation}
+
+Here,
+
+\[
+k
+=
+\text{fraction of eggs that become female aquatic mosquitoes},
+\]
+
+\[
+C
+=
+\text{aquatic-stage carrying capacity},
+\]
+
+and
+
+\[
+N_M
+=
+\text{total adult female mosquito population}.
+\]
+
+The first term of equation~\eqref{eq:aquatic_det} represents aquatic mosquito production. The density-dependent factor
+
+\[
+1-\frac{A}{C}
+\]
+
+reduces recruitment as the aquatic population approaches its carrying capacity. Aquatic mosquitoes are removed through maturation at rate \(\theta(T(t))A\) and through aquatic mortality at rate \(\mu_a(T(t))A\).
+
+Equation~\eqref{eq:adult_det} describes the adult female population. Adult mosquitoes are gained through maturation from the aquatic class and are lost through temperature-dependent adult mortality.
+
+\subsection{Temperature-Driven Model Structure}
+
+Environmental temperature influences all four life-cycle rates,
+
+\[
+\delta(T(t)),
+\qquad
+\theta(T(t)),
+\qquad
+\mu_a(T(t)),
+\qquad
+\mu_m(T(t)),
+\]
+
+which in turn regulate aquatic production, maturation, aquatic mortality, and adult mortality.
+
+Figure~\ref{fig:temperature_model_structure} summarizes this model structure.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]
+{environmental_temperature_model.png}
+\caption{
+Temperature-driven mosquito population model.
+Environmental temperature \(T(t)\) determines the mosquito life-cycle rates that regulate aquatic and adult female mosquito dynamics.
+}
+\label{fig:temperature_model_structure}
+\end{figure}
+
+% ============================================================
+\section{Environmental Temperature Model}
+% ============================================================
+
+\subsection{Seasonal--Diurnal Temperature Profile}
+
+Following the environmental temperature representation used by Vaidya and Wang \cite{VaidyaWang2021}, the temperature profile is written as
+
+\begin{equation}
+T(t)
+=
+T_a
++
+\varepsilon_m(t)
+\sin\left(
+\frac{2\pi}{365}(t+\phi_m)
+\right)
++
+\varepsilon_d(t)
+\sin\left(
+2\pi(t+\phi_d)
+\right).
+\label{eq:temperature_profile}
+\end{equation}
+
+Here,
+
+\[
+T_a
+=
+\text{average environmental temperature},
+\]
+
+\[
+\varepsilon_m(t)
+=
+\text{seasonal temperature amplitude},
+\]
+
+\[
+\varepsilon_d(t)
+=
+\text{diurnal temperature amplitude},
+\]
+
+\[
+\phi_m
+=
+\text{seasonal phase shift},
+\]
+
+and
+
+\[
+\phi_d
+=
+\text{diurnal phase shift}.
+\]
+
+When \(t\) is measured in days, the seasonal component has period \(365\) days and the diurnal component has period \(1\) day.
+
+The baseline \(T_a\) describes the mean environmental temperature. The seasonal term represents the broad annual warm--cool cycle, while the diurnal term represents temperature variation within each day.
+
+\subsection{Mean-Reverting Seasonal and Diurnal Amplitudes}
+
+Environmental variation is introduced by allowing the amplitudes of the seasonal and diurnal components to vary around long-term mean values. Motivated by the mean-reverting environmental formulation discussed by Allen \cite{Allen2017}, the amplitude dynamics are taken as
+
+\begin{equation}
+d\varepsilon_m(t)
+=
+r_m
+\left(
+\overline{\varepsilon}_m-\varepsilon_m(t)
+\right)dt,
+\label{eq:eps_m}
+\end{equation}
+
+and
+
+\begin{equation}
+d\varepsilon_d(t)
+=
+r_d
+\left(
+\overline{\varepsilon}_d-\varepsilon_d(t)
+\right)dt.
+\label{eq:eps_d}
+\end{equation}
+
+The parameters \(r_m\) and \(r_d\) determine the rate at which the amplitudes return toward the long-term mean values
+\(\overline{\varepsilon}_m\) and
+\(\overline{\varepsilon}_d\), respectively.
+
+When an amplitude exceeds its long-term mean, the corresponding mean-reversion term becomes negative. When it falls below the mean, the term becomes positive. Thus, equations~\eqref{eq:eps_m} and \eqref{eq:eps_d} provide restoring dynamics for the temperature amplitudes.
+
+\subsection{Seasonal Temperature Differential}
+
+Let the seasonal temperature contribution be
+
+\[
+T_m(t)
+=
+\varepsilon_m(t)
+\sin\left(
+\frac{2\pi}{365}(t+\phi_m)
+\right).
+\]
+
+Applying the product and chain rules, together with equation~\eqref{eq:eps_m}, gives the seasonal temperature differential
+
+\begin{equation}
+\begin{aligned}
+dT_m(t)
+&=
+\Bigg[
+\frac{2\pi}{365}
+\varepsilon_m(t)
+\cos\left(
+\frac{2\pi}{365}(t+\phi_m)
+\right)
+\\
+&\qquad+
+r_m
+\left(
+\overline{\varepsilon}_m-\varepsilon_m(t)
+\right)
+\sin\left(
+\frac{2\pi}{365}(t+\phi_m)
+\right)
+\Bigg]dt
++
+\sigma_m\,dW_m(t).
+\end{aligned}
+\label{eq:seasonal_sde}
+\end{equation}
+
+The first drift contribution in equation~\eqref{eq:seasonal_sde} arises from the periodic seasonal oscillation, while the second represents mean reversion of the seasonal amplitude. The stochastic term
+
+\[
+\sigma_m\,dW_m(t)
+\]
+
+represents random environmental variation associated with the seasonal temperature component.
+
+\subsection{Diurnal Temperature Differential}
+
+Similarly, let
+
+\[
+T_d(t)
+=
+\varepsilon_d(t)
+\sin\left(
+2\pi(t+\phi_d)
+\right).
+\]
+
+Applying the product rule and using equation~\eqref{eq:eps_d} yields
+
+\begin{equation}
+\begin{aligned}
+dT_d(t)
+&=
+\Bigg[
+2\pi
+\varepsilon_d(t)
+\cos\left(
+2\pi(t+\phi_d)
+\right)
+\\
+&\qquad+
+r_d
+\left(
+\overline{\varepsilon}_d-\varepsilon_d(t)
+\right)
+\sin\left(
+2\pi(t+\phi_d)
+\right)
+\Bigg]dt
++
+\sigma_d\,dW_d(t).
+\end{aligned}
+\label{eq:diurnal_sde}
+\end{equation}
+
+The stochastic process \(W_d(t)\) represents random environmental variability associated with the diurnal component, and \(\sigma_d\) controls its intensity.
+
+\subsection{Complete Stochastic Temperature Equation}
+
+Because the baseline temperature \(T_a\) is treated as constant in the present formulation,
+
+\[
+dT_a=0.
+\]
+
+Combining equations~\eqref{eq:seasonal_sde} and \eqref{eq:diurnal_sde} gives the complete environmental temperature SDE
+
+\begin{equation}
+\begin{aligned}
+dT(t)
+&=
+\Bigg[
+\frac{2\pi}{365}
+\varepsilon_m(t)
+\cos\left(
+\frac{2\pi}{365}(t+\phi_m)
+\right)
+\\
+&\qquad+
+r_m
+\left(
+\overline{\varepsilon}_m-\varepsilon_m(t)
+\right)
+\sin\left(
+\frac{2\pi}{365}(t+\phi_m)
+\right)
+\\
+&\qquad+
+2\pi
+\varepsilon_d(t)
+\cos\left(
+2\pi(t+\phi_d)
+\right)
+\\
+&\qquad+
+r_d
+\left(
+\overline{\varepsilon}_d-\varepsilon_d(t)
+\right)
+\sin\left(
+2\pi(t+\phi_d)
+\right)
+\Bigg]dt
+\\
+&\quad+
+\sigma_m\,dW_m(t)
++
+\sigma_d\,dW_d(t).
+\end{aligned}
+\label{eq:temperature_sde}
+\end{equation}
+
+Equation~\eqref{eq:temperature_sde} may be written more compactly as
+
+\[
+dT(t)
+=
+b_T(t)\,dt
++
+\sigma_m\,dW_m(t)
++
+\sigma_d\,dW_d(t),
+\]
+
+where \(b_T(t)\) denotes the complete deterministic seasonal--diurnal drift.
+
+Assuming that \(W_m(t)\) and \(W_d(t)\) are independent Wiener processes,
+
+\[
+E[dW_m(t)]
+=
+E[dW_d(t)]
+=
+0.
+\]
+
+Consequently,
+
+\begin{equation}
+E[dT(t)]
+=
+b_T(t)\,dt.
+\label{eq:temperature_mean}
+\end{equation}
+
+Since
+
+\[
+\operatorname{Var}[dW_m(t)]
+=
+\operatorname{Var}[dW_d(t)]
+=
+dt,
+\]
+
+the variance of the stochastic temperature increment is
+
+\begin{equation}
+\operatorname{Var}[dT(t)]
+=
+\left(
+\sigma_m^2+\sigma_d^2
+\right)dt.
+\label{eq:temperature_variance}
+\end{equation}
+
+For a numerical time step \(\Delta t\),
+
+\[
+E[\Delta T]
+=
+b_T(t)\Delta t,
+\]
+
+and
+
+\[
+\operatorname{Var}[\Delta T]
+=
+\left(
+\sigma_m^2+\sigma_d^2
+\right)\Delta t.
+\]
+
+% ============================================================
+\section{Temperature-Dependent Mosquito Life-Cycle Functions}
+% ============================================================
+
+Following Vaidya and Wang \cite{VaidyaWang2021}, environmental temperature is substituted into mosquito life-cycle functions describing oviposition, aquatic mortality, maturation, and adult mortality.
+
+\subsection{Parameter Values}
+
+The parameter values used in the temperature-dependent mosquito life-cycle functions are listed in Table~\ref{tab:parameter_values}.
+
+\begin{longtable}
+{
+p{0.18\textwidth}
+p{0.58\textwidth}
+p{0.18\textwidth}
+}
+
+\caption{
+Parameter values used in the temperature-dependent mosquito life-cycle functions.
+}
+\label{tab:parameter_values}
+\\
+
+\toprule
+\textbf{Parameter}
+&
+\textbf{Description}
+&
+\textbf{Value}
+\\
+\midrule
+\endfirsthead
+
+\toprule
+\textbf{Parameter}
+&
+\textbf{Description}
+&
+\textbf{Value}
+\\
+\midrule
+\endhead
+
+\(k\)
+&
+Fraction of eggs that become female aquatic mosquitoes
+&
+\(0.5\)
+\\
+
+\(\delta_m\)
+&
+Scaling parameter in the oviposition response
+&
+\(9.531\)
+\\
+
+\(b_{\delta}\)
+&
+Shape parameter in the oviposition function
+&
+\(22.55\)
+\\
+
+\(N_{\delta}\)
+&
+Shape exponent in the oviposition function
+&
+\(7.084\)
+\\
+
+\(a_{\delta}\)
+&
+Lower temperature threshold in the oviposition function
+&
+\(0\)
+\\
+
+\(\varepsilon_{\delta}\)
+&
+Small positive baseline value for oviposition
+&
+\(10^{-6}\)
+\\
+
+\(a_{0\mu_a}\)
+&
+Constant coefficient in aquatic mortality
+&
+\(2.914\)
+\\
+
+\(a_{1\mu_a}\)
+&
+Linear coefficient in aquatic mortality
+&
+\(-0.4986\)
+\\
+
+\(a_{2\mu_a}\)
+&
+Quadratic coefficient in aquatic mortality
+&
+\(0.03099\)
+\\
+
+\(a_{3\mu_a}\)
+&
+Cubic coefficient in aquatic mortality
+&
+\(-0.0008236\)
+\\
+
+\(a_{4\mu_a}\)
+&
+Quartic coefficient in aquatic mortality
+&
+\(7.975\times10^{-6}\)
+\\
+
+\(a_{0\theta}\)
+&
+Scaling coefficient in maturation
+&
+\(8.044\times10^{-5}\)
+\\
+
+\(a_{1\theta}\)
+&
+Lower temperature threshold in maturation
+&
+\(11.386\)
+\\
+
+\(a_{2\theta}\)
+&
+Upper temperature threshold in maturation
+&
+\(40.1461\)
+\\
+
+\(\varepsilon_{\theta}\)
+&
+Small positive baseline maturation value
+&
+\(10^{-6}\)
+\\
+
+\(a_{0\mu_m}\)
+&
+Constant coefficient in adult mortality
+&
+\(0.1901\)
+\\
+
+\(a_{1\mu_m}\)
+&
+Linear coefficient in adult mortality
+&
+\(-0.0134\)
+\\
+
+\(a_{2\mu_m}\)
+&
+Quadratic coefficient in adult mortality
+&
+\(2.739\times10^{-4}\)
+\\
+
+\bottomrule
+
+\end{longtable}
+
+\subsection{Oviposition Rate}
+
+The temperature-dependent oviposition rate is
+
+\begin{equation}
+\delta(T)
+=
+\begin{cases}
+\varepsilon_{\delta},
+&
+T<a_{\delta},
+\\[6pt]
+\varepsilon_{\delta}
++
+\dfrac{
+\delta_m
+(T-a_{\delta})^{N_{\delta}}
+}{
+b_{\delta}^{N_{\delta}}
++
+(T-a_{\delta})^{N_{\delta}}
+},
+&
+T\geq a_{\delta}.
+\end{cases}
+\label{eq:delta}
+\end{equation}
+
+The function increases nonlinearly above the lower threshold \(a_{\delta}\) and approaches a saturating response. The parameter \(\delta_m\) controls the magnitude of the temperature-dependent increase, \(b_{\delta}\) determines the temperature scale of the response, and \(N_{\delta}\) controls its steepness.
+
+\subsection{Aquatic Mosquito Mortality}
+
+Aquatic mosquito mortality is represented by
+
+\begin{equation}
+\mu_a(T)
+=
+a_{0\mu_a}
++
+a_{1\mu_a}T
++
+a_{2\mu_a}T^2
++
+a_{3\mu_a}T^3
++
+a_{4\mu_a}T^4.
+\label{eq:mua}
+\end{equation}
+
+The fourth-order polynomial allows aquatic mortality to respond nonlinearly to changes in temperature.
+
+\subsection{Maturation Rate}
+
+The maturation rate from the aquatic stage to the adult stage is
+
+\begin{equation}
+\theta(T)
+=
+\begin{cases}
+\varepsilon_{\theta},
+&
+T<a_{1\theta},
+\\[6pt]
+\varepsilon_{\theta}
++
+a_{0\theta}
+T
+(T-a_{1\theta})
+\sqrt{a_{2\theta}-T},
+&
+a_{1\theta}\leq T\leq a_{2\theta},
+\\[6pt]
+\varepsilon_{\theta},
+&
+T>a_{2\theta}.
+\end{cases}
+\label{eq:theta}
+\end{equation}
+
+The parameters \(a_{1\theta}\) and \(a_{2\theta}\) determine the lower and upper temperature thresholds for the main maturation response.
+
+\subsection{Adult Mosquito Mortality}
+
+Adult mosquito mortality is modeled by
+
+\begin{equation}
+\mu_m(T)
+=
+a_{0\mu_m}
++
+a_{1\mu_m}T
++
+a_{2\mu_m}T^2.
+\label{eq:mum}
+\end{equation}
+
+The quadratic form allows adult mosquito mortality to vary nonlinearly with temperature.
+
+Equations~\eqref{eq:delta}--\eqref{eq:mum} provide the direct connection between the environmental temperature process and mosquito life-cycle dynamics.
+
+% ============================================================
+\section{Data-Driven Temperature Calibration Framework}
+% ============================================================
+
+\subsection{Observed Temperature Data}
+
+Let
+
+\[
+T_{\mathrm{obs}}(t_i)
+\]
+
+denote observed daily mean temperature at time \(t_i\). Let
+
+\[
+T_{\max}(t_i)
+\qquad\text{and}\qquad
+T_{\min}(t_i)
+\]
+
+denote the corresponding daily maximum and minimum temperatures.
+
+The observed temperature series is first converted into consistent units before model fitting. The data are then used to estimate the deterministic seasonal and diurnal components of the environmental temperature model.
+
+\subsection{Estimation of Seasonal Parameters}
+
+The seasonal component is represented by
+
+\[
+T(t)
+=
+T_a
++
+\varepsilon_m
+\sin\left(
+\omega_m(t+\phi_m)
+\right),
+\]
+
+where
+
+\[
+\omega_m
+=
+\frac{2\pi}{365}.
+\]
+
+For parameter estimation, the seasonal model is written in the equivalent form
+
+\[
+T(t)
+=
+T_a
++
+B\sin(\omega_m t)
++
+C\cos(\omega_m t).
+\]
+
+The coefficients \(T_a\), \(B\), and \(C\) can then be estimated by least squares.
+
+The seasonal amplitude is obtained from
+
+\begin{equation}
+\varepsilon_m
+=
+\sqrt{B^2+C^2},
+\label{eq:seasonal_amp_est}
+\end{equation}
+
+and the seasonal phase is calculated as
+
+\begin{equation}
+\phi_m
+=
+\frac{
+\operatorname{atan2}(C,B)
+}{
+\omega_m
+}
+\pmod{365}.
+\label{eq:seasonal_phase_est}
+\end{equation}
+
+These expressions provide a direct data-driven procedure for estimating the baseline temperature, annual seasonal amplitude, and seasonal phase.
+
+\subsection{Estimation of Diurnal Amplitude}
+
+Daily mean temperature does not contain sufficient information to identify the complete within-day temperature cycle. However, daily maximum and minimum temperatures provide information about the magnitude of diurnal variation.
+
+The daily midpoint is defined as
+
+\[
+T_{\mathrm{mid}}(t_i)
+=
+\frac{
+T_{\max}(t_i)+T_{\min}(t_i)
+}{2}.
+\]
+
+The daily diurnal amplitude is estimated by
+
+\begin{equation}
+\varepsilon_d(t_i)
+=
+\frac{
+T_{\max}(t_i)-T_{\min}(t_i)
+}{2}.
+\label{eq:diurnal_amp_est}
+\end{equation}
+
+The corresponding mean diurnal amplitude may be calculated from
+
+\[
+\overline{\varepsilon}_d
+=
+\frac{1}{n}
+\sum_{i=1}^{n}
+\varepsilon_d(t_i).
+\]
+
+The exact diurnal phase cannot be identified from daily maximum and minimum values alone. Therefore, \(\phi_d\) must either be estimated using higher-frequency temperature data or specified as a modeling assumption during preliminary simulations.
+
+\subsection{Deterministic Temperature Evaluation}
+
+Once the seasonal and diurnal quantities have been estimated, the deterministic environmental model is
+
+\[
+T_{\mathrm{det}}(t)
+=
+T_a
++
+\varepsilon_m
+\sin\left(
+\frac{2\pi}{365}(t+\phi_m)
+\right)
++
+\overline{\varepsilon}_d
+\sin\left(
+2\pi(t+\phi_d)
+\right).
+\]
+
+To resolve the diurnal cycle, the model can be simulated using a time step smaller than one day.
+
+If the observational data are daily while the model is evaluated on a finer time grid, modeled temperatures may be aggregated to the daily scale before comparison with observations.
+
+Residuals are defined by
+
+\begin{equation}
+R_i
+=
+T_{\mathrm{obs},i}
+-
+T_{\mathrm{model},i}.
+\label{eq:residual}
+\end{equation}
+
+Model fit may then be evaluated using standard measures such as the root mean squared error,
+
+\[
+\mathrm{RMSE}
+=
+\sqrt{
+\frac{1}{n}
+\sum_{i=1}^{n}
+R_i^2
+},
+\]
+
+and the coefficient of determination,
+
+\[
+R^2
+=
+1-
+\frac{
+\sum_i
+\left(
+T_{\mathrm{obs},i}
+-
+T_{\mathrm{model},i}
+\right)^2
+}{
+\sum_i
+\left(
+T_{\mathrm{obs},i}
+-
+\overline{T}_{\mathrm{obs}}
+\right)^2
+}.
+\]
+
+\subsection{Day-to-Day Temperature Changes}
+
+Because the stochastic differential equation is formulated in terms of temperature increments, day-to-day changes are also considered.
+
+The observed temperature increment is
+
+\[
+\Delta T_{\mathrm{obs},i}
+=
+T_{\mathrm{obs},i+1}
+-
+T_{\mathrm{obs},i},
+\]
+
+and the deterministic-model increment is
+
+\[
+\Delta T_{\mathrm{model},i}
+=
+T_{\mathrm{model},i+1}
+-
+T_{\mathrm{model},i}.
+\]
+
+The innovation process is defined as
+
+\begin{equation}
+I_i
+=
+\Delta T_{\mathrm{obs},i}
+-
+\Delta T_{\mathrm{model},i}.
+\label{eq:innovation}
+\end{equation}
+
+The innovation represents short-term temperature variation not explained by the deterministic seasonal--diurnal model.
+
+\subsection{Preliminary Stochastic-Intensity Estimation}
+
+For a Wiener process,
+
+\[
+\Delta W
+\sim
+N(0,\Delta t).
+\]
+
+Thus, stochastic fluctuations scale with \(\sqrt{\Delta t}\).
+
+A preliminary estimate of the seasonal or short-term environmental noise intensity may be constructed as
+
+\begin{equation}
+\widehat{\sigma}_m
+=
+\frac{
+\operatorname{SD}(I)
+}{
+\sqrt{\Delta t}
+}.
+\label{eq:sigma_m_est}
+\end{equation}
+
+Variation in the estimated diurnal amplitude may be studied through
+
+\[
+\Delta\varepsilon_{d,i}
+=
+\varepsilon_d(t_{i+1})
+-
+\varepsilon_d(t_i),
+\]
+
+leading to the preliminary expression
+
+\begin{equation}
+\widehat{\sigma}_d
+=
+\frac{
+\operatorname{SD}
+\left(
+\Delta\varepsilon_d
+\right)
+}{
+\sqrt{\Delta t}
+}.
+\label{eq:sigma_d_est}
+\end{equation}
+
+These expressions provide preliminary empirical estimates for stochastic model testing. Final parameter values should be reported only after the calibration procedure has been fully evaluated.
+
+% ============================================================
+\section{Event-Rate Formulation of Mosquito Dynamics}
+% ============================================================
+
+The stochastic mosquito model is constructed using the event-rate formulation described by Allen \cite{Allen2017}. Four biological events change the mosquito state variables.
+
+\begin{table}[H]
+
+\centering
+
+\caption{
+Biological events and state changes in the mosquito subsystem.
+}
+
+\label{tab:events}
+
+\begin{tabular}{c l c c}
+
+\toprule
+
+Event
+&
+Biological interpretation
+&
+\(\Delta A\)
+&
+\(\Delta M_s\)
+\\
+
+\midrule
+
+1
+&
+Aquatic mosquito production
+&
+\(1\)
+&
+\(0\)
+\\
+
+2
+&
+Maturation from aquatic to adult stage
+&
+\(-1\)
+&
+\(1\)
+\\
+
+3
+&
+Aquatic mosquito death
+&
+\(-1\)
+&
+\(0\)
+\\
+
+4
+&
+Adult mosquito death
+&
+\(0\)
+&
+\(-1\)
+\\
+
+\bottomrule
+
+\end{tabular}
+
+\end{table}
+
+The corresponding jump vectors are
+
+\[
+\nu_1
+=
+\begin{pmatrix}
+1\\
+0
+\end{pmatrix},
+\qquad
+\nu_2
+=
+\begin{pmatrix}
+-1\\
+1
+\end{pmatrix},
+\]
+
+\[
+\nu_3
+=
+\begin{pmatrix}
+-1\\
+0
+\end{pmatrix},
+\qquad
+\nu_4
+=
+\begin{pmatrix}
+0\\
+-1
+\end{pmatrix}.
+\]
+
+The event rates are
+
+\begin{equation}
+\lambda_1(t)
+=
+k\delta(T(t))
+\left[
+1-\frac{A}{C}
+\right]_+
+N_M,
+\label{eq:lambda1}
+\end{equation}
+
+\begin{equation}
+\lambda_2(t)
+=
+\theta(T(t))A,
+\label{eq:lambda2}
+\end{equation}
+
+\begin{equation}
+\lambda_3(t)
+=
+\mu_a(T(t))A,
+\label{eq:lambda3}
+\end{equation}
+
+and
+
+\begin{equation}
+\lambda_4(t)
+=
+\mu_m(T(t))M_s.
+\label{eq:lambda4}
+\end{equation}
+
+Here,
+
+\[
+[x]_+
+=
+\max(x,0),
+\]
+
+which ensures that the aquatic production rate remains nonnegative.
+
+The deterministic drift generated by the event system is
+
+\[
+f(X(t))
+=
+\sum_{i=1}^{4}
+\nu_i\lambda_i(t),
+\]
+
+or explicitly,
+
+\begin{equation}
+f(X(t))
+=
+\begin{pmatrix}
+\lambda_1(t)-\lambda_2(t)-\lambda_3(t)
+\\
+\lambda_2(t)-\lambda_4(t)
+\end{pmatrix}.
+\label{eq:mosquito_drift}
+\end{equation}
+
+% ============================================================
+\section{Stochastic Mosquito Population Model}
+% ============================================================
+
+\subsection{Diffusion Approximation}
+
+Following Allen \cite{Allen2017}, each biological event contributes a stochastic term proportional to the square root of its event rate.
+
+For event \(i\), the stochastic contribution has the form
+
+\[
+\nu_i
+\sqrt{\lambda_i(t)}
+\,dW_i(t),
+\]
+
+where \(W_i(t)\) denotes the Wiener process associated with the event.
+
+The stochastic mosquito system is therefore expressed as
+
+\[
+dX(t)
+=
+\left[
+\sum_{i=1}^{4}
+\nu_i\lambda_i(t)
+\right]dt
++
+\sum_{i=1}^{4}
+\nu_i
+\sqrt{\lambda_i(t)}
+\,dW_i(t).
+\]
+
+\subsection{Expanded Stochastic Mosquito Equations}
+
+The aquatic mosquito SDE is
+
+\begin{equation}
+\begin{aligned}
+dA(t)
+&=
+\left[
+\lambda_1(t)
+-
+\lambda_2(t)
+-
+\lambda_3(t)
+\right]dt
+\\
+&\quad+
+\sqrt{\lambda_1(t)}\,dW_1(t)
+-
+\sqrt{\lambda_2(t)}\,dW_2(t)
+-
+\sqrt{\lambda_3(t)}\,dW_3(t).
+\end{aligned}
+\label{eq:aquatic_sde}
+\end{equation}
+
+The adult female mosquito SDE is
+
+\begin{equation}
+\begin{aligned}
+dM_s(t)
+&=
+\left[
+\lambda_2(t)
+-
+\lambda_4(t)
+\right]dt
+\\
+&\quad+
+\sqrt{\lambda_2(t)}\,dW_2(t)
+-
+\sqrt{\lambda_4(t)}\,dW_4(t).
+\end{aligned}
+\label{eq:adult_sde}
+\end{equation}
+
+The Wiener process associated with maturation appears in both equations because maturation simultaneously removes one individual from the aquatic stage and adds one individual to the adult stage.
+
+\subsection{Matrix Representation}
+
+Let
+
+\[
+dW(t)
+=
+\begin{pmatrix}
+dW_1(t)\\
+dW_2(t)\\
+dW_3(t)\\
+dW_4(t)
+\end{pmatrix}.
+\]
+
+The diffusion matrix is
+
+\[
+G(X(t))
+=
+\begin{pmatrix}
+\sqrt{\lambda_1(t)}
+&
+-\sqrt{\lambda_2(t)}
+&
+-\sqrt{\lambda_3(t)}
+&
+0
+\\[6pt]
+0
+&
+\sqrt{\lambda_2(t)}
+&
+0
+&
+-\sqrt{\lambda_4(t)}
+\end{pmatrix}.
+\]
+
+The stochastic mosquito system can therefore be written in matrix form as
+
+\begin{equation}
+dX(t)
+=
+f(X(t))dt
++
+G(X(t))dW(t).
+\label{eq:matrix_sde}
+\end{equation}
+
+\subsection{Instantaneous Covariance Structure}
+
+The instantaneous covariance matrix of the mosquito diffusion is
+
+\[
+C(X(t))
+=
+G(X(t))G(X(t))^{T}.
+\]
+
+This gives
+
+\begin{equation}
+C(X(t))
+=
+\begin{pmatrix}
+\lambda_1+\lambda_2+\lambda_3
+&
+-\lambda_2
+\\[4pt]
+-\lambda_2
+&
+\lambda_2+\lambda_4
+\end{pmatrix}.
+\label{eq:covariance}
+\end{equation}
+
+The diagonal entries describe the instantaneous variance contributions for the aquatic and adult mosquito populations. The negative off-diagonal term arises from the maturation event because the same event decreases the aquatic population and increases the adult population.
+
+% ============================================================
+\section{Numerical Simulation Framework}
+% ============================================================
+
+\subsection{Simulation of the Temperature Process}
+
+The stochastic temperature model in equation~\eqref{eq:temperature_sde} may be simulated numerically using the Euler--Maruyama method.
+
+For a numerical time step \(\Delta t\), the Wiener increments are approximated by
+
+\[
+\Delta W_m
+=
+\sqrt{\Delta t}\,Z_m,
+\qquad
+\Delta W_d
+=
+\sqrt{\Delta t}\,Z_d,
+\]
+
+where
+
+\[
+Z_m,Z_d
+\sim
+N(0,1).
+\]
+
+The numerical temperature update is
+
+\begin{equation}
+T_{n+1}
+=
+T_n
++
+b_T(t_n)\Delta t
++
+\sigma_m\Delta W_m
++
+\sigma_d\Delta W_d.
+\label{eq:temperature_EM}
+\end{equation}
+
+If the amplitude processes are simulated dynamically, the corresponding mean-reversion equations may be updated simultaneously. Alternatively, an initial numerical implementation may evaluate the amplitudes at their mean values in order to isolate the effect of the periodic drift and stochastic temperature perturbations.
+
+\subsection{Simulation of Mosquito Dynamics}
+
+At each simulation time, the current environmental temperature is substituted into the mosquito life-cycle functions
+
+\[
+\delta(T(t)),
+\qquad
+\theta(T(t)),
+\qquad
+\mu_a(T(t)),
+\qquad
+\mu_m(T(t)).
+\]
+
+These quantities determine the event rates
+
+\[
+\lambda_1(t),
+\qquad
+\lambda_2(t),
+\qquad
+\lambda_3(t),
+\qquad
+\lambda_4(t).
+\]
+
+The mosquito Wiener increments are approximated by
+
+\[
+\Delta W_i
+=
+\sqrt{\Delta t}\,Z_i,
+\]
+
+where the \(Z_i\) are independent standard normal random variables.
+
+The state variables \(A(t)\) and \(M_s(t)\) are then updated using the Euler--Maruyama approximations corresponding to equations~\eqref{eq:aquatic_sde} and \eqref{eq:adult_sde}.
+
+The complete computational sequence can therefore be summarized as
+
+\[
+\text{temperature data}
+\longrightarrow
+T(t)
+\longrightarrow
+\delta(T),\theta(T),\mu_a(T),\mu_m(T)
+\longrightarrow
+\lambda_1,\lambda_2,\lambda_3,\lambda_4
+\longrightarrow
+A(t),M_s(t).
+\]
+
+% ============================================================
+\section{Discussion}
+% ============================================================
+
+
+% ============================================================
+\clearpage
+\section{Conclusion}
+% ============================================================
+
+
+
+% ============================================================
+\clearpage
+\begin{thebibliography}{99}
+% ============================================================
+
+\bibitem{VaidyaWang2021}
+N. K. Vaidya and F.-B. Wang,
+``Persistence of Mosquito Vector and Dengue:
+Impact of Seasonal and Diurnal Temperature Variations,''
+\textit{Discrete and Continuous Dynamical Systems - Series B},
+2021.
+
+\bibitem{Allen2017}
+L. J. S. Allen,
+``A Primer on Stochastic Epidemic Models:
+Formulation, Numerical Simulation, and Analysis,''
+\textit{Infectious Disease Modelling},
+vol.~2,
+pp.~128--142,
+2017.
+
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,1 @@
+2. In Step 6, delete the old code and paste this instead:

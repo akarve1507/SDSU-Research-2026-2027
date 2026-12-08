@@ -1,0 +1,98 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.75in]{geometry}
+\usepackage{graphicx,booktabs,amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{titlesec}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.4em}
+\definecolor{blu}{HTML}{2A78D6}
+\titleformat{\section}{\LARGE\bfseries\color{blu}}{}{0em}{}
+\titleformat{\subsection}{\large\bfseries}{}{0em}{}
+\titlespacing*{\subsection}{0pt}{0.6em}{0.3em}
+\pagestyle{plain}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries MMNN Prediction: Plots}\\[4pt]
+{\large Temperature model and mosquito population model, Dhaka 2022--2024}
+\end{center}
+
+% ======================= TEMPERATURE =======================
+\section*{Part 1. Temperature}
+
+\subsection*{1. Error regression line for the MMNN prediction (perfect: slope 0, intercept 0)}
+\begin{center}\includegraphics[width=0.92\textwidth]{t_reg.png}\end{center}
+{\small Top row: MMNN vs.\ stochastic equations. Bottom row: MMNN vs.\ actual data. Error = MMNN prediction $-$ true value.}
+
+\newpage
+\subsection*{2. t-test (two-sample) between the true value \(x\) and the best-fit line value \(\hat y = m x + c\)}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{llcccccc}
+\toprule
+\textbf{Horizon} & \textbf{Compared with} & \(m\) & \(c\) (°C) & \textbf{Mean }\(x\) & \textbf{Mean }\(\hat y\) & \(t\) & \(p\) \\
+\midrule
+1 day  & Stochastic equations & 0.9915 & 0.243 & 27.139 & 27.151 & \(-0.068\) & \textbf{0.946} \\
+7 days & Stochastic equations & 0.9912 & 0.253 & 27.273 & 27.287 & \(-0.091\) & \textbf{0.928} \\
+1 day  & Actual data          & 0.9265 & 2.024 & 27.121 & 27.151 & \(-0.182\) & \textbf{0.856} \\
+7 days & Actual data          & 0.7620 & 6.592 & 27.157 & 27.287 & \(-0.858\) & \textbf{0.391} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\small p above 0.05 = not statistically different. All four: \textbf{not statistically different}.}
+\end{center}
+
+% ======================= MOSQUITO =======================
+\vspace{1em}
+\section*{Part 2. Mosquito population}
+
+\subsection*{3. Temperature-dependent mosquito rates (Vaidya--Wang) over Dhaka temperatures}
+\begin{center}\includegraphics[width=0.92\textwidth]{m_rates.png}\end{center}
+
+\newpage
+\subsection*{4. Combined model, deterministic: temperature, aquatic, and adult female mosquitoes}
+\begin{center}\includegraphics[width=0.85\textwidth]{m_comb1.png}\end{center}
+
+\newpage
+\subsection*{5. Deterministic vs.\ 3 stochastic runs}
+\begin{center}\includegraphics[width=0.85\textwidth]{m_comb2.png}\end{center}
+
+\subsection*{6. 200 stochastic runs: 95\%, 90\%, 85\% bands}
+\begin{center}\includegraphics[width=0.85\textwidth]{m_comb3.png}\end{center}
+
+\newpage
+\subsection*{7. MMNN prediction of adult female mosquitoes, 1 day and 7 days ahead}
+\begin{center}\includegraphics[width=\textwidth]{m_mmnn0.png}\end{center}
+{\small Grey: mosquito model driven by the actual Dhaka temperature. Blue: stochastic equations (Monte Carlo). Orange dashed: MMNN prediction.}
+
+\newpage
+\subsection*{8. MMNN vs.\ stochastic equations (adult females)}
+\begin{center}\includegraphics[width=0.85\textwidth]{m_mmnn1.png}\end{center}
+
+\subsection*{9. Error of the MMNN during training}
+\begin{center}\includegraphics[width=0.85\textwidth]{m_mmnn2.png}\end{center}
+
+\newpage
+\subsection*{10. Error regression line for the MMNN prediction (perfect: slope 0, intercept 0)}
+\begin{center}\includegraphics[width=0.92\textwidth]{m_mmnn3.png}\end{center}
+
+\subsection*{11. t-test (two-sample), adult females, MMNN vs.\ stochastic equations}
+\begin{center}
+\renewcommand{\arraystretch}{1.35}
+\begin{tabular}{lcccccc}
+\toprule
+\textbf{Horizon} & \(m\) & \(c\) & \textbf{Mean }\(x\) & \textbf{Mean }\(\hat y\) & \(t\) & \(p\) \\
+\midrule
+1 day  & 1.00019 & \(-6.20\)  & 33{,}587.7 & 33{,}588.0 & \(-0.0013\) & \textbf{0.999} \\
+7 days & 1.00183 & \(-57.81\) & 33{,}601.5 & 33{,}605.3 & \(-0.0157\) & \textbf{0.987} \\
+\bottomrule
+\end{tabular}
+
+\smallskip
+{\small Both: \textbf{not statistically different}.}
+\end{center}
+
+\subsection*{12. Error vs.\ number of hidden layers (adult females, 1 day ahead)}
+\begin{center}\includegraphics[width=0.6\textwidth]{m_mmnn4.png}\end{center}
+
+\end{document}

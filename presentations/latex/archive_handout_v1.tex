@@ -1,0 +1,409 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=0.9in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{float}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[most]{tcolorbox}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.5em}
+\setlist{itemsep=2pt, topsep=2pt}
+
+\definecolor{eqblue}{HTML}{2A78D6}
+\definecolor{eqbg}{HTML}{EEF4FC}
+\definecolor{notebg}{HTML}{F4F4F1}
+\definecolor{ink}{HTML}{1F1F1D}
+
+\titleformat{\section}{\Large\bfseries\color{ink}}{Part \thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{eqblue}}{}{0em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.6em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+\renewcommand{\thesection}{\Alph{section}}
+
+% Equation box: title + equation + one-line meaning
+\newtcolorbox{eqbox}[1]{enhanced, breakable, colback=eqbg, colframe=eqblue,
+  boxrule=0.8pt, arc=2pt, left=6pt, right=6pt, top=4pt, bottom=4pt,
+  fonttitle=\bfseries, title={#1}}
+% Plain note box
+\newtcolorbox{notebox}[1][What it shows]{enhanced, breakable, colback=notebg, colframe=notebg,
+  boxrule=0pt, arc=2pt, left=6pt, right=6pt, top=3pt, bottom=3pt,
+  fonttitle=\bfseries\color{ink}, coltitle=ink, title={#1}, attach title to upper={\ }}
+
+\newcommand{\plot}[3]{% #1 = title, #2 = file, #3 = width
+  \subsection{#1}
+  \begin{center}\includegraphics[width=#3\textwidth]{#2}\end{center}}
+
+\begin{document}
+
+% ============================================================ title
+\begin{center}
+{\LARGE\bfseries Stochastic Temperature Model and Deep Learning (Deep BSDE)}\\[6pt]
+{\large Equations, parameters, and plots: Dhaka, Bangladesh, 2022--2024}\\[10pt]
+Anusha A. Karve \quad\textbullet\quad Supervisor: Prof.\ Naveen K. Vaidya \quad\textbullet\quad San Diego State University
+\end{center}
+
+\vspace{4pt}
+\begin{tcolorbox}[colback=notebg, colframe=notebg, arc=2pt]
+\textbf{What this project does.}
+\begin{enumerate}[leftmargin=*]
+\item Builds a \textbf{stochastic (random) temperature model} for Dhaka: average temperature + a yearly (seasonal) wave + a day--night (diurnal) wave, each with random variation.
+\item Estimates \textbf{all model parameters from real daily temperature data} (1 Jan 2022 -- 31 Dec 2024, 1096 days).
+\item Checks the model against the data (Plots 1--6).
+\item Applies the \textbf{deep BSDE neural network} method (Han, Jentzen, and E, PNAS 2018) to the temperature model to predict temperature 1 day and 7 days ahead, and compares it with the stochastic equations and the real data (Plots 7--10).
+\end{enumerate}
+\end{tcolorbox}
+
+% ============================================================
+\section{Stochastic temperature model}
+% ============================================================
+
+\subsection{Notation}
+\[
+\theta_m(t)=\frac{2\pi}{\tau_m}(t+\phi_m),\qquad
+\theta_d(t)=\frac{2\pi}{\tau_d}(t+\phi_d),\qquad
+\tau_m=365\text{ days},\quad \tau_d=1\text{ day},\quad t \text{ in days.}
+\]
+
+\begin{eqbox}{Equation 1. Temperature model}
+\[
+T(t)=T_m+A(t)+B(t)
+\]
+\textbf{Meaning:} temperature = mean temperature \(T_m\) + seasonal part \(A(t)\) (summer/winter) + diurnal part \(B(t)\) (day/night).
+\end{eqbox}
+
+\begin{eqbox}{Equation 2. Definitions of the two parts}
+\[
+A(t)=\varepsilon_m(t)\sin\theta_m(t),\qquad B(t)=\varepsilon_d(t)\sin\theta_d(t)
+\]
+\textbf{Meaning:} each part is a sine wave; \(\varepsilon_m(t)\) and \(\varepsilon_d(t)\) are the sizes (amplitudes) of the seasonal and day--night waves.
+\end{eqbox}
+
+\begin{eqbox}{Equation 3. Mean-reverting amplitudes}
+\[
+d\varepsilon_m=r_m\left(\overline{\varepsilon}_m-\varepsilon_m\right)dt,\qquad
+d\varepsilon_d=r_d\left(\overline{\varepsilon}_d-\varepsilon_d\right)dt
+\]
+\textbf{Meaning:} the wave sizes can change, but are always pulled back to their long-term average sizes \(\overline{\varepsilon}_m\), \(\overline{\varepsilon}_d\) at rates \(r_m\), \(r_d\).
+\end{eqbox}
+
+\begin{eqbox}{Equation 4. Stochastic equation for the seasonal part \(A(t)\)}
+\[
+dA=\left[r_m\overline{\varepsilon}_m\sin\theta_m-r_mA+\frac{2\pi}{\tau_m}A\,\frac{\cos\theta_m}{\sin\theta_m}\right]dt+\sigma_m\,dW_m
+\]
+\textbf{Meaning:} obtained from Equations 2--3 by the product rule and \(\varepsilon_m=A/\sin\theta_m\); \(\sigma_m\,dW_m\) adds random day-to-day variation (\(W_m\) = Wiener process).
+\end{eqbox}
+
+\begin{eqbox}{Equation 5. Stochastic equation for the diurnal part \(B(t)\)}
+\[
+dB=\left[r_d\overline{\varepsilon}_d\sin\theta_d-r_dB+\frac{2\pi}{\tau_d}B\,\frac{\cos\theta_d}{\sin\theta_d}\right]dt+\sigma_d\,dW_d
+\]
+\textbf{Meaning:} same construction for the day--night wave; \(\sigma_d\,dW_d\) adds random variation.
+\end{eqbox}
+
+\begin{eqbox}{Equation 6. Analytical solution and average temperature}
+\[
+A(t)=\sin\theta_m(t)\left[\overline{\varepsilon}_m+\sigma_m\int_0^t\frac{e^{-r_m(t-s)}}{\sin\theta_m(s)}\,dW_m(s)\right]
+\qquad(\text{same form for }B(t))
+\]
+\[
+E[T(t)]=T_m+\overline{\varepsilon}_m\sin\theta_m(t)+\overline{\varepsilon}_d\sin\theta_d(t)
+\]
+\textbf{Meaning:} solved with an integrating factor (starting on the average wave). On average, the model gives the smooth Vaidya--Wang temperature profile; the random part makes it wiggle around this curve.
+\end{eqbox}
+
+\subsection{Parameters (all estimated from the Dhaka data)}
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{c c l l}
+\toprule
+\textbf{Parameter} & \textbf{Value} & \textbf{Meaning} & \textbf{How it was found} \\
+\midrule
+\(T_m\) & \(27.11\,^\circ\)C & Mean temperature & Average of daily mean temperature \\
+\(\overline{\varepsilon}_m\) & \(4.54\,^\circ\)C & Size of seasonal wave & Sine fit for each year, averaged \\
+\(\phi_m\) & \(268.40\) days & Timing of seasonal wave & Sine fit to all data \\
+\(r_m\) & \(0.111\) /day & Seasonal pull-back rate & Regression on Equation 4 \\
+\(\sigma_m\) & \(1.037\,^\circ\)C/\(\sqrt{\text{day}}\) & Seasonal randomness & Spread of regression residuals \\
+\(\overline{\varepsilon}_d\) & \(3.86\,^\circ\)C & Size of day--night wave & Average of \((T_{\max}-T_{\min})/2\) \\
+\(\phi_d\) & \(0.625\) day & Timing of day--night wave & Assumed: peak at 3 PM \\
+\(r_d\) & \(0.278\) /day & Day--night pull-back rate & Regression on daily amplitude \\
+\(\sigma_d\) & \(0.884\,^\circ\)C/\(\sqrt{\text{day}}\) & Day--night randomness & Spread of regression residuals \\
+\(\tau_m,\ \tau_d\) & 365, 1 days & Periods & Fixed \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Notes.} Data in \(^\circ\)F were converted to \(^\circ\)C. The diurnal amplitude is half the daily range because \(B\) goes from \(-\varepsilon_d\) to \(+\varepsilon_d\). In the regression for \(r_m\), 69 of 1095 days with \(|\sin\theta_m|<0.1\) (near April and October) were left out to avoid dividing by almost zero. The fitted average profile is
+\(T_{\mathrm{det}}(t)=27.11+4.54\sin\!\big(\tfrac{2\pi}{365}(t+268.40)\big)+3.86\sin\!\big(2\pi(t+0.625)\big)\).
+
+\subsection{How the model is simulated}
+\begin{itemize}[leftmargin=*]
+\item \textbf{\(A(t)\):} Euler--Maruyama on Equation 4 with a 1-day step; \(|\sin\theta_m|\) is kept \(\ge 0.1\) in the denominator.
+\item \textbf{\(B(t)\):} \(\sin\theta_d=0\) twice every day, so Equation 5 is simulated through its amplitude: step \(\varepsilon_d\) (Equation 3 + noise) every hour, then \(B=\varepsilon_d\sin\theta_d\). (Simulating Equation 5 directly shrank the day--night swing to 1.58\,\(^\circ\)C instead of 3.86\,\(^\circ\)C.)
+\item \textbf{\(T(t)\):} \(T_m+A+B\) on an hourly grid. For uncertainty bands, the model is run \textbf{200 times}.
+\end{itemize}
+
+% ============================================================
+\section{Results of the temperature model}
+% ============================================================
+
+\plot{Plot 1. Seasonal part: data vs.\ stochastic simulation vs.\ average curve}{figs/fig_seasonal.png}{1}
+\begin{notebox}
+The average curve (dashed) follows the timing of summer and winter in all three years. One random simulation (blue) wiggles around it, like real weather. Real winter cold spells (Jan 2023: 16.2\,\(^\circ\)C, Jan 2024: 14.1\,\(^\circ\)C) are colder than the curve. Error vs.\ data: average curve RMSE \(=2.36\,^\circ\)C.
+\end{notebox}
+
+\plot{Plot 2. Day--night part \(B(t)\)}{figs/fig_diurnal.png}{1}
+\begin{notebox}
+(a) The simulated day--night wave reaches the real daily range (grey band) each day. (b) The simulated and real daily amplitudes have almost the same distribution: mean \(3.94\) vs.\ \(3.86\,^\circ\)C; median \(3.97\) vs.\ \(3.88\,^\circ\)C. Real amplitudes are larger in the dry season (\(\sim\)4.5--5\,\(^\circ\)C) than in the monsoon (\(\sim\)2.6--3\,\(^\circ\)C); the model uses one average size.
+\end{notebox}
+
+\plot{Plot 3. Complete temperature \(T(t)=T_m+A(t)+B(t)\)}{figs/fig_complete.png}{1}
+\begin{notebox}
+(a) Hour by hour, the model rises in the afternoon and falls at night inside the real daily min--max range. (b) Over 3 years, the daily mean follows the seasons.
+
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & \textbf{Real data} & \textbf{Model} \\
+\midrule
+Mean of daily mean temperature & 27.11\,\(^\circ\)C & 27.46\,\(^\circ\)C \\
+Mean of daily maximum & 31.28\,\(^\circ\)C & 31.40\,\(^\circ\)C \\
+Mean of daily minimum & 23.56\,\(^\circ\)C & 23.49\,\(^\circ\)C \\
+Mean day--night amplitude & 3.86\,\(^\circ\)C & 3.94\,\(^\circ\)C \\
+\bottomrule
+\end{tabular}
+\end{center}
+The average curve explains about \textbf{65\%} of the day-to-day variation in the data (\(R^2=0.649\), RMSE \(=2.36\,^\circ\)C).
+\end{notebox}
+
+\plot{Plot 4. Three random runs of the model (sample paths)}{figs/fig_paths.png}{1}
+\begin{notebox}
+All runs start on the average curve (dashed) and slowly drift apart because each gets different random kicks. Every run still follows the same summer/winter pattern as the real data (grey).
+\end{notebox}
+
+\plot{Plot 5. Uncertainty bands from 200 runs}{figs/fig_bands.png}{1}
+\begin{notebox}
+The shaded bands show where 95\%, 90\%, and 85\% of the 200 runs fall on each day. The share of real days inside each band is very close to the band size, so \textbf{the model's randomness is the right size}:
+
+\begin{center}
+\begin{tabular}{ccc}
+\toprule
+\textbf{Band} & \textbf{Expected} & \textbf{Real days inside} \\
+\midrule
+2.5th--97.5th percentile & 95\% & 93.0\% \\
+5th--95th percentile & 90\% & 88.8\% \\
+7.5th--92.5th percentile & 85\% & 84.1\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+The bands widen around April and October, where \(\sin\theta_m\approx0\) in Equation 4 makes the randomness larger.
+\end{notebox}
+
+\plot{Plot 6. 95\% band of the real data vs.\ 95\% band of the model}{figs/fig_databand.png}{1}
+\begin{notebox}
+Orange = range of the real data around each date (31-day window); blue = range of the model. The model band covers \textbf{92.8\%} of the data band. The model band is wider (9.37 vs.\ 5.09\,\(^\circ\)C), mainly because of the April/October bulges. January cold spells fall below the model band.
+\end{notebox}
+
+% ============================================================
+\section{Deep learning: the deep BSDE method}
+% ============================================================
+
+\subsection{Idea in four steps}
+\begin{enumerate}[leftmargin=*]
+\item Start from a \textbf{real day} in the data: its real temperature gives the starting \(A\) and \(\varepsilon_d\) (so \(B\)).
+\item Run the \textbf{stochastic temperature equations} (Equations 3--4) forward as random paths.
+\item A \textbf{neural network} learns to predict the temperature \(h\) days later (\(h=1\) and \(h=7\)): daily mean, maximum, and minimum.
+\item Compare the network with (i) the stochastic equations (Monte Carlo average of 2000 paths per day) and (ii) the \textbf{real data}.
+\end{enumerate}
+
+\begin{eqbox}{Equation 7. Random paths (forward SDE)}
+\[
+dX_t=\mu(t,X_t)\,dt+\Sigma\,dW_t,\qquad X_t=\big(A(t),\varepsilon_d(t)\big),\qquad
+\mu=\begin{pmatrix}\text{drift of Eq. 4}\\ r_d(\overline{\varepsilon}_d-\varepsilon_d)\end{pmatrix},\quad
+\Sigma=\begin{pmatrix}\sigma_m&0\\0&\sigma_d\end{pmatrix}
+\]
+\textbf{Meaning:} this is our temperature model, written for the computer; \(B=\varepsilon_d\sin\theta_d\).
+\end{eqbox}
+
+\begin{eqbox}{Equation 8. What the network predicts}
+\[
+u(t_0,x)=E\big[g(X_{t_0+h})\,\big|\,X_{t_0}=x\big],\qquad
+g=\begin{pmatrix}T_m+A\\ T_m+A+\varepsilon_d\\ T_m+A-\varepsilon_d\end{pmatrix}
+=\begin{pmatrix}\text{daily mean}\\ \text{daily max}\\ \text{daily min}\end{pmatrix}
+\]
+\textbf{Meaning:} the expected daily mean, max, and min temperature \(h\) days after a real starting day. Max and min are included because the daily mean only tests \(A(t)\) (the day--night part averages to zero over a day).
+\end{eqbox}
+
+\begin{eqbox}{Equation 9. Deep BSDE step and training loss}
+\[
+Y_{n+1}=Y_n+Z_n\,\Delta W_n,\qquad Y_0=\text{network}(t_0,X_0),\quad Z_n=\text{network}_n(t_n,X_n)
+\]
+\[
+\text{Loss}=E\Big[\big|Y_N-g(X_N)\big|^2\Big]
+\]
+\textbf{Meaning:} small neural networks at each time step learn \(Z_n\); training makes the end value \(Y_N\) match the true end value \(g(X_N)\). After training, \(Y_0\) is the prediction.
+\end{eqbox}
+
+\subsection{The network}
+\begin{center}
+\begin{tikzpicture}[
+  font=\small,
+  st/.style={draw, rounded corners=2pt, minimum width=13mm, minimum height=7mm, fill=gray!8},
+  nn/.style={draw, rounded corners=2pt, minimum width=13mm, minimum height=7mm, fill=blue!10},
+  yy/.style={draw, rounded corners=2pt, minimum width=13mm, minimum height=7mm, fill=orange!15},
+  ar/.style={-{Stealth[length=2mm]}, thick},
+  da/.style={-{Stealth[length=2mm]}, thick, dashed}]
+\node[st] (x0) at (0,0) {\(X_0\)};
+\node[st] (x1) at (2.6,0) {\(X_1\)};
+\node[st] (x2) at (5.2,0) {\(X_2\)};
+\node      (xd) at (7.0,0) {\(\cdots\)};
+\node[st] (xN) at (8.8,0) {\(X_N\)};
+\node[nn] (u0) at (0,-1.5) {network\(_0\)};
+\node[nn] (n1) at (2.6,-1.5) {network\(_1\)};
+\node[nn] (n2) at (5.2,-1.5) {network\(_2\)};
+\node[yy] (y0) at (0,-3.0) {\(Y_0,Z_0\)};
+\node[yy] (y1) at (2.6,-3.0) {\(Y_1,Z_1\)};
+\node[yy] (y2) at (5.2,-3.0) {\(Y_2,Z_2\)};
+\node      (yd) at (7.0,-3.0) {\(\cdots\)};
+\node[yy] (yN) at (8.8,-3.0) {\(Y_N\)};
+\node[st, fill=green!12] (g) at (8.8,-1.5) {\(g(X_N)\)};
+\draw[ar] (x0) -- node[above]{\scriptsize \(\Delta W_0\)} (x1);
+\draw[ar] (x1) -- node[above]{\scriptsize \(\Delta W_1\)} (x2);
+\draw[ar] (x2) -- (xd); \draw[ar] (xd) -- (xN);
+\draw[ar] (x0) -- (u0); \draw[ar] (x1) -- (n1); \draw[ar] (x2) -- (n2);
+\draw[ar] (u0) -- (y0); \draw[ar] (n1) -- (y1); \draw[ar] (n2) -- (y2);
+\draw[ar] (y0) -- (y1); \draw[ar] (y1) -- (y2); \draw[ar] (y2) -- (yd); \draw[ar] (yd) -- (yN);
+\draw[ar] (xN) -- (g);
+\draw[da] (g) -- node[right]{\scriptsize compare (loss)} (yN);
+\end{tikzpicture}
+\end{center}
+Top row: random temperature paths. Middle: one small network per time step. Bottom: the BSDE value \(Y\) moves forward; at the end it is compared with the true end value.
+
+\begin{table}[H]
+\centering
+\renewcommand{\arraystretch}{1.1}
+\begin{tabular}{ll}
+\toprule
+\textbf{Setting} & \textbf{Value} \\
+\midrule
+Prediction horizons & 1 day and 7 days ahead \\
+Time steps & 24 (1 hour each) for 1 day; 28 (6 hours each) for 7 days \\
+Each small network & input 4 \(\to\) 14 \(\to\) 14 \(\to\) output (2 hidden layers), ReLU, batch normalization \\
+Network inputs & \(A\), \(\varepsilon_d\), \(\sin\theta_m\), \(\cos\theta_m\) (scaled) \\
+Training & Adam, 3000 steps, learning rate 0.01, then 0.001 after step 1800 \\
+Paths per training step & 256 \\
+Independent runs & 5 per horizon \\
+Reference answer & Monte Carlo: average of 2000 paths from each real starting day \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ============================================================
+\section{Results of the deep BSDE method}
+% ============================================================
+
+\subsection{Table 1. Did the network learn the stochastic equations?}
+Relative error between the network and the stochastic equations (mean and SD over 5 runs):
+\begin{table}[H]
+\centering
+\begin{tabular}{lccc}
+\toprule
+ & \textbf{Daily mean} & \textbf{Daily max} & \textbf{Daily min} \\
+\midrule
+1 day ahead & \(0.27\% \pm 0.05\%\) & \(0.25\% \pm 0.03\%\) & \(0.35\% \pm 0.05\%\) \\
+7 days ahead & \(0.35\% \pm 0.05\%\) & \(0.36\% \pm 0.04\%\) & \(0.49\% \pm 0.06\%\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{notebox}[Meaning]
+The network is within half a percent of the stochastic equations, and all 5 runs agree. Training time: about 3 minutes per run.
+\end{notebox}
+
+\subsection{Table 2. How close are the predictions to the real data?}
+Typical error (RMSE, \(^\circ\)C) of the predicted temperature against the real Dhaka temperature:
+\begin{table}[H]
+\centering
+\begin{tabular}{llccc}
+\toprule
+ & & \textbf{Average curve} & \textbf{Stochastic equations} & \textbf{Deep BSDE network} \\
+ & & (ignores today's data) & (Monte Carlo) & \\
+\midrule
+1 day ahead & Daily mean & 2.36 & 1.03 & \textbf{1.03} \\
+ & Daily max & 2.94 & 1.66 & \textbf{1.65} \\
+ & Daily min & 2.47 & 1.21 & \textbf{1.20} \\
+\midrule
+7 days ahead & Daily mean & 2.37 & 1.90 & \textbf{1.88} \\
+ & Daily max & 2.94 & 2.47 & \textbf{2.46} \\
+ & Daily min & 2.47 & 2.04 & \textbf{2.03} \\
+\bottomrule
+\end{tabular}
+\end{table}
+\begin{notebox}[Meaning]
+Starting from today's real temperature, the model predicts \textbf{tomorrow within about 1\,\(^\circ\)C} and \textbf{next week within about 1.9\,\(^\circ\)C}, compared with 2.4\,\(^\circ\)C for the average curve. As relative error: about 3\% (1 day) and 6\% (7 days), against 7.5\% for the average curve. The network and the stochastic equations give the same accuracy.
+\end{notebox}
+
+\plot{Plot 7. Network vs.\ stochastic equations (each dot = one starting day)}{figs/bsde_scatter.png}{1}
+\begin{notebox}
+Dots on the dashed line mean the network and the equations predict the same temperature. For 1 day almost all dots are on the line; for 7 days there is a little more spread on warm spring and autumn days.
+\end{notebox}
+
+\plot{Plot 8. Error of the network during training}{figs/bsde_error.png}{1}
+\begin{notebox}
+The error starts at about 13\% and drops below 1\% within 200 steps. At step 1800 the learning rate is reduced 10 times, and the error drops further and steadies. Final error: \textbf{0.29\% \(\pm\) 0.04\%} (1 day) and \textbf{0.40\% \(\pm\) 0.05\%} (7 days).
+\end{notebox}
+
+\plot{Plot 9. Predicted vs.\ real daily mean temperature}{figs/bsde_timeseries.png}{1}
+\begin{notebox}
+Grey = real data; blue = stochastic equations; orange dashed = network. One day ahead, the predictions are almost on top of the real data. Seven days ahead, they follow the seasons but are smoother, because sudden hot or cold days cannot be known a week in advance; January cold spells are underpredicted.
+\end{notebox}
+
+\subsection{Table 3. Does the size of the network matter?}
+Network trained with 0 to 4 hidden layers (1 day ahead, 3 runs each):
+\begin{table}[H]
+\centering
+\begin{tabular}{ccccc}
+\toprule
+\textbf{Hidden layers} & \textbf{Error vs.\ equations} & \textbf{SD} & \textbf{RMSE vs.\ data} & \textbf{Time per run} \\
+\midrule
+0 & 0.318\% & 0.036\% & 1.027\,\(^\circ\)C & 87 s \\
+1 & 0.328\% & 0.004\% & 1.030\,\(^\circ\)C & 112 s \\
+\textbf{2 (used)} & \textbf{0.289\%} & \textbf{0.042\%} & \textbf{1.029\,\(^\circ\)C} & \textbf{146 s} \\
+3 & 0.266\% & 0.041\% & 1.028\,\(^\circ\)C & 178 s \\
+4 & 0.278\% & 0.025\% & 1.030\,\(^\circ\)C & 203 s \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\plot{Plot 10. Error vs.\ number of hidden layers}{figs/bsde_layers.png}{0.7}
+\begin{notebox}
+All errors are between 0.27\% and 0.33\%, and the error bars overlap, so the network size barely matters for this two-variable model. Larger networks only take longer. Two hidden layers is a good balance of accuracy and speed.
+\end{notebox}
+
+% ============================================================
+\section{Summary}
+% ============================================================
+\begin{tcolorbox}[colback=eqbg, colframe=eqblue, arc=2pt]
+\begin{enumerate}[leftmargin=*]
+\item The stochastic model \(T=T_m+A+B\), fitted to Dhaka data, reproduces the real mean, daily max and min, and day--night swing.
+\item Its randomness is the right size: 93.0\% of real days fall inside the 95\% band of 200 runs.
+\item The deep BSDE neural network reproduces the stochastic equations within 0.25\%--0.49\%.
+\item From today's real temperature, the model predicts tomorrow within about 1\,\(^\circ\)C and next week within about 1.9\,\(^\circ\)C (average curve alone: 2.4\,\(^\circ\)C).
+\item Limitations: real winter cold spells are colder than the model; the day--night swing is one fixed average size; randomness is enlarged near April and October where \(\sin\theta_m\approx0\).
+\end{enumerate}
+\end{tcolorbox}
+
+{\small \textbf{References.} N. K. Vaidya and F.-B. Wang, \textit{Discrete Contin.\ Dyn.\ Syst.\ Ser.\ B} (2021), doi:10.3934/dcdsb.2021048 \quad\textbullet\quad
+L. J. S. Allen, \textit{Infect.\ Dis.\ Model.} 2 (2017) 128--142 \quad\textbullet\quad
+J. Han, A. Jentzen, W. E, \textit{PNAS} 115 (2018) 8505--8510.}
+
+\end{document}

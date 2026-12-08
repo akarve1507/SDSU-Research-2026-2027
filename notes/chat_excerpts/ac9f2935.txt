@@ -1,0 +1,10 @@
+#	New section	Comes from
+1	Introduction	1
+2	Data (Dhaka temperature, and later the dengue cases)	part of 5
+3	Environmental temperature model: T(t), A(t), B(t), derivation, solution	3
+4	Temperature-dependent mosquito model: state variables, life-cycle functions, deterministic system	2 + 4
+5	Stochastic mosquito model: event rates, SDEs, matrix form	6 + 7
+6	Parameter estimation and numerical methods: temperature calibration, then simulation	5 + 8
+7	Results: 7.1 temperature (done), 7.2 mosquito (to add later)	9
+8	Discussion	10
+9	Conclusion

@@ -1,0 +1,109 @@
+\documentclass[12pt]{article}
+\usepackage[margin=0.8in]{geometry}
+\usepackage{amsmath}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage{titlesec}
+\setlength{\parindent}{0pt}\setlength{\parskip}{0.4em}
+\definecolor{blu}{HTML}{2A78D6}\definecolor{say}{HTML}{EEF4FC}
+\titleformat{\section}{\LARGE\bfseries}{}{0em}{}
+\newenvironment{sayit}[1]{\par\medskip\textbf{#1}\par\nopagebreak}{\par}
+\pagestyle{plain}
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Speaking Notes}\\[4pt]
+{\large MMNN prediction: temperature and mosquito population\\(numbers match the plots in the plots PDF)}
+\end{center}
+
+\section*{Part 1. Temperature}
+
+\begin{sayit}{1. Error regression line (temperature)}
+\textbf{x-axis:} the true temperature (°C): the stochastic equations in the top row, the actual daily mean temperature in the bottom row. \textbf{y-axis:} the error = MMNN prediction $-$ true value (°C).
+
+``Professor, here is the regression line you asked for. Each dot is one day. The y-axis is the error: the MMNN prediction minus the true value. The black dashed line is zero error, which is perfect (slope 0, intercept 0), and the orange line is the regression line.
+
+In the top row, against the stochastic equations, the slope is \(-0.009\), almost zero, and the average error is only about 0.01\,°C. So the network learned the stochastic equations correctly.
+
+In the bottom row, against the actual data, the slope is \(-0.07\) for 1 day and \(-0.24\) for 7 days. The model predicts a little too warm on cold days and a little too cold on hot days, because it cannot know sudden weather changes, especially a week ahead.''
+\end{sayit}
+
+\begin{sayit}{2. t-test (temperature)}
+This is a table, not a plot (no axes).
+
+``I fitted the best-fit line \(y = mx + c\), put each \(x\) into the line, and ran a two-sample t-test between \(x\) and the line values.
+
+Against the stochastic equations, the p-values are \textbf{0.946} for 1 day and \textbf{0.928} for 7 days. Against the actual data, they are \textbf{0.856} and \textbf{0.391}.
+
+All four are above 0.05, so the MMNN prediction is not statistically different from the stochastic equations or from the actual data.''
+\end{sayit}
+
+\section*{Part 2. Mosquito population}
+
+\begin{sayit}{3. Temperature-dependent mosquito rates}
+\textbf{x-axis:} temperature (°C), from 10 to 40\,°C. \textbf{y-axis:} the rate, per day (egg-laying, growing up, aquatic death, or adult death).
+
+``Next, I combined the temperature model with the mosquito model. These four graphs show the mosquito rates from the Vaidya--Wang model: egg-laying, growing up from aquatic to adult, aquatic death, and adult death. The shaded area is the Dhaka temperature range.
+
+Egg-laying and growing up increase with temperature. Adult death is U-shaped, lowest around 24--25\,°C. So Dhaka's average temperature of 27\,°C is very good for mosquitoes.''
+\end{sayit}
+
+\begin{sayit}{4. Combined model, deterministic}
+\textbf{x-axis:} date, January 2022 to December 2024. \textbf{y-axis:} top, temperature (°C); middle, number of aquatic mosquitoes; bottom, number of adult female mosquitoes.
+
+``At every hour, I put our temperature into these rates and use them in the mosquito equations. I used \(C = 10{,}000\) and a one-year warm-up.
+
+The aquatic mosquitoes stay close to the carrying capacity. The adult females change with the seasons: lowest in January when it is cooler, two peaks around May and October--November, and a dip in July--August when it is very hot and adults die faster.''
+\end{sayit}
+
+\begin{sayit}{5. Deterministic vs.\ 3 stochastic runs}
+\textbf{x-axis:} date, 2022 to 2024. \textbf{y-axis:} top, number of aquatic mosquitoes; bottom, number of adult female mosquitoes.
+
+``With the stochastic temperature and the stochastic mosquito equations, the runs follow the same seasonal pattern but go up and down around it. In some winters, like January 2024, they drop much lower because of cold spells.''
+\end{sayit}
+
+\begin{sayit}{6. 200 stochastic runs with bands}
+\textbf{x-axis:} date, 2022 to 2024. \textbf{y-axis:} top, number of aquatic mosquitoes; bottom, number of adult female mosquitoes.
+
+``The bands show where 95\%, 90\%, and 85\% of the 200 runs fall. They are widest in winter. The median is below the deterministic line: about 32,700 adults compared with 35,300. So random temperature lowers the mosquito population by about 7\%, because cold days hurt mosquitoes more than warm days help them.''
+\end{sayit}
+
+\begin{sayit}{7. MMNN prediction for mosquitoes}
+\textbf{x-axis:} date, 2022 to 2024 (the day being predicted). \textbf{y-axis:} number of adult female mosquitoes. Top: 1 day ahead; bottom: 7 days ahead.
+
+``Then I did the MMNN prediction for the mosquitoes, the same way as for temperature. Since we have no real mosquito counts, I ran the mosquito model with the actual Dhaka temperature to get the starting point on each day.
+
+The grey line is the model with the actual temperature, the blue line is the stochastic equations, and the orange dashed line is the MMNN prediction. For 1 day and 7 days ahead, the lines lie almost on top of each other.''
+\end{sayit}
+
+\begin{sayit}{8. MMNN vs.\ stochastic equations}
+\textbf{x-axis:} number of adult female mosquitoes predicted by the stochastic equations (Monte Carlo). \textbf{y-axis:} number predicted by the MMNN. Left: 1 day ahead; right: 7 days ahead.
+
+``Each dot is one starting day. The dots lie on the perfect line, so the MMNN prediction matches the stochastic equations. The error is only \textbf{0.03\%} for 1 day and \textbf{0.2\%} for 7 days, which is about 10 and 65 mosquitoes out of about 33,600.''
+\end{sayit}
+
+\begin{sayit}{9. Error during training}
+\textbf{x-axis:} training step (iteration), 0 to 3000. \textbf{y-axis:} relative error between the MMNN and the stochastic equations (\%), on a log scale.
+
+``The error goes down quickly in the first 500 steps. At step 1800 the learning rate is reduced, and the error drops again and settles. All 5 runs give almost the same result.''
+\end{sayit}
+
+\begin{sayit}{10. Error regression line (mosquitoes)}
+\textbf{x-axis:} number of adult female mosquitoes from the stochastic equations (Monte Carlo). \textbf{y-axis:} the error = MMNN prediction $-$ stochastic value (number of mosquitoes).
+
+``The regression line is almost flat on zero: slope 0.0002 for 1 day and 0.0018 for 7 days. The average error is less than 4 mosquitoes. So it is very close to perfect.''
+\end{sayit}
+
+\begin{sayit}{11. t-test (mosquitoes)}
+This is a table, not a plot (no axes).
+
+``The t-test gives p-values of \textbf{0.999} for 1 day and \textbf{0.987} for 7 days. Both are far above 0.05, so the MMNN prediction is not statistically different from the stochastic equations.''
+\end{sayit}
+
+\begin{sayit}{12. Number of hidden layers}
+\textbf{x-axis:} number of hidden layers in each small network (0 to 4). \textbf{y-axis:} relative error between the MMNN and the stochastic equations (\%). The small bars are the SD over 3 runs.
+
+``With 0 hidden layers, the error is 0.39\%, about 14 times worse. With 1 or more layers, it drops to about 0.03\%. For temperature, the number of layers did not matter, but the mosquito model is more complicated, so the network needs at least one hidden layer. Two layers is a good balance of accuracy and speed.''
+\end{sayit}
+
+\end{document}

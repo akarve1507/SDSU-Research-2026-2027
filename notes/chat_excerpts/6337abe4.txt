@@ -1,0 +1,13 @@
+2. The best-fit line: y = mx + c
+
+- x = the stochastic value (the prediction from the stochastic equations)
+- Fit the best-fit line through the dots: m = slope, c = intercept.
+- Put each stochastic value x into the line to get y on the line (the value the best-fit line gives).
+
+3. The t-test between x and y
+
+- Run a statistics t-test comparing x (stochastic values) and y (best-fit line values).
+- It gives a p-value.
+- Large p-value (above 0.05): not statistically different. This means the neural network gives the same answer as the stochastic equations, which is what we want to show.
+
+It's the same test we talked about earlier, now used on our own results.
