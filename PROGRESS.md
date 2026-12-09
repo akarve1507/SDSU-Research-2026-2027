@@ -24,6 +24,8 @@ Last updated: **2026-12-07**
 
 ## Open questions for Professor Vaidya ❓
 
+- **2026-12-08:** questions sent/being sent to the professor as a PDF (`notes/professor/2026-12-08_Questions_for_Prof_Vaidya_final_outline.pdf`) asking for the final outline and goal before winter break.
+
 0. **Decided 2026-12-07 (see DECISIONS F1–F3):** rename to MINN; build the residual-loss MINN (temperature, then mosquitoes) and keep the current network; make the 5-slide talk after that. Still to ask the professor: is the D_M ΔM movement term wanted for our mosquito model?
 
 1. **Carrying capacity C** for Dhaka (currently 10,000). If it changes, edit `C = 10_000` in `notebooks/03_mosquito_combined` (cell M1) and `notebooks/04_mmnn_mosquito` (Step 1), then rerun.
