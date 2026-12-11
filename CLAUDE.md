@@ -15,6 +15,7 @@ Before doing anything:
 
 When work is finished:
 - Update `PROGRESS.md` (done / next steps / meeting log) and add any new decision to `DECISIONS.md`.
+- No extra comments: never add notes, captions, headers, footers or remarks to a deliverable unless required; only the content asked for (DECISIONS H2).
 - Meeting audio: save only the professor's decisions and the discussion as notes in `notes/meetings/`; never add audio or transcripts to the repo (DECISIONS H1).
 - Put new notebooks in `notebooks/NN_topic/`, figures in `figures/<topic>/`, PDFs in `presentations/<date-topic>/`, and older versions in an `archive/` folder (never delete).
 

@@ -31,16 +31,12 @@ doc = SimpleDocTemplate(str(out), pagesize=letter, leftMargin=1*inch, rightMargi
                         topMargin=0.9*inch, bottomMargin=0.9*inch,
                         title="S3 2027 abstract: " + title, author="Anusha A. Karve")
 story = [
-    Paragraph("SDSU Student Symposium (S3) 2027 · Abstract draft for faculty mentor review", small),
-    Spacer(1, 18),
     Paragraph(title, ttl), Spacer(1, 10),
     Paragraph("Anusha A. Karve", auth),
     Paragraph("Faculty mentor: Prof. Naveen K. Vaidya, Department of Mathematics and Statistics, San Diego State University", auth),
     Spacer(1, 22),
     Paragraph("Abstract", head), Spacer(1, 6),
-    Paragraph(body, txt), Spacer(1, 20),
-    Paragraph(f"Length: {len(body.split())} words, {len(body):,} characters (S3 limit: 350 words, 2,100 characters). "
-              "Category: quantitative analysis. Submission deadline: 11:59 pm, December 11, 2026.", foot),
+    Paragraph(body, txt),
 ]
 doc.build(story)
 print(out)

@@ -116,6 +116,7 @@ Every decision made during the project, why it was made, and who decided. Newest
 
 | # | Decision | Why / detail | Who |
 |---|---|---|---|
+| H2 | **No extra comments.** Do not add notes, captions, headers, footers or remarks to any deliverable (PDF, slide, abstract, document) unless they are required. Only the content Anusha asked for. | The S3 abstract PDF had an unrequested header line and a length/deadline footer (2026-12-11). | Anusha |
 | H1 | **Meeting audio → notes only.** When Anusha gives a meeting recording, save only the professor's decisions and the discussion as notes in `notes/meetings/`. **Never add audio files or transcripts to the repo.** | "dont add audio and transcripts … whenever I give you meeting audio just add decisions from professor or discussion" (2026-12-11). The 2026-12-10 transcripts were removed. | Anusha |
 
 ## S. S3 2027 abstract
