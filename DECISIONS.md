@@ -117,3 +117,9 @@ Every decision made during the project, why it was made, and who decided. Newest
 | # | Decision | Why / detail | Who |
 |---|---|---|---|
 | H1 | **Meeting audio → notes only.** When Anusha gives a meeting recording, save only the professor's decisions and the discussion as notes in `notes/meetings/`. **Never add audio files or transcripts to the repo.** | "dont add audio and transcripts … whenever I give you meeting audio just add decisions from professor or discussion" (2026-12-11). The 2026-12-10 transcripts were removed. | Anusha |
+
+## S. S3 2027 abstract
+
+| # | Decision | Why / detail | Who |
+|---|---|---|---|
+| S1 | **S3 abstract shows the mosquito model as in progress, with no mosquito results** (no "7% fewer adults"). Only result: about 93% of real days inside the 95% band (fitting data). Title: "Data-Driven Stochastic Temperature and Mosquito Modeling for Dengue Risk Assessment". Plain human tone, few dashes. | The professor has not seen the mosquito work yet (E14); the abstract cannot be revised after submission. | Anusha |
