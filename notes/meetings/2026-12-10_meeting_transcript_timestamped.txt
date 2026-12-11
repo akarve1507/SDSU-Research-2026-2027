@@ -1,0 +1,349 @@
+[00:00] Okay. That was could you outline the sections of the final project and the final goal?
+[00:09] Overall goal, you mean? Yeah. Like, I didn't get the goal, like the sections, we have a temperature
+[00:15] model, we have a temperature with the M and M and M and M and M and M and M and M and M and M.
+[00:17] Actually, this is the ratio, it's open, right? You can go anywhere. So, but given your like any
+[00:24] time you might get a job, any time you go or so that, but at least you want to complete that and we
+[00:28] have to have this paper. So, like especially because it's interesting, new, everything and
+[00:35] that's the thing. So, ultimate goal is like you mentioned, dengue this. But the objective is this,
+[00:45] because dengue transmission occurs through mosquito. That means mosquito population and
+[00:51] infection from human to mosquito, mosquito human plays a role. But everything in the mosquito,
+[00:58] not only that, the probability of infection, even mosquito population depends on weather,
+[01:04] temperature. Therefore, we are starting with a small. Let's understand the temperature, put the
+[01:09] stochasticity in the temperature. Then next step is like mosquito population only.
+[01:18] Put the stochasticity, stochasticity also of course, one temperature, stochasticity is coming
+[01:23] from temperature. You already have it already. And the second one is coming from population event,
+[01:29] like a population, they have a maturation, death, they all are stochastic there. So, we put that
+[01:35] same stochasticity and then that's a second. And the third one is bringing the dengue.
+[01:40] That part, I don't know whether you can touch or not. That's where the actual dengue thing comes.
+[01:46] Otherwise, you just have a mosquito and temperature, there is no even infection.
+[01:50] And you will just have a population. But people haven't done like this. It's still that will be
+[01:55] okay. So for one publication to stop there. And the actual goal overall goal is, even if you
+[02:02] cannot continue ultimately after your whatever you finish your paper, maybe in the second paper,
+[02:08] if you go somewhere where we can collaborate or you can continue and can still do it,
+[02:14] in any case, ultimate goal is to calculate the dengue risk, stochasticity, like what's the risk
+[02:19] bringing this whole stochasticity from temperature. Okay, that's ultimate goal.
+[02:23] Perfect. Okay. One more question. So the ultimate goal is the dengue risk. And in the start,
+[02:30] we removed the dengue term from the equation. And you said that we are not taking the dengue term,
+[02:38] the beta. Yeah, because we want to start, you run even have mosquito term right now.
+[02:45] Yeah, exactly. And then mosquito, you bring then when you bring the data later. Okay, perfect. So
+[02:53] we are going to add it, but it was not from in the first stages. No, it's not. Yes, we have to add
+[02:58] eventually. But even if you cannot do, you can still say your ultimate goal is dengue. But for
+[03:04] that purpose, we are analyzing the temperature and the mosquito is not like simple mosquito.
+[03:10] We are analyzing we are analyzing the dengue transmitting mosquito. Okay. So hire the mosquito.
+[03:17] Hire the risk. So that's why you at least do indirect risk. Okay. And so if you're calculating
+[03:25] the mosquito population, like predicting how large the mosquito population is. So there in the data
+[03:32] said there's no column which has the specific population. Yeah. So how do you want me to calculate it?
+[03:43] That is one of the main painful stuff, because almost nowhere you can find mosquito population.
+[03:50] How do you even collect the mosquito population? Based they can do, they have done some in Taiwan.
+[03:57] But like how they do is they put it some mosquito trapping or household at a different
+[04:04] location and they count later over the time. They care that's the they can do. But in Bangladesh,
+[04:10] Nepal, I don't think so. And it's very, very difficult. Right. Humans are so easy to deal with, but mosquitoes
+[04:17] are really difficult. And that's a plus and minus. That's why we don't have mosquito data. And that's
+[04:26] a very bad thing because we cannot we don't even know what's going on. But at the same time,
+[04:31] that's a good thing also. If you can reasonably you are trying to now throw the models machine
+[04:37] learning you are predicting. So that means you are creating the mosquito data. Okay. So you want me
+[04:43] to like when I get the results, I need to get it in that way. That we predict the
+[04:50] you will have a mosquito population. And that's what this
+[04:54] equation, remember that equation mosquito equity this administration. That's what we are going to do.
+[05:00] But that one we're going to come from actual temperature. So we just don't have a data set that can verify
+[05:07] our model, but our model is going to predict the mosquito population. Okay, that makes things clear.
+[05:14] But after that, when it comes to dengue, so then if you bring dengue, then you have dengue.
+[05:21] Okay. Perfect. Okay. So alternately now, let's think this is a research that's why you don't have
+[05:27] it's not the homework like I gave you. Yeah. You can think of open try to open up now.
+[05:33] Of course, we don't have mosquito population, but somehow roughly just to have something data.
+[05:40] Can you think of let's say my mosquito infected population and for the human, we just consider
+[05:45] some equation doesn't have to be full equation. Some equation that approximately get the infected
+[05:52] human. If that is the case, then then you have a data. Okay. Then you have something to compare with.
+[06:01] So if we got my one. Yeah.
+[06:05] If we not take the mosquito population and if we take the amount of dengue
+[06:13] to take mosquito population for the when the dengue risk, if we take the
+[06:23] data set, which contains the amount of dengue cases, which were stated, then will it make sense.
+[06:32] This is a thing. So if we take a data set, which has already the dengue cases, which were given,
+[06:38] like, or the data set there, right? So if we take that and then we combine it with the population
+[06:44] mosquito, we could like analyze if the amount of mosquito population increases the dengue cases or
+[06:52] less approximately can we maybe say that mosquito just we are not going to have a whole mosquito
+[06:59] dengue case, but just to validate our model, assuming that proportion of mosquito can bring
+[07:09] the proportion of dengue, then maybe at least one point. Because we have the dengue cases.
+[07:16] Of course. But we don't have the population, mosquito population. So if we want to validate,
+[07:22] we could like try to find a graph, which tells us the saying that if the mosquito population increases,
+[07:30] the dengue risk stays the same or increases or decreases or it if the mosquito population is less
+[07:36] than dengue cases stays the same or increases, something like that. Something like that. It's not
+[07:41] exactly correct. But still, if you don't have anything, at least you will have something to
+[07:47] validate. So then you have like a this temperature, stochasticity that predict the mosquito population,
+[07:53] maybe through that mosquito population, certain percentage proportionately you get the dengue
+[07:59] cases. If that is the case, then you now you can say that you have a mosquito data.
+[08:08] That your dengue data gives you the mosquito data and that's where you validate or you match.
+[08:15] And we can do something like that at least that that is. So then we can clearly say that our
+[08:21] drawback is that it's not perfectly correct. But again, with this framework, can we predict,
+[08:29] can we have that dengue cases using the mosquito population in between and coming through the
+[08:36] stochasticity? That would be very interesting. You could try doing that. That makes sense.
+[08:43] Idea is idea is we didn't want to consider infected, human infected, mosquito infected. We
+[08:48] didn't want to do that. We just considered it there are more mosquito, more dengue.
+[08:54] So suppose your mosquito population is M, then alpha times M is your dengue cases.
+[09:02] Some alpha times M, right? Proportion dengue cases and then that dengue cases we have a data
+[09:08] that's we want to match. Okay. Yeah, I can rhyme doing that. Right. Yeah, something like that.
+[09:13] Listen, that way we can and the next step if the information or you start there, you have time
+[09:19] and do then we can actually do the full like a susceptible infected dengue mosquito also
+[09:26] susceptible infected, including all eight, nine differential equations. We can use that. Okay.
+[09:32] The next question was the M and loss for the temperature. So that day, as you mentioned,
+[09:39] on our zoom call the model part plus the data part, which you showed me.
+[09:46] That part, I want to take it back a little bit, but at the same time, eight little bits. So looks
+[09:53] like looks like for the stochastic model, what I said, a model and data that one for stochastic part.
+[10:03] So I generally finish this on which one you were saying. Oh, so no, those one, I added a few of them
+[10:10] here too. So, so far, the, so far the, am I in loss? Our temperature used the model part plus the
+[10:18] data part, as you mentioned, in the seven, seven, seven, seven, explanation. Is this the way you want
+[10:23] or you want me to like change or like do a different part or keep it that the way you told me. Yeah. So
+[10:31] I think that way you may not be able to do directly with the full stochastic differential equation.
+[10:39] Now I realize that because for if you have a OD system, it's easy. OD OD is OD deterministic.
+[10:47] So you bring to other side and you do the, but the stochastic, you don't have a one solution.
+[10:53] That's why I came to my, my later that you don't have a one solution and you cannot do the
+[11:00] kind of stuff. So then if you look at, I try to find that a lot of references, like a two days I
+[11:09] was, so I wanted to talk to you after I get email, I deal a little bit short that. And why, how can
+[11:16] we bring this stochasticity? And there are some work has been done. And in our, I have put many
+[11:23] references. Okay. I will look at neuro OD. So then how they do is actually matching is,
+[11:31] so maybe we should do something like that. Like this one is just the stochastic physics
+[11:42] in form neuro ordinary differential is to guess. Yeah. And this is algorithm actually. So maybe
+[11:50] we can use something like this. But what one thing is, this one is the realization they get,
+[11:58] they use the standard stochastic to get this one. But maybe this one we should get from the data.
+[12:06] From our data, we can get some, unfortunately they have a lot, they can have a many, many.
+[12:12] But here we have a, only one set of data, right? I don't know what to do. Let's think about that. But
+[12:20] yes, we have a data test. And that gives you the moments, like a first moment, second moment,
+[12:27] third, fourth. But they have done only first and second matching. Usually, like I said here,
+[12:35] answer to your question, there we want to do this, bring the equation and we want to have that
+[12:41] matching is the equation matching, right? But because of stochasticity, usually common practice,
+[12:47] maybe better practice will be because there is nothing to match. There is no one solution. It's
+[12:52] always the realization. Usually they do this moment matching. Yeah. So then here, and this is your
+[12:59] stochastic. And then you have this stochastic neural OD, neural, you solve it. And you actually in
+[13:07] the loss function, you match those moments. Okay. Okay. And then update. So you, I have posted some
+[13:15] of the question. And sometimes we don't have to follow this. Let's think how we can use this
+[13:22] stochasticity and solve. So what you have done right now is looks like you are developing neural
+[13:30] network to predict for seven days one day. Let's not do that. For now, we want to have the neural
+[13:38] network. Of course, predict also we can do. But before that, let's solve it. Like a solve in the
+[13:44] sense that develop a neural network trained by the model. Okay. And model is our stochastic model.
+[13:51] Okay. A neural network is our machine and trained by the model. And then you once with that model
+[13:56] is ready, then we can always have whatever input you have, and you can predict the output, right?
+[14:03] So that's for example, you will have a once you have this model, and you have this
+[14:08] like you have a train of your weather, and that will predict the mosquito population,
+[14:17] and hopefully the dengue cases, right? So those kinds of, let's follow this one. And like you mentioned
+[14:24] here, how they do is, yeah, this one is the moment matching is the loss function. Okay.
+[14:36] So I try to do that. Yeah, exactly. You knew you develop a neural network by matching this.
+[14:44] It's not exactly the same. So you may still get the we may need to discuss a little bit more,
+[14:48] but this is very exciting stuff. Yeah. So, and and simplify training procedure for
+[14:58] here exactly. So then so for the same, these all are exactly the same.
+[15:06] Yeah, validation criteria error, you have everything cases study, cases study they have done like a
+[15:14] SIR model, by the way. Okay. Yeah. They have done successively in service epidemic model. Also,
+[15:21] they have done. So, so do you want me to do that? Or you just want to keep the
+[15:26] no, our our first list is the our case. Okay. For for less to the our case only. But eventually,
+[15:34] we have to bring to the mosquito population. When you do you have mosquito do? Did we did? Did
+[15:42] that stochastic mosquito? You told you told me to complete it. But then I was working on
+[15:49] the not completing in this one. I'm saying we did we develop the stochastic differential equation,
+[15:55] including mosquito. No, we just did for the temperature part and you that's the second question I was
+[16:02] asking the model for the mosquito. You want me to use from your paper the white there, one paper,
+[16:08] because you must eat it only. Yeah, but the mosquito first mosquito population. Yeah, only the
+[16:12] mosquito population. Because you told me that we have like four sections first one is the
+[16:16] temperature model with the stochastic equation. Second is the MIN and with the temperature model.
+[16:22] Third, we develop the mosquito model, which they are going to use from the white there one paper.
+[16:27] Fourth, we implement the MIN for the mosquito model. And fifth, we combine the temperature and
+[16:33] the mosquito model to together to predict. That is what I know. But when you do mosquito model,
+[16:39] you don't have a mosquito model. We don't have to do separately mosquito wonder. Let's put it this
+[16:44] combined with the mosquito model. So you're not separate. Not you don't have to do. Yeah, because
+[16:49] it will make more sections. Of course, because those were even if you buy their models,
+[16:54] there is a temperature dependent mosquito dynamics anyway. Yeah, you have an anything. So which one
+[17:00] you were saying? Oh, what do one paper? I think the, no, not the one. You have it in the references.
+[17:10] Yeah. This one? Yeah. So we talked about the equation. So you told me to take the first two.
+[17:39] And we are the. And eliminate the dinghy part? Yes, exactly. So some of them. Yeah, the first four. Yeah,
+[17:46] first four, but eight all of them. First four, but eight all of them. Like when you get this
+[17:57] cancel out this cancel out. This is okay. This one cancel out. That's it. So then you will have
+[18:04] DADT is this minus this DMDT equals to theta T is minus mu m T m s plus gamma mu A plus theta T
+[18:26] A. You already have this one minus death. That's it. Yeah, only you have and there is something there
+[18:33] anyways. Yeah, based on those two, but here this T delta T theta T, all are function of temperature.
+[18:42] Right? You have those temperature and for those temperatures you have this stochastic will give
+[18:47] you the temperature and then but these have a functional form, all of them. Now, now you have
+[18:55] to develop the stochastic differential equation for each of the events. And that's you can, I think
+[19:01] you have here, right? So something this one has already you have here, I think. On the top? Yeah,
+[19:15] already have here stochastic differential, not a scenario. Malaria is same as the kind of thing,
+[19:26] but they have we have more and less. We have more in the sense like this you and we are mosquito,
+[19:34] but this is with the malaria. We don't have disease. We don't have this beta term, but we have more
+[19:40] here like this one. And from there they have developed the stochastic process like this. Yeah,
+[19:50] we have to develop that one too. So main idea is let's develop this and which we only have to
+[19:57] equation and this mosquito and this G1, G1, DT is are the
+[20:05] these are stochastic and these are these are actually differential equations, right? And there are
+[20:16] the each event has the minor process. We will also have that how many events that may be maturation,
+[20:21] but there are like five. They are four or five different events. So we will have these all.
+[20:29] And then now, now we and then those all maturation mu all those things depends on temperature and
+[20:38] you are combining all four four stochastic differential equations. I'm not for. Yeah, they're two for
+[20:47] temperature and basically you can say two or three doesn't matter. Temperature is the one
+[20:54] temperature. Yeah, the whole temperature. Yeah. So then you solve all those system together and
+[21:02] and also now then from there when you solve this, you have like a mosquito population.
+[21:07] Yeah, mosquito. Now that's we want to connect to the dengue. So we after this, we have the
+[21:13] temperature driven mosquito model population model and then we connect that model to dengue.
+[21:20] And now, no, not I'm not saying to hold dengue model. Yeah, right now, even when you do that,
+[21:26] you need to have something to validate as we don't have anything in the mosquito.
+[21:31] Maybe can we connect like a mosquito population is proportional to dengue. If we do that, sorry,
+[21:37] dengue cases and then you have a dengue data. So dengue data, can we say proportional to
+[21:42] mosquito? When we say that, do we have to introduce another stochasticity there or not?
+[21:50] I need to get back to you with that. Yeah, right. So just think about it. First, let me make sure
+[21:56] that I have the mosquito model. Yeah, for now, let's forget that we must get the
+[22:01] data. So that when we get that thing and then you validate that the equation is perfect,
+[22:04] I was working then we feel like on the other hand, I will start thinking about the
+[22:10] diluting the dengue thing. But I think there is one or two columns. One is in the data set, one
+[22:18] showcases the temperature that is the rain humidity and everything. And there's one column with
+[22:23] the dengue cases. And there's only no column for the mosquito population. I think we could figure
+[22:30] out something with somewhere in between is keeping somewhere. We still have a model, but you just have
+[22:35] to have a ballot. It's always that's how it works. So in the world, there are so many things going
+[22:41] on, but you always measure something on it. And that's why the model is important, because model
+[22:47] can give you those which are not. Yeah, okay, perfect. So that's the one more thing, the carrying
+[22:54] capacity value. What do you want me to take that? Because for the part which I tried working on,
+[23:01] I took like 1000, but I'm not sure. Yeah, maybe you may have want to take a little more.
+[23:08] 10,000? Yeah, 10,000. But even more so, yeah. I would move with two, three in the relation of
+[23:14] the quantity. The carrying capacity is usually like a mosquito that can hold, right? And that can
+[23:20] be controlled too, sometimes. Okay, this one is fine. And then, oh yeah, the real data set,
+[23:31] which I talked about, which has no population, the dinghy part, which you mentioned that we're
+[23:36] going to add. So, so do you want to you don't want me to implement the MIN and for the mosquito
+[23:41] model? And you just want me to skip that part and just combine the like make the stochastic
+[23:46] equation. Oh, you mean, MMI mosquito model only? Yeah, without weather, without temperature?
+[23:53] No, no, no, no, no, no, we don't have that. Yeah, you we don't, but we don't want to go there.
+[23:59] No, we don't want to go there because mosquito more temperature, a model means always it depends
+[24:04] on temperature. We cannot separate that. So right now we are just so we have the temperature
+[24:09] section with the MIN temperature. And now we are going to make the stochastic equations for
+[24:14] the mosquito model. Yeah. And we like make the combine them together to make an entire model.
+[24:19] Yeah. So that's the whole funnel. And the last question is, are going to be combine the models.
+[24:24] What Brazil do you want to see? Like what are those would like to have from that model?
+[24:31] Well, of course, you want to say predict the mosquito population, how it that happens.
+[24:35] Then what you can do here is how much that is stochastic. Now, if you input once you have a model
+[24:41] develop and the reason is so in your stochasticity, you have amplitude, you have like a daily,
+[24:49] those parameters. Now, if you change those parameters, you got from the data, but that's
+[24:56] a one set of data. Now, if you change those parameters, what is the impact on mosquito population?
+[25:01] Okay, that's what you want to see. So you want to make something like Audrey showed on that day,
+[25:09] you want me to make an interactive visual something which I can try because if we want to change
+[25:18] the parameter, you want to do interactive visual, or you can also do just the graph.
+[25:24] Okay. So suppose you have a daily temperature, a support amplitude of seasonal,
+[25:31] if you take a different entity, seasonal, how much mosquito population changes?
+[25:36] Okay, that's how I can try both. I can try both. Yeah, exactly.
+[25:40] Because they are some result once you have a result. Because we have to put those results in the
+[25:45] paper. So if we get the graphs and the differences, we could like compare it in the paper. And the
+[25:50] paper should be in the format, which one? The white, the white paper format, or you want me to?
+[25:54] We turn on, we want to try. That's the thing. Yeah, depends on which.
+[26:00] Okay, then what I'll do is I can just like write the paper in that format and we could like change
+[26:06] just the format later on. So I might like try to finish the paper to John and so that you have
+[26:16] a draft and I might just start uploading the drafts in the manuscript so that when you get time,
+[26:21] you can just look through it and if you need any changes, I could just.
+[26:25] Yeah, the main thing is when you write a paper, main thing we want to have like a theme of the
+[26:30] paper, right? Start and all the story you want to. Yeah, the sections and everything.
+[26:35] And so then for example, results and usually, the result is the main thing like a result means
+[26:39] figure how many figures or how many things you can have. So that is maybe at least if you have a
+[26:46] five of them or the five that's ideal. Okay, that's the best. So let's say what are the things we have?
+[26:52] First thing we have, of course, these all modeling things is there. The first thing we have this
+[27:00] temperature stuff like seasonal one thing stuff, right? We have a mean all those seasonal that's
+[27:05] one section and we can have a fully analysis on that one. That's one thing. That's one section.
+[27:15] And I think there we don't have anything to change there, right? Because this is actually
+[27:23] independent. We just have to describe that. 95% band.
+[27:30] I know. I understand that. My point is as a result, big thing big. It's just the temperature,
+[27:37] how it changes, how much is stochastic in the temperature, all those things, what is the weather,
+[27:43] we just describe the weather. That's it. Because that's we cannot do anything on that one. I don't
+[27:48] think there is anything. Yeah. So so then when it comes to this mosquito population, then first is,
+[27:55] of course mosquito population dynamics. We can describe that. Second, and then that has been two.
+[28:02] And the third one is how impact of stochasticity we can do. Third one. And then maybe we can connect
+[28:10] to the dengue like again the risk of dengue. How this changes those kind of things. Four. So that
+[28:15] four sections maybe is good enough for the paper. Yeah. Or all the paper would like get more Lindy
+[28:22] and the. No, four five is good. Yeah. But I was just wondering if it is going to be less because
+[28:28] sometimes if you just say temperature and then so what kind of thing. But when you write sometimes,
+[28:34] when you do when you write a paper, a lot of idea comes then we can do a lot of stuff. Yeah. For now,
+[28:39] I think that's it. Perfect. I think those were the only things. Yeah. And for the am I in an
+[28:48] I trained two origins for the model only and the model plus data. So just a second. Can you explain
+[28:58] what you did exactly little detail. So when you predicted or something like that. For the older
+[29:06] version? Yeah. Yeah. Okay. So for the am I in it? Because next section can be prediction. So if you
+[29:12] can predict like every two weeks, seven days, two weeks, what it's going to be, that would be
+[29:17] interesting to best understand. But how what did you do? So what the before you told me, I was a bit
+[29:25] confused what we had as a goal in mind. So am I in an prediction with the temperature? What I did
+[29:32] is I trained the model to predict from the data set. Like I provided the model with the data set and
+[29:39] it had a temperature column. So the model. So in your neural network, in a neural network,
+[29:47] your input is the data set and the equation. So first for the training part, there were two parts.
+[29:55] One of the training and the second was for testing. So for the training part, I trained the neural
+[30:00] network using the data set and the equation. So during the training, so you have a input data that
+[30:09] is temperature. Yes. And then it trained on just what equals? Where do you use equation?
+[30:15] Oh, where did I use? Yeah, you say you input training and equations. Yeah, the equation or the
+[30:23] stochastic equation which we had for the temperature, they were as the input for training part. Yeah.
+[30:29] No, I got it. But they were input. But what did you do inside? Yeah, I'll tell you. So that was the
+[30:34] input. When I did that input, it trained on just two versions that was for your 2020,
+[30:41] 2022 to 2023. And I left the 2024 for testing. When it trained that model with the data and the
+[30:48] equation that you showed. So rather than that equation for the loss function you showed,
+[30:53] I just trained it with the equation which we already had this stochastic one. That's why it
+[30:59] gave me errors. No, no, no, I got that. It's still because this I'm talking about little bit
+[31:05] because this is confusing. Usually people always use machine learning as a back box and one of the
+[31:12] problem of machine learning neural network is that you always get a result. Yeah, that's the problem.
+[31:18] That's the problem with that. Before you told me, you always get a result. Before you told me,
+[31:23] I got a result. But I was not even sure that the result were right or wrong.
+[31:28] Yeah. We have these publications like we have this recently. Did you get us to read this?
+[31:36] We might want to. I just have like a master's. Even this he did with you like last time.
+[31:46] This Peter, Peter Lynch, he was in together six three weeks. Yeah. So this Peter, yeah, Matt
+[31:56] wanted it to read you. So then he did this, he's my wife, Matt. So we just probably met
+[32:02] model for neural network for reproduction number. You might want to read this paper.
+[32:06] Okay. So then you might want to also do the reproduction number for your like similar ideas,
+[32:17] but we can use the historicasticity in the reproduction number of mosquito. Like how many
+[32:22] mosquitoes are produced? One mosquito, how many it can produce? That's very important. So anyway,
+[32:29] that's not the point. So then when we, we have this very interesting paper here.
+[32:35] Yeah, this is this kind of time. We use model and this neural network, all those things. And then when
+[32:42] when actually review really like this paper, very much is that all positive, then his comment is that
+[32:51] you problem is your study is that your result is neural network, machine learning. That's what
+[32:58] he meant. That's what he means is how do you know is correct? So you always get something. You just
+[33:04] put it through something, Ronnie, then you get something. You get the result, but you don't know
+[33:09] it's that way. I was asking, I always asked like, when you explain to me, so I change the model,
+[33:16] that's very common language. I know. You have to tell me like a very, very, very, very, very,
+[33:24] I got what you I worry about. But whatever I got was wrong. That's for sure. I'll tell you what,
+[33:31] because when you told me that on seventh, I got to know that the equation like the model plus the
+[33:38] data, which you showed me for the loss function, I was not using that. And when I the results, I
+[33:45] said, I was asking if you are not using that, what you were doing with the model, you means what
+[33:51] does missing do with the model? That's what I was asking. No, I'm not saying that is wrong.
+[33:56] So the reason I was asking is the reason I was asking if I know what happened, maybe that is
+[34:02] another approach to come, maybe that might be helpful. That's why I was asking, okay, you have
+[34:08] a data. And when you input the data, what it does, we know, right, data is data. So, but when you
+[34:16] include that stochastic model in the new, that's input, what does this neural network do if you
+[34:23] don't have any loss function? It solves, it does, what is it? It is solving it is solving for one
+[34:29] day and for 70. That's why it gave the prediction. So it what it did was it compared the real data.
+[34:35] So it's, it solved the equation for the real data set. It gave one graph for that. And then for the,
+[34:43] when I gave it for the testing part, it compared that graph. But when you say solve,
+[34:51] solve means, because machine, neural network machine learning is, or you solve it separately,
+[34:57] Mr. Casticity, I'm asking. Yeah. So, no, did you solve separately or you solve using neural network?
+[35:03] I solved it using the neural network. I didn't solve it separately.
+[35:06] That's what I'm saying. When you solve the neural network is actually optimization.
+[35:11] Neural network is basically just adjust the weight. So which part did you use that machine use is
+[35:17] that if differential equation, because differential equation you have delta W is this, right? Where
+[35:23] did they use that? Oh my gosh. That, that part was, that's why I came to check it with you. But
+[35:29] I was not done with it. Let me just go through it once because I'm not sure. Now I'm not doing it
+[35:36] using your thing. I tried, I'm like, I'm working on it. That's why I came today to talk to you about
+[35:41] if you want to go like complete that section, or you want to like change the model plus the data
+[35:47] I think yeah, even the one I said might not directly give you the reason I gave you, right?
+[35:53] Because it's stochastic. Because it's stochastic. So you don't have a one solution and you do it.
+[36:01] Yeah. Right. You don't have that. That might be very difficult for you to. That's why this
+[36:06] may be this thing. This thing might be the moment. So you don't want me to do that and you want me to.
+[36:16] Can you do that? I can try. If I get something I would.
+[36:20] You can do that. That's good. That's always good. But I'm wondering if that might work. Okay.
+[36:26] I will. If I get something, I'll definitely talk to you about it. Like the results what I got. And
+[36:31] if we think that the results are right, then we can like. Yeah, this is what I was saying here.
+[36:38] Suppose you you have new model. Suppose you have DX DT equals to something FX. That's the
+[36:50] OE system. Okay. And you clearly know everything. That's why you bring to DX DT minus FX, right?
+[37:01] Let's say square and that's your loss for example. So then try to neural network with
+[37:06] adjusted and try to bring it's okay. Now my question is this. Now you have here this W
+[37:14] which is not teacher made, which is just a random case. And then can you bring,
+[37:23] I don't know because I don't have too much extreme expertise on extra custody. That's why I'm,
+[37:30] this is for us to think. If I just bring here, it's not even determined. Every time is different.
+[37:37] Does it make sense? That's like basically. You could grab my point. Yeah. I don't think so.
+[37:45] So that's why I was saying last time I was saying maybe can we do something like that? Maybe not.
+[37:50] Or maybe yes. No, I think I might try doing it because we can't like just keep it because I feel
+[37:56] something of the other might work. If we like change a few things, but I need to like.
+[38:05] So if we can get this is to work that I would be fantastic. Okay. Perfect. I think I might
+[38:12] try doing it. And then if that doesn't work, we have this. This one, I have like a poster
+[38:20] using ODE, how even neural OD because they don't, they actually train neural network. They don't even
+[38:28] need equation kind of thing. So that's how they have done. So I have posted their five, six references.
+[38:35] Okay. I might go very carefully, especially this one. Okay. This one can and let's do that one too.
+[38:42] Like that would be very interesting. Okay. So now what I'll do is I'll try to get something on
+[38:47] let's see what you get. Then I'm going to read that anyway. So I might just also try that on the
+[38:55] other hand and see if we get a will the results from this in this might be close enough. Has to be.
+[39:06] So I might try doing both and see if the equations I'm trying for this one will work with this one.
+[39:13] But when you do anything, I'm going to ask you something. Yeah. I'm going to write it down.
+[39:20] You think that, oh, I have to teach him. You're going to teach me what you did because that's
+[39:25] very important in this neural network. Yeah. Okay. I'm going to like do the both things and then
+[39:31] I'm going to tell you what I did. Definitely. I can definitely. Yeah. But this one has a very
+[39:41] exciting study. This will be really exciting. I hope this works. It's going to be. Yeah.
+[39:49] Exactly. Yeah. Hopefully. That's it. Okay. Okay. So and did you get like a time fix?

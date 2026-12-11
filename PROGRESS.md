@@ -1,6 +1,6 @@
 # Progress, open questions and next steps
 
-Last updated: **2026-12-07**
+Last updated: **2026-12-11**
 
 ## Done ✅
 
@@ -22,7 +22,25 @@ Last updated: **2026-12-07**
 | 14 | Meeting video 2026-12-07 analysed: professor's MINN (residual + data loss) | `notes/meetings/` |
 | 15 | **MINN prediction for temperature with the professor's residual loss** (model only; model + data), 1 & 7 days, 5 runs, 2024 as test year | `notebooks/05_minn_residual_temperature/`, `docs/09_minn_residual_temperature.md`, `figures/minn_temperature/` |
 
+## Project end goal and plan 🎯 (DECISIONS G9, 2026-12-11)
+
+> Predict dengue risk in Dhaka by linking a stochastic temperature model to temperature-driven mosquito and dengue transmission models, using a Math-model Informed Neural Network, and show how much the randomness in temperature changes the mosquito population and dengue cases.
+
+1. Temperature model fitted to Dhaka 2022–2024 ✅
+2. MINN for temperature **with randomness** (moment matching and/or equation-forcing)
+3. Stochastic mosquito model (A + M, one random term per event, C = 10,000), always coupled with temperature
+4. MINN for the combined temperature + mosquito model
+5. Effect of randomness: change the seasonal and daily amplitudes, show the change in mosquito population
+6. First dengue check: dengue cases = α × mosquitoes vs real Dhaka cases
+7. Paper draft by January (4–5 results)
+8. Full dengue model: infected humans and infected mosquitoes (Vaidya–Wang with the β term), coupled with temperature, with randomness
+9. Compare the full model with real Dhaka dengue cases 2022–2024
+
+Fallback: if time runs short, the paper stops after step 7 and steps 8–9 become future work.
+
 ## Open questions for Professor Vaidya ❓
+
+- **2026-12-10 meeting answered the outline questions** (DECISIONS G1–G8; `notes/meetings/2026-12-10_professor_meeting_in_person.md`). Still open: does the dengue link α × M need its own randomness? (the professor will reply).
 
 - **2026-12-08:** questions sent/being sent to the professor as a PDF (`notes/professor/2026-12-08_Questions_for_Prof_Vaidya_final_outline.pdf`) asking for the final outline and goal before winter break.
 
@@ -35,6 +53,15 @@ Last updated: **2026-12-07**
 5. Should the mosquito MMNN report only adults, or adults + aquatic?
 
 ## Next steps ▶️
+
+**After the 2026-12-10 meeting (these come first):**
+1. Write down exactly what the current neural network does (where the equation and dW are used) for the professor (G5).
+2. Read the posted references (moment matching, stochastic neural ODE) and the reproduction-number paper.
+3. Temperature MINN with randomness: try (a) equation-forcing with randomness and (b) moment matching (G3).
+4. Stochastic mosquito model: Vaidya–Wang A and M, one Wiener process per event, coupled with temperature, C ≥ 10,000 (G6, G7).
+5. Later: dengue cases = α × M validation (G2); paper draft in January with 4–5 results (G8).
+
+Older list:
 
 0. **MINN follow-ups (DECISIONS F1–F3):** (a) residual-loss MINN for the mosquito model; (b) rename "MMNN" → "MINN" in all notebooks, plots, docs and the paper (old files stay in `archive/`); (c) ~~cut the talk to 5 slides~~ done 2026-12-07: 5-chapter scroll story.
 1. Ask the professor the questions above (C first).
@@ -55,3 +82,5 @@ Last updated: **2026-12-07**
 | 2026-12-07 | GitHub repo created and organized; everything verified (all notebooks run from the repo); save-and-verify rule added. |
 | 2026-12-07 | Interactive presentation for the informal DiMo Lab meeting built (outline from the lab template). |
 | 2026-12-07 | Meeting video analysed: professor presented MINN (residual + data loss); asked to verify our network does this; also asked to shorten the talk to 5 slides (Anusha). Notes: `notes/meetings/`. |
+| 2026-12-10 | In-person meeting with the professor: goal = stochastic dengue risk; dengue out for now; moment matching for the stochastic MINN; first solve, not forecast; mosquito A + M with one Wiener process per event; C ≥ 10,000; paper with 4–5 results. Notes: `notes/meetings/2026-12-10_professor_meeting_in_person.md`. |
+| 2026-12-11 | S3 2027 abstract drafted for the professor's review (due 11:59 pm today on Whova): `notes/s3/2027_S3_abstract_draft.md`. |
