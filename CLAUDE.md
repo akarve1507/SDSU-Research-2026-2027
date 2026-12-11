@@ -15,6 +15,7 @@ Before doing anything:
 
 When work is finished:
 - Update `PROGRESS.md` (done / next steps / meeting log) and add any new decision to `DECISIONS.md`.
+- Meeting audio: save only the professor's decisions and the discussion as notes in `notes/meetings/`; never add audio or transcripts to the repo (DECISIONS H1).
 - Put new notebooks in `notebooks/NN_topic/`, figures in `figures/<topic>/`, PDFs in `presentations/<date-topic>/`, and older versions in an `archive/` folder (never delete).
 
 ## Save-and-verify workflow (Anusha's standing instruction, 2026-12-07)

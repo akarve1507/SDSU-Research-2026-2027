@@ -111,3 +111,9 @@ Every decision made during the project, why it was made, and who decided. Newest
 | G7 | **Carrying capacity C = 10,000 or more** (1,000 is too small). | Answer to the C question. | Prof. Vaidya |
 | G8 | **Paper: 4–5 results** (temperature description; mosquito dynamics; effect of randomness on mosquitoes, e.g. changing seasonal/daily amplitude; link to dengue risk). Journal format decided later; draft in January. | Answer to the paper question. | Prof. Vaidya + Anusha |
 | G9 | **Project end goal (2026-12-11):** "Predict dengue risk in Dhaka by linking a stochastic temperature model to temperature-driven mosquito and dengue transmission models, using a Math-model Informed Neural Network, and show how much the randomness in temperature changes the mosquito population and dengue cases." Scope = **full dengue model** before graduation (9 steps, PROGRESS.md "Project plan"). If time runs short, the paper stops after the mosquito step and the dengue model becomes future work. | Anusha chose "Full dengue model" over "mosquitoes + α×M check" and "stop at mosquitoes"; the professor said the paper may stop after mosquitoes (G1). Tell him this plan. | Anusha |
+
+## H. Repository rules
+
+| # | Decision | Why / detail | Who |
+|---|---|---|---|
+| H1 | **Meeting audio → notes only.** When Anusha gives a meeting recording, save only the professor's decisions and the discussion as notes in `notes/meetings/`. **Never add audio files or transcripts to the repo.** | "dont add audio and transcripts … whenever I give you meeting audio just add decisions from professor or discussion" (2026-12-11). The 2026-12-10 transcripts were removed. | Anusha |

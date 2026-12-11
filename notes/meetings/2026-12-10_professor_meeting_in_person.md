@@ -1,6 +1,6 @@
 # Meeting with Prof. Vaidya, 2026-12-10 (in person)
 
-Source: audio recording `Changes_required.mp4` (40 min, audio only; not stored in the repo because of its size), Anusha's transcript `2026-12-10_meeting_transcript.txt`, and a second, timestamped transcript made from the audio with Whisper (`2026-12-10_meeting_transcript_timestamped.txt`, base.en model; covers the whole recording, 00:00–39:49). The two transcripts agree. Both are automatic, so some words are wrong ("dinghy/denji" = dengue, "istochastic/sarcastic" = stochastic, "Vedivan" = Vaidya–Wang).
+Source: audio recording of the meeting (40 min). Only the professor's decisions and the discussion are kept here; audio and transcripts are not stored in the repo (DECISIONS H1).
 
 ## 1. Overall goal of the research
 
@@ -37,7 +37,7 @@ Source: audio recording `Changes_required.mp4` (40 min, audio only; not stored i
 - **Not now: 1-day / 7-day forecasting.** First **"solve"**: a neural network trained by our stochastic model.
 - Once it is trained, any weather input gives the output (mosquito population, later maybe dengue cases).
 - Forecasting (7 days, 2 weeks ahead) can be a later section.
-- **No black box.** A reviewer of the lab's recent model + neural-network paper liked it but asked: *"your result comes from a neural network; how do you know it is correct?"* (31:28–33:09 in the timestamped transcript). So the professor asked several times: *where exactly does the network use the differential equation, the dW?* Anusha must write down exactly what the network does and explain it to him step by step.
+- **No black box.** A reviewer of the lab's recent model + neural-network paper liked it but asked: *"your result comes from a neural network; how do you know it is correct?"*. So the professor asked several times: *where exactly does the network use the differential equation, the dW?* Anusha must write down exactly what the network does and explain it to him step by step.
 - **Read:** the paper by the professor's former student (master's thesis; name unclear in the audio) on a math-model informed neural network for the **reproduction number**. Possible idea: a stochastic reproduction number for mosquitoes (how many mosquitoes one mosquito produces). "Another point", not now.
 
 ## 5. Mosquito model
