@@ -84,3 +84,4 @@ Older list:
 | 2026-12-07 | Meeting video analysed: professor presented MINN (residual + data loss); asked to verify our network does this; also asked to shorten the talk to 5 slides (Anusha). Notes: `notes/meetings/`. |
 | 2026-12-10 | In-person meeting with the professor: goal = stochastic dengue risk; dengue out for now; moment matching for the stochastic MINN; first solve, not forecast; mosquito A + M with one Wiener process per event; C ≥ 10,000; paper with 4–5 results. Notes: `notes/meetings/2026-12-10_professor_meeting_in_person.md`. |
 | 2026-12-11 | S3 2027 abstract drafted for the professor's review (due 11:59 pm today on Whova): `notes/s3/2027_S3_abstract_draft.md` (v2 after review; v1 in `notes/s3/archive/`). |
+| 2026-12-11 | S3 abstract final (v6) as a one-page PDF for the professor: `presentations/2026-12-s3-abstract/S3_2027_abstract_Karve.pdf` (built by `tools/make_s3_abstract_pdf.py`). |
