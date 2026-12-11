@@ -65,3 +65,4 @@ A condensed history of the work done with Claude, so nothing is lost.
 36. Note for the next meeting with the professor: show him the coupled temperature–mosquito work (docs/04, docs/05) before it appears in any talk or the paper.
 49. 2026-12-10 in-person meeting with Prof. Vaidya: outline and goal answered (DECISIONS G1–G8). Main changes: the stochastic MINN should try moment matching; first solve, not forecast; mosquito model = A + M with one Wiener process per event, always with temperature; C ≥ 10,000; dengue only later (cases = α × M for validation). Notes in notes/meetings/.
 50. 2026-12-11: project end goal decided (DECISIONS G9): full dengue model before graduation, 9-step plan in PROGRESS.md; fallback = paper stops after the mosquito step.
+51. 2026-12-11: S3 abstract finalized (v6, PDF for the professor; DECISIONS S1). Two-paper plan and progress tracker saved in notes/plans/ (DECISIONS P1, proposed, waiting for the professor).

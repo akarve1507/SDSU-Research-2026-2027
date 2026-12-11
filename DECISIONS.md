@@ -119,6 +119,12 @@ Every decision made during the project, why it was made, and who decided. Newest
 | H2 | **No extra comments.** Do not add notes, captions, headers, footers or remarks to any deliverable (PDF, slide, abstract, document) unless they are required. Only the content Anusha asked for. | The S3 abstract PDF had an unrequested header line and a length/deadline footer (2026-12-11). | Anusha |
 | H1 | **Meeting audio → notes only.** When Anusha gives a meeting recording, save only the professor's decisions and the discussion as notes in `notes/meetings/`. **Never add audio files or transcripts to the repo.** | "dont add audio and transcripts … whenever I give you meeting audio just add decisions from professor or discussion" (2026-12-11). The 2026-12-10 transcripts were removed. | Anusha |
 
+## P. Paper plan
+
+| # | Decision | Why / detail | Who |
+|---|---|---|---|
+| P1 | **Proposed, waiting for the professor: two papers.** Paper 1 = stochastic temperature + mosquito model and the effect of randomness (no MINN, no dengue). Paper 2 = full stochastic dengue model (Vaidya–Wang) + MINN that learns the spread + comparison with Dhaka cases. Both become thesis chapters. Fallback (G9) decided by end of February: Paper 2 keeps the MINN and a rough dengue check (cases = α × M). Plan: `notes/plans/2026-12-11_two_paper_plan.pdf`; tracker: `notes/plans/2026-12-11_progress_tracker.xlsx`. | MINN that learns randomness is unsolved, so Paper 1 should not wait for it. Open checks: Liu-Helmersson et al. 2014 citation (may study daily temperature range); 31 Jan has three big deliverables. | Anusha (proposal) |
+
 ## S. S3 2027 abstract
 
 | # | Decision | Why / detail | Who |
