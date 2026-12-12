@@ -65,3 +65,19 @@ Temperature model T(t) → the 4 rates at each hour → mosquito equations → A
 - **Finding:** random temperature lowers the average adult population by about 7% (32,700 vs 35,300), because the rates are curved: cold days hurt more than warm days help.
 
 Figures: `figures/mosquito/`.
+
+## Noise split: temperature randomness vs mosquito randomness (2026-12-11)
+
+Notebook: `notebooks/06_noise_split/Noise_split.ipynb` (same model as above, C = 10,000, 200 runs per random case). Figure: `figures/noise_split/01_noise_split_adults.png`; table: `figures/noise_split/noise_split_table.csv`.
+
+| Case | Mean aquatic A | Mean adults M | Change in adults vs case 1 |
+|---|---|---|---|
+| 1. Smooth temperature, deterministic mosquitoes | 9,851 | 35,258 | 0.00% |
+| 2. Random temperature only | 9,837 | 32,764 | −7.07% |
+| 3. Random mosquito events only | 9,851 | 35,257 | −0.00% |
+| 4. Both random | 9,837 | 32,762 | −7.08% |
+
+- **Finding:** temperature randomness explains almost all (99.9%) of the drop in adults; random mosquito events explain almost none.
+- Why: with about 30,000–38,000 adults, the random event terms (size about the square root of the event rates) are tiny compared with the numbers themselves, so they average out.
+- Checked with three more seeds (21, 22, 23): random temperature only gave −7.21%, −7.43%, −7.07%; random mosquito events only gave +0.011%, −0.028%, −0.006%.
+

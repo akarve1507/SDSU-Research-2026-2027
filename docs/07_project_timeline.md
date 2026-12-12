@@ -67,3 +67,4 @@ A condensed history of the work done with Claude, so nothing is lost.
 50. 2026-12-11: project end goal decided (DECISIONS G9): full dengue model before graduation, 9-step plan in PROGRESS.md; fallback = paper stops after the mosquito step.
 51. 2026-12-11: S3 abstract finalized (v6, PDF for the professor; DECISIONS S1). Two-paper plan and progress tracker saved in notes/plans/ (DECISIONS P1, proposed, waiting for the professor).
 52. 2026-12-11: plan to finish the whole project first and write the COMP 797 proposal backwards (DECISIONS P2, P3); committee to be picked now; 7 new references (SPINODE, neural SDE papers).
+53. 2026-12-11: noise split (temperature randomness vs mosquito randomness) run, checked with extra seeds, and saved (notebooks/06_noise_split, docs/04).

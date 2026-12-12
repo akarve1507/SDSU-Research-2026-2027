@@ -1,0 +1,5 @@
+Case,Mean aquatic A,Mean adults M,Change in adults vs case 1 (%)
+"1. Smooth temperature, deterministic mosquitoes",9851,35258,0.0
+2. Random temperature only,9837,32764,-7.07
+3. Random mosquito events only,9851,35257,-0.0
+4. Both random,9837,32762,-7.08

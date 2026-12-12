@@ -102,3 +102,4 @@ Older list:
 | 2026-12-11 | Two-paper plan and progress tracker saved (`notes/plans/`; DECISIONS P1, proposed). This week: COMP 798 report or thesis + SDSU deadline (ask the graduate advisor too); save and verify the noise-split check and literature review; show the professor the mosquito model before 17 Dec. |
 | 2026-12-11 | Working-backwards plan (P2); proposal in our own style (P3); 7 new MINN/SDE references added to `references/`; CSRC proposal template in `notes/proposal/`; tracker: committee and proposal rows. |
 | 2026-12-11 | Full project timeline to the dengue model: `notes/plans/2026-12-11_full_project_timeline.md`. |
+| 2026-12-11 | Noise split done and checked: temperature randomness explains 99.9% of the 7% drop in adults; mosquito event randomness about 0% (`notebooks/06_noise_split/`, docs/04). |
