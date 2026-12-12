@@ -45,7 +45,7 @@ Finish the whole project first, then write the COMP 797 proposal from the finish
 | Order | What | Status |
 |---|---|---|
 | End | Final project report, graduation Spring 2027 | deadline to confirm |
-| ↑ | COMP 797 proposal written and presented to a 3-member committee (2+ departments) | written last; **committee picked now** |
+| ↑ | COMP 797 proposal: written last (15–16 Dec), **presented 17 Dec 2026** | date set |
 | ↑ | Paper 2: full dengue model + MINN that learns randomness + Dhaka cases | to do (fallback end of February) |
 | ↑ | Paper 1: temperature + mosquito model + effect of randomness | about half done |
 | ↑ | Experiments: random vs smooth, noise levels and wave sizes, C sensitivity | winter break |
