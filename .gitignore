@@ -6,3 +6,4 @@ __pycache__/
 *.out
 *.toc
 .DS_Store
+references/VaisbandHasenauer_NeuroSDELoss_npj2025.pdf

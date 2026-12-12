@@ -124,6 +124,8 @@ Every decision made during the project, why it was made, and who decided. Newest
 | # | Decision | Why / detail | Who |
 |---|---|---|---|
 | P1 | **Proposed, waiting for the professor: two papers.** Paper 1 = stochastic temperature + mosquito model and the effect of randomness (no MINN, no dengue). Paper 2 = full stochastic dengue model (Vaidya–Wang) + MINN that learns the spread + comparison with Dhaka cases. Both become thesis chapters. Fallback (G9) decided by end of February: Paper 2 keeps the MINN and a rough dengue check (cases = α × M). Plan: `notes/plans/2026-12-11_two_paper_plan.pdf`; tracker: `notes/plans/2026-12-11_progress_tracker.xlsx`. | MINN that learns randomness is unsolved, so Paper 1 should not wait for it. Open checks: Liu-Helmersson et al. 2014 citation (may study daily temperature range); 31 Jan has three big deliverables. | Anusha (proposal) |
+| P2 | **Finish the whole project first, then work backwards:** the COMP 797 proposal is written last, from the finished work (CSRC template in `notes/proposal/`). Exception: the 3-member committee (at least 2 departments) is picked now, and the graduate advisor is asked when the proposal must be presented. | Anusha's plan (2026-12-11); committee scheduling takes weeks. | Anusha |
+| P3 | **Proposal document and presentation in our own style, not like the Audrey Oliver 2023 example** (plain bullet slides). | "it is so boring … I hate that presentation" (2026-12-11). The example deck is not stored in the repo. | Anusha |
 
 ## S. S3 2027 abstract
 

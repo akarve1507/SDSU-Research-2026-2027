@@ -38,6 +38,20 @@ Last updated: **2026-12-11**
 
 Fallback: if time runs short, the paper stops after step 7 and steps 8–9 become future work.
 
+## Working backwards (DECISIONS P2, 2026-12-11) ⏪
+
+Finish the whole project first, then write the COMP 797 proposal from the finished work.
+
+| Order | What | Status |
+|---|---|---|
+| End | Final project report, graduation Spring 2027 | deadline to confirm |
+| ↑ | COMP 797 proposal written and presented to a 3-member committee (2+ departments) | written last; **committee picked now** |
+| ↑ | Paper 2: full dengue model + MINN that learns randomness + Dhaka cases | to do (fallback end of February) |
+| ↑ | Paper 1: temperature + mosquito model + effect of randomness | about half done |
+| ↑ | Experiments: random vs smooth, noise levels and wave sizes, C sensitivity | winter break |
+| ↑ | Professor approves the mosquito model and the two-paper split | before 17 Dec |
+| Start | Temperature model ✅, mean-only MINN ✅, mosquito model built ✅ | done |
+
 ## Open questions for Professor Vaidya ❓
 
 - **2026-12-10 meeting answered the outline questions** (DECISIONS G1–G8; `notes/meetings/2026-12-10_professor_meeting_in_person.md`). Still open: does the dengue link α × M need its own randomness? (the professor will reply).
@@ -86,3 +100,4 @@ Older list:
 | 2026-12-11 | S3 2027 abstract drafted for the professor's review (due 11:59 pm today on Whova): `notes/s3/2027_S3_abstract_draft.md` (v2 after review; v1 in `notes/s3/archive/`). |
 | 2026-12-11 | S3 abstract final (v6) as a one-page PDF for the professor: `presentations/2026-12-s3-abstract/S3_2027_abstract_Karve.pdf` (built by `tools/make_s3_abstract_pdf.py`). |
 | 2026-12-11 | Two-paper plan and progress tracker saved (`notes/plans/`; DECISIONS P1, proposed). This week: COMP 798 report or thesis + SDSU deadline (ask the graduate advisor too); save and verify the noise-split check and literature review; show the professor the mosquito model before 17 Dec. |
+| 2026-12-11 | Working-backwards plan (P2); proposal in our own style (P3); 7 new MINN/SDE references added to `references/`; CSRC proposal template in `notes/proposal/`; tracker: committee and proposal rows. |
