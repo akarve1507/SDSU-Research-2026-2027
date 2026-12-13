@@ -1,0 +1,27 @@
+# ONE place for every setting and choice (DECISIONS P8). Fitted values are NOT written here:
+# each step fits them from the data and saves them in figures/<step>/<track>/results.json.
+# Change a setting here, then run:  python research_steps/run.py   (reruns the changed step and every step after it)
+
+common:
+  data_file: data/dhaka_weather_dengue_2022_2024.xlsx
+  dengue_column: undecided          # "Dengue Cases in dhaka" or "cases_corrected" (to decide; used from S10)
+  test_year: 2024                   # out-of-sample check: fit on the other years, test on this one
+  band_runs: 200                    # runs per 95% band
+  band_seeds: 20                    # seeds averaged for band coverage
+  warmup_days: 365                  # warm-up year before 1 Jan 2022
+  day_night:
+    phi_d: 0.625                    # day-night timing in days (peak at 3 PM), assumed (DECISIONS A6)
+  mosquito:                         # Vaidya-Wang A and M (used from S04)
+    k: 0.5
+    C: 10000                        # professor: 10,000 or more (DECISIONS G7)
+    dt_hours: 1
+    runs: 200
+    seeds: [1, 2, 3]
+
+tracks:
+  one_wave:                         # the current model, as shared with the professor (docs/01, docs/02)
+    temperature_model: one_wave_amplitude_eq4
+    sin_limit: 0.1                  # |sin theta_m| >= 0.1 in Eq. 10 and Eq. 12 (DECISIONS A8, A9)
+    temperature_dt_days: 1          # Eq. 12 daily step for A (docs/02)
+  two_waves:                        # parallel track (DECISIONS P7)
+    temperature_model: two_waves_ou

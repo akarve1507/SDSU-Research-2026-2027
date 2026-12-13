@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data', 'dhaka_weather_dengue_2022_2024.xlsx')
 FULL = '--full' in sys.argv
 args = [a for a in sys.argv[1:] if not a.startswith('--')]
-NOTEBOOKS = args or sorted(glob.glob(os.path.join(ROOT, 'notebooks', '0*', '*.ipynb')))
+NOTEBOOKS = args or sorted(p for p in glob.glob(os.path.join(ROOT, 'notebooks', '*', '*.ipynb')) if '/archive/' not in p)   # all notebook folders (was only 0*, which skipped 10, 11 and the S* step notebooks)
 
 # fake google.colab.files.upload -> the dataset in data/
 colab = types.ModuleType('google.colab'); files = types.ModuleType('files')
@@ -49,6 +49,11 @@ def run(nb_path):
     t0 = time.time(); errors = []
     for i, c in enumerate(cells):
         src = ''.join(c['source'])
+        if src.startswith('%%writefile'):          # write the file, as Jupyter would (step notebooks, DECISIONS P8)
+            target = src.splitlines()[0].split(None, 1)[1].strip()
+            os.makedirs(os.path.dirname(target) or '.', exist_ok=True)
+            open(target, 'w').write(src.split('\n', 1)[1] if '\n' in src else '')
+            continue
         src = '\n'.join(l for l in src.splitlines() if not l.strip().startswith(('!', '%')))
         if not FULL:
             for pat, rep in FAST_SUBS:

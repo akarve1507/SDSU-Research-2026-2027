@@ -1,0 +1,4 @@
+band,coverage (%),width (C)
+"exact, all days",95.2555,6.3371
+"exact, 2024 (fit 2022-2023)",86.612,
+"200-run, all days, mean of 20 seeds",94.4024,

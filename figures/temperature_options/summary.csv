@@ -1,0 +1,4 @@
+version,"band coverage, fitted on 2022-2024 (%)","band coverage on 2024, fitted on 2022-2023 (%)",mean band width (C),lag-1 autocorrelation (data 0.901)
+current,94.07,89.62,9.435,0.908
+option 1,79.2,74.86,8.701,0.892
+option 2,96.72,89.07,9.151,0.9

@@ -1,0 +1,21 @@
+{
+  "step": "S03_temperature_check",
+  "track": "one_wave",
+  "fingerprint": "af71b3519d7af136",
+  "settings": {
+    "temperature_model": "one_wave_amplitude_eq4",
+    "sin_limit": 0.1,
+    "temperature_dt_days": 1,
+    "band_runs": 200,
+    "band_seeds": 20,
+    "warmup_days": 365,
+    "test_year": 2024
+  },
+  "inputs": {
+    "S01_data": "a8986b3ebc1d6727",
+    "S02_temperature_fit": "4781074cadb2f895"
+  },
+  "run_at": "2026-12-13 14:39",
+  "seconds": 2.2,
+  "previous_outputs_archived_to": null
+}

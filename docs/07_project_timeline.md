@@ -71,3 +71,4 @@ A condensed history of the work done with Claude, so nothing is lost.
 54. 2026-12-12: docs/10 written for the professor: what each network does, where the equation and dW enter; all three learn the expected value only.
 55. 2026-12-13: MINN for mean and spread of temperature (notebook 07, docs/11); research_steps/ folder created for step-by-step topics; timeline to finish before Spring (DECISIONS P4).
 56. 2026-12-13: Paper 1 experiments (noise levels, wave sizes, C = 10,000/20,000/50,000, step size) run and saved (notebook 08, docs/12, research_steps/04).
+57. 2026-12-13: whole-project audit (notes/audit/); temperature options tested (notebooks 09–10); two-wave parallel track (notebook 11, DECISIONS P7); step-box structure with S01–S03 for both tracks (research_steps/, DECISIONS P8); rules H3–H5.

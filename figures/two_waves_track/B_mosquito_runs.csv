@@ -1,0 +1,11 @@
+run,mean aquatic A,mean adults M,vs two-wave smooth (%),vs real temperature (%),95% CI of % vs smooth (low),95% CI of % vs smooth (high)
+two-wave smooth (no randomness),9842.814,34247.2111,0.0,2.283,,
+"two-wave random, seed 1",9835.6016,33012.3873,-3.6056,-1.4049,-3.7635,-3.4477
+"two-wave random, seed 2",9835.209,32967.0381,-3.738,-1.5403,-3.8893,-3.5868
+"two-wave random, seed 3",9835.5845,33015.8199,-3.5956,-1.3946,-3.7552,-3.436
+real Dhaka temperature,9832.1864,33482.7868,-2.2321,0.0,,
+31-day average of real temperature,9841.2325,34354.5274,0.3134,2.6035,,
+one-wave smooth (current model curve),9850.7301,35142.9127,2.6154,4.9581,,
+noise: daily temperature X only,9837.0937,33302.206,-2.7594,-0.5393,-2.9145,-2.6043
+noise: day-night amplitude only,9841.4424,33955.862,-0.8507,1.4129,-0.9046,-0.7969
+noise: mosquito events only,9842.7889,34243.7987,-0.01,2.2728,-0.0292,0.0093

@@ -1,6 +1,6 @@
 # Progress, open questions and next steps
 
-Last updated: **2026-12-11**
+Last updated: **2026-12-13**
 
 ## Done ✅
 
@@ -9,6 +9,8 @@ Last updated: **2026-12-11**
 | 1 | Temperature model equations (sin/cos form), analytical solution, mean | `docs/01_temperature_model.md`, paper §3 |
 | 2 | Parameter estimation from Dhaka data (2022–2024) | `docs/02_parameter_estimation_and_simulation.md`, paper §6 |
 | 3 | Simulation: seasonal, diurnal, complete T(t); 200-run bands (95/90/85%); data 95% band | `notebooks/01_temperature/`, `figures/temperature/` |
+| 1–3 (step boxes, 2026-12-13) | S01 data, S02 temperature fit, S03 temperature check, built for both tracks (one_wave, two_waves) with automatic change detection; one_wave 95% band coverage 93.16% (20 seeds), two_waves 94.40% (exact band 95.26%, 2024 test year 86.61%) | `research_steps/S01–S03`, `notebooks/S01–S03`, `figures/S01–S03` |
+| 1 (two_waves track, 2026-12-13) | Two-wave temperature model (DECISIONS P7): R² 0.649 → 0.836, largest monthly error 3.23 → 0.99 °C | `notebooks/09–11`, `src/two_waves_model.py` |
 | 4 | Paper draft v18 (temperature section complete, results 7.1 filled) | `paper/latest/` |
 | 5 | MMNN prediction for temperature (1 & 7 days, mean/max/min), Tables 1–3 | `notebooks/02_mmnn_temperature/`, `docs/03_mmnn_temperature.md` |
 | 6 | Error regression line (perfect = slope 0) + t-test for temperature | same notebook, Steps 8C–8D |
@@ -68,6 +70,14 @@ Finish the whole project first, then write the COMP 797 proposal from the finish
 
 ## Next steps ▶️
 
+**From 2026-12-13 (step boxes, both tracks; DECISIONS P8–P10):**
+1. Supervisor sign-off on S01–S03 and the framework; commit and push.
+2. S04 mosquito, S05 noise split, S06 Paper 1 experiments — both tracks.
+3. Proposal written last, 15–16 Dec, presented **17 Dec** (P9).
+4. Then S07 MINN temperature, S08 MINN mosquito, S09 dengue model, S10 dengue vs data.
+5. Open: which dengue column (`Dengue Cases in dhaka` or `cases_corrected`).
+
+
 **After the 2026-12-10 meeting (these come first):**
 1. Write down exactly what the current neural network does (where the equation and dW are used) for the professor (G5).
 2. Read the posted references (moment matching, stochastic neural ODE) and the reproduction-number paper.
@@ -107,3 +117,4 @@ Older list:
 | 2026-12-13 | New goal: finish everything before Spring starts (19 Jan); compressed timeline in `notes/plans/` (DECISIONS P4). |
 | 2026-12-13 | MINN that learns mean and spread (temperature) done: moment equations and moment matching, both within about 2% of the exact spread, 5 runs each (`notebooks/07_minn_moments_temperature/`, docs/11). New folder `research_steps/` with one topic sheet per step, in order. |
 | 2026-12-13 | Paper 1 experiments done (notebook 08, docs/12): σm controls the drop (0.65% → 22.76%), σd less, wave sizes barely, C only scales numbers, step size fine. |
+| 2026-12-13 | Audit of the whole project (notes/audit/; 3 critical, 23 major, 33 minor). Temperature options tested (notebooks 09–10); two-wave version built as a parallel track (notebook 11, src/two_waves_model.py, DECISIONS P7). Step-box structure built (research_steps/, DECISIONS P8): S01–S03 for both tracks; one_wave reproduces the docs/02 parameters; its 95% band coverage, 93.16%, matches notebook 10's 20-seed average (docs/02's single run was 92.97%); two_waves: 95.26% exact coverage, R² 0.836. Rules H3–H5 (three roles, check before doing, verify answers). |

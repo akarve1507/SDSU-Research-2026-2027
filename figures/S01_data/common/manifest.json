@@ -1,0 +1,12 @@
+{
+  "step": "S01_data",
+  "track": "common",
+  "fingerprint": "2f718ea6770ccf5b",
+  "settings": {
+    "data_file": "data/dhaka_weather_dengue_2022_2024.xlsx"
+  },
+  "inputs": {},
+  "run_at": "2026-12-13 15:04",
+  "seconds": 0.5,
+  "previous_outputs_archived_to": "figures/S01_data/archive/2026-12-13_150447_common_f67b85b2206a76c2"
+}

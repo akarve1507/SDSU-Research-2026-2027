@@ -1,10 +1,39 @@
-# Research steps after the 10 Dec meeting (in the order we did them)
+# Research steps: one box per step, parallel tracks (DECISIONS P5, P7, P8)
 
-One folder per step. Each `topic.md` is one topic to bring to Prof. Vaidya: what we did, why, the result, the figure, and where the code is. Notebooks stay in `notebooks/` (so `tools/verify_notebooks.py` still checks them); the step folders point to them.
+**How it works**
+- `config/tracks.yaml`: every setting and choice, written once, per track (`one_wave` = current model as shared with the professor; `two_waves` = parallel version).
+- `run.py`: runs the steps in order for every track. A step reruns only if its code, the shared helpers, `run.py`, the settings it reads, its inputs' fingerprints or the content of its input files changed (for S01: the content of the data file); then every later step that uses it reruns. `--force S` reruns S and every later step that uses it. Not detected automatically: changes in installed library versions (use `--force S01_data` after updating libraries). Old results are moved to `figures/<STEP>/archive/` (never deleted).
+- Each box `S0X_name/` has `README.md` (purpose, why, equations, inputs, outputs, results filled automatically, status, notes, change log, shown to the professor?), `step_code.py`, `checks/` (verifier and supervisor reports).
+- Notebook per step: `notebooks/<STEP>/<STEP>.ipynb`, built by `tools/build_step_notebooks.py` with full code cells for Colab.
+- Results per step and track: `figures/<STEP>/<track>/` (results.json, manifest.json, CSVs, figures).
 
-| Step | Topic | Status |
+**Run**
+```
+python research_steps/run.py                    # all steps, all tracks (only what changed)
+python research_steps/run.py --track two_waves
+python research_steps/run.py --force S02_temperature_fit   # S02 and every later step
+python tools/build_step_notebooks.py            # rebuild the Colab notebooks
+python tools/verify_notebooks.py                # check that every notebook runs
+```
+
+**Steps**
+
+| Step | What | Status |
 |---|---|---|
-| 01 | Noise split: temperature randomness vs mosquito randomness | Done |
-| 02 | What our neural networks actually do (where the equation and dW are used) | Done |
-| 03 | MINN that learns the mean and the spread (temperature) | Done |
-| 04 | Paper 1 experiments: noise levels, wave sizes, C, step size | Done |
+| S01_data | read and clean the Dhaka data | built 2026-12-13 |
+| S02_temperature_fit | fit the temperature model per track | built 2026-12-13 |
+| S03_temperature_check | 95% band, monthly spread, test-year check | built 2026-12-13 |
+| S04_mosquito | mosquito model (1-hour steps, one random term per event, C from config) | to build |
+| S05_noise_split | which randomness matters | to build |
+| S06_paper1_experiments | noise levels, wave sizes, C, step size | to build |
+| S07_minn_temperature | MINN mean and spread (moment matching and equation-forcing) | to build |
+| S08_minn_mosquito | MINN mean and spread, mosquito model | to build |
+| S09_dengue_model | full stochastic dengue model | to build |
+| S10_dengue_vs_data | compare with Dhaka dengue cases (fallback cases = α × mosquitoes) | to build |
+| S11_paper1 / S12_paper2 / S13_proposal | written from the step results | to build |
+
+**Earlier topic sheets (before the boxes; to be moved into their boxes):** `01_noise_split` → S05, `02_what_our_networks_do` → S07, `03_minn_mean_and_spread_temperature` → S07, `04_paper1_experiments` → S06.
+
+**Shown to the professor:** the 10 Dec meeting (temperature model; networks discussed; mosquito work not shown) and the S3 abstract (11 Dec). Git tags: `shared-with-professor-2026-12-10` (last commit before the meeting, 8 Dec) and `shared-s3-abstract-2026-12-11` (the S3 abstract PDF). Everything in the boxes: not yet shown.
+
+**Archive note:** `figures/S02_temperature_fit/archive/2026-12-13_propagation_test/` and `figures/S03_temperature_check/archive/2026-12-13_propagation_test/` hold outputs from the first test of change detection (settings changed on purpose, then restored); they are not results.

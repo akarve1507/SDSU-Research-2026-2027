@@ -1,0 +1,78 @@
+"""Build one Colab notebook per research step (DECISIONS P8), saved WITH outputs.
+Each notebook shows the real code as normal, readable cells: one %%writefile cell per file
+(config, shared helpers, and every step the chosen step depends on), then a cell that loads each file
+as its own module (so steps that use the same names stay separate) and runs them for every track.
+Output: notebooks/<STEP>/<STEP>.ipynb.   Usage: python tools/build_step_notebooks.py [--no-run]"""
+import os, sys, shutil, tempfile, subprocess
+import nbformat as nbf
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(ROOT, 'research_steps'))
+import run as runner
+
+def chain(step, mods):
+    need, todo = [], [step]
+    while todo:
+        s = todo.pop()
+        if s not in need: need.append(s); todo += mods[s].DEPENDS
+    return [s for s in runner.ORDER if s in need]
+
+def build(step, mods):
+    steps = chain(step, mods)
+    readme = open(os.path.join(ROOT, 'research_steps', step, 'README.md')).read()
+    purpose = readme.split('## 1. Purpose')[1].split('##')[0].strip()
+    rd = lambda *p: open(os.path.join(ROOT, *p)).read()
+    cells = [nbf.v4.new_markdown_cell(
+        f"# {step}\n\n{purpose}\n\nBuilt automatically by `tools/build_step_notebooks.py` from `research_steps/`: edit the code there and rebuild, not here. "
+        f"The cells below are copies of the repo files; running them runs {', '.join(steps)} for every track.")]
+    cells.append(nbf.v4.new_code_cell("# Make the folders the next cells write into\nimport os\n"
+        + "\n".join(f"os.makedirs('research_steps/{d}', exist_ok=True)" for d in ['config'] + steps)))
+    cells.append(nbf.v4.new_code_cell("%%writefile research_steps/config/tracks.yaml\n" + rd('research_steps', 'config', 'tracks.yaml')))
+    cells.append(nbf.v4.new_code_cell("%%writefile research_steps/common.py\n" + rd('research_steps', 'common.py')))
+    for s in steps:
+        cells.append(nbf.v4.new_code_cell(f"%%writefile research_steps/{s}/step_code.py\n" + rd('research_steps', s, 'step_code.py')))
+    cells.append(nbf.v4.new_code_cell(
+        "# Data: in Colab choose dhaka_weather_dengue_2022_2024.xlsx; outside Colab put it in ./data/\n"
+        "import os, shutil\nos.makedirs('data', exist_ok=True)\n"
+        "try:\n    from google.colab import files\n    uploaded = files.upload(); src = list(uploaded.keys())[0]\n"
+        "    dest = os.path.join('data', 'dhaka_weather_dengue_2022_2024.xlsx')\n"
+        "    if os.path.abspath(src) != os.path.abspath(dest): shutil.copy(src, dest)\n"
+        "except ImportError:\n    pass\n"
+        "os.environ['RESEARCH_ROOT'] = os.getcwd(); os.environ['RESEARCH_OUT'] = os.path.join(os.getcwd(), 'outputs')"))
+    cells.append(nbf.v4.new_code_cell(
+        "# Load each file as its own module and run the steps in order for every track\n"
+        "import importlib.util, json, sys\nsys.path.insert(0, 'research_steps')\n"
+        "def load(name, path):\n    spec = importlib.util.spec_from_file_location(name, path); m = importlib.util.module_from_spec(spec); spec.loader.exec_module(m); return m\n"
+        "common = load('common', 'research_steps/common.py')\ncfg = common.load_config('research_steps/config/tracks.yaml')\n"
+        f"STEPS = [load(s, f'research_steps/{{s}}/step_code.py') for s in {steps!r}]\n"
+        "for mod in STEPS:\n"
+        "    for t in (list(cfg['tracks']) if mod.PER_TRACK else ['common']):\n"
+        "        c = common.track_cfg(cfg, t); c['root'] = common.ROOT; inp = {}\n"
+        "        for d in mod.DEPENDS:\n"
+        "            dep = [m for m in STEPS if m.STEP == d][0]; dt = t if dep.PER_TRACK else 'common'\n"
+        "            folder = os.path.join(common.OUT_BASE, d, dt)\n"
+        "            inp[d] = {f: os.path.join(folder, f) for f in os.listdir(folder)}; inp[d]['results'] = common.read_results(d, dt)\n"
+        "        res = mod.run(c, inp, common.out_dir(mod.STEP, t))\n"
+        "        common.write_results(mod.STEP, t, res, {'step': mod.STEP, 'track': t})\n"
+        "        print(f'== {mod.STEP} [{t}]'); print(json.dumps(common.to_jsonable(res['summary']), indent=1))"))
+    cells.append(nbf.v4.new_code_cell(
+        "# Show the figures of this step\nfrom IPython.display import Image, display\nimport glob\n"
+        f"for f in sorted(glob.glob(os.path.join(common.OUT_BASE, '{step}', '*', '*.png'))):\n    print(f); display(Image(filename=f, width=900))"))
+    nb = nbf.v4.new_notebook(); nb.cells = cells
+    d = os.path.join(ROOT, 'notebooks', step); os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, f'{step}.ipynb'); nbf.write(nb, path); return path
+
+def execute(path):
+    """Run the notebook in an empty temporary folder (with a copy of the data) and save it with outputs."""
+    work = tempfile.mkdtemp(prefix='stepnb_'); os.makedirs(os.path.join(work, 'data'))
+    shutil.copy(os.path.join(ROOT, 'data', 'dhaka_weather_dengue_2022_2024.xlsx'), os.path.join(work, 'data'))
+    shutil.copy(path, os.path.join(work, 'nb.ipynb'))
+    subprocess.run([sys.executable, '-m', 'jupyter', 'nbconvert', '--to', 'notebook', '--execute', '--inplace',
+                    '--ExecutePreprocessor.timeout=3000', os.path.join(work, 'nb.ipynb')], check=True, capture_output=True)
+    shutil.copy(os.path.join(work, 'nb.ipynb'), path); shutil.rmtree(work)
+
+if __name__ == '__main__':
+    mods = {s: runner.load_step(s)[0] for s in runner.ORDER}
+    for s in runner.ORDER:
+        p = build(s, mods)
+        if '--no-run' not in sys.argv: execute(p)
+        print(p)

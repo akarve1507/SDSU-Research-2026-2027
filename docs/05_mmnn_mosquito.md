@@ -15,7 +15,9 @@ Same method as the temperature MMNN (`03_mmnn_temperature.md`), applied to the *
 7. **Training** (Steps 7, 7B): same settings as temperature, 5 runs per horizon (about 2 min per run in Colab).
 8. **Tables** (Step 8), **plots** (Step 9), **regression line + t-test** (Step 10), **hidden layers** (Step 11, optional, about 25 min).
 
-## 2. Results (from the Colab run, 2026-12-01)
+## 2. Results
+
+**Withdrawn (audit 2026-12-13, DECISIONS P6):** all **7-day** results below are not valid. For h = 7 the code used 6-hour steps (`N = 4*h`), too large for the aquatic equation (aquatic numbers went above C on 40% of start days even without noise). The old network is not rerun; the new mosquito MINN (mean and spread) uses 1-hour steps. The 1-day results used 1-hour steps and stand. (from the Colab run, 2026-12-01)
 
 Mosquitoes driven by the actual temperature: adult females min 15,313, mean 33,590, max 39,935.
 

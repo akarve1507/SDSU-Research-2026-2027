@@ -1,0 +1,19 @@
+{
+  "step": "S02_temperature_fit",
+  "track": "one_wave",
+  "fingerprint": "4edd57886773eeb7",
+  "settings": {
+    "temperature_model": "one_wave_amplitude_eq4",
+    "sin_limit": 0.1,
+    "day_night": {
+      "phi_d": 0.625
+    },
+    "test_year": 2024
+  },
+  "inputs": {
+    "S01_data": "f67b85b2206a76c2"
+  },
+  "run_at": "2026-12-13 14:41",
+  "seconds": 0.0,
+  "previous_outputs_archived_to": "/home/claude/sdsu-research-2026-2027/figures/S02_temperature_fit/archive/2026-12-13_144124_one_wave_4781074cadb2f895"
+}
