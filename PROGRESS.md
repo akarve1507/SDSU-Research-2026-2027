@@ -104,3 +104,5 @@ Older list:
 | 2026-12-11 | Full project timeline to the dengue model: `notes/plans/2026-12-11_full_project_timeline.md`. |
 | 2026-12-11 | Noise split done and checked: temperature randomness explains 99.9% of the 7% drop in adults; mosquito event randomness about 0% (`notebooks/06_noise_split/`, docs/04). |
 | 2026-12-12 | Written explanation of what our three networks do, where the equation and dW are used (`docs/10_what_our_networks_do.md`, DECISIONS G5). Key point: all three learn the average, none learns the spread. |
+| 2026-12-13 | New goal: finish everything before Spring starts (19 Jan); compressed timeline in `notes/plans/` (DECISIONS P4). |
+| 2026-12-13 | MINN that learns mean and spread (temperature) done: moment equations and moment matching, both within about 2% of the exact spread, 5 runs each (`notebooks/07_minn_moments_temperature/`, docs/11). New folder `research_steps/` with one topic sheet per step, in order. |

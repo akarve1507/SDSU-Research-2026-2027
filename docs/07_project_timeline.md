@@ -69,3 +69,4 @@ A condensed history of the work done with Claude, so nothing is lost.
 52. 2026-12-11: plan to finish the whole project first and write the COMP 797 proposal backwards (DECISIONS P2, P3); committee to be picked now; 7 new references (SPINODE, neural SDE papers).
 53. 2026-12-11: noise split (temperature randomness vs mosquito randomness) run, checked with extra seeds, and saved (notebooks/06_noise_split, docs/04).
 54. 2026-12-12: docs/10 written for the professor: what each network does, where the equation and dW enter; all three learn the expected value only.
+55. 2026-12-13: MINN for mean and spread of temperature (notebook 07, docs/11); research_steps/ folder created for step-by-step topics; timeline to finish before Spring (DECISIONS P4).
