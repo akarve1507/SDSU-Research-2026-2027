@@ -106,3 +106,4 @@ Older list:
 | 2026-12-12 | Written explanation of what our three networks do, where the equation and dW are used (`docs/10_what_our_networks_do.md`, DECISIONS G5). Key point: all three learn the average, none learns the spread. |
 | 2026-12-13 | New goal: finish everything before Spring starts (19 Jan); compressed timeline in `notes/plans/` (DECISIONS P4). |
 | 2026-12-13 | MINN that learns mean and spread (temperature) done: moment equations and moment matching, both within about 2% of the exact spread, 5 runs each (`notebooks/07_minn_moments_temperature/`, docs/11). New folder `research_steps/` with one topic sheet per step, in order. |
+| 2026-12-13 | Paper 1 experiments done (notebook 08, docs/12): σm controls the drop (0.65% → 22.76%), σd less, wave sizes barely, C only scales numbers, step size fine. |
