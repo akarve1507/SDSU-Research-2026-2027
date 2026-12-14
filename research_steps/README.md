@@ -30,6 +30,7 @@ python tools/verify_notebooks.py                # check that every notebook runs
 | S08_minn_mosquito | MINN mean and spread for the temperature + mosquito model (moment matching) | built 2026-12-13 (both tracks) |
 | S09_dengue_model | full dengue model: fit to the Dhaka weekly cases (2022–2023), random version with bands, test 2024 | built 2026-12-14 (both tracks; DECISIONS P23, P24) |
 | S09b_dengue_rain | test: S09 with the carrying capacity following the measured rain (way A) | removed and archived 2026-12-14 (`research_steps/archive/`; DECISIONS P25, P26) |
+| S09c_dengue_mordecai | test: S09 with the Mordecai et al. 2017 dengue rates | built 2026-12-14 (both tracks; DECISIONS P27) |
 | S10_dengue_vs_data | rough check: dengue cases = α × mosquitoes vs Dhaka cases, both columns (DECISIONS P15, P23) | built 2026-12-13 (both tracks; does not match the data) |
 | S11_proposal / S12_paper1 / S13_paper2 | proposal 17 Dec after S01–S10; then Paper 1 and Paper 2 ready to send by 25 Dec (drafting steps pending; DECISIONS P14) | to build |
 

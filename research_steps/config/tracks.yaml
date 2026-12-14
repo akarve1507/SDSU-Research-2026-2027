@@ -60,6 +60,8 @@ common:
     random_runs: 200                # random runs per dengue column
     seed: 1
     dt_hours: 1
+  dengue_mordecai:                  # S09c: S09 with the Mordecai et al. 2017 dengue rates (DECISIONS P27); overrides of `dengue`
+    ratio_grid: [0.02, 64, 49]      # C / N_H: from, to, points (log spaced); waves start at much lower C / N_H with these rates
   mosquito:                         # Vaidya-Wang A and M (used from S04)
     k: 0.5
     C: 10000                        # professor: 10,000 or more (DECISIONS G7)

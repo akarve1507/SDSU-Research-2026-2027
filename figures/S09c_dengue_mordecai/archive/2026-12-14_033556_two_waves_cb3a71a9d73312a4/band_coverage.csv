@@ -1,0 +1,13 @@
+dengue column,period,band level (%),share of real weeks inside the band (%),mean band width (cases per week)
+Dengue Cases in dhaka,training weeks,95,22.54901960784314,1027.294958872113
+Dengue Cases in dhaka,training weeks,90,19.607843137254903,865.3090543374585
+Dengue Cases in dhaka,training weeks,85,18.627450980392158,766.1106155759715
+Dengue Cases in dhaka,2024 weeks,95,32.0,1142.8606008392242
+Dengue Cases in dhaka,2024 weeks,90,26.0,960.007945727204
+Dengue Cases in dhaka,2024 weeks,85,18.0,834.6749437345258
+cases_corrected,training weeks,95,29.411764705882355,1136.59846759838
+cases_corrected,training weeks,90,19.607843137254903,923.7649345604825
+cases_corrected,training weeks,85,16.666666666666664,797.909267880591
+cases_corrected,2024 weeks,95,24.0,960.9103349475903
+cases_corrected,2024 weeks,90,18.0,789.066923215499
+cases_corrected,2024 weeks,85,16.0,680.9152417021545

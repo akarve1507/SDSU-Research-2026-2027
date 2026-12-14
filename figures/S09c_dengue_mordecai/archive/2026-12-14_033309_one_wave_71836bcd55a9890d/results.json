@@ -1,0 +1,50 @@
+{
+  "summary": {
+    "temperature of the highest suitability (C) / mean days exposed -> infectious at 28 C": "30.0 / 7.4",
+    "Dengue Cases in dhaka: mean adult female mosquitoes per person, 2022-2024 (no randomness)": 1.1,
+    "Dengue Cases in dhaka: carrying capacity per person (C / N_H) / not-immune share / reported share": "0.29 / 0.207 / 0.0810",
+    "Dengue Cases in dhaka, training weeks: correlation / R^2 (mean of random runs)": "0.609 / -0.216",
+    "Dengue Cases in dhaka, training weeks: real / predicted total cases": "148,912 / 22,800",
+    "Dengue Cases in dhaka, training weeks: real weeks inside the 95/90/85% bands (%)": "46.1 / 39.2 / 37.3",
+    "Dengue Cases in dhaka, 2024 weeks: correlation / R^2 (mean of random runs)": "0.907 / 0.595",
+    "Dengue Cases in dhaka, 2024 weeks: real / predicted total cases": "38,546 / 40,654",
+    "Dengue Cases in dhaka, 2024 weeks: real weeks inside the 95/90/85% bands (%)": "96.0 / 84.0 / 68.0",
+    "Dengue Cases in dhaka: peak week real / predicted": "2022: 2022-11-04 / 2022-11-11; 2023: 2023-07-28 / 2023-10-20; 2024: 2024-11-08 / 2024-10-11",
+    "cases_corrected: mean adult female mosquitoes per person, 2022-2024 (no randomness)": 1.1,
+    "cases_corrected: carrying capacity per person (C / N_H) / not-immune share / reported share": "0.29 / 0.207 / 0.0857",
+    "cases_corrected, training weeks: correlation / R^2 (mean of random runs)": "0.597 / -0.229",
+    "cases_corrected, training weeks: real / predicted total cases": "157,091 / 24,236",
+    "cases_corrected, training weeks: real weeks inside the 95/90/85% bands (%)": "47.1 / 43.1 / 39.2",
+    "cases_corrected, 2024 weeks: correlation / R^2 (mean of random runs)": "0.911 / 0.606",
+    "cases_corrected, 2024 weeks: real / predicted total cases": "41,698 / 45,193",
+    "cases_corrected, 2024 weeks: real weeks inside the 95/90/85% bands (%)": "66.0 / 56.0 / 54.0",
+    "cases_corrected: peak week real / predicted": "2022: 2022-11-04 / 2022-11-04; 2023: 2023-07-28 / 2023-11-03; 2024: 2024-11-01 / 2024-10-11"
+  },
+  "settings_used": {
+    "N_H": 10278882,
+    "mu_h": 4.22e-05,
+    "bite_rate": 0.1,
+    "gamma_h": 0.1,
+    "alpha_h": 0.1,
+    "imports_per_day": 1.0,
+    "import_sensitivity": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "ratio_grid": [
+      0.02,
+      64,
+      49
+    ],
+    "susceptible_grid": [
+      0.2,
+      1.0,
+      17
+    ],
+    "refine_points": 15,
+    "random_runs": 200,
+    "seed": 1,
+    "dt_hours": 1
+  }
+}

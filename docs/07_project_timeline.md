@@ -84,3 +84,4 @@ A condensed history of the work done with Claude, so nothing is lost.
 67. 2026-12-14: Anusha decided to build the full dengue model (P23); S09 built for both tracks with Claude's choices (P24): fitted to the 2022–2023 weekly cases, random version with bands, tested on 2024.
 68. 2026-12-14: rain test S09b (way A, P25): measured rain in the carrying capacity hardly changes the fit or the timing; a likely reason is that the Table 2.1 dengue rates are most suitable at about 27.5 °C (Q19, Q20).
 69. 2026-12-14: rain part removed on Anusha's instruction: S09b archived, its settings removed from tracks.yaml (P26).
+70. 2026-12-14: test S09c (P27): S09 with the Mordecai et al. 2017 dengue rates; the 2022–2023 timing is much better, but when 2022–2023 are fitted well (dengue only from 1 Jan 2022) there is no 2024 wave; the better two_waves fit rested on a warm-up epidemic (verifier 62; Q21).
