@@ -1,0 +1,4 @@
+band (%),percentiles,"model coverage of real days, mean of seeds (%)",SD over seeds (%),"model band width, mean of seeds (C)",data band width (C),"days where the data band lies inside the model band, seed 1 (%)"
+95,2.5-97.5,94.4024,0.275,6.1987,5.0888,44.9818
+90,5-95,90.0091,0.4295,5.2442,4.5475,37.2263
+85,7.5-92.5,85.2099,0.4227,4.6032,,

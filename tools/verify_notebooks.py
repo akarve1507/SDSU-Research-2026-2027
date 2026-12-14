@@ -24,6 +24,7 @@ colab.files = files
 google = types.ModuleType('google'); google.colab = colab
 sys.modules.update({'google': google, 'google.colab': colab, 'google.colab.files': files})
 
+if not FULL: os.environ['RESEARCH_QUICK'] = '1'   # step boxes with long runs use reduced settings in fast mode
 import matplotlib; matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 

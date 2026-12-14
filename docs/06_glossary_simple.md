@@ -26,6 +26,6 @@ Plain-word explanations given to Anusha during the project. Use the same style w
 | **Error regression, perfect = 0** | Plot error vs true value; perfect means slope 0 and intercept 0 (flat on zero). In the predicted-vs-true version, perfect is slope 1 and intercept 0. |
 | **t-test** | Checks whether two averages are really different or just luck. It gives a t-value and a **p-value**. |
 | **p-value** | If there were really no difference, how likely a difference this big would be. **p > 0.05 means not statistically different.** |
-| **Two-sample vs paired t-test** | Two-sample compares the two averages; paired compares each day one by one (very sensitive with ~1095 days). |
-| **Stochastic equations vs actual data** | Stochastic equations = what our math model says (Monte Carlo average). Actual data = what really happened (Excel file). |
+| **Two-sample vs paired t-test** | Two-sample compares the two averages; paired compares each day one by one (very sensitive with ~1095 days). The old paired test (notebook 02) compared x with the best-fit-line values and is not usable (DECISIONS C9 correction). |
+| **Stochastic equations vs actual data** | Stochastic equations = what our math model says (Monte Carlo average; in S07, the exact mean computed from the mean equation). Actual data = what really happened (Excel file). |
 | **Carrying capacity C** | The largest aquatic mosquito population the water can hold. |

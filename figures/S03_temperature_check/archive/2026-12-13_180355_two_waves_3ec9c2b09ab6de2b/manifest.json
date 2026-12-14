@@ -1,0 +1,21 @@
+{
+  "step": "S03_temperature_check",
+  "track": "two_waves",
+  "fingerprint": "3ec9c2b09ab6de2b",
+  "settings": {
+    "temperature_model": "two_waves_ou",
+    "sin_limit": null,
+    "temperature_dt_days": null,
+    "band_runs": 200,
+    "band_seeds": 20,
+    "warmup_days": 365,
+    "test_year": 2024
+  },
+  "inputs": {
+    "S01_data": "3e76095f5d2645ba",
+    "S02_temperature_fit": "fdfd8615980a2087"
+  },
+  "run_at": "2026-12-13 17:04",
+  "seconds": 0.6,
+  "previous_outputs_archived_to": "figures/S03_temperature_check/archive/2026-12-13_170430_two_waves_df1ef404b09aefbd"
+}

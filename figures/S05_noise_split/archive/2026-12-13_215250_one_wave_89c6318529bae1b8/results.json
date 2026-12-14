@@ -1,0 +1,173 @@
+{
+  "summary": {
+    "smooth run: mean adults M": 35258,
+    "temperature only: change in M, mean of seeds (%)": -7.13,
+    "seasonal part only: change in M, mean of seeds (%)": -6.5,
+    "day-night size only: change in M, mean of seeds (%)": -0.84,
+    "mosquito events only: change in M, mean of seeds (%)": -0.01,
+    "everything random: change in M, mean of seeds (%)": -7.17,
+    "temperature only, as a share of the change with everything random (%)": 99.4
+  },
+  "cases": [
+    {
+      "case": "smooth (nothing random)",
+      "seed": "",
+      "runs": 1,
+      "mean aquatic A": 9851.359543685172,
+      "mean adults M": 35257.697300754204,
+      "change in M vs smooth (%)": 0.0,
+      "95% CI low (%)": 0.0,
+      "95% CI high (%)": 0.0
+    },
+    {
+      "case": "temperature only",
+      "seed": 1,
+      "runs": 200,
+      "mean aquatic A": 9837.125472611779,
+      "mean adults M": 32763.578478660947,
+      "change in M vs smooth (%)": -7.073969694668358,
+      "95% CI low (%)": -7.413207535117939,
+      "95% CI high (%)": -6.734731854218799
+    },
+    {
+      "case": "temperature only",
+      "seed": 2,
+      "runs": 200,
+      "mean aquatic A": 9836.594787343322,
+      "mean adults M": 32729.300594724766,
+      "change in M vs smooth (%)": -7.171190689118978,
+      "95% CI low (%)": -7.486562663550492,
+      "95% CI high (%)": -6.855818714687441
+    },
+    {
+      "case": "temperature only",
+      "seed": 3,
+      "runs": 200,
+      "mean aquatic A": 9836.810671885958,
+      "mean adults M": 32740.063702771517,
+      "change in M vs smooth (%)": -7.1406637152359735,
+      "95% CI low (%)": -7.4385841534300035,
+      "95% CI high (%)": -6.842743277041926
+    },
+    {
+      "case": "seasonal part only",
+      "seed": 1,
+      "runs": 200,
+      "mean aquatic A": 9838.2359831673,
+      "mean adults M": 33026.974785732855,
+      "change in M vs smooth (%)": -6.3269092589708915,
+      "95% CI low (%)": -6.648683015894201,
+      "95% CI high (%)": -6.005135502047554
+    },
+    {
+      "case": "seasonal part only",
+      "seed": 2,
+      "runs": 200,
+      "mean aquatic A": 9837.52686862553,
+      "mean adults M": 32934.14018135434,
+      "change in M vs smooth (%)": -6.59021234307936,
+      "95% CI low (%)": -6.882576246696041,
+      "95% CI high (%)": -6.297848439462661
+    },
+    {
+      "case": "seasonal part only",
+      "seed": 3,
+      "runs": 200,
+      "mean aquatic A": 9837.4494758121,
+      "mean adults M": 32936.7064232405,
+      "change in M vs smooth (%)": -6.5829338136159326,
+      "95% CI low (%)": -6.89672487195698,
+      "95% CI high (%)": -6.26914275527491
+    },
+    {
+      "case": "day-night size only",
+      "seed": 1,
+      "runs": 200,
+      "mean aquatic A": 9850.055488251632,
+      "mean adults M": 34952.55795326133,
+      "change in M vs smooth (%)": -0.8654545556109006,
+      "95% CI low (%)": -0.9182610147713568,
+      "95% CI high (%)": -0.8126480964504408
+    },
+    {
+      "case": "day-night size only",
+      "seed": 2,
+      "runs": 200,
+      "mean aquatic A": 9850.063538976317,
+      "mean adults M": 34952.57160151045,
+      "change in M vs smooth (%)": -0.8654158456265049,
+      "95% CI low (%)": -0.9232813649095883,
+      "95% CI high (%)": -0.8075503263434061
+    },
+    {
+      "case": "day-night size only",
+      "seed": 3,
+      "runs": 200,
+      "mean aquatic A": 9850.174898315494,
+      "mean adults M": 34977.91249446392,
+      "change in M vs smooth (%)": -0.7935424820959547,
+      "95% CI low (%)": -0.8597235441641103,
+      "95% CI high (%)": -0.7273614200278101
+    },
+    {
+      "case": "mosquito events only",
+      "seed": 1,
+      "runs": 200,
+      "mean aquatic A": 9851.338309003435,
+      "mean adults M": 35254.40379524876,
+      "change in M vs smooth (%)": -0.009341238247484451,
+      "95% CI low (%)": -0.028496765046027873,
+      "95% CI high (%)": 0.009814288551077289
+    },
+    {
+      "case": "mosquito events only",
+      "seed": 2,
+      "runs": 200,
+      "mean aquatic A": 9851.36191219934,
+      "mean adults M": 35256.88128606236,
+      "change in M vs smooth (%)": -0.0023144299098332155,
+      "95% CI low (%)": -0.019210789657679476,
+      "95% CI high (%)": 0.01458192983801693
+    },
+    {
+      "case": "mosquito events only",
+      "seed": 3,
+      "runs": 200,
+      "mean aquatic A": 9851.345354243591,
+      "mean adults M": 35252.70298277749,
+      "change in M vs smooth (%)": -0.014165184793868413,
+      "95% CI low (%)": -0.03072428520730017,
+      "95% CI high (%)": 0.0023939156195411405
+    },
+    {
+      "case": "everything random",
+      "seed": 1,
+      "runs": 200,
+      "mean aquatic A": 9837.013090285453,
+      "mean adults M": 32738.114186140396,
+      "change in M vs smooth (%)": -7.146193051467121,
+      "95% CI low (%)": -7.460156705089452,
+      "95% CI high (%)": -6.8322293978447926
+    },
+    {
+      "case": "everything random",
+      "seed": 2,
+      "runs": 200,
+      "mean aquatic A": 9836.498120316308,
+      "mean adults M": 32690.119740266255,
+      "change in M vs smooth (%)": -7.282317783223535,
+      "95% CI low (%)": -7.611655012271541,
+      "95% CI high (%)": -6.952980554175516
+    },
+    {
+      "case": "everything random",
+      "seed": 3,
+      "runs": 200,
+      "mean aquatic A": 9837.088229830695,
+      "mean adults M": 32761.413045016954,
+      "change in M vs smooth (%)": -7.080111427707592,
+      "95% CI low (%)": -7.419072104793349,
+      "95% CI high (%)": -6.741150750621809
+    }
+  ]
+}

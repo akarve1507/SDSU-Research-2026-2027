@@ -1,18 +1,18 @@
 # Progress flowchart to the end goal (kept up to date after every step; DECISIONS H4)
 
-Last updated: 2026-12-13 (evening). New work now runs in the step boxes `research_steps/S01…S13` for two parallel tracks (one_wave, two_waves); see `research_steps/README.md`. Status: ✅ done · 🔄 in progress or rerun needed · ⬜ to do.
+Last updated: 2026-12-13 (night, autopilot: steps 1–4 built for both tracks; step ⑤ S10 built, S09 explored). New work now runs in the step boxes `research_steps/S01…S13` for two parallel tracks (one_wave, two_waves); see `research_steps/README.md`. Status: ✅ done · 🔄 in progress or rerun needed · ⬜ to do.
 
 ```mermaid
 flowchart TD
-  S1["1. Temperature model 🔄<br/>S01–S03 built and checked for both tracks; 90/85% bands, data band, sample paths still to add (tracker R-A5–R-A7)"] --> S2["2. Fit parameters to data ✅"]
+  S1["1. Temperature model ✅<br/>S01–S03 for both tracks, with 95/90/85% bands, data bands, sample paths, day–night plot"] --> S2["2. Fit parameters to data ✅"]
   S2 --> S3["3. MINN, average only ✅"]
-  S3 --> S4["4. MINN, mean and spread ✅ (temperature, one_wave); S07 for both tracks ⬜ (before 17 Dec)"]
-  S4 --> S5["5. Mosquito model 🔄<br/>S04 built and checked for both tracks"]
-  S5 --> S6["6. Paper 1 experiments 🔄<br/>done; rerun after fix"]
+  S3 --> S4["4. MINN for temperature ✅<br/>S07 for both tracks (7 Dec loss; mean and spread)"]
+  S4 --> S5["5. Mosquito model ✅<br/>S04 for both tracks, with 95/90/85% bands"]
+  S5 --> S6["6. Paper 1 experiments ✅<br/>S05–S06 for both tracks"]
   S6 --> S7["7. Audit and fixes 🔄 (now)"]
-  S7 --> S8["8. MINN for mosquito model ⬜ (before 17 Dec)"]
-  S8 --> S9["9. Full dengue model ⬜ (before 17 Dec; fallback α × M decided on 15 Dec)"]
-  S9 --> S10["10. Compare with Dhaka dengue cases, both columns ⬜ (before 17 Dec)"]
+  S7 --> S8["8. MINN for mosquito model ✅<br/>S08 for both tracks (start state in; mean and spread 1–7 days)"]
+  S8 --> S9["9. Full dengue model 🔄 explored, not built (S09); checkpoint 15 Dec for Anusha (P16, P23)"]
+  S9 --> S10["10. Compare with Dhaka dengue cases (α × M), both columns ✅ both tracks (S10): does not match the data"]
   S10 --> S11["11. Proposal presentation, 17 Dec ⬜"]
   S11 --> S12["12. Paper 1, ready to send by 25 Dec ⬜"]
   S11 --> S13["13. Paper 2, ready to send by 25 Dec ⬜"]
@@ -22,13 +22,13 @@ flowchart TD
 
 | Step | Status | Where |
 |---|---|---|
-| 1 Temperature model | S01–S03 built and checked for both tracks; still to add: 90/85% bands, data band, sample paths (tracker R-A5–R-A7); two_waves removes the sin θ = 0 problem (P7); one_wave keeps the 0.1 limit | research_steps/S01–S03 |
+| 1 Temperature model | S01–S03 for both tracks, with 95/90/85% bands, data bands (90%, 95%), sample paths, one-plot figure, day–night plot; two_waves removes the sin θ = 0 problem (P7); one_wave keeps the 0.1 limit | research_steps/S01–S03 |
 | 2 Fit parameters | Done | docs/02 |
 | 3 MINN, average only | Done | docs/03, 09, 10 |
-| 4 MINN, mean and spread | Done (temperature, one_wave); S07 for both tracks to do before 17 Dec | docs/11, research_steps/03, S07 |
-| 5 Mosquito model | S04 built and checked for both tracks; reproduces docs/04 and notebook 11 | research_steps/S04_mosquito |
-| 6 Paper 1 experiments | Then: boxes S05–S06 for both tracks | docs/12, notebook 11C |
+| 4 MINN for temperature | S07 for both tracks: 7 Dec loss (model + data) and mean and spread (moment equations, moment matching), with RMSE, regression and t-test | research_steps/S07_minn_temperature |
+| 5 Mosquito model | S04 for both tracks, with 95/90/85% bands of the adults; reproduces docs/04 and notebook 11 | research_steps/S04_mosquito |
+| 6 Paper 1 experiments | S05 noise split and S06 experiments for both tracks | research_steps/S05, S06 |
 | 7 Audit and fixes | Now | notes/audit/ |
-| 8–10 | To do before the proposal: MINN for mosquitoes, full dengue model (fallback decided 15 Dec, P16), compare with Dhaka cases (both columns, P15) | research_steps S08–S10 |
+| 8–10 | MINN for mosquitoes (S08, both tracks: from a start state, mean and spread 1–7 days later; weather series in: Q18); full dengue model explored, not built (S09; checkpoint 15 Dec, P16, proposal P23); α × M check done for both tracks and both columns, does not match the data (S10) | research_steps/S08, S09, S10 |
 | 11 Proposal | 17 Dec | notes/proposal/ |
 | 12–13 Papers | Paper 1 and Paper 2 ready to send by 25 Dec; drafting steps pending (DECISIONS P14) | notes/plans/2026-12-13_timeline_v2_proposal_then_papers.md |

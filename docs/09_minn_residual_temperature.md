@@ -35,7 +35,7 @@ Why no σ dW in the model part: the drift is linear in A and ε_d, so the **expe
 
 Settings: inputs (A₀/5, (ε_d0 − ε̄_d)/1.3, sin θ_m, cos θ_m, s/h) → 32 → 32 → 32 → 2, tanh; Adam lr 0.01 → 0.001 at step 1800; 3000 steps; 256 start days × 8 times s per step; 5 runs; float64. Reference: 2000 random paths per day.
 
-## 3. Results (5 runs each; 2024 = test year, never used in training)
+## 3. Results (5 runs each; 2024 = test year; the data part used 2022–2023 start days, so the first 1 or 7 days of 2024 entered it, see DECISIONS P20)
 
 **Table 9.1: Relative error against the stochastic equations (%, mean ± SD over 5 runs)**
 

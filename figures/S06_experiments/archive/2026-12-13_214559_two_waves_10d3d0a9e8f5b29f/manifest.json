@@ -1,0 +1,53 @@
+{
+  "step": "S06_experiments",
+  "track": "two_waves",
+  "fingerprint": "10d3d0a9e8f5b29f",
+  "settings": {
+    "temperature_model": "two_waves_ou",
+    "sin_limit": null,
+    "warmup_days": 365,
+    "mosquito": {
+      "k": 0.5,
+      "C": 10000,
+      "dt_hours": 1,
+      "runs": 200,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "experiments": {
+      "noise_factors": [
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0
+      ],
+      "wave_factors": [
+        0.5,
+        0.75,
+        1.0,
+        1.25,
+        1.5
+      ],
+      "C_values": [
+        10000,
+        20000,
+        50000
+      ],
+      "dt_hours": [
+        1,
+        0.5
+      ]
+    }
+  },
+  "inputs": {
+    "S02_temperature_fit": "fdfd8615980a2087",
+    "S04_mosquito": "014234e2fe6c2946"
+  },
+  "run_at": "2026-12-13 20:00",
+  "seconds": 82.2,
+  "previous_outputs_archived_to": null
+}

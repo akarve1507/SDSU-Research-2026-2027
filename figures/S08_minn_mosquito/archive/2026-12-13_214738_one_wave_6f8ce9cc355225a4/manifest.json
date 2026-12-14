@@ -1,0 +1,43 @@
+{
+  "step": "S08_minn_mosquito",
+  "track": "one_wave",
+  "fingerprint": "6f8ce9cc355225a4",
+  "settings": {
+    "temperature_model": "one_wave_amplitude_eq4",
+    "sin_limit": 0.1,
+    "warmup_days": 365,
+    "mosquito": {
+      "k": 0.5,
+      "C": 10000,
+      "dt_hours": 1,
+      "runs": 200,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "minn_mosquito": {
+      "horizon": 7,
+      "start_runs": 4,
+      "k_paths": 64,
+      "runs": 5,
+      "iters": 3000,
+      "batch": 256,
+      "width": 32,
+      "layers": 3,
+      "lr": 0.01,
+      "mc_paths": 2000,
+      "check_days": 10
+    },
+    "test_year": 2024
+  },
+  "inputs": {
+    "S01_data": "3e76095f5d2645ba",
+    "S02_temperature_fit": "4d658719e2ce361e",
+    "S04_mosquito": "5011d25f6bed2096"
+  },
+  "run_at": "2026-12-13 20:00",
+  "seconds": 44.0,
+  "previous_outputs_archived_to": null
+}

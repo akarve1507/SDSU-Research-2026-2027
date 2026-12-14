@@ -36,7 +36,7 @@ def smooth_curve(p, t):
     return p['T_m'] + p['eps_1'] * np.sin(OMEGA * (t + p['phi_1'])) + p['eps_2'] * np.sin(2 * OMEGA * (t + p['phi_2']))
 
 def simulate(p, c, n_runs, seed, random_T=True, random_dn=True, random_mosq=True, n_days=N_DAYS):
-    """Hourly coupled model. random_T: random seasonal part (one_wave: A_temp of Eq. 12; two_waves: X);
+    """Hourly coupled model. random_T: random part of the daily mean temperature (one_wave: A_temp of Eq. 12; two_waves: X);
     random_dn: random day-night amplitude eps_d; random_mosq: random mosquito events.
     Returns end-of-day A, end-of-day M and daily mean temperature, each (n_days, n_runs).
     For S05: "random temperature only" (docs/04 noise split) = random_T=True, random_dn=True, random_mosq=False."""
@@ -97,7 +97,8 @@ def run(c, inputs, out):
     tab = pd.DataFrame(rows); tab.round(4).to_csv(os.path.join(out, 'runs.csv'), index=False)
     lo, med, hi = np.percentile(keep, [2.5, 50, 97.5], axis=1)
     pd.DataFrame({'date': dates.strftime('%Y-%m-%d'), 'M smooth': M0[:, 0], 'M random mean (seed 1)': keep.mean(axis=1),
-                  'M random 2.5%': lo, 'M random median': med, 'M random 97.5%': hi}).round(3).to_csv(os.path.join(out, 'daily_adults.csv'), index=False)
+                  'M random 2.5%': lo, 'M random median': med, 'M random 97.5%': hi,
+                  **{f'M random {q}%': np.percentile(keep, q, axis=1) for q in (5, 95, 7.5, 92.5)}}).round(3).to_csv(os.path.join(out, 'daily_adults.csv'), index=False)
     rnd = tab[tab['seed'] != '']
     summary = {'smooth run: mean adults M': int(round(smooth_M)), 'smooth run: mean aquatic A': int(round(smooth_A)),
                'random runs, seed 1: mean adults M': int(round(float(rnd['mean adults M'].iloc[0]))),
@@ -113,4 +114,25 @@ def run(c, inputs, out):
     ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:,.0f}'))
     ax.xaxis.set_major_formatter(mdates.DateFormatter('%b %Y')); ax.legend(frameon=False, fontsize=9, loc='upper left', bbox_to_anchor=(1.01, 1))
     ax.set_title(f'Mosquito model, track {c["track"]}'); fig.tight_layout(); fig.savefig(os.path.join(out, 'adults.png'), dpi=200); plt.close(fig)
-    return {'summary': summary, 'runs': tab.to_dict(orient='records')}
+    # 95/90/85% bands of the adults (DECISIONS A11 and D1: repeat the temperature bands for mosquitoes; tracker R-B5)
+    LEVELS = {95: (2.5, 97.5), 90: (5, 95), 85: (7.5, 92.5)}; band_rows = []
+    edges = {L: np.percentile(keep, LEVELS[L], axis=1) for L in LEVELS}; inner = {95: 90, 90: 85, 85: None}
+    for L in LEVELS:
+        band_rows.append({'band (%)': L, 'percentiles': f'{LEVELS[L][0]}-{LEVELS[L][1]}', 'mean width (adults)': float((edges[L][1] - edges[L][0]).mean()),
+                          'lowest lower edge (adults)': float(edges[L][0].min()), 'highest upper edge (adults)': float(edges[L][1].max())})
+    fig, ax = plt.subplots(figsize=(12, 4.8))
+    for L, alpha in zip(LEVELS, (0.18, 0.41, 0.65)):      # rings: each shade is drawn once, so the legend matches the plot
+        lo_L, hi_L = edges[L]; k_in = inner[L]
+        if k_in is None: ax.fill_between(dates, lo_L, hi_L, color='tab:orange', alpha=alpha, lw=0, label=f'{L}% band ({m["runs"]} random runs, seed 1)')
+        else:
+            ax.fill_between(dates, lo_L, edges[k_in][0], color='tab:orange', alpha=alpha, lw=0, label=f'{L}% band ({m["runs"]} random runs, seed 1)')
+            ax.fill_between(dates, edges[k_in][1], hi_L, color='tab:orange', alpha=alpha, lw=0)
+    ax.plot(dates, keep.mean(axis=1), color='tab:red', lw=1.1, label='Average of random runs (seed 1)')
+    ax.plot(dates, M0[:, 0], color='k', lw=1.2, label='Smooth run')
+    ax.set_xlabel('Date (2022-2024)'); ax.set_ylabel('Adult female mosquitoes M'); ax.grid(alpha=0.3)
+    ax.yaxis.set_major_formatter(matplotlib.ticker.FuncFormatter(lambda v, _: f'{v:,.0f}'))
+    ax.xaxis.set_major_formatter(mdates.DateFormatter('%b %Y')); ax.legend(frameon=False, fontsize=9, loc='upper left', bbox_to_anchor=(1.01, 1))
+    ax.set_title(f'Adult mosquitoes: 95/90/85% bands, track {c["track"]}'); fig.tight_layout(); fig.savefig(os.path.join(out, 'adults_bands_95_90_85.png'), dpi=200); plt.close(fig)
+    pd.DataFrame(band_rows).round(2).to_csv(os.path.join(out, 'adult_bands.csv'), index=False)
+    for r in band_rows: summary[f'{r["band (%)"]}% band of adults, mean width (seed 1)'] = int(round(r['mean width (adults)']))
+    return {'summary': summary, 'runs': tab.to_dict(orient='records'), 'adult_bands': band_rows}

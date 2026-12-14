@@ -7,7 +7,17 @@
     "R^2 of the smooth seasonal curve": 0.649,
     "peak day of the smooth curve (day 1 = 1 Jan)": 189,
     "largest monthly error of the curve (C)": 3.23,
-    "mean |spread ratio - 1| over months": 0.512
+    "mean |spread ratio - 1| over months": 0.512,
+    "95% data band (31-day window) mean width (C)": 5.089,
+    "95% data band: share covered by the 95% model band, mean of seeds (%)": 92.54,
+    "95% data band: days wholly inside the 95% model band, mean of seeds (%)": 65.09,
+    "90% model band coverage, mean of seeds (%)": 88.91,
+    "90% data band (31-day window) mean width (C)": 4.548,
+    "90% data band: share covered by the 90% model band, mean of seeds (%)": 89.26,
+    "90% data band: days wholly inside the 90% model band, mean of seeds (%)": 56.5,
+    "85% model band coverage, mean of seeds (%)": 84.58,
+    "\"mimic\" run: number of the run closest to the real data (of 200, seed 1)": 102,
+    "\"mimic\" run: RMSE to the real daily mean (C)": 2.846
   },
   "coverage_all_by_seed": [
     94.06934306569343,
@@ -52,5 +62,34 @@
     87.1584699453552,
     88.79781420765028,
     88.25136612021858
+  ],
+  "bands": [
+    {
+      "band (%)": 95,
+      "percentiles": "2.5-97.5",
+      "model coverage of real days, mean of seeds (%)": 93.16149635036497,
+      "SD over seeds (%)": 0.3394292253279903,
+      "model band width, mean of seeds (C)": 9.366818448857662,
+      "data band width (C)": 5.088812854825627,
+      "share of the data band covered by the model band, mean over days and seeds (%)": 92.53780818377047,
+      "days with the whole data band inside the model band, mean of seeds (%)": 65.0866788321168
+    },
+    {
+      "band (%)": 90,
+      "percentiles": "5-95",
+      "model coverage of real days, mean of seeds (%)": 88.90510948905109,
+      "SD over seeds (%)": 0.5364499602304994,
+      "model band width, mean of seeds (C)": 7.923353585747321,
+      "data band width (C)": 4.547536496350364,
+      "share of the data band covered by the model band, mean over days and seeds (%)": 89.2590056099348,
+      "days with the whole data band inside the model band, mean of seeds (%)": 56.50091240875912
+    },
+    {
+      "band (%)": 85,
+      "percentiles": "7.5-92.5",
+      "model coverage of real days, mean of seeds (%)": 84.58485401459855,
+      "SD over seeds (%)": 0.5462233450032661,
+      "model band width, mean of seeds (C)": 6.953401560732422
+    }
   ]
 }

@@ -1,0 +1,27 @@
+{
+  "step": "S04_mosquito",
+  "track": "two_waves",
+  "fingerprint": "014234e2fe6c2946",
+  "settings": {
+    "temperature_model": "two_waves_ou",
+    "sin_limit": null,
+    "warmup_days": 365,
+    "mosquito": {
+      "k": 0.5,
+      "C": 10000,
+      "dt_hours": 1,
+      "runs": 200,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "inputs": {
+    "S02_temperature_fit": "fdfd8615980a2087"
+  },
+  "run_at": "2026-12-13 19:56",
+  "seconds": 8.4,
+  "previous_outputs_archived_to": "figures/S04_mosquito/archive/2026-12-13_195621_two_waves_a7476d6d961f6b2f"
+}

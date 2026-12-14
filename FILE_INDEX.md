@@ -132,6 +132,10 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 - `f8d5377a.txt` (0 KB)
 - `fe1e3708.txt` (0 KB)
 
+## `notes/handwritten_anusha`
+
+- `2026-12-13_notes_p01.jpeg` … `2026-12-13_notes_p12.jpeg`: Anusha's handwritten notes (12 pages)
+
 ## `notes/professor_handwritten`
 
 - `2026-11-30_regression_line_slope_intercept.jpg` (1.2 MB)
@@ -278,3 +282,10 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 - `archive/test_presentation_v2_scroll_story.js`
 - `archive/test_presentation_v1_12_slides.js`
 - `verify_notebooks.py` (4 KB)
+
+## Step boxes (`research_steps/S01…S10`, results in `figures/<STEP>/<track>/`)
+
+- S07: `results.json`, `partA_runs.csv`, `partB_runs.csv`, `partC_regression_ttest.csv`, `predictions.csv`, `moments_band.png`, `partA_error_regression.png`
+- S08: `results.json`, `training_runs.csv`, `check_vs_monte_carlo.csv`, `regression_ttest.csv`, `minn_mosquito_band.png`
+- S10: `results.json`, `alpha_check.csv`, `predicted_cases.csv`, `alpha_check.png`
+- S09 exploration: `figures/S09_dengue_model_explore/explore_table.csv`

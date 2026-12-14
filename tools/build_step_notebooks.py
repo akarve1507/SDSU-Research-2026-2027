@@ -9,6 +9,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, 'research_steps'))
 import run as runner
 
+HEAVY = ['S05_noise_split', 'S06_experiments', 'S07_minn_temperature', 'S08_minn_mosquito']   # steps whose full run takes long: the saved notebook shows a reduced-settings check run
+
 def chain(step, mods):
     need, todo = [], [step]
     while todo:
@@ -23,7 +25,8 @@ def build(step, mods):
     rd = lambda *p: open(os.path.join(ROOT, *p)).read()
     cells = [nbf.v4.new_markdown_cell(
         f"# {step}\n\n{purpose}\n\nBuilt automatically by `tools/build_step_notebooks.py` from `research_steps/`: edit the code there and rebuild, not here. "
-        f"The cells below are copies of the repo files; running them runs {', '.join(steps)} for every track.")]
+        f"The cells below are copies of the repo files; running them runs {', '.join(steps)} for every track."
+        + (f"\n\nThe saved outputs below come from a check run with reduced settings (environment variable RESEARCH_QUICK=1). Without it, the notebook runs the full settings; the full results are in `figures/{step}/`." if step in HEAVY else ''))]
     cells.append(nbf.v4.new_code_cell("# Make the folders the next cells write into\nimport os\n"
         + "\n".join(f"os.makedirs('research_steps/{d}', exist_ok=True)" for d in ['config'] + steps)))
     cells.append(nbf.v4.new_code_cell("%%writefile research_steps/config/tracks.yaml\n" + rd('research_steps', 'config', 'tracks.yaml')))
@@ -66,8 +69,10 @@ def execute(path):
     work = tempfile.mkdtemp(prefix='stepnb_'); os.makedirs(os.path.join(work, 'data'))
     shutil.copy(os.path.join(ROOT, 'data', 'dhaka_weather_dengue_2022_2024.xlsx'), os.path.join(work, 'data'))
     shutil.copy(path, os.path.join(work, 'nb.ipynb'))
+    env = dict(os.environ)
+    if any(h in path for h in HEAVY): env['RESEARCH_QUICK'] = '1'   # heavy steps: saved notebook = reduced-settings check run
     subprocess.run([sys.executable, '-m', 'jupyter', 'nbconvert', '--to', 'notebook', '--execute', '--inplace',
-                    '--ExecutePreprocessor.timeout=3000', os.path.join(work, 'nb.ipynb')], check=True, capture_output=True)
+                    '--ExecutePreprocessor.timeout=3000', os.path.join(work, 'nb.ipynb')], check=True, capture_output=True, env=env)
     shutil.copy(os.path.join(work, 'nb.ipynb'), path); shutil.rmtree(work)
 
 if __name__ == '__main__':

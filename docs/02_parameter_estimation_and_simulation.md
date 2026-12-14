@@ -62,7 +62,7 @@ $$\varepsilon_{d,n+1}=\varepsilon_{d,n}+r_d(\bar\varepsilon_d-\varepsilon_{d,n})
 - Real amplitude is larger in the dry season (about 4.5–5 °C) than in the monsoon (about 2.6–3 °C); the model uses one average size.
 - Winter cold spells (Jan 2023: 16.2 °C, Jan 2024: 14.1 °C) are colder than the model.
 
-**Band coverage (200 runs)**
+**Band coverage (200 runs)** — older single-run numbers, kept as the record; the step box S03 now makes these numbers and figures from code for both tracks (`figures/S03_temperature_check/<track>/bands.csv`).
 
 | Band | Expected | Real days inside |
 |---|---|---|
@@ -71,5 +71,7 @@ $$\varepsilon_{d,n+1}=\varepsilon_{d,n}+r_d(\bar\varepsilon_d-\varepsilon_{d,n})
 | 7.5–92.5 | 85% | 84.12% |
 
 **Data band vs model band:** mean width 5.089 °C (data) vs 9.372 °C (model); the model band covers 92.78% of the data band. The model band bulges near April/October ($\sin\theta_m\approx0$).
+
+"Covers" = for each day, the part of the data band inside the model band ÷ the data band's width, averaged over days. S03 now computes it from code: 92.54% (one_wave, mean of 20 seeds; seed range 92.01–93.01%), so the 92.78% above is within seed noise. two_waves: 91.79%.
 
 Figures: `figures/temperature/` (fig_seasonal, fig_diurnal, fig_complete, fig_paths, fig_bands, fig_databand, data_band_95).

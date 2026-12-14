@@ -24,17 +24,17 @@ Mosquito rates (Vaidya and Wang, unchanged):
 Mosquitoes, A = aquatic, M = adult females, k = 0.5, C = 10,000:
 λ1 = k δ(T) max(1 − A/C, 0) M, λ2 = θ(T)A, λ3 = μ_a(T)A, λ4 = μ_m(T)M;
 dA = (λ1 − λ2 − λ3)dt + √λ1 dW1 − √λ2 dW2 − √λ3 dW3, dM = (λ2 − λ4)dt + √λ2 dW2 − √λ4 dW4; A, M clipped at 0.
-Start A = M = C/2, one warm-up year, values saved at the end of each day. Smooth run: no randomness anywhere (smooth seasonal curve, ε_d = ε̄_d, no mosquito noise).
+Start A = M = C/2, one warm-up year, values saved at the end of each day. Bands of the adults (DECISIONS A11, D1): 95/90/85% = percentiles 2.5–97.5, 5–95, 7.5–92.5 of the 200 random runs of the first seed, day by day. In the band figure each shade is drawn once: the palest shade is the part of the 95% band outside the 90% band, the middle shade the part of the 90% band outside the 85% band, and the darkest shade the 85% band; the whole 95% band is all three shades together. Smooth run: no randomness anywhere (smooth seasonal curve, ε_d = ε̄_d, no mosquito noise).
 
 ## 4. Inputs
 S02 (`params_all_years`); settings `temperature_model`, `sin_limit`, `warmup_days`, `mosquito` (k, C, dt_hours, runs, seeds).
 
 ## 5. Outputs
-`figures/S04_mosquito/<track>/` results.json, runs.csv, daily_adults.csv, adults.png.
+`figures/S04_mosquito/<track>/` results.json, runs.csv, daily_adults.csv (with the 2.5/5/7.5/50/92.5/95/97.5% percentiles), adult_bands.csv, adults.png, adults_bands_95_90_85.png.
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S04_mosquito/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-13 17:04, fingerprint `e3915ae7a6f87204`)
+**Track `one_wave`** (run 2026-12-13 21:52, fingerprint `129a68a547abf981`)
 
 | Result | Value |
 |---|---|
@@ -46,8 +46,11 @@ S02 (`params_all_years`); settings `temperature_model`, `sin_limit`, `warmup_day
 | change in M, mean of seeds (%) | -7.17 |
 | smooth run: lowest daily M | 30,468 |
 | smooth run: highest daily M | 38,685 |
+| 95% band of adults, mean width (seed 1) | 11,466 |
+| 90% band of adults, mean width (seed 1) | 9,517 |
+| 85% band of adults, mean width (seed 1) | 8,277 |
 
-**Track `two_waves`** (run 2026-12-13 17:04, fingerprint `a7476d6d961f6b2f`)
+**Track `two_waves`** (run 2026-12-13 21:52, fingerprint `ee848a3d562a9500`)
 
 | Result | Value |
 |---|---|
@@ -59,6 +62,9 @@ S02 (`params_all_years`); settings `temperature_model`, `sin_limit`, `warmup_day
 | change in M, mean of seeds (%) | -3.65 |
 | smooth run: lowest daily M | 23,152 |
 | smooth run: highest daily M | 38,810 |
+| 95% band of adults, mean width (seed 1) | 5,837 |
+| 90% band of adults, mean width (seed 1) | 4,927 |
+| 85% band of adults, mean width (seed 1) | 4,327 |
 
 <!-- RESULTS:END -->
 
@@ -68,12 +74,15 @@ Built 2026-12-13. Verifier and supervisor reports: `checks/`.
 ## 8. Notes
 Reference values: one_wave docs/04 §4 (smooth 35,258; random, seed 1, 32,738); two_waves notebook 11 (`figures/two_waves_track/B_mosquito_runs.csv`: smooth 34,247; seeds 1–3: 33,012, 32,967, 33,016).
 - S02 fits ε̄_m = 4.542046 where docs/02 uses 4.541995 (DECISIONS P8); the one_wave results are the same at the digits shown.
+- In one_wave the smooth run lies above the 95% band of the random runs on 9.7% of days (two_waves 0.0%), because the random temperature lowers the adults by about 7% (S05).
 - two_waves differs from notebook 11 only in the 4th decimal (seed 1: 33,012.3881 vs 33,012.3873), because `src/two_waves_model.py` uses the day-night values rounded to 6 decimals.
 - The one_wave seasonal part is stepped every hour, as in `src/mosquito_combined_model.py`; S03 checks it with the 1-day step of docs/02 (DECISIONS P11). S04 does not read the setting `temperature_dt_days`; changing it changes S03 only.
 
 ## 9. Change log
 - 2026-12-13: step created (DECISIONS P8).
 - 2026-12-13: README equations written out, figure labels, whole numbers in the results table (verifier and supervisor round 1).
+- 2026-12-13: 95/90/85% bands of the adults added (step ③, DECISIONS A11, D1; tracker R-B5); earlier numbers unchanged.
+- 2026-12-13: band figure redrawn as rings, one label per shade; docstring wording (verifier round 2, supervisor 48).
 
 ## 10. Shown to the professor?
 Not yet.

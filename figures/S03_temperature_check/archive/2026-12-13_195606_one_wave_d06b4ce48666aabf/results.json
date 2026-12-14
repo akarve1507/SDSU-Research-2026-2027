@@ -1,0 +1,90 @@
+{
+  "summary": {
+    "95% band coverage, all days, mean of seeds (%)": 93.16,
+    "SD over seeds (%)": 0.34,
+    "95% band coverage on 2024, model fitted without it, mean of seeds (%)": 87.76,
+    "mean band width (C)": 9.367,
+    "R^2 of the smooth seasonal curve": 0.649,
+    "peak day of the smooth curve (day 1 = 1 Jan)": 189,
+    "largest monthly error of the curve (C)": 3.23,
+    "mean |spread ratio - 1| over months": 0.512,
+    "95% model band coverage, mean of seeds (%)": 93.16,
+    "95% data band (31-day window) mean width (C)": 5.089,
+    "95% data band inside 95% model band, seed 1 (% of days)": 65.6,
+    "90% model band coverage, mean of seeds (%)": 88.91,
+    "90% data band (31-day window) mean width (C)": 4.548,
+    "90% data band inside 90% model band, seed 1 (% of days)": 56.66,
+    "85% model band coverage, mean of seeds (%)": 84.58
+  },
+  "coverage_all_by_seed": [
+    94.06934306569343,
+    93.06569343065694,
+    92.88321167883211,
+    93.24817518248175,
+    93.43065693430657,
+    93.24817518248175,
+    93.52189781021897,
+    92.97445255474453,
+    93.43065693430657,
+    92.97445255474453,
+    93.52189781021897,
+    92.97445255474453,
+    93.15693430656934,
+    92.97445255474453,
+    93.33941605839416,
+    92.6094890510949,
+    93.15693430656934,
+    92.88321167883211,
+    93.15693430656934,
+    92.6094890510949
+  ],
+  "coverage_test_by_seed": [
+    89.61748633879782,
+    86.33879781420765,
+    87.43169398907104,
+    87.97814207650273,
+    87.43169398907104,
+    86.88524590163934,
+    87.43169398907104,
+    87.43169398907104,
+    87.97814207650273,
+    87.97814207650273,
+    87.70491803278688,
+    87.70491803278688,
+    87.97814207650273,
+    87.43169398907104,
+    87.97814207650273,
+    87.70491803278688,
+    87.97814207650273,
+    87.1584699453552,
+    88.79781420765028,
+    88.25136612021858
+  ],
+  "bands": [
+    {
+      "band (%)": 95,
+      "percentiles": "2.5-97.5",
+      "model coverage of real days, mean of seeds (%)": 93.16149635036497,
+      "SD over seeds (%)": 0.3394292253279903,
+      "model band width, mean of seeds (C)": 9.366818448857662,
+      "data band width (C)": 5.088812854825627,
+      "days where the data band lies inside the model band, seed 1 (%)": 65.6021897810219
+    },
+    {
+      "band (%)": 90,
+      "percentiles": "5-95",
+      "model coverage of real days, mean of seeds (%)": 88.90510948905109,
+      "SD over seeds (%)": 0.5364499602304994,
+      "model band width, mean of seeds (C)": 7.923353585747321,
+      "data band width (C)": 4.547536496350364,
+      "days where the data band lies inside the model band, seed 1 (%)": 56.660583941605836
+    },
+    {
+      "band (%)": 85,
+      "percentiles": "7.5-92.5",
+      "model coverage of real days, mean of seeds (%)": 84.58485401459855,
+      "SD over seeds (%)": 0.5462233450032661,
+      "model band width, mean of seeds (C)": 6.953401560732422
+    }
+  ]
+}

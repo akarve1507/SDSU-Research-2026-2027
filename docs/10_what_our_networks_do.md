@@ -23,7 +23,7 @@ Step by step, for one training step:
 2. **Make random paths with the equation.** Split [t0, t0 + h] into N small steps (24 × 1 hour for h = 1). For each step draw random numbers ΔW_n (size √Δt) and move the state with Euler–Maruyama:
    X_{n+1} = X_n + μ(t_n, X_n) Δt + Σ ΔW_n, with μ = the drift of our temperature equations and Σ = diag(σ_m, σ_d).
    → **This is where the equation and dW are used (first time).**
-3. **The network makes its own guess along the same path.**
+3. **The network makes its own prediction along the same path.**
    - A start network gives Y_0 = network(t0, x0). This is the prediction we want.
    - At every small step a second network gives Z_n = network_n(t_n, X_n).
    - The network updates Y_{n+1} = Y_n + Z_n ΔW_n, **using the same ΔW_n as the path.**

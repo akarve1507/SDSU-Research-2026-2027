@@ -40,3 +40,4 @@ Notebook: `notebooks/08_paper1_experiments/Paper1_experiments.ipynb`. Results: `
 - **C only scales the numbers.** Doubling or quintupling C doubles or quintuples the mosquito numbers but leaves the percentage drop unchanged (−7.14% to −7.15%), because the equations depend on A/C. So the professor's "10,000 or more" does not change our conclusion.
 - **The step size does not matter**: 30-minute steps give −7.06%, inside the 1-hour confidence interval.
 - The fitted-value run reproduces docs/04 exactly (smooth 35,258; random 32,738).
+- Step box S06 now makes these tables for both tracks from code (DECISIONS P22); it uses the full S02 values, so three numbers here differ in the last digit (σ_m × 2: −22.76 → −22.77; C = 20,000 smooth 70,516 → 70,515; C = 50,000 smooth 176,289 → 176,288).

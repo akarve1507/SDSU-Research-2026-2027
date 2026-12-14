@@ -25,6 +25,7 @@ This file is the **starter file**. If a chat with Claude restarts, upload or lin
 6. Give Colab code **as full cells or full notebooks**, tested first when possible. Avoid variable names that clash (e.g. never name a variable `nn`, which is `torch.nn`).
 7. Keep the temperature equations in **sin/cos form** (not cot).
 8. **Save every conversation's work to this repo, but verify twice first** (run the checks, fix, check again, then commit and push). Never put out something unverified. Details: `CLAUDE.md`, "Save-and-verify workflow".
+9. Never export `RESEARCH_QUICK` in a shell that runs `research_steps/run.py`; it is set only by the notebook tools (the S05–S08 steps stop if it is set without `RESEARCH_OUT`).
 
 See `DECISIONS.md` for every decision and why.
 

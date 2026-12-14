@@ -1,0 +1,26 @@
+{
+  "summary": {
+    "start points (days \u00d7 start runs)": 4356,
+    "seconds to make the path bank": 10.1,
+    "M at 7 days: mean error vs Monte Carlo, mean of runs (%)": 0.726,
+    "M at 7 days: sd error vs Monte Carlo, mean of runs (%)": 15.68,
+    "A at 7 days: mean error vs Monte Carlo, mean of runs (%)": 0.109,
+    "A at 7 days: sd error vs Monte Carlo, mean of runs (%)": 10.35,
+    "M at 7 days, 2024 check days: sd error (%)": 16.71,
+    "C8 t-test p-value (run 0 vs path bank, M)": 0.5728,
+    "C7 error slope / intercept (M)": "0.0012 / -97.5"
+  },
+  "settings_used": {
+    "horizon": 7,
+    "start_runs": 4,
+    "k_paths": 64,
+    "runs": 5,
+    "iters": 3000,
+    "batch": 256,
+    "width": 32,
+    "layers": 3,
+    "lr": 0.01,
+    "mc_paths": 2000,
+    "check_days": 10
+  }
+}

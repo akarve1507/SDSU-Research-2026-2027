@@ -104,6 +104,6 @@ Depth barely matters; 2 layers is a good balance.
 | 7 | vs stochastic eqs | 0.9912 | 0.2531 | 27.273 | 27.287 | −0.091 | **0.9275** | −14.576 | 4.29e-44 |
 | 7 | vs actual data | 0.7620 | 6.5919 | 27.157 | 27.287 | −0.858 | **0.3910** | −4.533 | 6.46e-06 |
 
-All two-sample p > 0.05, so **not statistically different**. Paired p-values are tiny only because ~1095 days detect a 0.01 °C difference (report the two-sample test; mention paired only if asked). Why 4 p-values: 2 horizons × 2 comparisons.
+All two-sample p > 0.05, so **not statistically different**. Paired p-values are tiny because this paired test is not usable (correction below); report only the two-sample test. Correction (2026-12-13, DECISIONS C9): the paired test here compares x with the line values ŷ = m x + c; their daily differences hardly vary when m ≈ 1, so its p-value is near 0 even with no real difference. It is not a usable test. A paired test would have to compare x with the MINN values themselves. Why 4 p-values: 2 horizons × 2 comparisons.
 
 Figures: `figures/mmnn_temperature/`.

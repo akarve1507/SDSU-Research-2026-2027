@@ -77,7 +77,7 @@ Notebook: `notebooks/06_noise_split/Noise_split.ipynb` (same model as above, C =
 | 3. Random mosquito events only | 9,851 | 35,257 | −0.00% |
 | 4. Both random | 9,837 | 32,762 | −7.08% |
 
-- **Finding:** temperature randomness explains almost all (99.9%) of the drop in adults; random mosquito events explain almost none.
+- **Finding:** temperature randomness explains almost all (99.9%) of the drop in adults; random mosquito events explain almost none. S05 (3 seeds, both tracks): 99.4% and 98.0%, both within Monte Carlo noise of 100%.
 - Why: with about 30,000–38,000 adults, the random event terms (size about the square root of the event rates) are tiny compared with the numbers themselves, so they average out.
 - Checked with three more seeds (21, 22, 23): random temperature only gave −7.21%, −7.43%, −7.07%; random mosquito events only gave +0.011%, −0.028%, −0.006%.
 

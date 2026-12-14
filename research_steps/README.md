@@ -22,17 +22,17 @@ python tools/verify_notebooks.py                # check that every notebook runs
 |---|---|---|
 | S01_data | read and clean the Dhaka data | built 2026-12-13 |
 | S02_temperature_fit | fit the temperature model per track | built 2026-12-13 |
-| S03_temperature_check | 95% band, monthly spread, test-year check | built 2026-12-13 |
+| S03_temperature_check | 95/90/85% bands, data bands, sample paths, day–night plot, monthly spread, test-year check | built 2026-12-13 (both tracks) |
 | S04_mosquito | mosquito model (1-hour steps, one random term per event, C from config) | built and checked (2026-12-13) |
-| S05_noise_split | which randomness matters | to build |
-| S06_paper1_experiments | noise levels, wave sizes, C, step size | to build |
-| S07_minn_temperature | MINN mean and spread (moment matching and equation-forcing) | to build |
-| S08_minn_mosquito | MINN mean and spread, mosquito model | to build |
-| S09_dengue_model | full stochastic dengue model | to build |
-| S10_dengue_vs_data | compare with Dhaka dengue cases, both columns (DECISIONS P15; fallback cases = α × mosquitoes) | to build |
+| S05_noise_split | which randomness matters | built 2026-12-13 (both tracks) |
+| S06_experiments | noise levels, wave sizes, C, step size | built 2026-12-13 (both tracks) |
+| S07_minn_temperature | MINN: 7 Dec loss (model + data) and mean and spread (moment equations, moment matching); RMSE, regression, t-test | built 2026-12-13 (both tracks) |
+| S08_minn_mosquito | MINN mean and spread for the temperature + mosquito model (moment matching) | built 2026-12-13 (both tracks) |
+| S09_dengue_model | full stochastic dengue model | explored, not built (no step box; DECISIONS P23 proposal, tracker Q17) |
+| S10_dengue_vs_data | rough check: dengue cases = α × mosquitoes vs Dhaka cases, both columns (DECISIONS P15, P23) | built 2026-12-13 (both tracks; does not match the data) |
 | S11_proposal / S12_paper1 / S13_paper2 | proposal 17 Dec after S01–S10; then Paper 1 and Paper 2 ready to send by 25 Dec (drafting steps pending; DECISIONS P14) | to build |
 
-**Earlier topic sheets (before the boxes; to be moved into their boxes):** `01_noise_split` → S05, `02_what_our_networks_do` → S07, `03_minn_mean_and_spread_temperature` → S07, `04_paper1_experiments` → S06.
+**Earlier topic sheets (before the boxes):** `01_noise_split` → now S05, `02_what_our_networks_do` → S07 README §3, `03_minn_mean_and_spread_temperature` → now S07, `04_paper1_experiments` → now S06. The sheets stay as the record.
 
 **Shown to the professor:** the 10 Dec meeting (temperature model; networks discussed; mosquito work not shown) and the S3 abstract (11 Dec). Git tags: `shared-with-professor-2026-12-10` (last commit before the meeting, 8 Dec) and `shared-s3-abstract-2026-12-11` (the S3 abstract PDF). Everything in the boxes: not yet shown.
 

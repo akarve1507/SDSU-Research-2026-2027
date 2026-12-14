@@ -1,0 +1,28 @@
+{
+  "step": "S05_noise_split",
+  "track": "one_wave",
+  "fingerprint": "b97d59f2a5d3ceee",
+  "settings": {
+    "temperature_model": "one_wave_amplitude_eq4",
+    "sin_limit": 0.1,
+    "warmup_days": 365,
+    "mosquito": {
+      "k": 0.5,
+      "C": 10000,
+      "dt_hours": 1,
+      "runs": 200,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "inputs": {
+    "S02_temperature_fit": "4d658719e2ce361e",
+    "S04_mosquito": "129a68a547abf981"
+  },
+  "run_at": "2026-12-13 21:53",
+  "seconds": 30.9,
+  "previous_outputs_archived_to": "figures/S05_noise_split/archive/2026-12-13_215250_one_wave_89c6318529bae1b8"
+}

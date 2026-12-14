@@ -7,7 +7,10 @@
     "change in M, seed 1 (%)": -7.15,
     "change in M, mean of seeds (%)": -7.17,
     "smooth run: lowest daily M": 30468,
-    "smooth run: highest daily M": 38685
+    "smooth run: highest daily M": 38685,
+    "95% band of adults, mean width (seed 1)": 11466,
+    "90% band of adults, mean width (seed 1)": 9517,
+    "85% band of adults, mean width (seed 1)": 8277
   },
   "runs": [
     {
@@ -37,6 +40,29 @@
       "mean aquatic A": 9837.088229830695,
       "mean adults M": 32761.413045016954,
       "change in M vs smooth (%)": -7.080111427707592
+    }
+  ],
+  "adult_bands": [
+    {
+      "band (%)": 95,
+      "percentiles": "2.5-97.5",
+      "mean width (adults)": 11465.922268826742,
+      "lowest lower edge (adults)": 19994.401846308614,
+      "highest upper edge (adults)": 38918.34088713525
+    },
+    {
+      "band (%)": 90,
+      "percentiles": "5-95",
+      "mean width (adults)": 9517.004848293784,
+      "lowest lower edge (adults)": 21545.01221778123,
+      "highest upper edge (adults)": 38608.032840100386
+    },
+    {
+      "band (%)": 85,
+      "percentiles": "7.5-92.5",
+      "mean width (adults)": 8277.101490662686,
+      "lowest lower edge (adults)": 23094.1205667391,
+      "highest upper edge (adults)": 38393.49896391828
     }
   ]
 }

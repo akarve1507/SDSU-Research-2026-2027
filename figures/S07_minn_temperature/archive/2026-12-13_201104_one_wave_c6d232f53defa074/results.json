@@ -1,0 +1,51 @@
+{
+  "summary": {
+    "A, 1 d, lambda 0.0: rel. error vs stochastic eqs, mean (%)": 0.081,
+    "A, 1 d, lambda 0.0: RMSE vs data, mean, all days (C)": 1.031,
+    "A, 1 d, lambda 1.0: rel. error vs stochastic eqs, mean (%)": 1.671,
+    "A, 1 d, lambda 1.0: RMSE vs data, mean, all days (C)": 0.863,
+    "A, 1 d, stochastic equations: RMSE vs data, mean (C)": 1.031,
+    "B, 1 d, method 1: spread (sd) error vs exact (%)": 0.196,
+    "B, 1 d, method 1: real day inside 95% band (%)": 93.86,
+    "B, 1 d, method 2: spread (sd) error vs exact (%)": 0.775,
+    "B, 1 d, method 2: real day inside 95% band (%)": 94.01,
+    "B, 1 d, exact: real day inside 95% band (%)": 93.88,
+    "A, 7 d, lambda 0.0: rel. error vs stochastic eqs, mean (%)": 0.545,
+    "A, 7 d, lambda 0.0: RMSE vs data, mean, all days (C)": 1.89,
+    "A, 7 d, lambda 1.0: rel. error vs stochastic eqs, mean (%)": 4.704,
+    "A, 7 d, lambda 1.0: RMSE vs data, mean, all days (C)": 1.409,
+    "A, 7 d, stochastic equations: RMSE vs data, mean (C)": 1.897,
+    "B, 7 d, method 1: spread (sd) error vs exact (%)": 0.441,
+    "B, 7 d, method 1: real day inside 95% band (%)": 94.34,
+    "B, 7 d, method 2: spread (sd) error vs exact (%)": 1.723,
+    "B, 7 d, method 2: real day inside 95% band (%)": 94.69,
+    "B, 7 d, exact: real day inside 95% band (%)": 94.31,
+    "C, 1 d, part A, lambda = 0.0: t-test p-value": 0.9964,
+    "C, 1 d, part A, lambda = 1.0: t-test p-value": 0.3456,
+    "C, 1 d, part B, method 1: t-test p-value": 0.9948,
+    "C, 1 d, part B, method 2: t-test p-value": 0.9921,
+    "C, 7 d, part A, lambda = 0.0: t-test p-value": 0.7937,
+    "C, 7 d, part A, lambda = 1.0: t-test p-value": 0.082,
+    "C, 7 d, part B, method 1: t-test p-value": 0.9946,
+    "C, 7 d, part B, method 2: t-test p-value": 0.9982
+  },
+  "settings_used": {
+    "horizons": [
+      1,
+      7
+    ],
+    "runs": 5,
+    "iters": 3000,
+    "batch": 256,
+    "n_col": 8,
+    "width": 32,
+    "layers": 3,
+    "lr": 0.01,
+    "lambdas": [
+      0.0,
+      1.0
+    ],
+    "mc_paths": 2000,
+    "k_paths": 64
+  }
+}
