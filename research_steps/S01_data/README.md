@@ -37,7 +37,7 @@ Temperatures in the file are in °F: T_°C = (T_°F − 32)·5/9. Observed day�
 Built 2026-12-13. Verifier and supervisor reports: `checks/`.
 
 ## 8. Notes
-Both dengue columns are carried and compared in S10 (`dengue_column: both` in the config; DECISIONS P15).
+Track-independent (folder `common`). A change inside the data file is detected (its content is part of the fingerprint) and reruns every step. Both dengue columns are carried and compared in S10 (`dengue_column: both` in the config; DECISIONS P15).
 
 ## 9. Change log
 - 2026-12-13: step created (DECISIONS P8).
