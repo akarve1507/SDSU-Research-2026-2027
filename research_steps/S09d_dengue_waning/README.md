@@ -22,7 +22,7 @@ S01 (daily_data.csv), S02 (`params_without_test_year`), S04, S09 and S09c (their
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S09d_dengue_waning/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-14 13:46, fingerprint `26c498f837a759fa`)
+**Track `one_wave`** (run 2026-12-14 14:05, fingerprint `c8f2d7d9bcc712a2`)
 
 | Result | Value |
 |---|---|
@@ -66,7 +66,7 @@ S01 (daily_data.csv), S02 (`params_without_test_year`), S04, S09 and S09c (their
 | cases_corrected, 2024 weeks: real weeks inside the 95/90/85% bands (%) | 48.0 / 46.0 / 42.0 |
 | cases_corrected: peak week real / predicted | 2022: 2022-11-04 / 2022-11-25; 2023: 2023-07-28 / 2023-10-13; 2024: 2024-11-01 / 2024-09-20 |
 
-**Track `two_waves`** (run 2026-12-14 13:48, fingerprint `25c0134cd0b11955`)
+**Track `two_waves`** (run 2026-12-14 14:07, fingerprint `1b308af3d76d1706`)
 
 | Result | Value |
 |---|---|
@@ -128,6 +128,7 @@ Built 2026-12-14 (step ⑤ part b, Anusha's decision).
 ## 9. Change log
 - 2026-12-14: step created (step ⑤ part b, DECISIONS P28). First run with the years immune chosen by the training loss (it chose lifelong). Its comparison table already showed the 2024 scores of every years-immune value when the fixed value of 2 years (the Reich et al. 2013 mean) was chosen; 1 year would have given better 2024 scores. This was before the verifier and supervisor checks.
 - 2026-12-14 (verifier 65): not-immune share on 1 Jan 2022 saved (`start_share_check.csv`); §3.2 and §8 reworded (training loss, Salje et al., one_wave, early 2024, grid edge). S09d rerun; its other outputs unchanged. S09c's `s09_copy` got an `extra` argument so that S09d can add the waning event (S09c's outputs unchanged, byte for byte).
+- 2026-12-14: `waning_copy` got a `more` argument (more text changes of simulate()) for S09e; S09d rerun, outputs unchanged byte for byte.
 
 ## 10. Shown to the professor?
 Not yet.

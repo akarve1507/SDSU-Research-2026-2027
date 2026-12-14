@@ -25,14 +25,14 @@ def load(name, rel):
     spec = importlib.util.spec_from_file_location(name, path); mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod); return mod
 
-def waning_copy(name, b0):
+def waning_copy(name, b0, more=()):
     """S09c's copy of S09 (Mordecai rates, imports only from 1 Jan 2022) with one more event: Hr -> Hs at rate OMEGA_W Hr.
-    OMEGA_W is a module value: a number, or an array with one value per parameter set."""
+    OMEGA_W is a module value: a number, or an array with one value per parameter set. more: further text changes (used by S09e)."""
     S9c = load('S09c_for_' + name, os.path.join('S09c_dengue_mordecai', 'step_code.py'))
     extra = [("np.full(G, float(imp) if t >= 0 else 0.0)])", "np.full(G, float(imp) if t >= 0 else 0.0), OMEGA_W * Hr])"),
              ("Hs = np.maximum(Hs + f[8] - f[9] - f[12] - f[16], 0)", "Hs = np.maximum(Hs + f[8] - f[9] - f[12] - f[16] + f[17], 0)"),
              ("Hr = np.maximum(Hr + f[11] - f[15], 0)", "Hr = np.maximum(Hr + f[11] - f[15] - f[17], 0)")]
-    S9 = S9c.s09_copy(name, b0, imports_from_2022=True, extra=extra)
+    S9 = S9c.s09_copy(name, b0, imports_from_2022=True, extra=extra + list(more))
     S9.OMEGA_W = 0.0
     return S9
 

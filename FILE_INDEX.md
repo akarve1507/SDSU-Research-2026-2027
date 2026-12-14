@@ -292,5 +292,6 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 - S09: `fitted_values.csv`, `fit_grid.csv`, `fit_valley.csv`, `import_sensitivity.csv`, `scores.csv`, `band_coverage.csv`, `weekly_cases.csv`, `cases_bands_95_90_85.png`, `fit_loss_map.png`
 - S09c: the S09 outputs plus `temperature_suitability.csv`, `monthly_suitability.csv`, `warmup_check.csv`, `start_2022_fit.csv` (`figures/S09c_dengue_mordecai/<track>/`)
 - S09d (step ⑤ part b): `immunity_comparison.csv`, `loss_by_years_immune.png`, `start_share_check.csv` and the S09 outputs (`figures/S09d_dengue_waning/<track>/`)
+- S09e (step ⑤ part c): `seed_comparison.csv`, `loss_by_seed.png`, `start_share_check.csv` and the S09 outputs (`figures/S09e_dengue_seed/<track>/`)
 - S09b (archived, P26): `research_steps/archive/S09b_dengue_rain/`, `figures/archive/S09b_dengue_rain/`, `notebooks/archive/S09b_dengue_rain/`
 - S09 exploration: `figures/S09_dengue_model_explore/explore_table.csv`

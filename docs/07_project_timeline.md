@@ -86,3 +86,4 @@ A condensed history of the work done with Claude, so nothing is lost.
 69. 2026-12-14: rain part removed on Anusha's instruction: S09b archived, its settings removed from tracks.yaml (P26).
 70. 2026-12-14: test S09c (P27): S09 with the Mordecai et al. 2017 dengue rates; the 2022–2023 timing is much better, but when 2022–2023 are fitted well (dengue only from 1 Jan 2022) there is no 2024 wave; the better two_waves fit rested on a warm-up epidemic (verifier 62; Q21).
 71. 2026-12-14: step ⑤ part b, S09d (P28): immunity fades after 2 years (Reich et al. 2013); the model gives a 2024 wave; 2022 far too small, 2023 peak still late.
+72. 2026-12-14: step ⑤ part c, S09e (P29): dengue already present on 1 Jan 2022 (I0 fitted, 30,000); 2022 larger and 2024 better on two_waves, but the 2024 gain comes almost entirely from the unrealistically large I0 (at a realistic 1,000–3,000, 2024 is not better than S09d and 2022 stays far too small); the 2023 peak still late.

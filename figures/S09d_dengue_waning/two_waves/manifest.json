@@ -1,7 +1,7 @@
 {
   "step": "S09d_dengue_waning",
   "track": "two_waves",
-  "fingerprint": "25c0134cd0b11955",
+  "fingerprint": "1b308af3d76d1706",
   "settings": {
     "temperature_model": "two_waves_ou",
     "sin_limit": null,
@@ -72,7 +72,7 @@
     "S09_dengue_model": "3604709bf58b90b9",
     "S09c_dengue_mordecai": "8b6c94eea9dcd991"
   },
-  "run_at": "2026-12-14 13:48",
-  "seconds": 78.3,
-  "previous_outputs_archived_to": "figures/S09d_dengue_waning/archive/2026-12-14_134653_two_waves_3a30fd2925e8fe6c"
+  "run_at": "2026-12-14 14:07",
+  "seconds": 72.1,
+  "previous_outputs_archived_to": "figures/S09d_dengue_waning/archive/2026-12-14_140548_two_waves_25c0134cd0b11955"
 }
