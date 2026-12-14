@@ -1,0 +1,66 @@
+{
+  "summary": {
+    "mean years immune used for the random version (best for the Dhaka column)": "lifelong",
+    "Dengue Cases in dhaka: best mean years immune (coarse grid)": "lifelong",
+    "Dengue Cases in dhaka, 0.5 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.868, 0.736 / 0.563, -1.418",
+    "Dengue Cases in dhaka, 1 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.880, 0.757 / 0.903, 0.697",
+    "Dengue Cases in dhaka, 2 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.882, 0.760 / 0.962, 0.091",
+    "Dengue Cases in dhaka, 3 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.880, 0.754 / 0.655, -0.292",
+    "Dengue Cases in dhaka, 5 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.883, 0.761 / -0.444, -0.508",
+    "Dengue Cases in dhaka, 10 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.881, 0.753 / -0.544, -0.546",
+    "Dengue Cases in dhaka, lifelong years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.880, 0.762 / -0.533, -0.586",
+    "cases_corrected: best mean years immune (coarse grid)": "lifelong",
+    "cases_corrected, 0.5 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.866, 0.731 / 0.575, -1.264",
+    "cases_corrected, 1 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.876, 0.747 / 0.913, 0.737",
+    "cases_corrected, 2 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.878, 0.749 / 0.964, 0.076",
+    "cases_corrected, 3 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.878, 0.749 / 0.647, -0.355",
+    "cases_corrected, 5 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.879, 0.749 / -0.446, -0.517",
+    "cases_corrected, 10 years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.874, 0.735 / -0.547, -0.554",
+    "cases_corrected, lifelong years immune (coarse grid, no randomness): training / 2024 correlation, R^2": "0.880, 0.760 / -0.538, -0.594",
+    "Dengue Cases in dhaka: mean adult female mosquitoes per person, 2022-2024 (no randomness)": 1.4,
+    "Dengue Cases in dhaka: carrying capacity per person (C / N_H) / not-immune share / reported share": "0.39 / 0.204 / 0.0575",
+    "Dengue Cases in dhaka, training weeks: correlation / R^2 (mean of random runs)": "0.681 / 0.398",
+    "Dengue Cases in dhaka, training weeks: real / predicted total cases": "148,912 / 98,700",
+    "Dengue Cases in dhaka, training weeks: real weeks inside the 95/90/85% bands (%)": "19.6 / 15.7 / 12.7",
+    "Dengue Cases in dhaka, 2024 weeks: correlation / R^2 (mean of random runs)": "-0.451 / -0.349",
+    "Dengue Cases in dhaka, 2024 weeks: real / predicted total cases": "38,546 / 15,113",
+    "Dengue Cases in dhaka, 2024 weeks: real weeks inside the 95/90/85% bands (%)": "26.0 / 20.0 / 14.0",
+    "Dengue Cases in dhaka: peak week real / predicted": "2022: 2022-11-04 / 2022-11-25; 2023: 2023-07-28 / 2023-10-20; 2024: 2024-11-08 / 2024-01-05",
+    "cases_corrected: mean adult female mosquitoes per person, 2022-2024 (no randomness)": 1.4,
+    "cases_corrected: carrying capacity per person (C / N_H) / not-immune share / reported share": "0.40 / 0.200 / 0.0611",
+    "cases_corrected, training weeks: correlation / R^2 (mean of random runs)": "0.681 / 0.396",
+    "cases_corrected, training weeks: real / predicted total cases": "157,091 / 105,887",
+    "cases_corrected, training weeks: real weeks inside the 95/90/85% bands (%)": "20.6 / 14.7 / 11.8",
+    "cases_corrected, 2024 weeks: correlation / R^2 (mean of random runs)": "-0.456 / -0.383",
+    "cases_corrected, 2024 weeks: real / predicted total cases": "41,698 / 14,292",
+    "cases_corrected, 2024 weeks: real weeks inside the 95/90/85% bands (%)": "28.0 / 20.0 / 16.0",
+    "cases_corrected: peak week real / predicted": "2022: 2022-11-04 / 2022-11-25; 2023: 2023-07-28 / 2023-10-20; 2024: 2024-11-01 / 2024-01-05"
+  },
+  "settings_used": {
+    "N_H": 10278882,
+    "mu_h": 4.22e-05,
+    "bite_rate": 0.1,
+    "gamma_h": 0.1,
+    "alpha_h": 0.1,
+    "imports_per_day": 1.0,
+    "import_sensitivity": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "ratio_grid": [
+      0.02,
+      64,
+      49
+    ],
+    "susceptible_grid": [
+      0.2,
+      1.0,
+      17
+    ],
+    "refine_points": 15,
+    "random_runs": 200,
+    "seed": 1,
+    "dt_hours": 1
+  }
+}

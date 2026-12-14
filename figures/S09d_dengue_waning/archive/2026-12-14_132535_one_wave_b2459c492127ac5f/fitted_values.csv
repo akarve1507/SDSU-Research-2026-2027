@@ -1,0 +1,3 @@
+dengue column,carrying capacity per person (C / N_H),"mean adult female mosquitoes per person, 2022-2024 (no randomness)",not-immune share at start,reported share,loss (training weeks)
+Dengue Cases in dhaka,0.28089844420268534,1.007524978292901,0.30000000000000004,0.04238881060433673,26873.692895461783
+cases_corrected,0.28089844420268534,1.0075249782929006,0.30714285714285716,0.042657012421137605,28566.36805507374

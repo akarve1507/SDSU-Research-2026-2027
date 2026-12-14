@@ -1,7 +1,7 @@
 {
   "step": "S09c_dengue_mordecai",
   "track": "one_wave",
-  "fingerprint": "f48ea89d1c5af1db",
+  "fingerprint": "02416c8194301dc3",
   "settings": {
     "temperature_model": "one_wave_amplitude_eq4",
     "sin_limit": 0.1,
@@ -59,7 +59,7 @@
     "S04_mosquito": "129a68a547abf981",
     "S09_dengue_model": "3c0664865112bdda"
   },
-  "run_at": "2026-12-14 03:59",
-  "seconds": 176.4,
-  "previous_outputs_archived_to": "figures/S09c_dengue_mordecai/archive/2026-12-14_035652_one_wave_e5d939c23e5aee6a"
+  "run_at": "2026-12-14 13:16",
+  "seconds": 76.9,
+  "previous_outputs_archived_to": "figures/S09c_dengue_mordecai/archive/2026-12-14_131514_one_wave_f48ea89d1c5af1db"
 }

@@ -1,6 +1,6 @@
 # Progress flowchart to the end goal (kept up to date after every step; DECISIONS H4)
 
-Last updated: 2026-12-14 (S08 bands and tables; S09 full dengue model built for both tracks; S09b rain test archived, P26; S09c test with the Mordecai dengue rates, P27). New work now runs in the step boxes `research_steps/S01…S13` for two parallel tracks (one_wave, two_waves); see `research_steps/README.md`. Status: ✅ done · 🔄 in progress or rerun needed · ⬜ to do.
+Last updated: 2026-12-14 (S08 bands and tables; S09 full dengue model built for both tracks; S09b rain test archived, P26; S09c test with the Mordecai dengue rates, P27; step ⑤ part b S09d, fading immunity, P28). New work now runs in the step boxes `research_steps/S01…S13` for two parallel tracks (one_wave, two_waves); see `research_steps/README.md`. Status: ✅ done · 🔄 in progress or rerun needed · ⬜ to do.
 
 ```mermaid
 flowchart TD
@@ -11,7 +11,7 @@ flowchart TD
   S5 --> S6["6. Paper 1 experiments ✅<br/>S05–S06 for both tracks"]
   S6 --> S7["7. Audit and fixes 🔄 (now)"]
   S7 --> S8["8. MINN for mosquito model ✅<br/>S08 for both tracks (start state in; mean and spread 1–7 days)"]
-  S8 --> S9["9. Full dengue model ✅ S09, both tracks<br/>fitted to 2022–2023, tested on 2024 (P23, P24)<br/>rain test S09b: no help, archived (P25, P26)<br/>test S09c, Mordecai dengue rates: timing much better; no 2024 wave when 2022–2023 fit well (P27, Q21)"]
+  S8 --> S9["9. Full dengue model ✅ S09, both tracks<br/>fitted to 2022–2023, tested on 2024 (P23, P24)<br/>rain test S09b: no help, archived (P25, P26)<br/>test S09c, Mordecai dengue rates: timing much better; no 2024 wave when 2022–2023 fit well (P27, Q21)<br/>step ⑤ part b, S09d: immunity fades after 2 years, a 2024 wave (P28)"]
   S9 --> S10["10. Compare with Dhaka dengue cases (α × M), both columns ✅ both tracks (S10): does not match the data"]
   S10 --> S11["11. Proposal presentation, 17 Dec ⬜"]
   S11 --> S12["12. Paper 1, ready to send by 25 Dec ⬜"]

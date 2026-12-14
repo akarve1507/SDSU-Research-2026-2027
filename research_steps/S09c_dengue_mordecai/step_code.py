@@ -33,9 +33,9 @@ def briere(T, key):
     c0, T0, Tm = BRIERE[key]; T = np.asarray(T, float)
     return np.where((T > T0) & (T < Tm), c0 * T * (T - T0) * np.sqrt(np.clip(Tm - T, 0, None)), 0.0)
 
-def s09_copy(name, b0, imports_from_2022=False):
+def s09_copy(name, b0, imports_from_2022=False, extra=()):
     """A private copy of S09's code with the Mordecai rates; its simulate() also records the warm-up year (LAST_DIAG).
-    imports_from_2022: no imports before 1 Jan 2022 (t < 0)."""
+    imports_from_2022: no imports before 1 Jan 2022 (t < 0). extra: more (old, new) text changes of simulate() (used by S09d)."""
     S9 = load(name, os.path.join('S09_dengue_model', 'step_code.py'))   # S09 itself is not changed
     S9.beta_m = lambda T: briere(T, 'a') * np.minimum(briere(T, 'pMI'), 1.0) / b0        # so that b beta_m = a pMI
     S9.beta_h = lambda T: briere(T, 'a') * np.minimum(briere(T, 'b'), 1.0) / b0          # so that b beta_h = a b
@@ -44,7 +44,7 @@ def s09_copy(name, b0, imports_from_2022=False):
     for o, n in [("ad = np.zeros((N_DAYS, G))", "ad = np.zeros((N_DAYS, G)); warm = np.zeros(G); s_at0 = np.full(G, np.nan)"),
                  ("        if t >= -1e-9:\n", "        if t < -1e-9:\n            warm += np.maximum(f[10] + f[16], 0)\n        elif np.isnan(s_at0[0]):\n            s_at0 = Hs / (Hs + He + Hi + Hr)\n        if t >= -1e-9:\n"),
                  ("    return (out, ad) if adults else out", "    global LAST_DIAG; LAST_DIAG = (warm, s_at0)\n    return (out, ad) if adults else out")] + \
-                ([("np.full(G, float(imp))])", "np.full(G, float(imp) if t >= 0 else 0.0)])")] if imports_from_2022 else []):
+                ([("np.full(G, float(imp))])", "np.full(G, float(imp) if t >= 0 else 0.0)])")] if imports_from_2022 else []) + list(extra):
         assert src.count(o) == 1, o; src = src.replace(o, n)
     exec(src, S9.__dict__); return S9
 

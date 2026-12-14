@@ -1,0 +1,77 @@
+{
+  "step": "S09d_dengue_waning",
+  "track": "one_wave",
+  "fingerprint": "b2459c492127ac5f",
+  "settings": {
+    "temperature_model": "one_wave_amplitude_eq4",
+    "sin_limit": 0.1,
+    "warmup_days": 365,
+    "mosquito": {
+      "k": 0.5,
+      "C": 10000,
+      "dt_hours": 1,
+      "runs": 200,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "dengue": {
+      "N_H": 10278882,
+      "mu_h": 4.22e-05,
+      "bite_rate": 0.1,
+      "gamma_h": 0.1,
+      "alpha_h": 0.1,
+      "imports_per_day": 1.0,
+      "import_sensitivity": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "ratio_grid": [
+        4,
+        256,
+        49
+      ],
+      "susceptible_grid": [
+        0.2,
+        1.0,
+        17
+      ],
+      "refine_points": 15,
+      "random_runs": 200,
+      "seed": 1,
+      "dt_hours": 1
+    },
+    "dengue_mordecai": {
+      "ratio_grid": [
+        0.02,
+        64,
+        49
+      ]
+    },
+    "dengue_waning": {
+      "immunity_years": [
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        10,
+        null
+      ]
+    },
+    "test_year": 2024
+  },
+  "inputs": {
+    "S01_data": "3e76095f5d2645ba",
+    "S02_temperature_fit": "4d658719e2ce361e",
+    "S04_mosquito": "129a68a547abf981",
+    "S09_dengue_model": "3c0664865112bdda",
+    "S09c_dengue_mordecai": "02416c8194301dc3"
+  },
+  "run_at": "2026-12-14 13:19",
+  "seconds": 83.0,
+  "previous_outputs_archived_to": null
+}

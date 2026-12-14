@@ -11,7 +11,7 @@ import os, sys, json, time, datetime, importlib.util, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common
 
-ORDER = ['S01_data', 'S02_temperature_fit', 'S03_temperature_check', 'S04_mosquito', 'S07_minn_temperature', 'S05_noise_split', 'S06_experiments', 'S08_minn_mosquito', 'S09_dengue_model', 'S09c_dengue_mordecai', 'S10_dengue_vs_data']
+ORDER = ['S01_data', 'S02_temperature_fit', 'S03_temperature_check', 'S04_mosquito', 'S07_minn_temperature', 'S05_noise_split', 'S06_experiments', 'S08_minn_mosquito', 'S09_dengue_model', 'S09c_dengue_mordecai', 'S09d_dengue_waning', 'S10_dengue_vs_data']
 
 def load_step(step):
     path = os.path.join(common.STEPS_DIR, step, 'step_code.py')

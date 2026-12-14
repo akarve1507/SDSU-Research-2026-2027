@@ -30,7 +30,7 @@ S01 (daily_data.csv), S02 (`params_without_test_year`), S04 and S09 (their code)
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S09c_dengue_mordecai/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-14 03:59, fingerprint `f48ea89d1c5af1db`)
+**Track `one_wave`** (run 2026-12-14 13:16, fingerprint `02416c8194301dc3`)
 
 | Result | Value |
 |---|---|
@@ -62,7 +62,7 @@ S01 (daily_data.csv), S02 (`params_without_test_year`), S04 and S09 (their code)
 | cases_corrected, 2024 weeks: real weeks inside the 95/90/85% bands (%) | 60.0 / 54.0 / 52.0 |
 | cases_corrected: peak week real / predicted | 2022: 2022-11-04 / 2022-11-04; 2023: 2023-07-28 / 2023-11-03; 2024: 2024-11-01 / 2024-10-11 |
 
-**Track `two_waves`** (run 2026-12-14 04:02, fingerprint `0691edb5882af29e`)
+**Track `two_waves`** (run 2026-12-14 13:17, fingerprint `8b6c94eea9dcd991`)
 
 | Result | Value |
 |---|---|
@@ -113,6 +113,7 @@ Built 2026-12-14 (test, Anusha's decision).
 - 2026-12-14: step created (test, DECISIONS P27).
 - 2026-12-14 (verifier 62): PDR rate constant corrected to 6.65 × 10⁻⁵ (Mordecai et al. 2017 supplement); warm-up check and the fit with imports only from 1 Jan 2022 added; §8 rewritten (the two_waves main fit rests on a warm-up epidemic). Both tracks rerun.
 - 2026-12-14 (verifier 63): not-immune share in the 2022-start fit saved both at the start of the warm-up year and on 1 Jan 2022; wording fixes. Both tracks rerun.
+- 2026-12-14: `s09_copy` got an `extra` argument (more text changes of simulate()) for S09d; S09c rerun, outputs unchanged byte for byte.
 
 ## 10. Shown to the professor?
 Not yet.
