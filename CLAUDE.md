@@ -32,6 +32,10 @@ Before implementing or running anything in the project:
 
 Any answer to Anusha that contains equations, numbers or claims about the project is first written as a draft and checked by a separate verifier agent against the repo (docs, code, saved outputs). Only the checked answer is given; if the verifier finds an error, fix it first.
 
+## Professor's requests tracker (Anusha's standing instruction, 2026-12-13; DECISIONS H6)
+
+`docs/00_professor_requests_tracker.md` lists everything Prof. Vaidya asked, with its status for both tracks. Every verifier checks new work against it; update it after every step and every meeting.
+
 ## Three roles for every task (Anusha's standing instruction, 2026-12-13; DECISIONS H3)
 
 Every task has a **doer**, a **verifier** and a **supervisor**:

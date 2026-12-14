@@ -1,6 +1,6 @@
 # Meeting with Prof. Vaidya, 2026-12-07 (video recording, 5 min)
 
-Source: WhatsApp video recorded by Anusha of the professor's screen-share. Full transcript (speech recognition with Whisper small, may have small errors): `2026-12-07_meeting_transcript.txt`. Key slides: the PNG files in this folder.
+Source: WhatsApp video recorded by Anusha of the professor's screen-share. Only the decisions and the discussion are kept; the transcript is not stored in the repo (DECISIONS H1). Key slides: the PNG files in this folder.
 
 ## What the professor showed
 His own talk slides used Anusha's work:

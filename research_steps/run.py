@@ -11,12 +11,23 @@ import os, sys, json, time, datetime, importlib.util, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common
 
-ORDER = ['S01_data', 'S02_temperature_fit', 'S03_temperature_check']
+ORDER = ['S01_data', 'S02_temperature_fit', 'S03_temperature_check', 'S04_mosquito']
 
 def load_step(step):
     path = os.path.join(common.STEPS_DIR, step, 'step_code.py')
     spec = importlib.util.spec_from_file_location(step, path); mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod); return mod, path
+
+def check_order(mods):
+    """Stop with a clear message if ORDER is not safe: it must be one line (the fingerprint leaves that line out),
+    list each step once, and list every step after the steps it uses."""
+    lines = [l for l in open(os.path.abspath(__file__)) if l.startswith('ORDER')]
+    if len(lines) != 1 or not lines[0].rstrip().endswith(']'): sys.exit('run.py: ORDER must be written on one line')
+    if len(set(ORDER)) != len(ORDER): sys.exit(f'run.py: a step is listed twice in ORDER: {ORDER}')
+    for i, s in enumerate(ORDER):
+        for d in mods[s].DEPENDS:
+            if d not in ORDER: sys.exit(f'run.py: {s} uses {d}, which is not in ORDER')
+            if ORDER.index(d) > i: sys.exit(f'run.py: {s} uses {d}, so {d} must come before {s} in ORDER')
 
 def inputs_for(dep_steps, track, mods):
     inp, fps, files = {}, [], []
@@ -45,6 +56,7 @@ def main():
     if bad: sys.exit(f'Unknown track or step name: {bad}. Tracks: {list(cfg["tracks"])}; steps: {ORDER}')
     mods = {}; paths = {}
     for s in ORDER: mods[s], paths[s] = load_step(s)
+    check_order(mods)
     forced = downstream(a.force, mods)               # --force S reruns S and every later step that uses it
     for s in ORDER:
         mod = mods[s]; run_tracks = tracks if mod.PER_TRACK else ['common']

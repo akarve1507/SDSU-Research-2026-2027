@@ -17,19 +17,19 @@ Temperatures in the file are in °F: T_°C = (T_°F − 32)·5/9. Observed day�
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S01_data/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `common`** (run 2026-12-13 15:04, fingerprint `2f718ea6770ccf5b`)
+**Track `common`** (run 2026-12-13 17:04, fingerprint `3e76095f5d2645ba`)
 
 | Result | Value |
 |---|---|
-| days | 1096 |
+| days | 1,096 |
 | first day | 2022-01-01 |
 | last day | 2024-12-31 |
 | missing days in the date range | 0 |
 | missing temperature values | 0 |
 | mean of daily mean (C) | 27.114659 |
 | mean day-night amplitude (C) | 3.858957 |
-| days with dengue cases (Dengue Cases in dhaka) | 1088 |
-| days with dengue cases (cases_corrected) | 1087 |
+| days with dengue cases (Dengue Cases in dhaka) | 1,088 |
+| days with dengue cases (cases_corrected) | 1,087 |
 
 <!-- RESULTS:END -->
 

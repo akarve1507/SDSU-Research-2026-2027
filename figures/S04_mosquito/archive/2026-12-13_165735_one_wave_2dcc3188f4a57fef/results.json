@@ -1,0 +1,41 @@
+{
+  "summary": {
+    "smooth run: mean adults M": 35258.0,
+    "smooth run: mean aquatic A": 9851.0,
+    "random runs, seed 1: mean adults M": 32738.0,
+    "random runs, mean of seeds: mean adults M": 32730.0,
+    "change in M, seed 1 (%)": -7.15,
+    "change in M, mean of seeds (%)": -7.17,
+    "smooth run: lowest / highest daily M": "30,468 / 38,685"
+  },
+  "runs": [
+    {
+      "run": "smooth (no randomness)",
+      "seed": "",
+      "mean aquatic A": 9851.359543685172,
+      "mean adults M": 35257.697300754204,
+      "change in M vs smooth (%)": 0.0
+    },
+    {
+      "run": "random (200 runs)",
+      "seed": 1,
+      "mean aquatic A": 9837.013090285453,
+      "mean adults M": 32738.114186140396,
+      "change in M vs smooth (%)": -7.146193051467121
+    },
+    {
+      "run": "random (200 runs)",
+      "seed": 2,
+      "mean aquatic A": 9836.498120316308,
+      "mean adults M": 32690.119740266255,
+      "change in M vs smooth (%)": -7.282317783223535
+    },
+    {
+      "run": "random (200 runs)",
+      "seed": 3,
+      "mean aquatic A": 9837.088229830695,
+      "mean adults M": 32761.413045016954,
+      "change in M vs smooth (%)": -7.080111427707592
+    }
+  ]
+}

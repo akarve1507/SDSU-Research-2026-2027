@@ -17,7 +17,7 @@ S01, S02; settings `temperature_model`, `sin_limit`, `temperature_dt_days`, `ban
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S03_temperature_check/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-13 15:04, fingerprint `f66588176edf0954`)
+**Track `one_wave`** (run 2026-12-13 17:04, fingerprint `d7a437e43f62a945`)
 
 | Result | Value |
 |---|---|
@@ -30,7 +30,7 @@ S01, S02; settings `temperature_model`, `sin_limit`, `temperature_dt_days`, `ban
 | largest monthly error of the curve (C) | 3.23 |
 | mean \|spread ratio - 1\| over months | 0.512 |
 
-**Track `two_waves`** (run 2026-12-13 15:04, fingerprint `36f2855e6f84416c`)
+**Track `two_waves`** (run 2026-12-13 17:04, fingerprint `3ec9c2b09ab6de2b`)
 
 | Result | Value |
 |---|---|

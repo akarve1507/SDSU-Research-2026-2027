@@ -1,0 +1,19 @@
+{
+  "step": "S02_temperature_fit",
+  "track": "two_waves",
+  "fingerprint": "7dc69d3069fcff54",
+  "settings": {
+    "temperature_model": "two_waves_ou",
+    "sin_limit": null,
+    "day_night": {
+      "phi_d": 0.625
+    },
+    "test_year": 2024
+  },
+  "inputs": {
+    "S01_data": "7286940ee3dc311b"
+  },
+  "run_at": "2026-12-13 16:40",
+  "seconds": 0.0,
+  "previous_outputs_archived_to": "figures/S02_temperature_fit/archive/2026-12-13_164029_two_waves_7f90e87823ff2164"
+}

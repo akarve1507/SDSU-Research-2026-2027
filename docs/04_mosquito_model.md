@@ -23,7 +23,7 @@ $$\mu_a(T)=a_{0}+a_{1}T+a_{2}T^2+a_{3}T^3+a_{4}T^4,\qquad \mu_m(T)=b_{0}+b_{1}T+
 | $N_\delta$ | 7.084 | $\varepsilon_\theta$ | 1e-6 |
 | $a_\delta$ | 0 | $\mu_a$: $a_0..a_4$ | 2.914, −0.4986, 0.03099, −8.236e-4, 7.975e-6 |
 | $\varepsilon_\delta$ | 1e-6 | $\mu_m$: $b_0..b_2$ | 0.1901, −0.0134, 2.739e-4 |
-| **$C$** | **10,000 (working value, ask Prof)** | | |
+| **$C$** | **10,000 (set by Prof, DECISIONS G7)** | | |
 
 **Stochastic mosquito model (Allen's method, paper §5).** Four events with rates
 $\lambda_1=k\delta(T)(1-A/C)M_s$ (new aquatic), $\lambda_2=\theta(T)A$ (aquatic → adult), $\lambda_3=\mu_a(T)A$ (aquatic death), $\lambda_4=\mu_m(T)M_s$ (adult death):

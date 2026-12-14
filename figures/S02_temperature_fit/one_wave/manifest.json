@@ -1,7 +1,7 @@
 {
   "step": "S02_temperature_fit",
   "track": "one_wave",
-  "fingerprint": "64e9751e7e5aadd2",
+  "fingerprint": "4d658719e2ce361e",
   "settings": {
     "temperature_model": "one_wave_amplitude_eq4",
     "sin_limit": 0.1,
@@ -11,9 +11,9 @@
     "test_year": 2024
   },
   "inputs": {
-    "S01_data": "2f718ea6770ccf5b"
+    "S01_data": "3e76095f5d2645ba"
   },
-  "run_at": "2026-12-13 15:04",
+  "run_at": "2026-12-13 17:04",
   "seconds": 0.0,
-  "previous_outputs_archived_to": "figures/S02_temperature_fit/archive/2026-12-13_150448_one_wave_4edd57886773eeb7"
+  "previous_outputs_archived_to": "figures/S02_temperature_fit/archive/2026-12-13_170429_one_wave_c55948e7cf705409"
 }

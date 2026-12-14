@@ -238,8 +238,8 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 
 ## `presentations/latex`
 
-- `archive_handout_v1.tex` (21 KB)
-- `archive_summary_paper_style.tex` (33 KB)
+- `archive/archive_handout_v1.tex` (21 KB)
+- `archive/archive_summary_paper_style.tex` (33 KB)
 - `handout_temperature_mmnn.tex` (30 KB)
 - `plots_temperature_mosquito.tex` (4 KB)
 - `speaking_notes_plain.tex` (7 KB)

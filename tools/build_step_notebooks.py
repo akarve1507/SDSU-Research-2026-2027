@@ -56,7 +56,7 @@ def build(step, mods):
         "        print(f'== {mod.STEP} [{t}]'); print(json.dumps(common.to_jsonable(res['summary']), indent=1))"))
     cells.append(nbf.v4.new_code_cell(
         "# Show the figures of this step\nfrom IPython.display import Image, display\nimport glob\n"
-        f"for f in sorted(glob.glob(os.path.join(common.OUT_BASE, '{step}', '*', '*.png'))):\n    print(f); display(Image(filename=f, width=900))"))
+        f"for f in sorted(glob.glob(os.path.join(common.OUT_BASE, '{step}', '*', '*.png'))):\n    print(os.path.relpath(f, common.OUT_BASE)); display(Image(filename=f, width=900))"))
     nb = nbf.v4.new_notebook(); nb.cells = cells
     d = os.path.join(ROOT, 'notebooks', step); os.makedirs(d, exist_ok=True)
     path = os.path.join(d, f'{step}.ipynb'); nbf.write(nb, path); return path

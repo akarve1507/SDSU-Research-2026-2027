@@ -2,7 +2,7 @@
 
 **How it works**
 - `config/tracks.yaml`: every setting and choice, written once, per track (`one_wave` = current model as shared with the professor; `two_waves` = parallel version).
-- `run.py`: runs the steps in order for every track. A step reruns only if its code, the shared helpers, `run.py`, the settings it reads, its inputs' fingerprints or the content of its input files changed (for S01: the content of the data file); then every later step that uses it reruns. `--force S` reruns S and every later step that uses it. Not detected automatically: changes in installed library versions (use `--force S01_data` after updating libraries). Old results are moved to `figures/<STEP>/archive/` (never deleted).
+- `run.py`: runs the steps in order for every track. A step reruns only if its code, the shared helpers, `run.py` (except its `ORDER` line, so adding a step does not rerun the earlier ones), the settings it reads, its inputs' fingerprints or the content of its input files changed (for S01: the content of the data file); then every later step that uses it reruns. `--force S` reruns S and every later step that uses it. Not detected automatically: changes in installed library versions (use `--force S01_data` after updating libraries). Old results are moved to `figures/<STEP>/archive/` (never deleted).
 - Each box `S0X_name/` has `README.md` (purpose, why, equations, inputs, outputs, results filled automatically, status, notes, change log, shown to the professor?), `step_code.py`, `checks/` (verifier and supervisor reports).
 - Notebook per step: `notebooks/<STEP>/<STEP>.ipynb`, built by `tools/build_step_notebooks.py` with full code cells for Colab.
 - Results per step and track: `figures/<STEP>/<track>/` (results.json, manifest.json, CSVs, figures).
@@ -23,7 +23,7 @@ python tools/verify_notebooks.py                # check that every notebook runs
 | S01_data | read and clean the Dhaka data | built 2026-12-13 |
 | S02_temperature_fit | fit the temperature model per track | built 2026-12-13 |
 | S03_temperature_check | 95% band, monthly spread, test-year check | built 2026-12-13 |
-| S04_mosquito | mosquito model (1-hour steps, one random term per event, C from config) | to build |
+| S04_mosquito | mosquito model (1-hour steps, one random term per event, C from config) | built and checked (2026-12-13) |
 | S05_noise_split | which randomness matters | to build |
 | S06_paper1_experiments | noise levels, wave sizes, C, step size | to build |
 | S07_minn_temperature | MINN mean and spread (moment matching and equation-forcing) | to build |
@@ -37,3 +37,11 @@ python tools/verify_notebooks.py                # check that every notebook runs
 **Shown to the professor:** the 10 Dec meeting (temperature model; networks discussed; mosquito work not shown) and the S3 abstract (11 Dec). Git tags: `shared-with-professor-2026-12-10` (last commit before the meeting, 8 Dec) and `shared-s3-abstract-2026-12-11` (the S3 abstract PDF). Everything in the boxes: not yet shown.
 
 **Archive note:** `figures/S02_temperature_fit/archive/2026-12-13_propagation_test/` and `figures/S03_temperature_check/archive/2026-12-13_propagation_test/` hold outputs from the first test of change detection (settings changed on purpose, then restored); they are not results.
+
+**Archive note 2:** the `2026-12-13_1640*` and `2026-12-13_1641*` folders in `figures/S01–S04/archive/` come from two reruns when S04 was added (the first because `run.py` changed, the second after the `ORDER` line was taken out of the fingerprint). Their results are identical to the current ones.
+
+**Archive note 3:** the `2026-12-13_1657*` folders in `figures/S01–S04/archive/` come from the rerun after the round-1 fixes to S04 (run.py step-list check, whole numbers with commas in README tables). Their numbers are identical to the current ones; the S04 folders still have the old figure labels and number format.
+
+**Archive note 4:** the `2026-12-13_17*` folders in `figures/S01–S04/archive/` come from the rerun after the round-2 fixes (S04 docstring; the fingerprint now skips any line of run.py starting with `ORDER`). Their numbers are identical to the current ones.
+
+**Rule for `run.py`:** keep `ORDER` on one line and list every step after the steps it uses; `run.py` stops with a message otherwise.

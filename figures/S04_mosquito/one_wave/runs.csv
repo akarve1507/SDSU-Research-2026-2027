@@ -1,0 +1,5 @@
+run,seed,mean aquatic A,mean adults M,change in M vs smooth (%)
+smooth (no randomness),,9851.3595,35257.6973,0.0
+random (200 runs),1,9837.0131,32738.1142,-7.1462
+random (200 runs),2,9836.4981,32690.1197,-7.2823
+random (200 runs),3,9837.0882,32761.413,-7.0801

@@ -1,0 +1,63 @@
+{
+  "summary": {
+    "T_m (fit on all years)": 27.114659,
+    "eps_m_bar (fit on all years)": 4.542046,
+    "phi_m (fit on all years)": 268.395175,
+    "r_m (fit on all years)": 0.111365,
+    "sigma_m (fit on all years)": 1.037413,
+    "pairs_used (fit on all years)": 1026,
+    "pairs_total (fit on all years)": 1095,
+    "eps_d_bar (fit on all years)": 3.858957,
+    "r_d (fit on all years)": 0.277695,
+    "sigma_d (fit on all years)": 0.883995,
+    "phi_d (fit on all years)": 0.625,
+    "T_m (fit without 2024)": 27.38105,
+    "eps_m_bar (fit without 2024)": 4.285449,
+    "phi_m (fit without 2024)": 268.465872,
+    "r_m (fit without 2024)": 0.110366,
+    "sigma_m (fit without 2024)": 0.955792,
+    "pairs_used (fit without 2024)": 683,
+    "pairs_total (fit without 2024)": 729,
+    "eps_d_bar (fit without 2024)": 3.840677,
+    "r_d (fit without 2024)": 0.271642,
+    "sigma_d (fit without 2024)": 0.857226,
+    "phi_d (fit without 2024)": 0.625
+  },
+  "params_all_years": {
+    "T_m": 27.114659367396595,
+    "eps_m_bar": 4.542045599821824,
+    "phi_m": 268.39517518167236,
+    "r_m": 0.11136451365848213,
+    "sigma_m": 1.0374130755469795,
+    "yearly_amplitudes": [
+      4.313182973027911,
+      4.257714775748295,
+      5.055239050689266
+    ],
+    "pairs_used": 1026,
+    "pairs_total": 1095,
+    "eps_d_bar": 3.8589568126520684,
+    "r_d": 0.27769525641383325,
+    "sigma_d": 0.8839946332940329,
+    "phi_d": 0.625,
+    "temperature_model": "one_wave_amplitude_eq4"
+  },
+  "params_without_test_year": {
+    "T_m": 27.3810502283105,
+    "eps_m_bar": 4.285448874388103,
+    "phi_m": 268.4658724555171,
+    "r_m": 0.11036590021409315,
+    "sigma_m": 0.9557920695282117,
+    "yearly_amplitudes": [
+      4.313182973027911,
+      4.257714775748295
+    ],
+    "pairs_used": 683,
+    "pairs_total": 729,
+    "eps_d_bar": 3.840677321156773,
+    "r_d": 0.27164186982196314,
+    "sigma_d": 0.8572260399400521,
+    "phi_d": 0.625,
+    "temperature_model": "one_wave_amplitude_eq4"
+  }
+}

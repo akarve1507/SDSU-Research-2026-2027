@@ -1,0 +1,27 @@
+{
+  "step": "S04_mosquito",
+  "track": "one_wave",
+  "fingerprint": "e7d06bb285393068",
+  "settings": {
+    "temperature_model": "one_wave_amplitude_eq4",
+    "sin_limit": 0.1,
+    "warmup_days": 365,
+    "mosquito": {
+      "k": 0.5,
+      "C": 10000,
+      "dt_hours": 1,
+      "runs": 200,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    }
+  },
+  "inputs": {
+    "S02_temperature_fit": "397febb97510ca88"
+  },
+  "run_at": "2026-12-13 16:40",
+  "seconds": 9.7,
+  "previous_outputs_archived_to": null
+}

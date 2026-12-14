@@ -10,6 +10,8 @@ Last updated: **2026-12-13**
 | 2 | Parameter estimation from Dhaka data (2022–2024) | `docs/02_parameter_estimation_and_simulation.md`, paper §6 |
 | 3 | Simulation: seasonal, diurnal, complete T(t); 200-run bands (95/90/85%); data 95% band | `notebooks/01_temperature/`, `figures/temperature/` |
 | 1–3 (step boxes, 2026-12-13) | S01 data, S02 temperature fit, S03 temperature check, built for both tracks (one_wave, two_waves) with automatic change detection; one_wave 95% band coverage 93.16% (20 seeds), two_waves 94.40% (exact band 95.26%, 2024 test year 86.61%) | `research_steps/S01–S03`, `notebooks/S01–S03`, `figures/S01–S03` |
+| 5 (step box S04, 2026-12-13) | Mosquito model for both tracks: one_wave smooth 35,258 vs random 32,738 adults (seed 1, −7.15%), reproduces docs/04; two_waves smooth 34,247 vs random 32,998 (mean of seeds 1–3, −3.65%), reproduces notebook 11 | `research_steps/S04_mosquito`, `notebooks/S04_mosquito`, `figures/S04_mosquito` |
+| tracker (2026-12-13) | Professor's requests tracker (`docs/00_professor_requests_tracker.md`, DECISIONS H6): every request with its status for both tracks; questions for him (Q1–Q15). Lenz, Gan, Wang & Vaidya 2026 (MINN for R0) saved with a reading note. Found: the docs/02 §5 bands (90/85%, data band) and sample-path figures have no code in the repo; to rebuild in S03 (P13) | `docs/00_professor_requests_tracker.md`, `references/`, `notes/reading/` |
 | 1 (two_waves track, 2026-12-13) | Two-wave temperature model (DECISIONS P7): R² 0.649 → 0.836, largest monthly error 3.23 → 0.99 °C | `notebooks/09–11`, `src/two_waves_model.py` |
 | 4 | Paper draft v18 (temperature section complete, results 7.1 filled) | `paper/latest/` |
 | 5 | MMNN prediction for temperature (1 & 7 days, mean/max/min), Tables 1–3 | `notebooks/02_mmnn_temperature/`, `docs/03_mmnn_temperature.md` |
@@ -71,15 +73,15 @@ Finish the whole project first, then write the COMP 797 proposal from the finish
 ## Next steps ▶️
 
 **From 2026-12-13 (step boxes, both tracks; DECISIONS P8–P10):**
-1. Supervisor sign-off on S01–S03 and the framework; commit and push.
-2. S04 mosquito, S05 noise split, S06 Paper 1 experiments — both tracks.
+1. S05 noise split, S06 Paper 1 experiments — both tracks.
+2. Point for the professor: the one_wave mosquito runs show the sin θ_m = 0 problem (audit critical 1, DECISIONS A8/A9/P7): the band drops sharply around 7 April and 7 October, and the daily mean temperature in the random runs reaches 40.6 °C, above the 40.15 °C where θ(T) stops (adults no longer mature). two_waves has neither (`figures/S04_mosquito/`).
 3. Proposal written last, 15–16 Dec, presented **17 Dec** (P9).
 4. Then S07 MINN temperature, S08 MINN mosquito, S09 dengue model, S10 dengue vs data.
 5. Open: which dengue column (`Dengue Cases in dhaka` or `cases_corrected`).
 
 
 **After the 2026-12-10 meeting (these come first):**
-1. Write down exactly what the current neural network does (where the equation and dW are used) for the professor (G5).
+1. Show the professor docs/10 (what each network does; G5).
 2. Read the posted references (moment matching, stochastic neural ODE) and the reproduction-number paper.
 3. Temperature MINN with randomness: try (a) equation-forcing with randomness and (b) moment matching (G3).
 4. Stochastic mosquito model: Vaidya–Wang A and M, one Wiener process per event, coupled with temperature, C ≥ 10,000 (G6, G7).

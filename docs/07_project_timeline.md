@@ -72,3 +72,5 @@ A condensed history of the work done with Claude, so nothing is lost.
 55. 2026-12-13: MINN for mean and spread of temperature (notebook 07, docs/11); research_steps/ folder created for step-by-step topics; timeline to finish before Spring (DECISIONS P4).
 56. 2026-12-13: Paper 1 experiments (noise levels, wave sizes, C = 10,000/20,000/50,000, step size) run and saved (notebook 08, docs/12, research_steps/04).
 57. 2026-12-13: whole-project audit (notes/audit/); temperature options tested (notebooks 09–10); two-wave parallel track (notebook 11, DECISIONS P7); step-box structure with S01–S03 for both tracks (research_steps/, DECISIONS P8); rules H3–H5.
+58. 2026-12-13: step box S04 (mosquito model) for both tracks; reproduces docs/04 (one_wave) and notebook 11 (two_waves); run.py checks the step list (DECISIONS P11, P12).
+59. 2026-12-13: professor's requests tracker added (docs/00_professor_requests_tracker.md, DECISIONS H6); Lenz, Gan, Wang & Vaidya 2026 (MINN for R0) saved with a reading note; 7 Dec transcript removed from the repo (H1); data band as 90% and 95% (P13).

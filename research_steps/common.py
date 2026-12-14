@@ -50,11 +50,13 @@ def file_hash(path):
     return h.hexdigest()
 
 def fingerprint(step_code_path, settings, input_fps, input_files=()):
-    """Hash of the step's code, the shared helpers, run.py, the settings it reads, the fingerprints of its inputs
+    """Hash of the step's code, the shared helpers, run.py (except its ORDER line), the settings it reads, the fingerprints of its inputs
     and the CONTENT of its input files (data file for S01; earlier steps' output files, except manifest.json)."""
     h = hashlib.sha256()
-    for p in (step_code_path, os.path.join(STEPS_DIR, 'common.py'), os.path.join(STEPS_DIR, 'run.py')):
+    for p in (step_code_path, os.path.join(STEPS_DIR, 'common.py')):
         h.update(open(p, 'rb').read())
+    # run.py without its ORDER line (any line starting with ORDER), so adding a new step at the end does not rerun the earlier ones
+    h.update(b''.join(l for l in open(os.path.join(STEPS_DIR, 'run.py'), 'rb') if not l.startswith(b'ORDER')))
     h.update(json.dumps(settings, sort_keys=True).encode())
     for fp in input_fps: h.update(fp.encode())
     for p in sorted(input_files): h.update(os.path.basename(p).encode()); h.update(file_hash(p).encode())
@@ -90,7 +92,8 @@ def fill_readme(step, tracks):
         lines.append('| Result | Value |'); lines.append('|---|---|')
         for k, v in res.get('summary', {}).items():
             esc = lambda x: str(x).replace('|', '\\|')
-            lines.append(f'| {esc(k)} | {esc(v)} |')
+            shown = f'{v:,}' if isinstance(v, int) and not isinstance(v, bool) else v   # whole numbers with thousands commas
+            lines.append(f'| {esc(k)} | {esc(shown)} |')
         lines.append('')
     new = text.split(a)[0] + a + '\n' + '\n'.join(lines) + '\n' + b + text.split(b)[1]
     open(path, 'w').write(new)
