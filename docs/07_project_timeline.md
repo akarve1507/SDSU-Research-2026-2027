@@ -82,3 +82,4 @@ A condensed history of the work done with Claude, so nothing is lost.
 65. 2026-12-13 (autopilot): S08 checked (verifier 50, supervisor 53); input for A changed to the gap C − A0 and paths now start at the end of the start day; both tracks rerun (mean error of A at 7 days 0.013% / 0.011%; sd error of M 6.77% / 2.67%).
 66. 2026-12-14: S08 95/90/85% bands, band coverage check, RMSE table and hidden-layer table (R-B5).
 67. 2026-12-14: Anusha decided to build the full dengue model (P23); S09 built for both tracks with Claude's choices (P24): fitted to the 2022–2023 weekly cases, random version with bands, tested on 2024.
+68. 2026-12-14: rain test S09b (way A, P25): measured rain in the carrying capacity hardly changes the fit or the timing; a likely reason is that the Table 2.1 dengue rates are most suitable at about 27.5 °C (Q19, Q20).

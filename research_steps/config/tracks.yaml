@@ -60,6 +60,14 @@ common:
     random_runs: 200                # random runs per dengue column
     seed: 1
     dt_hours: 1
+  dengue_rain:                      # S09b: S09 with the carrying capacity following the measured rain (way A; DECISIONS P25)
+    ratio_grid: [4, 256, 25]        # C0 / N_H: from, to, points (log spaced)
+    susceptible_grid: [0.2, 1.0, 9] # not-immune share at the start: from, to, points
+    rain_weights: [0.0, 0.25, 0.5, 0.75, 1.0]   # w: 0 = no rain (as S09), 1 = C follows the rain fully
+    rain_windows: [14, 28, 42, 56]  # L: days of rain averaged
+    refine_points: 15               # finer grid over C0 / N_H and s0 at the best w and L
+    random_runs: 200
+    seed: 1
   mosquito:                         # Vaidya-Wang A and M (used from S04)
     k: 0.5
     C: 10000                        # professor: 10,000 or more (DECISIONS G7)

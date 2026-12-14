@@ -1,0 +1,58 @@
+{
+  "summary": {
+    "Dengue Cases in dhaka: rain weight w / window L (days)": "0.25 / 14",
+    "Dengue Cases in dhaka: carrying capacity per person (C0 / N_H) / not-immune share / reported share": "28.27 / 0.800 / 0.0168",
+    "Dengue Cases in dhaka: A / C (how full the aquatic stage is), 2022-2024, no randomness: min / mean / max": "0.974 / 0.987 / 1.389",
+    "Dengue Cases in dhaka: best training loss without rain (w = 0) / best with rain (coarse grid)": "52,532 / 52,460",
+    "Dengue Cases in dhaka, training weeks, no randomness (fitted): correlation / R^2": "0.451 / 0.141",
+    "Dengue Cases in dhaka, training weeks, mean of 200 random runs: correlation / R^2": "0.315 / -0.221",
+    "Dengue Cases in dhaka, training weeks: real / predicted total cases (no randomness)": "148,912 / 96,463",
+    "Dengue Cases in dhaka, training weeks: real weeks inside the 95/90/85% bands (%)": "34.3 / 28.4 / 24.5",
+    "Dengue Cases in dhaka, 2024 weeks, no randomness (fitted): correlation / R^2": "-0.548 / -1.071",
+    "Dengue Cases in dhaka, 2024 weeks, mean of 200 random runs: correlation / R^2": "-0.302 / -0.335",
+    "Dengue Cases in dhaka, 2024 weeks: real / predicted total cases (no randomness)": "38,546 / 25,617",
+    "Dengue Cases in dhaka, 2024 weeks: real weeks inside the 95/90/85% bands (%)": "46.0 / 36.0 / 26.0",
+    "Dengue Cases in dhaka: peak week real / predicted (mean of random runs)": "2022: 2022-11-04 / 2022-12-30 (still rising at the end of the year); 2023: 2023-07-28 / 2023-12-22; 2024: 2024-11-08 / 2024-01-05",
+    "cases_corrected: rain weight w / window L (days)": "0 / 14",
+    "cases_corrected: carrying capacity per person (C0 / N_H) / not-immune share / reported share": "90.51 / 0.200 / 0.0691",
+    "cases_corrected: A / C (how full the aquatic stage is), 2022-2024, no randomness: min / mean / max": "0.983 / 0.985 / 0.987",
+    "cases_corrected: best training loss without rain (w = 0) / best with rain (coarse grid)": "55,009 / 55,009",
+    "cases_corrected, training weeks, no randomness (fitted): correlation / R^2": "0.449 / 0.139",
+    "cases_corrected, training weeks, mean of 200 random runs: correlation / R^2": "0.373 / -0.228",
+    "cases_corrected, training weeks: real / predicted total cases (no randomness)": "157,091 / 102,082",
+    "cases_corrected, training weeks: real weeks inside the 95/90/85% bands (%)": "28.4 / 24.5 / 18.6",
+    "cases_corrected, 2024 weeks, no randomness (fitted): correlation / R^2": "-0.651 / -1.233",
+    "cases_corrected, 2024 weeks, mean of 200 random runs: correlation / R^2": "-0.458 / -0.373",
+    "cases_corrected, 2024 weeks: real / predicted total cases (no randomness)": "41,698 / 39,165",
+    "cases_corrected, 2024 weeks: real weeks inside the 95/90/85% bands (%)": "34.0 / 26.0 / 24.0",
+    "cases_corrected: peak week real / predicted (mean of random runs)": "2022: 2022-11-04 / 2022-12-30 (still rising at the end of the year); 2023: 2023-07-28 / 2023-12-22; 2024: 2024-11-01 / 2024-04-12"
+  },
+  "settings_used": {
+    "ratio_grid": [
+      4,
+      256,
+      25
+    ],
+    "susceptible_grid": [
+      0.2,
+      1.0,
+      9
+    ],
+    "rain_weights": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "rain_windows": [
+      14,
+      28,
+      42,
+      56
+    ],
+    "refine_points": 15,
+    "random_runs": 200,
+    "seed": 1
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "step": "S09b_dengue_rain",
+  "track": "two_waves",
+  "fingerprint": "d573dbff292c169d",
+  "settings": {
+    "data_file": "data/dhaka_weather_dengue_2022_2024.xlsx",
+    "temperature_model": "two_waves_ou",
+    "sin_limit": null,
+    "warmup_days": 365,
+    "mosquito": {
+      "k": 0.5,
+      "C": 10000,
+      "dt_hours": 1,
+      "runs": 200,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "dengue": {
+      "N_H": 10278882,
+      "mu_h": 4.22e-05,
+      "bite_rate": 0.1,
+      "gamma_h": 0.1,
+      "alpha_h": 0.1,
+      "imports_per_day": 1.0,
+      "import_sensitivity": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "ratio_grid": [
+        4,
+        256,
+        49
+      ],
+      "susceptible_grid": [
+        0.2,
+        1.0,
+        17
+      ],
+      "refine_points": 15,
+      "random_runs": 200,
+      "seed": 1,
+      "dt_hours": 1
+    },
+    "dengue_rain": {
+      "ratio_grid": [
+        4,
+        256,
+        25
+      ],
+      "susceptible_grid": [
+        0.2,
+        1.0,
+        9
+      ],
+      "rain_weights": [
+        0.0,
+        0.25,
+        0.5,
+        0.75,
+        1.0
+      ],
+      "rain_windows": [
+        14,
+        28,
+        42,
+        56
+      ],
+      "refine_points": 15,
+      "random_runs": 200,
+      "seed": 1
+    },
+    "test_year": 2024
+  },
+  "inputs": {
+    "S01_data": "3e76095f5d2645ba",
+    "S02_temperature_fit": "fdfd8615980a2087",
+    "S04_mosquito": "ee848a3d562a9500",
+    "S09_dengue_model": "3604709bf58b90b9"
+  },
+  "run_at": "2026-12-14 01:44",
+  "seconds": 60.1,
+  "previous_outputs_archived_to": "figures/S09b_dengue_rain/archive/2026-12-14_014345_two_waves_80b3f7d4ed451f5e"
+}
