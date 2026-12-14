@@ -4,7 +4,7 @@
 
 common:
   data_file: data/dhaka_weather_dengue_2022_2024.xlsx
-  dengue_column: undecided          # "Dengue Cases in dhaka" or "cases_corrected" (to decide; used from S10)
+  dengue_column: both               # "Dengue Cases in dhaka" and "cases_corrected", compared in S10 (DECISIONS P15)
   test_year: 2024                   # out-of-sample check: fit on the other years, test on this one
   band_runs: 200                    # runs per 95% band
   band_seeds: 20                    # seeds averaged for band coverage

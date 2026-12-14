@@ -12,6 +12,7 @@ Last updated: **2026-12-13**
 | 1–3 (step boxes, 2026-12-13) | S01 data, S02 temperature fit, S03 temperature check, built for both tracks (one_wave, two_waves) with automatic change detection; one_wave 95% band coverage 93.16% (20 seeds), two_waves 94.40% (exact band 95.26%, 2024 test year 86.61%) | `research_steps/S01–S03`, `notebooks/S01–S03`, `figures/S01–S03` |
 | 5 (step box S04, 2026-12-13) | Mosquito model for both tracks: one_wave smooth 35,258 vs random 32,738 adults (seed 1, −7.15%), reproduces docs/04; two_waves smooth 34,247 vs random 32,998 (mean of seeds 1–3, −3.65%), reproduces notebook 11 | `research_steps/S04_mosquito`, `notebooks/S04_mosquito`, `figures/S04_mosquito` |
 | tracker (2026-12-13) | Professor's requests tracker (`docs/00_professor_requests_tracker.md`, DECISIONS H6): every request with its status for both tracks; questions for him (Q1–Q15). Lenz, Gan, Wang & Vaidya 2026 (MINN for R0) saved with a reading note. Found: the docs/02 §5 bands (90/85%, data band) and sample-path figures have no code in the repo; to rebuild in S03 (P13) | `docs/00_professor_requests_tracker.md`, `references/`, `notes/reading/` |
+| order (2026-12-13) | Anusha set the order: all research (including MINN for mosquitoes, full dengue model, comparison with Dhaka cases) before the 17 Dec proposal, then Paper 1 and Paper 2 ready to send by 25 Dec; drafting steps pending (P14). Dengue cases: both columns compared (P15). Dengue fallback decided on 15 Dec (P16); proposal written 15–16 Dec. | DECISIONS P14–P16, `notes/plans/2026-12-13_timeline_v2_proposal_then_papers.md` |
 | 1 (two_waves track, 2026-12-13) | Two-wave temperature model (DECISIONS P7): R² 0.649 → 0.836, largest monthly error 3.23 → 0.99 °C | `notebooks/09–11`, `src/two_waves_model.py` |
 | 4 | Paper draft v18 (temperature section complete, results 7.1 filled) | `paper/latest/` |
 | 5 | MMNN prediction for temperature (1 & 7 days, mean/max/min), Tables 1–3 | `notebooks/02_mmnn_temperature/`, `docs/03_mmnn_temperature.md` |
@@ -35,26 +36,27 @@ Last updated: **2026-12-13**
 3. Stochastic mosquito model (A + M, one random term per event, C = 10,000), always coupled with temperature
 4. MINN for the combined temperature + mosquito model
 5. Effect of randomness: change the seasonal and daily amplitudes, show the change in mosquito population
-6. First dengue check: dengue cases = α × mosquitoes vs real Dhaka cases
-7. Paper draft by January (4–5 results)
-8. Full dengue model: infected humans and infected mosquitoes (Vaidya–Wang with the β term), coupled with temperature, with randomness
-9. Compare the full model with real Dhaka dengue cases 2022–2024
+6. First dengue check: dengue cases = α × mosquitoes vs real Dhaka cases (both dengue columns, P15)
+7. Full dengue model: infected humans and infected mosquitoes (Vaidya–Wang with the β term), coupled with temperature, with randomness
+8. Compare the full model with real Dhaka dengue cases 2022–2024 (both columns)
+9. Paper 1 and Paper 2 finished and ready to send by 25 Dec (4–5 results); how the papers are built and the drafting steps are still to be decided (pending)
 
-Fallback: if time runs short, the paper stops after step 7 and steps 8–9 become future work.
+Steps 1–8 come before the 17 Dec proposal; step 9 after it (P14). Fallback (decided on 15 Dec, P16): if the full dengue model (step 7) is not working, the dengue part uses the first check (step 6, cases = α × M), and steps 7–8 become future work.
 
-## Working backwards (DECISIONS P2, 2026-12-11) ⏪
+## Order of the work (DECISIONS P2, P14) ⏩
 
-Finish the whole project first, then write the COMP 797 proposal from the finished work.
+All research before the proposal on 17 Dec; then Paper 1 and Paper 2, finished and ready to send by 25 Dec.
 
 | Order | What | Status |
 |---|---|---|
-| End | Final project report, graduation Spring 2027 | deadline to confirm |
-| ↑ | COMP 797 proposal: written last (15–16 Dec), **presented 17 Dec 2026** | date set |
-| ↑ | Paper 2: full dengue model + MINN that learns randomness + Dhaka cases | to do (fallback end of February) |
-| ↑ | Paper 1: temperature + mosquito model + effect of randomness | about half done |
-| ↑ | Experiments: random vs smooth, noise levels and wave sizes, C sensitivity | winter break |
-| ↑ | Professor approves the mosquito model and the two-paper split | before 17 Dec |
 | Start | Temperature model ✅, mean-only MINN ✅, mosquito model built ✅ | done |
+| → | Professor approves the mosquito model and the two-paper split | before 17 Dec |
+| → | Experiments: random vs smooth, noise levels and wave sizes, C sensitivity (S05, S06) | before 17 Dec |
+| → | MINN for mosquitoes, full dengue model, comparison with Dhaka cases, both columns (S07–S10) | before 17 Dec; dengue fallback (α × M) decided on 15 Dec |
+| → | COMP 797 proposal: written 15–16 Dec from the finished work, **presented 17 Dec 2026** | date set |
+| → | Paper 1: temperature + mosquito model + effect of randomness | ready to send by 25 Dec |
+| → | Paper 2: full dengue model + MINN that learns randomness + Dhaka cases | ready to send by 25 Dec |
+| End | Final project report, graduation Spring 2027 | deadline to confirm |
 
 ## Open questions for Professor Vaidya ❓
 
@@ -75,9 +77,9 @@ Finish the whole project first, then write the COMP 797 proposal from the finish
 **From 2026-12-13 (step boxes, both tracks; DECISIONS P8–P10):**
 1. S05 noise split, S06 Paper 1 experiments — both tracks.
 2. Point for the professor: the one_wave mosquito runs show the sin θ_m = 0 problem (audit critical 1, DECISIONS A8/A9/P7): the band drops sharply around 7 April and 7 October, and the daily mean temperature in the random runs reaches 40.6 °C, above the 40.15 °C where θ(T) stops (adults no longer mature). two_waves has neither (`figures/S04_mosquito/`).
-3. Proposal written last, 15–16 Dec, presented **17 Dec** (P9).
-4. Then S07 MINN temperature, S08 MINN mosquito, S09 dengue model, S10 dengue vs data.
-5. Open: which dengue column (`Dengue Cases in dhaka` or `cases_corrected`).
+3. All research (S03 extras, S05–S10) before the proposal; proposal written 15–16 Dec, presented **17 Dec** (P9); then Paper 1 and Paper 2, ready to send by **25 Dec** (P14).
+4. Also before the proposal: S07 MINN temperature, S08 MINN mosquito, S09 dengue model, S10 dengue vs data; dengue fallback decided on **15 Dec** (P16).
+5. Dengue cases: both columns compared in S10 (P15).
 
 
 **After the 2026-12-10 meeting (these come first):**
@@ -85,7 +87,7 @@ Finish the whole project first, then write the COMP 797 proposal from the finish
 2. Read the posted references (moment matching, stochastic neural ODE) and the reproduction-number paper.
 3. Temperature MINN with randomness: try (a) equation-forcing with randomness and (b) moment matching (G3).
 4. Stochastic mosquito model: Vaidya–Wang A and M, one Wiener process per event, coupled with temperature, C ≥ 10,000 (G6, G7).
-5. Later: dengue cases = α × M validation (G2); paper draft in January with 4–5 results (G8).
+5. Later: dengue cases = α × M validation (G2); paper draft in January with 4–5 results (G8; dates replaced by P14).
 
 Older list:
 
@@ -113,10 +115,11 @@ Older list:
 | 2026-12-11 | S3 abstract final (v6) as a one-page PDF for the professor: `presentations/2026-12-s3-abstract/S3_2027_abstract_Karve.pdf` (built by `tools/make_s3_abstract_pdf.py`). |
 | 2026-12-11 | Two-paper plan and progress tracker saved (`notes/plans/`; DECISIONS P1, proposed). This week: COMP 798 report or thesis + SDSU deadline (ask the graduate advisor too); save and verify the noise-split check and literature review; show the professor the mosquito model before 17 Dec. |
 | 2026-12-11 | Working-backwards plan (P2); proposal in our own style (P3); 7 new MINN/SDE references added to `references/`; CSRC proposal template in `notes/proposal/`; tracker: committee and proposal rows. |
-| 2026-12-11 | Full project timeline to the dengue model: `notes/plans/2026-12-11_full_project_timeline.md`. |
+| 2026-12-11 | Full project timeline to the dengue model: `notes/plans/archive/2026-12-11_full_project_timeline_v1_spring.md`. |
 | 2026-12-11 | Noise split done and checked: temperature randomness explains 99.9% of the 7% drop in adults; mosquito event randomness about 0% (`notebooks/06_noise_split/`, docs/04). |
 | 2026-12-12 | Written explanation of what our three networks do, where the equation and dW are used (`docs/10_what_our_networks_do.md`, DECISIONS G5). Key point: all three learn the average, none learns the spread. |
 | 2026-12-13 | New goal: finish everything before Spring starts (19 Jan); compressed timeline in `notes/plans/` (DECISIONS P4). |
 | 2026-12-13 | MINN that learns mean and spread (temperature) done: moment equations and moment matching, both within about 2% of the exact spread, 5 runs each (`notebooks/07_minn_moments_temperature/`, docs/11). New folder `research_steps/` with one topic sheet per step, in order. |
 | 2026-12-13 | Paper 1 experiments done (notebook 08, docs/12): σm controls the drop (0.65% → 22.76%), σd less, wave sizes barely, C only scales numbers, step size fine. |
 | 2026-12-13 | Audit of the whole project (notes/audit/; 3 critical, 23 major, 33 minor). Temperature options tested (notebooks 09–10); two-wave version built as a parallel track (notebook 11, src/two_waves_model.py, DECISIONS P7). Step-box structure built (research_steps/, DECISIONS P8): S01–S03 for both tracks; one_wave reproduces the docs/02 parameters; its 95% band coverage, 93.16%, matches notebook 10's 20-seed average (docs/02's single run was 92.97%); two_waves: 95.26% exact coverage, R² 0.836. Rules H3–H5 (three roles, check before doing, verify answers). |
+| 2026-12-13 | Anusha set the order and dates: all research (temperature, mosquitoes, experiments, MINN for mosquitoes, full dengue model, comparison with Dhaka cases) before the 17 Dec proposal (written 15–16 Dec); then Paper 1 and Paper 2 ready to send by 25 Dec, drafting steps pending (P14); both dengue columns compared (P15); dengue fallback decided on 15 Dec (P16). |

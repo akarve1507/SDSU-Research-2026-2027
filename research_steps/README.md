@@ -29,8 +29,8 @@ python tools/verify_notebooks.py                # check that every notebook runs
 | S07_minn_temperature | MINN mean and spread (moment matching and equation-forcing) | to build |
 | S08_minn_mosquito | MINN mean and spread, mosquito model | to build |
 | S09_dengue_model | full stochastic dengue model | to build |
-| S10_dengue_vs_data | compare with Dhaka dengue cases (fallback cases = α × mosquitoes) | to build |
-| S11_paper1 / S12_paper2 / S13_proposal | written from the step results | to build |
+| S10_dengue_vs_data | compare with Dhaka dengue cases, both columns (DECISIONS P15; fallback cases = α × mosquitoes) | to build |
+| S11_proposal / S12_paper1 / S13_paper2 | proposal 17 Dec after S01–S10; then Paper 1 and Paper 2 ready to send by 25 Dec (drafting steps pending; DECISIONS P14) | to build |
 
 **Earlier topic sheets (before the boxes; to be moved into their boxes):** `01_noise_split` → S05, `02_what_our_networks_do` → S07, `03_minn_mean_and_spread_temperature` → S07, `04_paper1_experiments` → S06.
 

@@ -54,7 +54,7 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ later (he said so
 | # | What he asked (source) | Status | Where / what is left |
 |---|---|---|---|
 | R-E1 | Goal = stochastic dengue risk; one paper may stop after mosquitoes; the paper can call it "indirect risk" (more dengue-carrying mosquitoes = more risk) (DEC G1, 10 Dec §1) | ✅ plan | flowchart `docs/00_progress_flowchart.md`; full-dengue plan before graduation (DEC G9): Q5 |
-| R-E2 | Later check: dengue cases = α × M vs Dhaka daily cases; say it is rough; only after the mosquito model works (DEC G2, 10 Dec §2) | ⬜ | S10; needs Anusha's choice of dengue column |
+| R-E2 | Later check: dengue cases = α × M vs Dhaka daily cases; say it is rough; only after the mosquito model works (DEC G2, 10 Dec §2) | ⬜ | S10, before the 17 Dec proposal; both dengue columns compared (DEC P15) |
 | R-E3 | Does α need its own randomness? (DEC G2) | ❓ | he said he will get back to us: Q2 |
 | R-E4 | Full dengue model (8–9 equations), maybe a second paper (10 Dec §1) | ⬜ | S09; two-paper split: Q4 |
 
