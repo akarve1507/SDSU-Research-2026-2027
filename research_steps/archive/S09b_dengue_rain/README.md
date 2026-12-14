@@ -1,4 +1,6 @@
-# S09b_dengue_rain
+# S09b_dengue_rain (archived 2026-12-14, DECISIONS P26)
+
+Removed from the step boxes on Anusha's instruction ("remove the rain part"). Code: here; outputs: `figures/archive/S09b_dengue_rain/`; notebook: `notebooks/archive/S09b_dengue_rain/`; its settings block: `config_dengue_rain_block.yaml`. It no longer runs (it expects to sit in `research_steps/`).
 
 ## 1. Purpose
 Step ⑤ test (way A, Anusha 14 Dec; DECISIONS P25): does measured rain fix the timing of the full dengue model (S09)? The carrying capacity of the aquatic stage follows the measured daily rain of the data file; everything else is S09 (model, values P24, fit, random version, 2024 test), for both tracks and both dengue columns. S09 itself is not changed.

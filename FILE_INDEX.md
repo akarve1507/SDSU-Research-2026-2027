@@ -290,5 +290,5 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 - S10: `results.json`, `alpha_check.csv`, `predicted_cases.csv`, `alpha_check.png`
 - S08 (added 14 Dec): `band_coverage.csv`, `rmse_vs_monte_carlo.csv`, `hidden_layers.csv`
 - S09: `fitted_values.csv`, `fit_grid.csv`, `fit_valley.csv`, `import_sensitivity.csv`, `scores.csv`, `band_coverage.csv`, `weekly_cases.csv`, `cases_bands_95_90_85.png`, `fit_loss_map.png`
-- S09b: `fitted_values.csv`, `fit_grid.csv`, `rain_weight_comparison.csv`, `scores.csv`, `band_coverage.csv`, `weekly_cases.csv`, `temperature_suitability.csv`, `monthly_suitability.csv`, `cases_bands_95_90_85.png`, `loss_by_rain_weight.png`
+- S09b (archived, P26): `research_steps/archive/S09b_dengue_rain/`, `figures/archive/S09b_dengue_rain/`, `notebooks/archive/S09b_dengue_rain/`
 - S09 exploration: `figures/S09_dengue_model_explore/explore_table.csv`
