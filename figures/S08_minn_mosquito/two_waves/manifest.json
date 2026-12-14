@@ -1,7 +1,7 @@
 {
   "step": "S08_minn_mosquito",
   "track": "two_waves",
-  "fingerprint": "b8b48e56621745ca",
+  "fingerprint": "de16ec9ad9a3f38d",
   "settings": {
     "temperature_model": "two_waves_ou",
     "sin_limit": null,
@@ -26,6 +26,12 @@
       "batch": 256,
       "width": 32,
       "layers": 3,
+      "hidden_layers": [
+        1,
+        2,
+        3,
+        4
+      ],
       "lr": 0.01,
       "mc_paths": 2000,
       "check_days": 10
@@ -37,7 +43,7 @@
     "S02_temperature_fit": "fdfd8615980a2087",
     "S04_mosquito": "ee848a3d562a9500"
   },
-  "run_at": "2026-12-13 22:51",
-  "seconds": 102.7,
-  "previous_outputs_archived_to": "figures/S08_minn_mosquito/archive/2026-12-13_225000_two_waves_b08ac033524cbcc1"
+  "run_at": "2026-12-14 00:13",
+  "seconds": 134.0,
+  "previous_outputs_archived_to": "figures/S08_minn_mosquito/archive/2026-12-14_001110_two_waves_b8b48e56621745ca"
 }

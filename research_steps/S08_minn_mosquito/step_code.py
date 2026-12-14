@@ -20,6 +20,7 @@ DEPENDS = ['S01_data', 'S02_temperature_fit', 'S04_mosquito']
 PER_TRACK = True
 OMEGA = 2 * np.pi / 365.0
 Z95 = 1.959964
+Z_LEVEL = {95: 1.959964, 90: 1.644854, 85: 1.439531}   # two-sided normal z for the 95/90/85% bands
 
 def settings(c):
     if os.environ.get('RESEARCH_QUICK') == '1' and 'RESEARCH_OUT' not in os.environ:
@@ -34,7 +35,7 @@ def s04():
 def quick(c):
     m = dict(c['minn_mosquito'])
     if os.environ.get('RESEARCH_QUICK') == '1':
-        m.update(iters=40, runs=2, k_paths=8, start_runs=1, mc_paths=50, check_days=5)
+        m.update(iters=40, runs=2, k_paths=8, start_runs=1, mc_paths=50, check_days=5, hidden_layers=[1, 2])
     return m
 
 def paths(torch, S4, p, c, t0, Y0, X0, h, K, gen):
@@ -103,17 +104,16 @@ def run(c, inputs, out):
     feats = torch.stack([torch.tensor(Y0[:, 0]) / (5.0 if one else 2.0), (torch.tensor(Y0[:, 1]) - p['eps_d_bar']) / 1.3,
                          torch.sin(th0), torch.cos(th0), (Cc - torch.tensor(X0[:, 0])) / (0.02 * Cc), torch.tensor(X0[:, 1]) / (4 * Cc)], 1)   # A0 is close to C: the gap C - A0 is the useful input
     X0t = torch.tensor(X0); tr_idx = np.where(train)[0]
-    def make():
+    def make(layers=None):
         seq = []; n_in = 7
-        for _ in range(mc['layers']): seq += [torch.nn.Linear(n_in, mc['width']), torch.nn.Tanh()]; n_in = mc['width']
+        for _ in range(layers or mc['layers']): seq += [torch.nn.Linear(n_in, mc['width']), torch.nn.Tanh()]; n_in = mc['width']
         return torch.nn.Sequential(*seq, torch.nn.Linear(n_in, 4))
     def predict(net, ids, s):
         o = net(torch.cat([feats[ids], (s / h).unsqueeze(1)], 1)); sp = torch.nn.functional.softplus
         mean = X0t[ids] + s.unsqueeze(1) * o[:, :2] * scale; var = s.unsqueeze(1) * sp(o[:, 2:]) * scale ** 2
         return mean, var
-    nets, rows = [], []
-    for run_id in range(mc['runs']):
-        torch.manual_seed(run_id); net = make(); t_s = time.time()
+    def train(run_id, layers=None):
+        torch.manual_seed(run_id); net = make(layers); t_s = time.time()
         opt = torch.optim.Adam(net.parameters(), lr=mc['lr']); sch = torch.optim.lr_scheduler.MultiStepLR(opt, [int(0.6 * mc['iters'])], 0.1)
         for it in range(mc['iters']):
             ids = torch.tensor(np.random.default_rng(run_id * 100000 + it).choice(tr_idx, mc['batch']))
@@ -125,7 +125,10 @@ def run(c, inputs, out):
             loss = ((((mean - mean_b[sd - 1, ids]) / w) ** 2).mean()
                     + ((torch.log(var) - torch.log(var_b[sd - 1, ids].clamp(min=1e-12)) - 1.0 / (mc['k_paths'] - 1)) ** 2).mean())
             opt.zero_grad(); loss.backward(); opt.step(); sch.step()
-        nets.append(net); rows.append({'run': run_id, 'seconds': time.time() - t_s, 'final loss': loss.item()})
+        return net, {'run': run_id, 'seconds': time.time() - t_s, 'final loss': loss.item()}
+    nets, rows = [], []
+    for run_id in range(mc['runs']):
+        net, row = train(run_id); nets.append(net); rows.append(row)
     # check against a large Monte Carlo on check days (start state: first start run)
     chk = []
     for y in sorted(set(years[idx + h])):
@@ -147,6 +150,42 @@ def run(c, inputs, out):
         # all start points: network mean of M at s = h vs the bank's sample mean (k_paths), and C7/C8 statistics
         allids = torch.arange(len(t0)); mean_h, var_h = predict(nets[0], allids, torch.full((len(t0),), float(h)))
     E = pd.DataFrame(err_rows); E.round(4).to_csv(os.path.join(out, 'check_vs_monte_carlo.csv'), index=False)
+    # bands (95/90/85%: mean ± z·sd, normal shape) and their coverage: share of the Monte Carlo paths inside each band;
+    # RMSE of the predicted mean and sd against the Monte Carlo (in mosquitoes); reference: the Monte Carlo's own normal band
+    Pn = P.numpy(); cov_rows, rmse_rows = [], []
+    with torch.no_grad():
+        for sd_ in range(1, h + 1):
+            for j, nm in enumerate(['A', 'M']):
+                paths_j = Pn[sd_ - 1, :, :, j]                                             # (Nchk, mc_paths)
+                for lv, z in Z_LEVEL.items():
+                    inside_mc = np.abs(paths_j - mc_mean[sd_ - 1, :, j][:, None]) <= z * mc_sd[sd_ - 1, :, j][:, None]
+                    cov_rows.append({'run': 'Monte Carlo own mean ± z·sd (reference)', 'days ahead': sd_, 'variable': nm, 'band level (%)': lv, 'share of Monte Carlo paths inside (%)': 100 * inside_mc.mean()})
+            for run_id, net in enumerate(nets):
+                mean, var = predict(net, ids, torch.full((len(ids),), float(sd_))); mean, sdv = mean.numpy(), np.sqrt(var.numpy())
+                for j, nm in enumerate(['A', 'M']):
+                    paths_j = Pn[sd_ - 1, :, :, j]
+                    for lv, z in Z_LEVEL.items():
+                        inside = np.abs(paths_j - mean[:, j][:, None]) <= z * sdv[:, j][:, None]
+                        cov_rows.append({'run': run_id, 'days ahead': sd_, 'variable': nm, 'band level (%)': lv, 'share of Monte Carlo paths inside (%)': 100 * inside.mean()})
+                    rmse_rows.append({'run': run_id, 'days ahead': sd_, 'variable': nm,
+                                      'RMSE of predicted mean vs Monte Carlo (mosquitoes)': float(np.sqrt(np.mean((mean[:, j] - mc_mean[sd_ - 1, :, j]) ** 2))),
+                                      'RMSE of predicted sd vs Monte Carlo (mosquitoes)': float(np.sqrt(np.mean((sdv[:, j] - mc_sd[sd_ - 1, :, j]) ** 2))),
+                                      'Monte Carlo mean, average over check days (mosquitoes)': float(mc_mean[sd_ - 1, :, j].mean()),
+                                      'Monte Carlo sd, average over check days (mosquitoes)': float(mc_sd[sd_ - 1, :, j].mean())})
+    COV = pd.DataFrame(cov_rows); COV.round(3).to_csv(os.path.join(out, 'band_coverage.csv'), index=False)
+    RM = pd.DataFrame(rmse_rows); RM.round(3).to_csv(os.path.join(out, 'rmse_vs_monte_carlo.csv'), index=False)
+    # hidden-layer table: one training run (seed 0) per number of hidden layers, same width and settings
+    hl_rows = []
+    for L in mc['hidden_layers']:
+        net, row = (nets[0], rows[0]) if L == mc['layers'] else train(0, L)
+        with torch.no_grad():
+            mean, var = predict(net, ids, torch.full((len(ids),), float(h))); mean, sdv = mean.numpy(), np.sqrt(var.numpy())
+        r = {'hidden layers': L, 'neurons per layer': mc['width'], 'training seconds': row['seconds'], 'final loss': row['final loss']}
+        for j, nm in enumerate(['A', 'M']):
+            r[f'{nm} at {h} days: mean error vs Monte Carlo (%)'] = 100 * np.mean(np.abs(mean[:, j] - mc_mean[h - 1, :, j]) / mc_mean[h - 1, :, j])
+            r[f'{nm} at {h} days: sd error vs Monte Carlo (%)'] = 100 * np.mean(np.abs(sdv[:, j] - mc_sd[h - 1, :, j]) / mc_sd[h - 1, :, j])
+        hl_rows.append(r)
+    pd.DataFrame(hl_rows).round(4).to_csv(os.path.join(out, 'hidden_layers.csv'), index=False)
     pd.DataFrame(rows).round(4).to_csv(os.path.join(out, 'training_runs.csv'), index=False)
     x = mean_b[h - 1, :, 1].numpy(); y = mean_h[:, 1].numpy(); st = c8_test(x, y)
     pd.DataFrame([{'comparison': f'mean adults M at {h} days, network (run 0) vs sample mean of {mc["k_paths"]} paths, all start points', **st}]).round(6).to_csv(os.path.join(out, 'regression_ttest.csv'), index=False)
@@ -154,7 +193,10 @@ def run(c, inputs, out):
     sel = np.where((yr0 == c['test_year']) & (np.arange(len(t0)) % R == 0))[0]; d = dates.iloc[(t0[sel] + h - 1).astype(int)].to_numpy()   # path day s ends at time t0 + s = end of day t0 + s - 1
     mb, vb = mean_b[h - 1, sel, 1].numpy(), var_b[h - 1, sel, 1].numpy(); mn, vn = mean_h[sel, 1].numpy(), var_h[sel, 1].numpy()
     fig, ax = plt.subplots(figsize=(12, 4.8))
-    ax.fill_between(d, mn - Z95 * np.sqrt(vn), mn + Z95 * np.sqrt(vn), color='tab:blue', alpha=0.25, lw=0, label='MINN 95% band')
+    for lv, al in [(95, 0.15), (90, 0.25), (85, 0.4)]:
+        z = Z_LEVEL[lv]; zi = {95: Z_LEVEL[90], 90: Z_LEVEL[85], 85: 0.0}[lv]; sv = np.sqrt(vn)
+        ax.fill_between(d, mn + zi * sv, mn + z * sv, color='tab:blue', alpha=al, lw=0, label=f'MINN {lv}% band')
+        ax.fill_between(d, mn - z * sv, mn - zi * sv, color='tab:blue', alpha=al, lw=0)
     ax.plot(d, mn, color='tab:blue', lw=1.3, label='MINN predicted mean')
     ax.plot(d, mb - Z95 * np.sqrt(vb), color='k', lw=0.7, ls='--', label=f'Random paths ({mc["k_paths"]}): 95% band')
     ax.plot(d, mb + Z95 * np.sqrt(vb), color='k', lw=0.7, ls='--'); ax.plot(d, mb, color='k', lw=0.9, label=f'Random paths ({mc["k_paths"]}): mean')
@@ -169,6 +211,8 @@ def run(c, inputs, out):
                f'A at {h} days: mean error vs Monte Carlo, mean of runs (%)': round(float(g.get_group('A')['mean error vs Monte Carlo (%)'].mean()), 3),
                f'A at {h} days: sd error vs Monte Carlo, mean of runs (%)': round(float(g.get_group('A')['sd error vs Monte Carlo (%)'].mean()), 2),
                f'M at {h} days, {c["test_year"]} check days: sd error (%)': round(float(g.get_group('M')['test year days only, sd error (%)'].mean()), 2),
+               **{f'M at {h} days: share of Monte Carlo paths inside the {lv}% band, mean of runs (%)': round(float(COV[(COV['run'] != 'Monte Carlo own mean ± z·sd (reference)') & (COV['days ahead'] == h) & (COV['variable'] == 'M') & (COV['band level (%)'] == lv)]['share of Monte Carlo paths inside (%)'].mean()), 2) for lv in (95, 90, 85)},
+               f'M at {h} days: RMSE of predicted sd vs Monte Carlo, mean of runs (mosquitoes)': round(float(RM[(RM['days ahead'] == h) & (RM['variable'] == 'M')]['RMSE of predicted sd vs Monte Carlo (mosquitoes)'].mean()), 1),
                'C8 t-test p-value (run 0 vs path bank, M)': round(float(st['p-value']), 4),
                'C7 error slope / intercept (M)': f'{st["error slope"]:.4f} / {st["error intercept"]:.1f}'}
     return {'summary': summary, 'settings_used': mc}

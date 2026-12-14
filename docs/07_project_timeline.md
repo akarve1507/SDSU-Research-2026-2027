@@ -80,3 +80,5 @@ A condensed history of the work done with Claude, so nothing is lost.
 63. 2026-12-13 (autopilot): S07 MINN for temperature for both tracks (verifier 44/49, supervisor 45/52; rerun with the exact-mean reference; P20); S08 MINN for the temperature + mosquito model (log-variance loss, P21).
 64. 2026-12-13 (autopilot, step ⑤): S10 α × M check (does not match the data) and S09 full-model exploration; checkpoint written as proposal P23 for Anusha.
 65. 2026-12-13 (autopilot): S08 checked (verifier 50, supervisor 53); input for A changed to the gap C − A0 and paths now start at the end of the start day; both tracks rerun (mean error of A at 7 days 0.013% / 0.011%; sd error of M 6.77% / 2.67%).
+66. 2026-12-14: S08 95/90/85% bands, band coverage check, RMSE table and hidden-layer table (R-B5).
+67. 2026-12-14: Anusha decided to build the full dengue model (P23); S09 built for both tracks with Claude's choices (P24): fitted to the 2022–2023 weekly cases, random version with bands, tested on 2024.

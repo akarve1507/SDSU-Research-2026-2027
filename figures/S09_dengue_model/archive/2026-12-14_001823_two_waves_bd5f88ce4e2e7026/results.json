@@ -1,0 +1,47 @@
+{
+  "summary": {
+    "Dengue Cases in dhaka: mosquitoes per person / not-immune share / reported share": "63.37 / 0.407 / 0.0314",
+    "Dengue Cases in dhaka, training weeks: correlation / R^2 (mean of random runs)": "0.547 / 0.203",
+    "Dengue Cases in dhaka, training weeks: real / predicted total cases": "148,912 / 83,970",
+    "Dengue Cases in dhaka, training weeks: real weeks inside the 95/90/85% bands (%)": "22.5 / 20.6 / 16.7",
+    "Dengue Cases in dhaka, 2024 weeks: correlation / R^2 (mean of random runs)": "-0.583 / -0.717",
+    "Dengue Cases in dhaka, 2024 weeks: real / predicted total cases": "38,546 / 30,901",
+    "Dengue Cases in dhaka, 2024 weeks: real weeks inside the 95/90/85% bands (%)": "18.0 / 16.0 / 12.0",
+    "Dengue Cases in dhaka: peak week real / predicted": "2022: 2022-11-04 / 2022-12-16; 2023: 2023-07-28 / 2023-11-24; 2024: 2024-11-08 / 2024-01-05",
+    "cases_corrected: mosquitoes per person / not-immune share / reported share": "55.17 / 0.471 / 0.0292",
+    "cases_corrected, training weeks: correlation / R^2 (mean of random runs)": "0.539 / 0.194",
+    "cases_corrected, training weeks: real / predicted total cases": "157,091 / 89,397",
+    "cases_corrected, training weeks: real weeks inside the 95/90/85% bands (%)": "21.6 / 16.7 / 12.7",
+    "cases_corrected, 2024 weeks: correlation / R^2 (mean of random runs)": "-0.585 / -0.743",
+    "cases_corrected, 2024 weeks: real / predicted total cases": "41,698 / 31,570",
+    "cases_corrected, 2024 weeks: real weeks inside the 95/90/85% bands (%)": "16.0 / 14.0 / 8.0",
+    "cases_corrected: peak week real / predicted": "2022: 2022-11-04 / 2022-12-16; 2023: 2023-07-28 / 2023-11-24; 2024: 2024-11-01 / 2024-01-05"
+  },
+  "settings_used": {
+    "N_H": 10278882,
+    "mu_h": 4.22e-05,
+    "bite_rate": 0.1,
+    "gamma_h": 0.1,
+    "alpha_h": 0.1,
+    "imports_per_day": 1.0,
+    "import_sensitivity": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "ratio_grid": [
+      4,
+      64,
+      41
+    ],
+    "susceptible_grid": [
+      0.2,
+      1.0,
+      17
+    ],
+    "refine_points": 15,
+    "random_runs": 200,
+    "seed": 1,
+    "dt_hours": 1
+  }
+}

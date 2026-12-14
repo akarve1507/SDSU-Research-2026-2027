@@ -28,7 +28,7 @@ python tools/verify_notebooks.py                # check that every notebook runs
 | S06_experiments | noise levels, wave sizes, C, step size | built 2026-12-13 (both tracks) |
 | S07_minn_temperature | MINN: 7 Dec loss (model + data) and mean and spread (moment equations, moment matching); RMSE, regression, t-test | built 2026-12-13 (both tracks) |
 | S08_minn_mosquito | MINN mean and spread for the temperature + mosquito model (moment matching) | built 2026-12-13 (both tracks) |
-| S09_dengue_model | full stochastic dengue model | explored, not built (no step box; DECISIONS P23 proposal, tracker Q17) |
+| S09_dengue_model | full dengue model: fit to the Dhaka weekly cases (2022–2023), random version with bands, test 2024 | built 2026-12-14 (both tracks; DECISIONS P23, P24) |
 | S10_dengue_vs_data | rough check: dengue cases = α × mosquitoes vs Dhaka cases, both columns (DECISIONS P15, P23) | built 2026-12-13 (both tracks; does not match the data) |
 | S11_proposal / S12_paper1 / S13_paper2 | proposal 17 Dec after S01–S10; then Paper 1 and Paper 2 ready to send by 25 Dec (drafting steps pending; DECISIONS P14) | to build |
 

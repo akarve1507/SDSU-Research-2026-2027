@@ -1,0 +1,7 @@
+dengue column,imported infections per day,reported share (refitted),loss (training weeks),predicted reported cases 2022,predicted reported cases 2023,predicted reported cases 2024
+Dengue Cases in dhaka,0.1,,,,,
+Dengue Cases in dhaka,1.0,,,,,
+Dengue Cases in dhaka,10.0,,,,,
+cases_corrected,0.1,,,,,
+cases_corrected,1.0,,,,,
+cases_corrected,10.0,,,,,

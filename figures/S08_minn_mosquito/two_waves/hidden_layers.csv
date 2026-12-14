@@ -1,0 +1,5 @@
+hidden layers,neurons per layer,training seconds,final loss,A at 7 days: mean error vs Monte Carlo (%),A at 7 days: sd error vs Monte Carlo (%),M at 7 days: mean error vs Monte Carlo (%),M at 7 days: sd error vs Monte Carlo (%)
+1,32,11.2535,0.1116,0.0125,4.3535,0.146,5.9567
+2,32,13.8859,0.0711,0.0081,2.9228,0.1275,2.9136
+3,32,16.8693,0.0657,0.0091,2.4391,0.1086,2.3353
+4,32,17.0867,0.0598,0.0072,2.8827,0.0765,2.8437

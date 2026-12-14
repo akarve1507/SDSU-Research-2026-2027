@@ -1,6 +1,6 @@
 # Progress flowchart to the end goal (kept up to date after every step; DECISIONS H4)
 
-Last updated: 2026-12-13 (night, autopilot: steps 1–4 built for both tracks; step ⑤ S10 built, S09 explored). New work now runs in the step boxes `research_steps/S01…S13` for two parallel tracks (one_wave, two_waves); see `research_steps/README.md`. Status: ✅ done · 🔄 in progress or rerun needed · ⬜ to do.
+Last updated: 2026-12-14 (S08 bands and tables; S09 full dengue model built for both tracks). New work now runs in the step boxes `research_steps/S01…S13` for two parallel tracks (one_wave, two_waves); see `research_steps/README.md`. Status: ✅ done · 🔄 in progress or rerun needed · ⬜ to do.
 
 ```mermaid
 flowchart TD
@@ -11,7 +11,7 @@ flowchart TD
   S5 --> S6["6. Paper 1 experiments ✅<br/>S05–S06 for both tracks"]
   S6 --> S7["7. Audit and fixes 🔄 (now)"]
   S7 --> S8["8. MINN for mosquito model ✅<br/>S08 for both tracks (start state in; mean and spread 1–7 days)"]
-  S8 --> S9["9. Full dengue model 🔄 explored, not built (S09); checkpoint 15 Dec for Anusha (P16, P23)"]
+  S8 --> S9["9. Full dengue model ✅ S09, both tracks<br/>fitted to 2022–2023, tested on 2024 (P23, P24)"]
   S9 --> S10["10. Compare with Dhaka dengue cases (α × M), both columns ✅ both tracks (S10): does not match the data"]
   S10 --> S11["11. Proposal presentation, 17 Dec ⬜"]
   S11 --> S12["12. Paper 1, ready to send by 25 Dec ⬜"]
@@ -29,6 +29,6 @@ flowchart TD
 | 5 Mosquito model | S04 for both tracks, with 95/90/85% bands of the adults; reproduces docs/04 and notebook 11 | research_steps/S04_mosquito |
 | 6 Paper 1 experiments | S05 noise split and S06 experiments for both tracks | research_steps/S05, S06 |
 | 7 Audit and fixes | Now | notes/audit/ |
-| 8–10 | MINN for mosquitoes (S08, both tracks: from a start state, mean and spread 1–7 days later; weather series in: Q18); full dengue model explored, not built (S09; checkpoint 15 Dec, P16, proposal P23); α × M check done for both tracks and both columns, does not match the data (S10) | research_steps/S08, S09, S10 |
+| 8–10 | MINN for mosquitoes (S08, both tracks: from a start state, mean and spread 1–7 days later; weather series in: Q18); full dengue model built for both tracks (S09; Anusha's decision P23, choices P24: fitted to 2022–2023, tested on 2024; does not match well); α × M check done for both tracks and both columns, does not match the data (S10) | research_steps/S08, S09, S10 |
 | 11 Proposal | 17 Dec | notes/proposal/ |
 | 12–13 Papers | Paper 1 and Paper 2 ready to send by 25 Dec; drafting steps pending (DECISIONS P14) | notes/plans/2026-12-13_timeline_v2_proposal_then_papers.md |

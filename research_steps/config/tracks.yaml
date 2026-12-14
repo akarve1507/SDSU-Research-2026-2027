@@ -42,9 +42,24 @@ common:
     batch: 256
     width: 32
     layers: 3
+    hidden_layers: [1, 2, 3, 4]       # hidden-layer table: one run (seed 0) per number of hidden layers (3 = the main runs)
     lr: 0.01
     mc_paths: 2000                  # large Monte Carlo for the check
     check_days: 10                  # check start days per year
+  dengue:                           # S09 full dengue model (Vaidya and Wang Eq. 2.1, Table 2.1); choices marked * are Claude's (tracker Q17)
+    N_H: 10278882                   # people in Dhaka city (North 5,979,537 + South 4,299,345; BBS Census 2022, preliminary)
+    mu_h: 4.22e-5                   # human death rate per day (Table 2.1); births Lambda_h = mu_h N_H*
+    bite_rate: 0.1                  # b (Table 2.1)
+    gamma_h: 0.1                    # human exposed -> infectious per day (Table 2.1)
+    alpha_h: 0.1                    # human recovery per day (Table 2.1)
+    imports_per_day: 1.0            # * imported infections per day (a fixed number, moved from Hs to Hi)
+    import_sensitivity: [0.1, 1.0, 10.0]   # * other import numbers checked with the same fitted values
+    ratio_grid: [4, 256, 49]        # * carrying capacity of the aquatic stage per person C / N_H: from, to, number of points (log spaced)
+    susceptible_grid: [0.2, 1.0, 17]  # * not-immune share at the start: from, to, points (at least 20% not immune: >80% of Dhaka had antibodies to any dengue type, Salje et al. 2019)
+    refine_points: 15               # finer grid around the best coarse point (points per value)
+    random_runs: 200                # random runs per dengue column
+    seed: 1
+    dt_hours: 1
   mosquito:                         # Vaidya-Wang A and M (used from S04)
     k: 0.5
     C: 10000                        # professor: 10,000 or more (DECISIONS G7)

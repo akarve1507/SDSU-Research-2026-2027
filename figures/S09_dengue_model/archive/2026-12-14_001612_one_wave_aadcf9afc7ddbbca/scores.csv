@@ -1,0 +1,9 @@
+dengue column,period,prediction,correlation,R^2,real total,predicted total
+Dengue Cases in dhaka,training weeks,no randomness (fitted),,,,
+Dengue Cases in dhaka,training weeks,mean of 200 random runs,,,,
+Dengue Cases in dhaka,2024 weeks,no randomness (fitted),,,,
+Dengue Cases in dhaka,2024 weeks,mean of 200 random runs,,,,
+cases_corrected,training weeks,no randomness (fitted),,,,
+cases_corrected,training weeks,mean of 200 random runs,,,,
+cases_corrected,2024 weeks,no randomness (fitted),,,,
+cases_corrected,2024 weeks,mean of 200 random runs,,,,
