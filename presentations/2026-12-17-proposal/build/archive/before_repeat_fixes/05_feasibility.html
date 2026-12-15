@@ -1,0 +1,81 @@
+<section class="slide" id="fe" data-num="20" data-notes="[3:00] Feasibility
+- Resources: a laptop with 32 GB RAM and an RTX 5080 laptop GPU; free, open-source Python tools.
+- Time: one semester, Spring 2027, with a week-by-week plan (next slide).
+- Data: daily Dhaka temperature and dengue admission counts, 2022–2024; published studies for the model parameters.
+- Ethics: public, aggregated data only; no personal or patient information.
+- Research environment: guidance from my advisor, Prof. Naveen K. Vaidya, and support from San Diego State University.
+- Practical impact: shows how much daily temperature randomness matters for mosquito numbers, and lays the groundwork for dengue risk prediction in Dhaka.
+- Risk 1, no mosquito count data for Dhaka: I will compare predicted peaks with Dhaka mosquito surveys and dengue data.
+- Risk 2, limited time: I will finish steps 1–4 first; dengue only if time allows.">
+ <style>
+ #fe .st{top:9cqh}
+ #fe .grid{position:absolute;left:6cqw;width:44cqw;top:24cqh;height:62cqh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:2.2cqh 1.6cqw}
+ #fe .bx{position:relative;box-sizing:border-box;border:.28cqh dashed #b8babb;border-radius:1.2cqh;padding:1.8cqh 1.3cqw;display:flex;flex-direction:column;justify-content:center;gap:.9cqh;cursor:pointer;opacity:.5;transition:all .35s;overflow:hidden}
+ #fe .bx .top{display:flex;align-items:center;gap:.9cqw}
+ #fe .bx .ck{width:3.8cqh;height:3.8cqh;flex:none;border-radius:50%;border:.3cqh solid #b8babb;display:flex;align-items:center;justify-content:center;transition:all .35s}
+ #fe .bx .ck svg{width:62%;height:62%;opacity:0;transition:opacity .35s}
+ #fe .bx .nm{font-weight:600;line-height:1.15}
+ #fe .bx.done{border:.28cqh solid #2D2926;opacity:1}
+ #fe .bx.done .ck{border-color:#2D2926;background:#2D2926}
+ #fe .bx.done .ck svg,#fe .bx.on .ck svg{opacity:1}
+ #fe .bx.on{border:.36cqh solid #A6192E;background:#FBEFF1;opacity:1;transform:translateY(-.5cqh);box-shadow:0 1.2cqh 2.4cqh rgba(166,25,46,.14)}
+ #fe .bx.on .ck{border-color:#A6192E;background:#A6192E}
+ #fe .bx.on .nm{color:#A6192E}
+ #fe .divider{position:absolute;left:53cqw;top:24cqh;height:62cqh;width:.15cqw;background:#c9cbcc}
+ #fe .side{position:absolute;left:56cqw;width:38cqw;top:24cqh;height:58cqh}
+ #fe .dp{position:absolute;inset:0;opacity:0;transform:translateY(1cqh);transition:opacity .35s,transform .35s;pointer-events:none;display:flex;flex-direction:column;gap:2.4cqh}
+ #fe .dp.on{opacity:1;transform:none}
+ #fe .dp .k{color:#A6192E;font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+ #fe .dp ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2cqh}
+ #fe .dp li{position:relative;padding-left:1.8cqw;line-height:1.25}
+ #fe .dp li::before{content:"";position:absolute;left:0;top:.5em;width:.7cqw;height:.7cqw;border-radius:50%;background:#A6192E}
+ #fe .dp.intro{color:#5f6264}
+ #fe .risks{position:absolute;inset:0;display:flex;flex-direction:column;gap:5cqh;opacity:0;transition:opacity .35s;pointer-events:none}
+ #fe .risks.show{opacity:1;pointer-events:auto}
+ #fe .risks .k{color:#A6192E;font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+ #fe .risk{display:flex;flex-direction:column;gap:1.2cqh;opacity:.35;transition:all .35s}
+ #fe .risk .rq{display:flex;align-items:center;gap:1cqw;color:#2D2926;font-weight:600}
+ #fe .risk .rq svg{width:3.6cqh;height:3.6cqh;flex:none}
+ #fe .risk .ra{display:flex;align-items:center;gap:1cqw;margin-left:2.6cqw;padding:1.6cqh 1.4cqw;border-radius:1.2cqh;border:.28cqh solid #c9cbcc;background:#fff;transition:all .35s}
+ #fe .risk .ra .arr{color:#8A8D8F;font-weight:600;flex:none}
+ #fe .risk.done,#fe .risk.on{opacity:1}
+ #fe .risk.on .ra{border-color:#A6192E;background:#FBEFF1;box-shadow:0 1.2cqh 2.4cqh rgba(166,25,46,.12)}
+ #fe .risk.on .ra .arr{color:#A6192E}
+ @media (prefers-reduced-motion:reduce){#fe *{transition:none!important}}
+ </style>
+ <h2 class="st">Feasibility</h2>
+ <div class="grid">
+  <div class="bx" data-pick="1"><div class="top"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm s20">Resources</span></div></div>
+  <div class="bx" data-pick="2"><div class="top"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm s20">Time constraints</span></div></div>
+  <div class="bx" data-pick="3"><div class="top"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm s20">Data availability</span></div></div>
+  <div class="bx" data-pick="4"><div class="top"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm s20">Ethical considerations</span></div></div>
+  <div class="bx" data-pick="5"><div class="top"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm s20">Research environment</span></div></div>
+  <div class="bx" data-pick="6"><div class="top"><span class="ck"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="nm s20">Practical impact</span></div></div>
+ </div>
+ <div class="divider"></div>
+ <div class="side">
+  <div class="dp" data-k="1"><span class="k s20">Resources</span><ul class="s20"><li>A laptop with 32 GB RAM and an RTX 5080 laptop GPU</li><li>Free, open-source Python tools</li></ul></div>
+  <div class="dp" data-k="2"><span class="k s20">Time constraints</span><ul class="s20"><li>One semester: Spring 2027</li><li>A week-by-week plan, shown next</li></ul></div>
+  <div class="dp" data-k="3"><span class="k s20">Data availability</span><ul class="s20"><li>Daily Dhaka temperature and dengue admission counts, 2022–2024</li><li>Published studies for the model parameters</li></ul></div>
+  <div class="dp" data-k="4"><span class="k s20">Ethical considerations</span><ul class="s20"><li>Public, aggregated data only</li><li>No personal or patient information</li></ul></div>
+  <div class="dp" data-k="5"><span class="k s20">Research environment</span><ul class="s20"><li>Guidance from the advisor, Prof.&nbsp;Naveen&nbsp;K.&nbsp;Vaidya</li><li>Support from San Diego State University</li></ul></div>
+  <div class="dp" data-k="6"><span class="k s20">Practical impact</span><ul class="s20"><li>Will show how much daily temperature randomness matters for mosquito numbers</li><li>Will lay the groundwork for dengue risk prediction in Dhaka</li></ul></div>
+  <div class="risks"><span class="k s20">Risks and how we will handle them</span>
+   <div class="risk" data-pick="7"><span class="rq s20"><svg viewBox="0 0 24 24"><path d="M12 3L22 20H2Z" fill="none" stroke="#2D2926" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5M12 17v.6" stroke="#2D2926" stroke-width="2.2" stroke-linecap="round"/></svg>No mosquito count data for Dhaka</span><span class="ra s20"><span class="arr">→</span><span>I will compare predicted peaks with Dhaka mosquito surveys and dengue data</span></span></div>
+   <div class="risk" data-pick="8"><span class="rq s20"><svg viewBox="0 0 24 24"><path d="M12 3L22 20H2Z" fill="none" stroke="#2D2926" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5M12 17v.6" stroke="#2D2926" stroke-width="2.2" stroke-linecap="round"/></svg>Limited time (one semester)</span><span class="ra s20"><span class="arr">→</span><span>I will finish steps 1–4 first; dengue only if time allows</span></span></div>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_INIT["fe"]=function(el){
+ if(el._ready)return;el._ready=true;
+ el.querySelectorAll('[data-pick]').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();window.setSub(+c.dataset.pick)}));
+};
+window.SLIDE_STEPS["fe"]={count:8,show(el,k){
+ el.querySelectorAll('.bx').forEach((t,i)=>{const n=i+1;t.classList.toggle('on',n===k);t.classList.toggle('done',n<k)});
+ el.querySelectorAll('.dp').forEach(p=>p.classList.toggle('on',+p.dataset.k===k));
+ el.querySelector('.risks').classList.toggle('show',k>=7);
+ el.querySelectorAll('.risk').forEach((r,i)=>{const n=i+7;r.classList.toggle('on',n===k);r.classList.toggle('done',n<k)});
+}};
+</script>

@@ -1,0 +1,56 @@
+<section class="slide" id="tq" data-num="15" data-notes="[2:30] Preliminary result: the temperature model
+- Bridge: of the four steps, step 1 is already fitted and checked. The strip at the top shows where we are. Steps 2 to 4 are planned for Spring 2027.
+- Fitted to Dhaka daily temperature, 1 January 2022 to 31 December 2024 (1,096 days). Time t in days, t = 0 on 1 January 2022.
+- Line 1: temperature = average T_m + seasonal part A + day–night part B.
+- Line 2, the seasonal part: A = eps_m sin(theta_m). Its size is pulled back to the average 4.54 °C at rate r_m = 0.111 per day; sigma_m dW_m adds the random kicks (sigma_m = 1.04 °C per square-root day). The third term moves the wave with the season.
+- Line 3, the day–night part: B = eps_d sin(theta_d); its size is pulled back to 3.86 °C at rate r_d = 0.278 per day, with random kicks sigma_d = 0.884.
+- theta_m = 2 pi (t + phi_m)/365 with phi_m = 268.4 days; theta_d = 2 pi (t + phi_d) with phi_d = 0.625 day, a 3 PM peak (assumed, no hourly data).
+- How it was fitted: T_m is the average daily mean; eps_m and phi_m from a yearly sine fit (4.31, 4.26, 5.06 °C, average 4.54); r_m and sigma_m by regression on day-to-day changes (1,026 of 1,095 pairs; days with |sin theta_m| below 0.1 left out); the day–night size is half the daily range.
+- Source of the equations: the professor’s final boxed equations, extending Vaidya and Wang (2022).
+- Why sin/cos form: the seasonal size eps_m drifts and is pulled back to 4.54 °C; product rule on A = eps_m sin(theta_m), replace eps_m with A/sin(theta_m), then add random kicks sigma_m dW_m.
+- If asked why 3 PM: there are no hourly data, so the day–night peak is assumed.">
+ <style>
+ #tq .st{top:7cqh;width:90cqw;white-space:nowrap}
+ #tq .prog{position:absolute;left:6cqw;width:88cqw;top:16.5cqh;display:flex;align-items:center;gap:.8cqw}
+ #tq .pill{display:flex;align-items:baseline;gap:.5cqw;padding:.5cqh 1cqw;border-radius:3cqh;border:.24cqh solid #B8BABB;color:#8A8D8F;white-space:nowrap}
+ #tq .pill b{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+ #tq .pill.done{border-color:#A6192E;background:#A6192E;color:#fff}
+ #tq .prog .say{margin-left:auto;color:#2D2926;font-weight:600}
+ #tq .eqs{position:absolute;left:6cqw;width:58cqw;top:25.5cqh;display:flex;flex-direction:column;gap:2cqh}
+ #tq .ln{opacity:0;transition:opacity .5s}
+ #tq .ln.in{opacity:1}
+ #tq .ln .lb{color:#A6192E;font-weight:600;margin-bottom:.4cqh}
+ #tq .ln .tx{color:#2D2926}
+ #tq .ln .tx .katex-display{margin:.2cqh 0;text-align:left}
+ #tq .ln .tx .katex-display>.katex{text-align:left}
+ #tq .ln .ex{color:#5f6264}
+ #tq .vals{position:absolute;left:65cqw;width:29cqw;top:25.5cqh;opacity:0;transition:opacity .5s}
+ #tq .vals.in{opacity:1}
+ #tq .vals .h{color:#8A8D8F;font-weight:600;margin-bottom:1cqh}
+ #tq .vals table{border-collapse:collapse;width:100%}
+ #tq .vals td{padding:.55cqh .4cqw;border-bottom:.2cqh solid #E3E4E5;color:#2D2926}
+ #tq .vals td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ #tq .vals .nd{margin-top:1.2cqh;color:#5f6264}
+ @media (prefers-reduced-motion:reduce){#tq *{transition:none!important}}
+ </style>
+ <style>
+ #tq .eqs{top:22.5cqh;width:88cqw;gap:1.4cqh}
+ #tq .ln .tx .katex-display{margin:.3cqh 0}
+ #tq .clk{position:absolute;left:6cqw;width:70cqw;top:86cqh;color:#5f6264;display:flex;gap:3cqw;opacity:0;transition:opacity .5s}
+ #tq .clk.in{opacity:1}
+ </style>
+ <h2 class="st">Preliminary result: the temperature model</h2>
+ <div class="prog s16"><span class="pill done"><b>1</b>Temperature model, fitted</span><span class="pill"><b>2</b>MINN</span><span class="pill"><b>3</b>Mosquito model</span><span class="pill"><b>4</b>Combined models</span></div>
+ <div class="eqs">
+  <div class="ln" data-k="1"><div class="lb s16">Temperature on day t</div><div class="tx s20" data-tex="T(t)=\underbrace{T_m}_{\text{average, 27.11 °C}}+\underbrace{A(t)}_{\text{seasonal part}}+\underbrace{B(t)}_{\text{day–night part}}" data-display="1"></div></div>
+  <div class="ln" data-k="2"><div class="lb s16">Seasonal part, a sine wave whose size drifts at random but is pulled back to its average</div><div class="tx s20" data-tex="A=\varepsilon_m(t)\sin\theta_m,\qquad dA=\Big[\underbrace{r_m\bar\varepsilon_m\sin\theta_m-r_mA}_{\text{pulled back to the seasonal wave}}+\underbrace{\tfrac{2\pi}{365}A\,\tfrac{\cos\theta_m}{\sin\theta_m}}_{\text{moves with the season}}\Big]dt+\underbrace{\sigma_m\,dW_m}_{\text{random kicks}}" data-display="1"></div><div class="ex s16">From A = ε<sub>m</sub> sin θ<sub>m</sub>, using the product rule and the pull-back rule for ε<sub>m</sub>, then adding random kicks</div></div>
+  <div class="ln" data-k="3"><div class="lb s16">Day–night part, the same idea for the daily cycle</div><div class="tx s20" data-tex="B=\varepsilon_d(t)\sin\theta_d,\qquad d\varepsilon_d=\underbrace{r_d(\bar\varepsilon_d-\varepsilon_d)\,dt}_{\text{pulled back to its average}}+\underbrace{\sigma_d\,dW_d}_{\text{random kicks}}" data-display="1"></div></div>
+ </div>
+ <div class="clk s16" data-k="4"><span data-tex="\theta_m=\tfrac{2\pi}{365}(t+\phi_m)"></span><span>one cycle a year</span><span data-tex="\theta_d=2\pi(t+\phi_d)"></span><span>one cycle a day, peak at 3 PM</span></div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["tq"]={count:4,show(el,k){
+ el.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('in',+e.dataset.k<=k));
+}};
+</script>

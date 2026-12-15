@@ -1,0 +1,85 @@
+<section class="slide" id="tb" data-num="13" data-notes="[2:00] Time budget
+- x axis: months, August 2026 to May 2027. Rows: tasks. Hatched band: spring break (29 March – 2 April 2027).
+- Fall 2026, completed: topic finding (4 weeks), background and literature review (6 weeks), temperature model (5 weeks).
+- Spring 2027, planned, one task after another:
+- MINN for temperature: 4 weeks, 36 hours.
+- SDSU Student Symposium preparation: 2 weeks, 18 hours.
+- Mosquito model: 3 weeks, 27 hours.
+- Combined models: 3 weeks, 27 hours.
+- Report and presentation: 2 weeks, 18 hours.
+- Spring total: 14 weeks at 9 hours a week, 126 hours.
+- Dengue only if time allows.">
+ <style>
+ #tb .st{top:9cqh}
+ #tb .legend{position:absolute;right:6cqw;top:12cqh;display:flex;align-items:center;gap:.8cqw;color:#5f6264}
+ #tb .legend i{display:inline-block;width:2.2cqw;height:2.6cqh;border:.14cqh solid #c9cbcc;background:repeating-linear-gradient(135deg,#e9e9e8 0 .5cqw,#fff .5cqw 1cqw)}
+ #tb .wrap{position:absolute;left:6cqw;width:88cqw;top:22.5cqh}
+ #tb .head,#tb .row,#tb .sec{display:grid;grid-template-columns:29cqw 4.6cqw 4.6cqw 1fr;column-gap:1.4cqw;align-items:center}
+ #tb .head{height:5cqh;color:#5f6264;font-weight:600;border-bottom:.2cqh solid #2D2926}
+ #tb .n{text-align:right}
+ #tb .months{position:relative;height:100%}
+ #tb .months span{position:absolute;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+ #tb .sec{height:4cqh;color:#A6192E;font-weight:600;opacity:.25;transition:opacity .35s}
+ #tb .sec.done{opacity:1}
+ #tb .row{height:5cqh;border-bottom:.14cqh solid #e2e3e3;opacity:.25;transition:opacity .35s,background .35s;cursor:pointer}
+ #tb .row .nm{display:flex;align-items:baseline;gap:.8cqw;white-space:nowrap}
+ #tb .row .nm .k{color:#A6192E;font-family:"Source Serif 4",Georgia,serif;font-weight:600;min-width:1.2cqw}
+ #tb .row.done{opacity:1}
+ #tb .row.on{opacity:1;background:#FBEFF1}
+ #tb .lane{position:relative;height:56%}
+ #tb .bar{position:absolute;top:0;bottom:0;border-radius:.7cqh;background:#2D2926;transform-origin:left center;transform:scaleX(0);transition:transform .5s ease-out}
+ #tb .row.done .bar,#tb .row.on .bar{transform:scaleX(1)}
+ #tb .row.on .bar{background:#A6192E}
+ #tb .row.past .bar{background:#8A8D8F}
+ #tb .row.past.on .bar{background:#A6192E}
+ #tb .row.tot{border-bottom:none;border-top:.2cqh solid #2D2926;font-weight:600}
+ #tb .row.opt{border-bottom:none}
+ #tb .row.opt .nm{color:#5f6264}
+ #tb .grid{position:absolute;left:calc(29cqw + 4.6cqw + 4.6cqw + 4.2cqw);right:0;top:5cqh;bottom:0;pointer-events:none}
+ #tb .grid i{position:absolute;top:0;bottom:0;width:.12cqw;background:#e2e3e3}
+ #tb .grid .brk{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#e9e9e8 0 .5cqw,#fff .5cqw 1cqw)}
+ @media (prefers-reduced-motion:reduce){#tb *{transition:none!important}}
+ </style>
+ <h2 class="st">Time budget</h2>
+ <div class="legend s16"><i></i>Spring break</div>
+ <div class="wrap">
+  <div class="grid"></div>
+  <div class="head s16"><span>Task</span><span class="n">Weeks</span><span class="n">Hours</span><span class="months"></span></div>
+  <div class="sec s16" data-g="1"><span>Fall 2026, completed</span></div>
+  <div class="row past s20" data-pick="1" data-w="0.57,5"><span class="nm"><span class="k"></span>Topic finding</span><span class="n">4</span><span class="n"></span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row past s20" data-pick="1" data-w="5,11"><span class="nm"><span class="k"></span>Background and literature review</span><span class="n">6</span><span class="n"></span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row past s20" data-pick="1" data-w="11,16"><span class="nm"><span class="k">1</span>Temperature model</span><span class="n">5</span><span class="n"></span><span class="lane"><span class="bar"></span></span></div>
+  <div class="sec s16" data-g="2"><span>Spring 2027, planned</span></div>
+  <div class="row s20" data-pick="2" data-w="22,26"><span class="nm"><span class="k">2</span>MINN for temperature</span><span class="n">4</span><span class="n">36</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="3" data-w="26,27.57"><span class="nm"><span class="k"></span>SDSU Student Symposium prep</span><span class="n">2</span><span class="n">18</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="4" data-w="28,31"><span class="nm"><span class="k">3</span>Mosquito model</span><span class="n">3</span><span class="n">27</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="5" data-w="31,35" data-split="1"><span class="nm"><span class="k">4</span>Combined models</span><span class="n">3</span><span class="n">27</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="6" data-w="35,37"><span class="nm"><span class="k"></span>Report and presentation</span><span class="n">2</span><span class="n">18</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row tot s20" data-pick="7"><span class="nm"><span class="k"></span>Spring total, 9 hours a week</span><span class="n">14</span><span class="n">126</span><span class="lane"></span></div>
+  <div class="row opt s20" data-pick="7"><span class="nm"><span class="k">5</span>Dengue, if time allows</span><span class="n"></span><span class="n"></span><span class="lane"></span></div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_INIT["tb"]=function(el){
+ if(el._ready)return;el._ready=true;
+ /* 39 calendar weeks from Monday 17 August 2026 to Sunday 16 May 2027 (positions in weeks = days / 7):
+    Fall, one after another: topic finding 21 Aug - 20 Sep (0.57-5), background and literature review 21 Sep - 1 Nov (5-11), temperature model 2 Nov - 6 Dec (11-16); 1 Sep = 2.14; 1 Oct = 6.43; 1 Dec = 15.14; Spring: MINN 18 Jan - 14 Feb (22-26); SDSU Student Symposium prep 15 - 26 Feb, presentations Fri 26 Feb 2027 (26-27.57); mosquito model 1 - 21 Mar (28-31); combined models 22 - 28 Mar and 5 - 18 Apr (31-32, 33-35); report and presentation 19 Apr - 2 May (35-37);
+    spring break 29 Mar - 2 Apr 2027 = 32 to 33; report ends Sun 2 May 2027 = 37 (last class 5 May) */
+ const W=39,pct=w=>(w/W*100)+'%';
+ const starts=[[0,'Aug'],[2.14,'Sep'],[6.43,'Oct'],[10.86,'Nov'],[15.14,'Dec'],[19.57,'Jan'],[24,'Feb'],[28,'Mar'],[32.43,'Apr'],[36.86,'May']];
+ let h=starts.filter(([w])=>w>0).map(([w])=>`<i style="left:${pct(w)}"></i>`).join('');
+ h+=`<span class="brk" style="left:${pct(32)};width:${pct(1)}"></span>`;
+ el.querySelector('.grid').innerHTML=h;
+ const lab=starts.map(([w,t],i)=>{const e=i<starts.length-1?starts[i+1][0]:W;return `<span style="left:${pct((w+e)/2)}">${t}</span>`}).join('');
+ el.querySelector('.months').innerHTML=lab;
+ el.querySelectorAll('.row[data-w]').forEach(r=>{const [a,b]=r.dataset.w.split(',').map(Number);const bar=r.querySelector('.bar');
+  if(r.dataset.split){bar.outerHTML=`<span class="bar" style="left:${pct(31)};width:${pct(1)}"></span><span class="bar" style="left:${pct(33)};width:${pct(2)}"></span>`}
+  else{bar.style.left=pct(a);bar.style.width=pct(b-a)}});
+ el.querySelectorAll('[data-pick]').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();window.setSub(+c.dataset.pick)}));
+};
+window.SLIDE_STEPS["tb"]={count:7,show(el,k){
+ el.querySelectorAll('.row').forEach(r=>{const n=+r.dataset.pick;r.classList.toggle('on',n===k&&n<7);r.classList.toggle('done',n<k||(n===7&&k===7))});
+ el.querySelectorAll('.sec').forEach(s=>s.classList.toggle('done',(+s.dataset.g===1&&k>=1)||(+s.dataset.g===2&&k>=2)));
+}};
+</script>

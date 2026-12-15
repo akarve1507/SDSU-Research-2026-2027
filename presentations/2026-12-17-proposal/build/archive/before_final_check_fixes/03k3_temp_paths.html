@@ -1,0 +1,61 @@
+<section class="slide" id="pp" data-num="17" data-notes="[1:30] Preliminary result: three model runs
+- x axis: date, 1 January 2022 to 31 December 2024. y axis: daily mean temperature (°C).
+- Black line: the real daily mean temperature in Dhaka.
+- Red lines, one per click: three of the 200 runs of the fitted model (Euler–Maruyama, one-day step, a warm-up year, random seed 1). Each run is one possible weather history.
+- Each run has the same seasonal pattern but different day-to-day swings, like real weather.
+- The 95% band on the next slide is built from 200 such runs.">
+ <style>
+ #pp .st{top:7cqh;width:90cqw;white-space:nowrap}
+ #pp .lead{position:absolute;left:6cqw;top:16.5cqh;color:#5f6264}
+ #pp svg.ch{position:absolute;inset:0;width:100%;height:100%}
+ #pp .ax{stroke:#8A8D8F;stroke-width:2}
+ #pp .gr{stroke:#E3E4E5;stroke-width:1.5}
+ #pp .tk{fill:#5f6264;font-family:"Source Sans 3",sans-serif;font-size:26.7px}
+ #pp .real{fill:none;stroke:#2D2926;stroke-width:1.5;stroke-linejoin:round}
+ #pp .run{fill:none;stroke:#A6192E;stroke-width:1.8;stroke-linejoin:round;opacity:0;transition:opacity .5s}
+ #pp .run.in{opacity:.75}
+ #pp .run.dim{opacity:.25}
+ #pp .lg{position:absolute;top:22cqh;display:flex;align-items:center;gap:.7cqw;white-space:nowrap}
+ #pp .lg i{display:inline-block;width:3cqw;height:.4cqh}
+ #pp .lg1{left:33cqw;color:#2D2926}
+ #pp .lg1 i{background:#2D2926}
+ #pp .lg2{left:65cqw;color:#A6192E;font-weight:600;opacity:0;transition:opacity .5s}
+ #pp .lg2 i{background:#A6192E}
+ #pp .lg2.in{opacity:1}
+ #pp .msg{position:absolute;left:6cqw;width:72cqw;top:83.5cqh;display:flex;flex-direction:column;gap:.5cqh;font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#2D2926;opacity:0;transition:opacity .5s}
+ #pp .msg.in{opacity:1}
+ #pp .msg .m2{font-family:"Source Sans 3",sans-serif;font-weight:400;color:#5f6264}
+ @media (prefers-reduced-motion:reduce){#pp *{transition:none!important}}
+ </style>
+ <h2 class="st">Preliminary result: three model runs</h2>
+ <div class="lead s20">The fitted model, run three times</div>
+ <div class="lg lg1 s16"><i></i>Real daily mean temperature</div>
+ <div class="lg lg2 s16"><i></i>One run of the model</div>
+ <svg class="ch" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+ <div class="msg s20"><span>Same seasons, different day-to-day swings, like real weather.</span><span class="m2 s16">The band on the next slide is built from 200 such runs.</span></div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_INIT["pp"]=function(el){
+ const sv=el.querySelector('svg.ch');if(sv.dataset.done)return;sv.dataset.done=1;
+ const T=window.D.temp,R=window.D.paths3,N=T.length;
+ const X0=150,X1=1500,Y0=615,Y1=250,LO=12,HI=40;
+ const X=i=>X0+(X1-X0)*i/(N-1),Y=v=>Y0-(Y0-Y1)*(v-LO)/(HI-LO);
+ let h='';
+ [15,20,25,30,35,40].forEach(v=>{h+=`<line class="gr" x1="${X0}" x2="${X1}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${X0-14}" y="${Y(v)+9}" text-anchor="end">${v}</text>`});
+ h+=`<text class="tk" x="${X0-50}" y="${Y1-40}" text-anchor="start">Daily mean temperature (°C)</text>`;
+ h+=`<line class="ax" x1="${X0}" x2="${X1}" y1="${Y0}" y2="${Y0}"/>`;
+ [[0,'2022'],[365,'2023'],[730,'2024']].forEach(([d,l])=>{h+=`<line class="ax" x1="${X(d)}" x2="${X(d)}" y1="${Y0}" y2="${Y0+12}"/><text class="tk" x="${X(d+182)}" y="${Y0+44}" text-anchor="middle">${l}</text>`});
+ h+=`<line class="ax" x1="${X(N-1)}" x2="${X(N-1)}" y1="${Y0}" y2="${Y0+12}"/><text class="tk" x="${(X0+X1)/2}" y="${Y0+84}" text-anchor="middle">Year</text>`;
+ const path=a=>{let d='';for(let i=0;i<N;i++)d+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(a[i]).toFixed(1);return d};
+ R.forEach((r,j)=>{h+=`<path class="run" data-r="${j+1}" d="${path(r)}"/>`});
+ h+=`<path class="real" d="${path(T)}"/>`;
+ sv.innerHTML=h;
+};
+window.SLIDE_STEPS["pp"]={count:4,show(el,k){
+ if(window.SLIDE_INIT["pp"])window.SLIDE_INIT["pp"](el);
+ el.querySelectorAll('.run').forEach(e=>{const r=+e.dataset.r;e.classList.toggle('in',r===k||(k>=4&&r<=3));e.classList.toggle('dim',r<k&&k<4)});
+ el.querySelector('.lg2').classList.toggle('in',k>=1);
+ el.querySelector('.msg').classList.toggle('in',k>=4);
+}};
+</script>

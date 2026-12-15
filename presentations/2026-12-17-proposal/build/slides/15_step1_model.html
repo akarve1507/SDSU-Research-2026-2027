@@ -1,0 +1,59 @@
+<section class="slide" id="s15" data-num="15" data-notes="[2:30] Step 1: the stochastic temperature model (the current, one-wave model, docs/01, from the professor's final boxed equations). The equations build term by term when the slide opens.
+- Line 1: T(t) = T_m + A(t) + B(t). T = temperature in Dhaka, t in days, t = 0 on 1 January 2022. T_m = average, 27.1 °C. A = seasonal part (summer and winter). B = day-night part.
+- Line 2, the seasonal part: A = eps_m(t) sin theta_m, where the wave size eps_m is pulled back to its average 4.54 °C. Product rule plus noise gives dA = [r_m eps_m_bar sin theta_m - r_m A + (2 pi/365) A cos theta_m / sin theta_m] dt + sigma_m dW_m.
+  - First two terms: A is pulled back to the seasonal wave eps_m_bar sin theta_m, rate r_m = 0.111 per day.
+  - Third term: the wave moves with the season (from d sin theta_m / dt).
+  - sigma_m dW_m (red): random kicks, sigma_m = 1.04 °C per square-root day, dW = Wiener process.
+- Line 3, the day-night part: B = eps_d sin theta_d; the day-night size eps_d is pulled back to 3.86 °C at rate r_d = 0.278 per day, with random kicks sigma_d = 0.884 °C per square-root day. B is simulated through its size, hour by hour (decision A10).
+- Bottom: theta_m = 2 pi/365 (t + phi_m), phi_m = 268.4 days; theta_d = 2 pi (t + phi_d), phi_d = 0.625 day, so the day peaks at 3 PM (assumed).
+- How I fitted it: T_m = mean of the daily means; eps_m_bar and phi_m from a sine fit on each year (amplitudes 4.31, 4.26, 5.06 °C, average 4.54); r_m and sigma_m by regression on the dA equation (1,026 of 1,095 day pairs, days with |sin theta_m| < 0.1 left out); eps_d, r_d, sigma_d from half of daily max minus min.
+- In simulation |sin theta_m| is kept at least 0.1 in the division (docs/02 Eq. 12).
+Sources: docs/01 Eqs 1-5 and notation; docs/02 Eqs 9-12 and section 3; figures/S02_temperature_fit/one_wave/results.json, params_all_years (T_m 27.114659, eps_m_bar 4.542046, phi_m 268.395175, r_m 0.111365, sigma_m 1.037413, eps_d_bar 3.858957, r_d 0.277695, sigma_d 0.883995, phi_d 0.625); DECISIONS A10.">
+ <style>
+ #s15 .eq{position:absolute;left:0;right:0;display:flex;align-items:flex-start;justify-content:center;gap:.6cqw}
+ #s15 .eq1{top:-7cqh}
+ #s15 .eq2{top:12cqh}
+ #s15 .eq3{top:32cqh;gap:3cqw}
+ #s15 .theta{position:absolute;left:0;right:0;top:54cqh;display:flex;justify-content:center;gap:5cqw}
+ #s15 .term{display:flex;flex-direction:column;align-items:stretch;gap:1.4cqh}
+ #s15 .term .lb{display:flex;flex-direction:column;align-items:center;text-align:center;color:#2D2926;border-top:.2cqh solid #8A8D8F;padding-top:.9cqh;min-width:9cqw}
+ #s15 .term .lb .v{color:#5f6264}
+ #s15 .term.nolab .lb{visibility:hidden}
+ #s15 .term.red .tx,#s15 .term.red .lb span:first-child{color:#A6192E}
+ #s15 .term.red .lb{border-top-color:#A6192E}
+ #s15 .tx{line-height:1;height:8cqh;display:flex;align-items:center;justify-content:center}
+ #s15 .tx .katex-display{margin:0}
+ #s15 .bld{transition:opacity .45s ease-out,transform .45s ease-out}
+ #s15 .bld.wait{opacity:0;transform:translateY(6px)}
+ @media (prefers-reduced-motion:reduce){#s15 .bld{transition:none}}
+ </style>
+ <h2 class="st">Step 1: the stochastic temperature model</h2>
+ <div class="body s20">
+  <div class="eq eq1">
+   <div class="term nolab bld"><span class="tx" data-tex="T(t)\;=" data-display="1"></span><span class="lb s16"><span>&nbsp;</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="T_m" data-display="1"></span><span class="lb s16"><span>average</span><span class="v">27.1 °C</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="+\;A(t)" data-display="1"></span><span class="lb s16"><span>seasonal part</span><span class="v">&nbsp;</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="+\;B(t)" data-display="1"></span><span class="lb s16"><span>day-night part</span><span class="v">&nbsp;</span></span></div>
+  </div>
+  <div class="eq eq2">
+   <div class="term nolab bld"><span class="tx" data-tex="dA\;=" data-display="1"></span><span class="lb s16"><span>&nbsp;</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="\Big[\,r_m\bar\varepsilon_m\sin\theta_m-r_mA" data-display="1"></span><span class="lb s16"><span>pulled back to the seasonal wave</span><span class="v">r<sub>m</sub> = 0.111 per day, ε̄<sub>m</sub> = 4.54 °C</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="+\,\frac{2\pi}{365}\,A\,\frac{\cos\theta_m}{\sin\theta_m}\Big]dt" data-display="1"></span><span class="lb s16"><span>wave moves with the season</span><span class="v">&nbsp;</span></span></div>
+   <div class="term red bld"><span class="tx" data-tex="+\;\sigma_m\,dW_m" data-display="1"></span><span class="lb s16"><span>random kicks</span><span class="v">σ<sub>m</sub> = 1.04 °C per √day</span></span></div>
+  </div>
+  <div class="eq eq3">
+   <div class="term nolab bld"><span class="tx" data-tex="B=\varepsilon_d\sin\theta_d,\quad d\varepsilon_d\;=" data-display="1"></span><span class="lb s16"><span>&nbsp;</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="r_d(\bar\varepsilon_d-\varepsilon_d)\,dt" data-display="1"></span><span class="lb s16"><span>day-night size pulled back</span><span class="v">ε̄<sub>d</sub> = 3.86 °C, r<sub>d</sub> = 0.278 per day</span></span></div>
+   <div class="term red bld"><span class="tx" data-tex="+\;\sigma_d\,dW_d" data-display="1"></span><span class="lb s16"><span>random kicks</span><span class="v">σ<sub>d</sub> = 0.884 °C per √day</span></span></div>
+  </div>
+  <div class="theta s16 gray bld"><span data-tex="\theta_m=\tfrac{2\pi}{365}(t+\phi_m),\ \phi_m=268.4\text{ days}"></span><span data-tex="\theta_d=2\pi(t+\phi_d),\ \phi_d=0.625\text{ day}"></span></div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>window.SLIDE_INIT["s15"]=function(el){
+ const parts=[...el.querySelectorAll('.bld')];
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){parts.forEach(p=>p.classList.remove('wait'));return}
+ parts.forEach(p=>p.classList.add('wait'));void el.offsetWidth;
+ clearTimeout(el._t);let i=0;const step=()=>{if(i<parts.length){parts[i++].classList.remove('wait');el._t=setTimeout(step,i===1?250:600)}};
+ el._t=setTimeout(step,700);
+};</script>

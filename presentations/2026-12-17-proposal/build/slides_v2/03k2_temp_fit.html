@@ -1,0 +1,54 @@
+<section class="slide" id="tf" data-num="16" data-notes="[2:00] Preliminary result: fitting the model to Dhaka
+- Data: Dhaka daily mean, maximum and minimum temperature, 1 January 2022 to 31 December 2024, 1,096 days, no missing days.
+- 1 Average: T_m is the average of all daily means, 27.11 °C.
+- 2 Seasonal wave: a sine wave with a one-year period, fitted to each year by least squares. Sizes 4.31, 4.26 and 5.06 °C, average 4.54 °C. Timing phi_m = 268.4 days, fitted to all three years.
+- 3 Pull-back and noise: regression on the day-to-day changes of A. Days with |sin theta_m| below 0.1, near early April and early October, are left out because the equation divides by almost zero there. 1,026 of 1,095 day pairs used. r_m = 0.111 per day, sigma_m = 1.04.
+- 4 Day–night: each day’s size is half of (maximum minus minimum). Its average is 3.86 °C; the same regression gives r_d = 0.278 per day and sigma_d = 0.884. The daily peak at 3 PM is assumed (no hourly data).">
+ <style>
+ #tf .st{top:7cqh;width:90cqw;white-space:nowrap}
+ #tf .lead{position:absolute;left:6cqw;top:16.5cqh;color:#5f6264}
+ #tf .steps{position:absolute;left:6cqw;width:54cqw;top:24cqh;display:flex;flex-direction:column;gap:2.2cqh}
+ #tf .sp{display:flex;gap:1.2cqw;opacity:0;transition:opacity .5s}
+ #tf .sp.in{opacity:1}
+ #tf .sp .k{flex:none;font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#A6192E}
+ #tf .sp b{font-weight:600;color:#2D2926}
+ #tf .sp .d{color:#2D2926}
+ #tf .sp .d span{color:#5f6264}
+ #tf .vals{position:absolute;left:65cqw;width:29cqw;top:24cqh;opacity:0;transition:opacity .5s}
+ #tf .vals.in{opacity:1}
+ #tf .vals .h{color:#8A8D8F;font-weight:600;margin-bottom:1cqh}
+ #tf .vals table{border-collapse:collapse;width:100%}
+ #tf .vals td{padding:.55cqh .4cqw;border-bottom:.2cqh solid #E3E4E5;color:#2D2926}
+ #tf .vals td:last-child{text-align:right;white-space:nowrap}
+ #tf .vals .nd{margin-top:1.2cqh;color:#5f6264}
+ @media (prefers-reduced-motion:reduce){#tf *{transition:none!important}}
+ </style>
+ <h2 class="st">Preliminary result: fitting the model</h2>
+ <div class="lead s20">How each value was found from the daily data</div>
+ <div class="steps s16">
+  <div class="sp" data-k="1"><span class="k s20">1</span><span class="d"><b>Average.</b> The mean of all daily temperatures.</span></div>
+  <div class="sp" data-k="2"><span class="k s20">2</span><span class="d"><b>Seasonal wave.</b> A one-year sine wave fitted to each year. Its size is the average of the three years, and its timing is fitted to all three.</span></div>
+  <div class="sp" data-k="3"><span class="k s20">3</span><span class="d"><b>Pull-back and random kicks.</b> A regression on the day-to-day changes. <span>Days near early April and early October are left out, because there the equation divides by almost zero.</span></span></div>
+  <div class="sp" data-k="4"><span class="k s20">4</span><span class="d"><b>Day–night part.</b> Each day’s size is half the gap between the day’s maximum and minimum. <span>The daily peak at 3 PM is assumed, since there is no hourly data.</span></span></div>
+ </div>
+ <div class="vals s16" data-k="5">
+  <div class="h">Fitted values</div>
+  <table>
+   <tr><td>Average</td><td data-tex="T_m=27.11\ ^\circ\mathrm{C}"></td></tr>
+   <tr><td>Seasonal size</td><td data-tex="\bar\varepsilon_m=4.54\ ^\circ\mathrm{C}"></td></tr>
+   <tr><td>Seasonal timing</td><td data-tex="\phi_m=268.4\ \mathrm{days}"></td></tr>
+   <tr><td style="white-space:nowrap">Seasonal pull-back</td><td data-tex="r_m=0.111\ /\mathrm{day}"></td></tr>
+   <tr><td>Seasonal noise</td><td data-tex="\sigma_m=1.04"></td></tr>
+   <tr><td>Day–night size</td><td data-tex="\bar\varepsilon_d=3.86\ ^\circ\mathrm{C}"></td></tr>
+   <tr><td style="white-space:nowrap">Day–night pull-back</td><td data-tex="r_d=0.278\ /\mathrm{day}"></td></tr>
+   <tr><td>Day–night noise</td><td data-tex="\sigma_d=0.884"></td></tr>
+  </table>
+  <div class="nd">1,096 days of daily temperature</div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["tf"]={count:5,show(el,k){
+ el.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('in',+e.dataset.k<=k));
+}};
+</script>

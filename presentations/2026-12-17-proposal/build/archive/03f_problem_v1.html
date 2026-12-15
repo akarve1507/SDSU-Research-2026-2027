@@ -1,0 +1,49 @@
+<section class="slide" id="ps" data-num="9" data-notes="[draft notes, to be written after the slide text is approved] Gap, from the written proposal: mosquito population models describe temperature as a constant, a seasonal mean or a smooth periodic curve (Mordecai et al. 2017; Vaidya and Wang 2022); statistical studies of dengue in Dhaka link weather to case counts but do not model the mosquito life cycle (Sharmin et al. 2015; Islam et al. 2021). Solution: a stochastic temperature model fitted to Dhaka daily data; a MINN (Math-model Informed Neural Network) that learns the temperature model; a stochastic mosquito model (aquatic and adult mosquitoes); the temperature model drives the mosquito model to predict the mosquito population with its spread; compared with the same mosquito model under a smooth temperature curve.">
+ <style>
+ #ps .st{top:7cqh;width:90cqw;white-space:nowrap}
+ #ps .lbl{position:absolute;color:#8A8D8F;font-weight:600}
+ #ps .gap{position:absolute;left:6cqw;width:42cqw;top:24cqh;display:flex;flex-direction:column;gap:1.6cqh}
+ #ps .gap div{display:flex;gap:1cqw;align-items:baseline;color:#2D2926}
+ #ps .gap div b{flex:none;width:1.2cqh;height:1.2cqh;border-radius:50%;background:#A6192E;transform:translateY(-.3cqh)}
+ #ps .rq{position:absolute;left:53cqw;width:41cqw;top:20cqh;box-sizing:border-box;padding:2cqh 1.6cqw;border-radius:1.2cqh;background:#FBEFF1;border:.3cqh solid #A6192E}
+ #ps .rq .h{color:#A6192E;font-weight:600;margin-bottom:.8cqh}
+ #ps .rq .q{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#2D2926}
+ #ps .pipe{position:absolute;left:6cqw;width:88cqw;top:53.5cqh;height:20cqh;display:flex;align-items:stretch;gap:0}
+ #ps .bx{flex:1;box-sizing:border-box;padding:1.4cqh 1.2cqw;border:.3cqh solid #2D2926;border-radius:1.2cqh;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:.4cqh}
+ #ps .bx .n{font-weight:600;color:#2D2926}
+ #ps .bx .d{color:#5f6264}
+ #ps .bx.out{border-color:#A6192E;background:#FBEFF1}
+ #ps .bx.out .n{color:#A6192E}
+ #ps .arw{flex:none;width:5cqw;display:flex;align-items:center;justify-content:center}
+ #ps .arw svg{width:4cqw;height:3cqh}
+ #ps .minn{position:absolute;left:6cqw;width:26cqw;top:77cqh;box-sizing:border-box;padding:1cqh 1cqw;border:.26cqh dashed #8A8D8F;border-radius:1cqh;color:#2D2926}
+ #ps .minn b{color:#2D2926}
+ #ps .cmp{position:absolute;left:36cqw;width:40cqw;top:78cqh;color:#5f6264}
+ #ps .fd{opacity:0;transition:opacity .5s}
+ #ps .fd.in{opacity:1}
+ @media (prefers-reduced-motion:reduce){#ps *{transition:none!important}}
+ </style>
+ <h2 class="st">Problem statement and proposed solution</h2>
+ <div class="lbl s16 fd" data-k="1" style="left:6cqw;top:19.5cqh">What is missing</div>
+ <div class="gap s20 fd" data-k="1">
+  <div><b></b><span>Mosquito models use a constant or a smooth temperature curve.</span></div>
+  <div><b></b><span>Dengue studies in Dhaka link weather to cases, without the mosquito life cycle.</span></div>
+ </div>
+ <div class="rq fd" data-k="2"><div class="h s16">Research question</div><div class="q s20">How does day-to-day randomness in temperature change the mosquito population in Dhaka?</div></div>
+ <div class="lbl s16 fd" data-k="3" style="left:6cqw;top:48.5cqh">Proposed solution</div>
+ <div class="pipe fd" data-k="3">
+  <div class="bx"><span class="n s20">Stochastic temperature model</span><span class="d s16">Seasonal pattern plus random swings, fitted to Dhaka data</span></div>
+  <div class="arw"><svg viewBox="0 0 40 20"><path d="M2 10 H34 M26 3 L36 10 L26 17" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg></div>
+  <div class="bx"><span class="n s20">Stochastic mosquito model</span><span class="d s16">Aquatic and adult mosquitoes, driven by temperature</span></div>
+  <div class="arw"><svg viewBox="0 0 40 20"><path d="M2 10 H34 M26 3 L36 10 L26 17" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg></div>
+  <div class="bx out"><span class="n s20">Predicted mosquito population</span><span class="d s16">Mean and spread over time</span></div>
+ </div>
+ <div class="minn s16 fd" data-k="4"><b>MINN:</b> a neural network that learns the temperature model</div>
+ <div class="cmp s16 fd" data-k="4">Compared with a smooth temperature curve, to show the effect of randomness</div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["ps"]={count:4,show(el,k){
+ el.querySelectorAll('.fd').forEach(e=>e.classList.toggle('in',+e.dataset.k<=k));
+}};
+</script>

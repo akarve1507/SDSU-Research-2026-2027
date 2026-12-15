@@ -1,0 +1,41 @@
+<section class="slide" id="bg" data-num="13" data-notes="[2:30] Problem background
+- What earlier work does, and what is missing. One row per click.
+- Climate and dengue in Dhaka: statistical studies link temperature, rain and humidity to dengue cases (Sharmin et al. 2015; Islam et al. 2018; Rahman et al. 2020; Hasan et al. 2024). No mosquito mechanism.
+- Lab studies: daily temperature swings change single mosquito traits (Lambrechts et al. 2011; Carrington et al. 2013), not a city’s mosquito population over years.
+- Temperature-driven mosquito models: temperature is a smooth seasonal and day–night cycle (Vaidya and Wang 2022) or varies in space (Vaidya et al. 2019). No day-to-day randomness.
+- Stochastic temperature models: used in finance and weather studies, a seasonal mean plus a random part pulled back to it (Alaton et al. 2002; Benth and Šaltytė-Benth 2005). Not linked to mosquitoes.
+- Neural networks guided by equations: physics-informed networks (Raissi et al. 2019), the MINN of our group (Lenz et al. 2027), SPINODE (O’Leary et al. 2022). The one mosquito example I found used deterministic inputs (Viet Cuong et al. 2024).
+- Ours: in my literature search I found no study that used a random temperature model to drive a mosquito model.">
+ <style>
+ #bg .st{top:7cqh}
+ #bg .lead{position:absolute;left:6cqw;top:16.5cqh;color:#5f6264}
+ #bg .tb{position:absolute;left:6cqw;width:88cqw;top:22cqh;display:grid;grid-template-columns:27% 33% 40%}
+ #bg .hd{color:#8A8D8F;font-weight:600;padding:0 1cqw 1cqh 0;border-bottom:.3cqh solid #2D2926}
+ #bg .c{padding:.9cqh 1cqw .9cqh 0;border-bottom:.2cqh solid #D5D6D7;color:#2D2926;opacity:0;transition:opacity .45s}
+ #bg .c.in{opacity:1}
+ #bg .c.w{font-weight:600}
+ #bg .c.miss{color:#5f6264}
+ #bg .ours{position:absolute;left:6cqw;width:88cqw;top:73.5cqh;box-sizing:border-box;padding:1.6cqh 1.6cqw;border-radius:1.2cqh;background:#FBEFF1;border:.3cqh solid #A6192E;display:flex;gap:2cqw;align-items:baseline;opacity:0;transition:opacity .5s}
+ #bg .ours.in{opacity:1}
+ #bg .ours b{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#A6192E;white-space:nowrap}
+ #bg .ours span{color:#2D2926}
+ @media (prefers-reduced-motion:reduce){#bg *{transition:none!important}}
+ </style>
+ <h2 class="st">Problem background</h2>
+ <div class="lead s20">What earlier work does, and what is missing</div>
+ <div class="tb s16">
+  <div class="hd">Earlier work</div><div class="hd">What it does</div><div class="hd">What is missing</div>
+  <div class="c w" data-k="1">Climate and dengue in Dhaka</div><div class="c" data-k="1">Links weather to dengue cases with statistics</div><div class="c miss" data-k="1">No mosquito life cycle</div>
+  <div class="c w" data-k="2">Lab studies of mosquitoes</div><div class="c" data-k="2">Daily swings change single traits</div><div class="c miss" data-k="2">Not a whole city’s mosquitoes over years</div>
+  <div class="c w" data-k="3">Temperature-driven mosquito models</div><div class="c" data-k="3">Use a smooth temperature curve</div><div class="c miss" data-k="3">No day-to-day randomness</div>
+  <div class="c w" data-k="4">Random temperature models</div><div class="c" data-k="4">Seasonal pattern plus a random part, in finance and weather</div><div class="c miss" data-k="4">Not linked to mosquitoes</div>
+  <div class="c w" data-k="5">Neural networks guided by equations</div><div class="c" data-k="5">Add the model equations to training</div><div class="c miss" data-k="5">For mosquitoes, only smooth inputs</div>
+ </div>
+ <div class="ours" data-k="6"><b class="s20">This work</b><span class="s20">A random temperature model fitted to Dhaka drives a stochastic mosquito model, with a MINN that learns the temperature model.</span></div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["bg"]={count:6,show(el,k){
+ el.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('in',+e.dataset.k<=k));
+}};
+</script>

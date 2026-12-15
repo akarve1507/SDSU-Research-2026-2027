@@ -1,0 +1,73 @@
+<section class="slide" id="tb" data-num="6" data-notes="[draft notes, to be written after the slide text is approved]">
+ <style>
+ #tb .st{top:9cqh}
+ #tb .legend{position:absolute;right:6cqw;top:12cqh;display:flex;align-items:center;gap:.8cqw;color:#5f6264}
+ #tb .legend i{display:inline-block;width:2.2cqw;height:2.6cqh;border:.14cqh solid #c9cbcc;background:repeating-linear-gradient(135deg,#e9e9e8 0 .5cqw,#fff .5cqw 1cqw)}
+ #tb .wrap{position:absolute;left:6cqw;width:88cqw;top:22.5cqh}
+ #tb .head,#tb .row,#tb .sec{display:grid;grid-template-columns:28cqw 4.6cqw 4.6cqw 1fr;column-gap:1.4cqw;align-items:center}
+ #tb .head{height:5cqh;color:#5f6264;font-weight:600;border-bottom:.2cqh solid #2D2926}
+ #tb .n{text-align:right}
+ #tb .months{position:relative;height:100%}
+ #tb .months span{position:absolute;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+ #tb .sec{height:4.6cqh;color:#A6192E;font-weight:600;opacity:.25;transition:opacity .35s}
+ #tb .sec.done{opacity:1}
+ #tb .row{height:5.6cqh;border-bottom:.14cqh solid #e2e3e3;opacity:.25;transition:opacity .35s,background .35s;cursor:pointer}
+ #tb .row .nm{display:flex;align-items:baseline;gap:.8cqw;white-space:nowrap}
+ #tb .row .nm .k{color:#A6192E;font-family:"Source Serif 4",Georgia,serif;font-weight:600;min-width:1.2cqw}
+ #tb .row.done{opacity:1}
+ #tb .row.on{opacity:1;background:#FBEFF1}
+ #tb .lane{position:relative;height:56%}
+ #tb .bar{position:absolute;top:0;bottom:0;border-radius:.7cqh;background:#2D2926;transform-origin:left center;transform:scaleX(0);transition:transform .5s ease-out}
+ #tb .row.done .bar,#tb .row.on .bar{transform:scaleX(1)}
+ #tb .row.on .bar{background:#A6192E}
+ #tb .row.past .bar{background:#8A8D8F}
+ #tb .row.past.on .bar{background:#A6192E}
+ #tb .row.tot{border-bottom:none;border-top:.2cqh solid #2D2926;font-weight:600}
+ #tb .row.opt{border-bottom:none}
+ #tb .row.opt .nm{color:#5f6264}
+ #tb .grid{position:absolute;left:calc(28cqw + 4.6cqw + 4.6cqw + 4.2cqw);right:0;top:5cqh;bottom:0;pointer-events:none}
+ #tb .grid i{position:absolute;top:0;bottom:0;width:.12cqw;background:#e2e3e3}
+ #tb .grid .brk{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#e9e9e8 0 .5cqw,#fff .5cqw 1cqw)}
+ @media (prefers-reduced-motion:reduce){#tb *{transition:none!important}}
+ </style>
+ <h2 class="st">Time budget</h2>
+ <div class="legend s16"><i></i>Spring break</div>
+ <div class="wrap">
+  <div class="grid"></div>
+  <div class="head s16"><span>Task</span><span class="n">Weeks</span><span class="n">Hours</span><span class="months"></span></div>
+  <div class="sec s16" data-g="1"><span>Fall 2026, completed</span></div>
+  <div class="row past s20" data-pick="1" data-w="0,4"><span class="nm"><span class="k"></span>Background and literature review</span><span class="n">4</span><span class="n">36</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row past s20" data-pick="1" data-w="4,8"><span class="nm"><span class="k"></span>Temperature model, first version</span><span class="n">4</span><span class="n">36</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="sec s16" data-g="2"><span>Spring 2027, planned</span></div>
+  <div class="row s20" data-pick="2" data-w="15,17"><span class="nm"><span class="k">1</span>Temperature model</span><span class="n">2</span><span class="n">18</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="3" data-w="17,21"><span class="nm"><span class="k">2</span>MINN for temperature</span><span class="n">4</span><span class="n">36</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="4" data-w="21,24"><span class="nm"><span class="k">3</span>Mosquito model</span><span class="n">3</span><span class="n">27</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="5" data-w="24,28" data-split="1"><span class="nm"><span class="k">4</span>Combined models</span><span class="n">3</span><span class="n">27</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="6" data-w="28,31"><span class="nm"><span class="k"></span>Report and presentation</span><span class="n">3</span><span class="n">27</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row tot s20" data-pick="7"><span class="nm"><span class="k"></span>Spring total, 9 hours a week</span><span class="n">15</span><span class="n">135</span><span class="lane"></span></div>
+  <div class="row opt s20" data-pick="7"><span class="nm"><span class="k">5</span>Dengue, if time allows</span><span class="n"></span><span class="n"></span><span class="lane"></span></div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_INIT["tb"]=function(el){
+ if(el._ready)return;el._ready=true;
+ /* 32 calendar weeks from Monday 5 October 2026 to Sunday 16 May 2027; week 15 starts 18 January 2027;
+    week 25 (29 March - 2 April 2027) is spring break */
+ const W=32,pct=w=>(w/W*100)+'%';
+ const starts=[[0,'Oct'],[3.86,'Nov'],[8.14,'Dec'],[12.57,'Jan'],[17,'Feb'],[21,'Mar'],[25.43,'Apr'],[29.86,'May']];
+ let h=starts.filter(([w])=>w>0).map(([w])=>`<i style="left:${pct(w)}"></i>`).join('');
+ h+=`<span class="brk" style="left:${pct(25)};width:${pct(1)}"></span>`;
+ el.querySelector('.grid').innerHTML=h;
+ const lab=starts.map(([w,t],i)=>{const e=i<starts.length-1?starts[i+1][0]:W;return `<span style="left:${pct((w+e)/2)}">${t}</span>`}).join('');
+ el.querySelector('.months').innerHTML=lab;
+ el.querySelectorAll('.row[data-w]').forEach(r=>{const [a,b]=r.dataset.w.split(',').map(Number);const bar=r.querySelector('.bar');
+  if(r.dataset.split){bar.outerHTML=`<span class="bar" style="left:${pct(24)};width:${pct(1)}"></span><span class="bar" style="left:${pct(26)};width:${pct(2)}"></span>`}
+  else{bar.style.left=pct(a);bar.style.width=pct(b-a)}});
+ el.querySelectorAll('[data-pick]').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();window.setSub(+c.dataset.pick)}));
+};
+window.SLIDE_STEPS["tb"]={count:7,show(el,k){
+ el.querySelectorAll('.row').forEach(r=>{const n=+r.dataset.pick;r.classList.toggle('on',n===k&&n<7);r.classList.toggle('done',n<k||(n===7&&k===7))});
+ el.querySelectorAll('.sec').forEach(s=>s.classList.toggle('done',(+s.dataset.g===1&&k>=1)||(+s.dataset.g===2&&k>=2)));
+}};
+</script>

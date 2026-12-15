@@ -1,0 +1,43 @@
+<section class="slide" id="s19" data-num="19" data-notes="[2:00] Step 4: the temperature and mosquito models combined. Method only; no results here.
+- Top row: the step 1 random temperature, hour by hour (seasonal curve + day-to-day randomness + the day-night part), sets the four rates of the step 3 mosquito model at every hour; the output is the predicted mosquito population, aquatic A and adults M, day by day, as a band over many random runs.
+- Bottom row (gray): the same mosquito model driven by the smooth temperature, with no randomness anywhere (smooth seasonal curve, fixed day-night size, no random events).
+- The difference between the two rows is the effect of the day-to-day randomness in temperature, the question of this proposal. We will also change the temperature parameters (for example the size of the random part and of the seasonal wave) one at a time and see how much the mosquito population changes (professor, 10 December, section 7).
+- There are no mosquito counts for Dhaka, so the model predicts the mosquito population (professor, 10 December: the model 'creates' the mosquito data). A comparison with real data comes only through dengue, in step 5, if time allows.
+Sources: research_steps/S04_mosquito/README.md sections 1 and 3 (hourly coupling; smooth run: no randomness anywhere); docs/04_mosquito_model.md section 3; notes/meetings/2026-12-10_professor_meeting_in_person.md sections 2 and 7; data/README.md (no mosquito counts); DECISIONS P34.">
+ <style>
+ #s19 .row{position:absolute;left:0;width:70cqw;display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:stretch;column-gap:1cqw}
+ #s19 .r1{top:2cqh}
+ #s19 .r2{top:22cqh}
+ #s19 .bx{border:.28cqh solid #2D2926;border-radius:.6cqh;padding:1.6cqh 1cqw;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:.5cqh}
+ #s19 .bx b{font-weight:600}
+ #s19 .bx .w{color:#5f6264}
+ #s19 .r2 .bx{border-color:#8A8D8F;color:#5f6264}
+ #s19 .r1 .out{border-color:#A6192E;color:#A6192E}
+ #s19 svg.ar{width:3cqw;height:auto;align-self:center}
+ #s19 .cmp{position:absolute;left:71.5cqw;top:6cqh;height:24cqh;width:16.5cqw;display:flex;align-items:center}
+ #s19 .cmp svg{height:100%;width:2cqw;flex:none}
+ #s19 .cmp span{margin-left:.8cqw}
+ #s19 .none{position:absolute;left:0;right:0;bottom:2cqh;display:flex;align-items:center;gap:1.2cqw}
+ #s19 .none i{flex:none;width:5cqw;height:3.4cqh;border:.28cqh dashed #8A8D8F;border-radius:.4cqh}
+ </style>
+ <h2 class="st">Step 4: the two models combined</h2>
+ <div class="body">
+  <div class="row r1">
+   <div class="bx"><b class="s20">Random temperature</b><span class="s16 w">step 1, hour by hour</span></div>
+   <svg class="ar" viewBox="0 0 48 20"><path d="M2 10H40M32 3l9 7-9 7" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg>
+   <div class="bx"><b class="s20">Mosquito model</b><span class="s16 w">step 3, A and M</span></div>
+   <svg class="ar" viewBox="0 0 48 20"><path d="M2 10H40M32 3l9 7-9 7" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg>
+   <div class="bx out"><b class="s20">Predicted mosquito population</b></div>
+  </div>
+  <div class="row r2">
+   <div class="bx"><b class="s20">Smooth temperature</b><span class="s16">no randomness</span></div>
+   <svg class="ar" viewBox="0 0 48 20"><path d="M2 10H40M32 3l9 7-9 7" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg>
+   <div class="bx"><b class="s20">Same mosquito model</b></div>
+   <svg class="ar" viewBox="0 0 48 20"><path d="M2 10H40M32 3l9 7-9 7" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg>
+   <div class="bx"><b class="s20">Mosquito population</b><span class="s16">smooth</span></div>
+  </div>
+  <div class="cmp"><svg viewBox="0 0 20 100" preserveAspectRatio="none"><path d="M2 2H10V98H2M10 50H18" fill="none" stroke="#2D2926" stroke-width="2" vector-effect="non-scaling-stroke"/></svg><span class="s16">difference = effect of the day-to-day randomness</span></div>
+  <div class="none s20"><span>No mosquito counts for Dhaka: the model predicts the population</span></div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>

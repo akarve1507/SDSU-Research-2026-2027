@@ -1,0 +1,37 @@
+<section class="slide" id="bg" data-num="13" data-notes="[2:30] Problem background
+- The earlier slides showed what is missing. This slide shows what already exists, and what this work takes from each.
+- Mosquito models: temperature-dependent rates for eggs, aquatic stages and adults; temperature is a smooth seasonal and day–night cycle (Vaidya and Wang 2022). We take this mosquito model and its rates.
+- Random temperature models: in finance and weather studies, daily temperature is a seasonal mean plus a random part that is pulled back to it (Alaton et al. 2002; Benth and Šaltytė-Benth 2005). We take this idea and fit it to Dhaka in sin/cos form.
+- Equation-guided neural networks: the model equations are added to the training loss (Raissi et al. 2019); the MINN of our group (Lenz et al. 2027); SPINODE learns random equations through their mean and spread (O’Leary et al. 2022). We build a MINN for the temperature model.
+- In my literature search, these three were never joined: the one mosquito network I found used smooth inputs (Viet Cuong et al. 2024).">
+ <style>
+ #bg .st{top:7cqh}
+ #bg .lead{position:absolute;left:6cqw;top:16.5cqh;color:#5f6264}
+ #bg .row{position:absolute;left:6cqw;width:88cqw;top:24cqh;display:grid;grid-template-columns:repeat(3,1fr);gap:1.8cqw}
+ #bg .card{box-sizing:border-box;border:.3cqh solid #2D2926;border-radius:1.4cqh;background:#fff;display:flex;flex-direction:column;opacity:0;transition:opacity .5s}
+ #bg .card.in{opacity:1}
+ #bg .card .top{padding:2cqh 1.4cqw 1.6cqh;display:flex;flex-direction:column;gap:1cqh}
+ #bg .card .n{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#2D2926}
+ #bg .card .d{color:#5f6264}
+ #bg .card .use{margin-top:auto;padding:1.4cqh 1.4cqw;border-top:.24cqh solid #D5D6D7;background:#FBEFF1;border-radius:0 0 1.2cqh 1.2cqh;color:#2D2926}
+ #bg .card .use b{color:#A6192E;font-weight:600}
+ #bg .join{position:absolute;left:6cqw;width:88cqw;top:67cqh;box-sizing:border-box;padding:1.6cqh 1.6cqw;border-radius:1.2cqh;border:.3cqh solid #A6192E;background:#fff;color:#2D2926;opacity:0;transition:opacity .5s}
+ #bg .join.in{opacity:1}
+ #bg .join b{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#A6192E}
+ @media (prefers-reduced-motion:reduce){#bg *{transition:none!important}}
+ </style>
+ <h2 class="st">Problem background</h2>
+ <div class="lead s20">What already exists, and what this work takes from it</div>
+ <div class="row">
+  <div class="card" data-k="1"><div class="top"><span class="n s20">Mosquito models</span><span class="d s16">Temperature-dependent rates for each life stage, driven by a smooth temperature curve.</span></div><div class="use s16"><b>We take</b> the mosquito model and its rates.</div></div>
+  <div class="card" data-k="2"><div class="top"><span class="n s20">Random temperature models</span><span class="d s16">Used in finance and weather studies. Daily temperature is a seasonal pattern plus a random part pulled back to it.</span></div><div class="use s16"><b>We take</b> this idea and fit it to Dhaka.</div></div>
+  <div class="card" data-k="3"><div class="top"><span class="n s20">Equation-guided neural networks</span><span class="d s16">The model equations are added to training, as in the MINN of our research group.</span></div><div class="use s16"><b>We take</b> the MINN and build one for the temperature model.</div></div>
+ </div>
+ <div class="join s20" data-k="4"><b>This work joins the three.</b> A random temperature model for Dhaka will drive the mosquito model, with a MINN that learns the temperature model.</div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["bg"]={count:4,show(el,k){
+ el.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('in',+e.dataset.k<=k));
+}};
+</script>

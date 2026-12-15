@@ -1,0 +1,50 @@
+<section class="slide" id="s06" data-num="6" data-notes="[2:00] The research question and the gap. 1) Say the question in the title slowly: how does day-to-day randomness in temperature change the mosquito population? 2) Two sketches (shapes only, not data): x axis = time over one year; y axis = daily temperature. Left: a smooth seasonal curve. Right: the same seasons with day-to-day ups and downs, as real daily temperature has. 3) Left: in the temperature-driven mosquito and dengue models we read, temperature enters as a smooth seasonal (and day-night) cycle: Vaidya and Wang 2021, Vaidya, Li and Wang 2018, Taghikhani and Gumel 2018. Trait models such as Mordecai et al. 2017 use the mean temperature. 4) Right: the day-to-day random part (red) is left out of these models. Its effect on the mosquito population has not been measured for Dhaka. 5) This is the gap the proposal fills. Sources: notes/proposal/literature_review.md, rows C1, D1, D2, D4 and 'Previous approaches and what we do differently', group 3.">
+ <h2 class="st">How does day-to-day randomness in temperature change the mosquito population?</h2>
+ <style>
+  #s06 .col{position:absolute;top:12cqh;width:40cqw;display:flex;flex-direction:column;gap:1.2cqh}
+  #s06 .col.l{left:0}#s06 .col.r{left:46cqw}
+  #s06 .col svg{width:40cqw;height:24cqh;display:block}
+  #s06 .h{font-weight:600}
+ </style>
+ <div class="body">
+  <div class="col l">
+   <div class="s20 h">Mosquito models today</div>
+   <svg viewBox="0 0 768 259" aria-label="Sketch: smooth seasonal temperature over one year"><g id="s06L"></g></svg>
+   <div class="s20">Smooth seasonal temperature</div>
+  </div>
+  <div class="col r">
+   <div class="s20 h">Real daily temperature</div>
+   <svg viewBox="0 0 768 259" aria-label="Sketch: seasonal temperature with day-to-day randomness, which is left out of the models"><g id="s06R"></g></svg>
+   <div class="s20"><span class="red">Day-to-day randomness</span>: left out</div>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+(function(){
+ /* sketch only (no data): one year, a smooth seasonal curve and the same curve with day-to-day ups and downs */
+ const NS='http://www.w3.org/2000/svg',X0=60,X1=748,Y0=8,Y1=200;
+ function el(t,a,p){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);p.appendChild(e);return e}
+ const sea=i=>0.5-0.32*Math.cos(2*Math.PI*(i-20)/365);
+ let s=7,x=0;const rnd=()=>(s=(s*16807)%2147483647)/2147483647;
+ const noise=[];for(let i=0;i<365;i++){const g=(rnd()+rnd()+rnd()-1.5);x=0.72*x+0.11*g;noise.push(x)}
+ const X=i=>X0+i/364*(X1-X0),Y=v=>Y1-v*(Y1-Y0);
+ function axes(g){
+  el('path',{d:`M${X0},${Y0} V${Y1} H${X1}`,fill:'none',stroke:'#8A8D8F','stroke-width':2},g);
+  const t1=el('text',{x:X0,y:Y1+46,'font-size':32,fill:'#5f6264'},g);t1.textContent='time (one year)';
+  const t2=el('text',{x:-Y1,y:X0-18,'font-size':32,fill:'#5f6264',transform:'rotate(-90)'},g);t2.textContent='temperature';
+ }
+ const L=document.getElementById('s06L'),R=document.getElementById('s06R');
+ axes(L);axes(R);
+ let d='';for(let i=0;i<365;i++)d+=(i?'L':'M')+X(i).toFixed(1)+','+Y(sea(i)).toFixed(1);
+ el('path',{d,fill:'none',stroke:'#2D2926','stroke-width':4,'stroke-linejoin':'round'},L);
+ el('path',{d,fill:'none',stroke:'#8A8D8F','stroke-width':3,'stroke-dasharray':'8 7'},R);
+ let r='';for(let i=0;i<365;i++)r+=(i?'L':'M')+X(i).toFixed(1)+','+Y(sea(i)+noise[i]).toFixed(1);
+ el('path',{d:r,fill:'none',stroke:'#2D2926','stroke-width':2,'stroke-linejoin':'round'},R);
+ /* mark one day's gap from the seasonal curve in red */
+ let k=0,best=0;for(let i=40;i<330;i++)if(Math.abs(noise[i])>best){best=Math.abs(noise[i]);k=i}
+ const xa=X(k),ya=Y(sea(k)),yb=Y(sea(k)+noise[k]);
+ el('path',{d:`M${xa-10},${ya} H${xa+10} M${xa},${ya} V${yb} M${xa-10},${yb} H${xa+10}`,stroke:'#fff','stroke-width':9,'stroke-linecap':'round',fill:'none'},R);
+ el('path',{d:`M${xa-10},${ya} H${xa+10} M${xa},${ya} V${yb} M${xa-10},${yb} H${xa+10}`,stroke:'#A6192E','stroke-width':4,'stroke-linecap':'round',fill:'none'},R);
+})();
+</script>

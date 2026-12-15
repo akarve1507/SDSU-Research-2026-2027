@@ -1,0 +1,51 @@
+<section class="slide" id="s15" data-num="15" data-notes="[2:30] Step 1: the stochastic temperature model (the two-waves version). The equation builds term by term when the slide opens.
+- T(t) = daily mean temperature in Dhaka, t in days, t = 0 on 1 January 2022.
+- T_m = average, 27.1 °C.
+- Yearly wave: size eps_1 = 4.54 °C, timing phi_1 = 268 days.
+- Half-year wave: size eps_2 = 2.44 °C, timing phi_2 = 126 days. Together the two waves give the seasonal curve; it peaks on day 130 of the year (about 10 May), before the monsoon (S03 results.json).
+- X(t) (red) = the day-to-day randomness: the gap between the real day and the seasonal curve.
+- Second line: dX = -r X dt + sigma dW (an Ornstein-Uhlenbeck process). -r X dt pulls X back to 0, that is back to the seasonal curve, with r = 0.238 per day (half of a warm or cold spell is gone after ln 2 / r = 2.9 days). sigma dW = random kicks, sigma = 1.11 °C per square-root day, dW = Wiener process. One spread for the whole year.
+- How I fitted it: least squares for T_m and the two waves on all three years; then X = data minus seasonal curve, the day-to-day correlation rho of X gives r = -ln rho and sigma from the leftover variation.
+- The day-night part (daily max and min) is fitted the same way in both versions and is used later, hour by hour, in step 4; it averages out in the daily mean.
+- The other version, one wave, has a single yearly sine; it fits the data less well (S03: R squared of the smooth curve 0.649 against 0.836 for two waves).
+Sources: research_steps/S02_temperature_fit/step_code.py (fit_two_waves) and README section 3; figures/S02_temperature_fit/two_waves/results.json, params_all_years (T_m 27.120848, eps_1 4.539565, phi_1 268.390321, eps_2 2.442149, phi_2 125.656785, r 0.237626, sigma 1.114485); research_steps/S03_temperature_check/README (exact step of the Ornstein-Uhlenbeck process); figures/S03_temperature_check/*/results.json (R squared); literature: Alaton et al. 2002.">
+ <style>
+ #s15 .eq{position:absolute;left:0;right:0;display:flex;align-items:flex-start;justify-content:center;gap:.6cqw}
+ #s15 .eq1{top:4cqh}
+ #s15 .eq2{top:31cqh}
+ #s15 .term{display:flex;flex-direction:column;align-items:stretch;gap:1.4cqh}
+ #s15 .term .lb{display:flex;flex-direction:column;align-items:center;text-align:center;color:#2D2926;border-top:.2cqh solid #8A8D8F;padding-top:.9cqh;min-width:9cqw}
+ #s15 .term .lb .v{color:#5f6264}
+ #s15 .term.nolab .lb{visibility:hidden}
+ #s15 .term.red .tx,#s15 .term.red .lb span:first-child{color:#A6192E}
+ #s15 .term.red .lb{border-top-color:#A6192E}
+ #s15 .tx{line-height:1;height:9cqh;display:flex;align-items:center;justify-content:center}
+ #s15 .tx .katex-display{margin:0}
+ #s15 .bld{transition:opacity .45s ease-out,transform .45s ease-out}
+ #s15 .bld.wait{opacity:0;transform:translateY(6px)}
+ @media (prefers-reduced-motion:reduce){#s15 .bld{transition:none}}
+ </style>
+ <h2 class="st">Step 1: the stochastic temperature model</h2>
+ <div class="body s20">
+  <div class="eq eq1">
+   <div class="term nolab bld"><span class="tx" data-tex="T(t)\;=" data-display="1"></span><span class="lb s16"><span>&nbsp;</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="T_m" data-display="1"></span><span class="lb s16"><span>average</span><span class="v">27.1 °C</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="+\;\varepsilon_1\sin\!\Big(\frac{2\pi}{365}(t+\phi_1)\Big)" data-display="1"></span><span class="lb s16"><span>yearly wave</span><span class="v">size 4.54 °C</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="+\;\varepsilon_2\sin\!\Big(\frac{4\pi}{365}(t+\phi_2)\Big)" data-display="1"></span><span class="lb s16"><span>half-year wave</span><span class="v">size 2.44 °C</span></span></div>
+   <div class="term red bld"><span class="tx" data-tex="+\;X(t)" data-display="1"></span><span class="lb s16"><span>day-to-day randomness</span><span class="v">&nbsp;</span></span></div>
+  </div>
+  <div class="eq eq2">
+   <div class="term nolab bld"><span class="tx" data-tex="dX\;=" data-display="1"></span><span class="lb s16"><span>&nbsp;</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="-\,r\,X\,dt" data-display="1"></span><span class="lb s16"><span>pulled back to the seasonal curve</span><span class="v">r = 0.238 per day</span></span></div>
+   <div class="term bld"><span class="tx" data-tex="+\;\sigma\,dW" data-display="1"></span><span class="lb s16"><span>random kicks</span><span class="v">σ = 1.11 °C per √day</span></span></div>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>window.SLIDE_INIT["s15"]=function(el){
+ const parts=[...el.querySelectorAll('.bld')];
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){parts.forEach(p=>p.classList.remove('wait'));return}
+ parts.forEach(p=>p.classList.add('wait'));void el.offsetWidth;
+ clearTimeout(el._t);let i=0;const step=()=>{if(i<parts.length){parts[i++].classList.remove('wait');el._t=setTimeout(step,i===1?250:600)}};
+ el._t=setTimeout(step,700);
+};</script>

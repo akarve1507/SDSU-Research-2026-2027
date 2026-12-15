@@ -1,0 +1,51 @@
+<section class="slide" id="s14" data-num="14" data-notes="[1:30] Data. The picture is a time line: x axis = date, 1 January 2022 to 31 December 2024 (1,096 days); one row per kind of data. The plots of the data themselves were on slide 4.
+- Row 1, daily temperature: daily mean, maximum and minimum, every one of the 1,096 days, no gaps. Source in Anusha's words: historical weather data for Dhaka (the provider is still to be confirmed). The file gives them in °F; I converted them to °C.
+- Row 2, daily dengue hospital admissions reported for Dhaka: source DGHS dengue press releases. 1,088 days have a value; 8 days have none (11 January 2023, 16 February 2023, 18 to 23 July 2024), marked with ticks. Open point for the professor: whether the DGHS Dhaka figure is Dhaka city or the wider Dhaka area.
+- Row 3, mosquito counts: there are none for Dhaka in our data. So the mosquito model will predict the mosquito population (professor, 10 December).
+- 2024 is kept as the test year: for the check on the next slide the model is also fitted without 2024 and tested on it.
+- Steps 1 to 4 use the temperature only; the dengue column is for step 5.
+Sources: figures/S01_data/common/results.json (days, first and last day, no missing temperature, 1,088 days with dengue values) and daily_data.csv (the 8 missing dates); data/README.md (columns, °F, no mosquito counts); research_steps/config/tracks.yaml (test_year 2024); DECISIONS P31 (wording of the sources); notes/meetings/2026-12-10 section 2.">
+ <style>
+ #s14 .tl{position:absolute;inset:0}
+ #s14 .row{position:absolute;left:0;right:0;height:13cqh}
+ #s14 .lab{position:absolute;left:0;top:0;width:31cqw;display:flex;flex-direction:column;gap:.5cqh}
+ #s14 .lab b{font-weight:600}
+ #s14 .lab span{color:#5f6264}
+ #s14 .bar{position:absolute;left:33cqw;right:0;top:1.4cqh;height:2.4cqh}
+ #s14 .rt .bar{background:#2D2926}
+ #s14 .rd .bar{background:#A6192E}
+ #s14 .rm .bar{border:.28cqh dashed #8A8D8F;height:4.6cqh;top:.3cqh;display:flex;align-items:center;justify-content:center;color:#5f6264}
+ #s14 .gap{position:absolute;top:-.3cqh;height:3cqh;background:#fff;min-width:2px}
+ #s14 .tick{position:absolute;top:4.4cqh;width:0;height:0;border-left:.7cqh solid transparent;border-right:.7cqh solid transparent;border-bottom:1.1cqh solid #2D2926;transform:translateX(-50%)}
+ #s14 .miss{position:absolute;top:5.9cqh;white-space:nowrap;transform:translateX(-100%)}
+ #s14 .axis{position:absolute;left:33cqw;right:0;bottom:0;height:7cqh;border-top:.14cqh solid #8A8D8F}
+ #s14 .axis .yr{position:absolute;top:1cqh;transform:translateX(-50%)}
+ #s14 .axis .yt{position:absolute;top:0;width:.14cqh;height:1cqh;background:#8A8D8F}
+ #s14 .test{position:absolute;left:calc(33cqw + (100% - 33cqw) * 730 / 1096);right:0;top:-5.6cqh;border-top:.28cqh solid #5f6264;text-align:center;color:#5f6264;padding-top:.5cqh}
+ #s14 .test::before,#s14 .test::after{content:"";position:absolute;top:-.28cqh;width:.28cqh;height:1.4cqh;background:#5f6264}
+ #s14 .test::before{left:0}#s14 .test::after{right:0}
+ </style>
+ <h2 class="st">Data</h2>
+ <div class="body">
+  <div class="tl">
+   <div class="test s16">2024: test year</div>
+   <div class="row rt" style="top:3cqh"><div class="lab"><b class="s20">Daily temperature (°C)</b><span class="s16">mean, maximum, minimum</span><span class="s16">historical weather data for Dhaka</span></div><div class="bar"></div></div>
+   <div class="row rd" style="top:20cqh"><div class="lab"><b class="s20">Daily dengue hospital admissions</b><span class="s16">reported for Dhaka</span><span class="s16">DGHS dengue press releases</span></div>
+    <div class="bar">
+     <i class="gap" style="left:calc(100% * 375 / 1096);width:calc(100% / 1096)"></i>
+     <i class="gap" style="left:calc(100% * 411 / 1096);width:calc(100% / 1096)"></i>
+     <i class="gap" style="left:calc(100% * 929 / 1096);width:calc(100% * 6 / 1096)"></i>
+     <i class="tick" style="left:calc(100% * 375.5 / 1096)"></i>
+     <i class="tick" style="left:calc(100% * 411.5 / 1096)"></i>
+     <i class="tick" style="left:calc(100% * 932 / 1096)"></i>
+     <span class="miss s16" style="left:calc(100% * 932 / 1096 + 1cqw)">8 days missing</span>
+    </div></div>
+   <div class="row rm" style="top:37cqh"><div class="lab"><b class="s20">Mosquito counts</b></div><div class="bar s20">none</div></div>
+   <div class="axis s16">
+    <i class="yt" style="left:0"></i><i class="yt" style="left:calc(100% * 365 / 1096)"></i><i class="yt" style="left:calc(100% * 730 / 1096)"></i><i class="yt" style="left:calc(100% - .14cqh)"></i>
+    <span class="yr" style="left:calc(100% * 182.5 / 1096)">2022</span><span class="yr" style="left:calc(100% * 547.5 / 1096)">2023</span><span class="yr" style="left:calc(100% * 913 / 1096)">2024</span>
+   </div>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>

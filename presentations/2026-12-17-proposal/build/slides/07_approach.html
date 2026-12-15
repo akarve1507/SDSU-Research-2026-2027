@@ -1,0 +1,51 @@
+<section class="slide" id="s07" data-num="7" data-notes="[2:00] Our approach: four linked steps. The boxes appear in order 1 to 4. 1) Step 1 (top left): a stochastic temperature model for Dhaka: a seasonal part in sin/cos form plus a random part, fitted to the Dhaka daily mean temperatures, 2022 to 2024. 2) Arrow to step 2 (top right): a MINN (Math-model Informed Neural Network) is built for the temperature model of step 1; its loss has a model part and a data part, and there is also a moment version (as in the SPINODE paper). 3) Step 3 (bottom left): a stochastic mosquito model, aquatic stage and adult females, without dengue; no MINN in this step. 4) Step 4 (bottom right): two arrows come in. The temperature from step 1 drives the mosquito model of step 3, and together they give the predicted mosquito population (red). We have no mosquito count data. 5) Each step is explained later in Problem background; dengue would be step 5, only if time allows (see the objectives). Sources: DECISIONS P34 (Anusha's step plan); Abstract slide (same words); docs/00_progress_flowchart.md.">
+ <h2 class="st">Our approach</h2>
+ <style>
+  #s07 .bx{opacity:1;transform:none}
+  #s07.build .bx{opacity:0;transform:translateY(8px)}
+  #s07.build.go .bx{opacity:1;transform:none;transition:opacity .45s ease-out,transform .45s ease-out}
+  #s07.build.go .b2{transition-delay:.45s}#s07.build.go .b3{transition-delay:.9s}#s07.build.go .b4{transition-delay:1.35s}
+  @media (prefers-reduced-motion:reduce){#s07.build .bx{opacity:1;transform:none;transition:none}}
+ </style>
+ <div class="body">
+  <svg viewBox="0 0 1690 616" width="100%" height="100%" role="img" aria-label="Four steps: step 1 stochastic temperature model leads to step 2 MINN for the temperature model; step 1 and step 3 stochastic mosquito model lead to step 4, the combined models, which give the predicted mosquito population">
+   <defs>
+    <marker id="s07a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2D2926"/></marker>
+    <marker id="s07r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#A6192E"/></marker>
+   </defs>
+   <g class="bx b1">
+    <rect x="2" y="30" width="600" height="150" rx="8" fill="#fff" stroke="#2D2926" stroke-width="3"/>
+    <text x="34" y="96" font-size="40" font-family="Source Serif 4, Georgia, serif" font-weight="600" fill="#A6192E">1</text>
+    <text font-size="40" fill="#2D2926"><tspan x="84" y="96">A stochastic temperature</tspan><tspan x="84" y="146">model for Dhaka</tspan></text>
+   </g>
+   <g class="bx b2">
+    <path d="M610,105 H708" fill="none" stroke="#2D2926" stroke-width="3" marker-end="url(#s07a)"/>
+    <rect x="720" y="30" width="600" height="150" rx="8" fill="#fff" stroke="#2D2926" stroke-width="3"/>
+    <text x="752" y="96" font-size="40" font-family="Source Serif 4, Georgia, serif" font-weight="600" fill="#A6192E">2</text>
+    <text font-size="40" fill="#2D2926"><tspan x="802" y="96">A MINN for the</tspan><tspan x="802" y="146">temperature model</tspan></text>
+   </g>
+   <g class="bx b3">
+    <rect x="2" y="436" width="600" height="150" rx="8" fill="#fff" stroke="#2D2926" stroke-width="3"/>
+    <text x="34" y="502" font-size="40" font-family="Source Serif 4, Georgia, serif" font-weight="600" fill="#A6192E">3</text>
+    <text font-size="40" fill="#2D2926"><tspan x="84" y="502">A stochastic mosquito</tspan><tspan x="84" y="552">model, without dengue</tspan></text>
+   </g>
+   <g class="bx b4">
+    <path d="M440,188 L760,424" fill="none" stroke="#2D2926" stroke-width="3" marker-end="url(#s07a)"/>
+    <path d="M610,511 H708" fill="none" stroke="#2D2926" stroke-width="3" marker-end="url(#s07a)"/>
+    <rect x="720" y="436" width="600" height="150" rx="8" fill="#fff" stroke="#2D2926" stroke-width="3"/>
+    <text x="752" y="502" font-size="40" font-family="Source Serif 4, Georgia, serif" font-weight="600" fill="#A6192E">4</text>
+    <text font-size="40" fill="#2D2926"><tspan x="802" y="502">The temperature and</tspan><tspan x="802" y="552">mosquito models combined</tspan></text>
+    <path d="M1328,511 H1400" fill="none" stroke="#A6192E" stroke-width="3" marker-end="url(#s07r)"/>
+    <text font-size="40" font-weight="600" fill="#A6192E"><tspan x="1416" y="477">Predicted</tspan><tspan x="1416" y="527">mosquito</tspan><tspan x="1416" y="577">population</tspan></text>
+   </g>
+  </svg>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_INIT["s07"]=function(el){
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ el.classList.remove('go');el.classList.add('build');void el.offsetWidth;
+ setTimeout(()=>el.classList.add('go'),350);
+};
+</script>

@@ -1,0 +1,72 @@
+<section class="slide" id="tb2" data-num="15" data-notes="[2:00] Preliminary result: the model covers the real data
+- x axis: date, 1 January 2022 to 31 December 2024. y axis: daily mean temperature (°C).
+- Gray band: the model’s 95% band. I simulated 200 random paths of the daily mean temperature with the fitted model, and for each day took the middle 95% of the paths. The band shown is from one random seed.
+- Black line: the real daily mean temperature.
+- 93.2% of the 1,096 real days fall inside the band, averaged over 20 random seeds (standard deviation 0.34 percentage points), close to the expected 95%.
+- Limit: the band is wide, and it bulges near early April and early October, where sin(theta_m) is close to zero.
+- This is step 1, the preliminary work. Steps 2 to 4 come next.
+- If asked why the band bulges in early April and early October: the equation divides by sin(theta_m), which is close to zero there; in simulation |sin(theta_m)| is kept at 0.1 or more.
+- If asked why 93.2% and not 95%: it is close; on some days the model band is slightly too narrow.">
+ <style>
+ #tb2 .chart{position:absolute;left:0;right:0;top:-3cqh;height:44cqh}
+ #tb2 canvas{position:absolute;inset:0;width:100%;height:100%}
+ #tb2 .take{position:absolute;left:0;right:0;bottom:-2cqh;display:flex;flex-direction:column;gap:1cqh}
+ #tb2 .take .big{display:flex;align-items:baseline;gap:1.4cqw}
+ #tb2 .take .num{color:#A6192E;font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+ #tb2 .take .lim{color:#5f6264}
+ #tb2 .bld{transition:opacity .5s ease-out,transform .5s ease-out}
+ #tb2 .bld.wait{opacity:0;transform:translateY(6px)}
+ @media (prefers-reduced-motion:reduce){#tb2 .bld{transition:none}}
+ </style>
+ <style>#tb2 .st{top:7cqh;width:90cqw;white-space:nowrap}</style>
+ <h2 class="st">Preliminary result: checking the model</h2>
+ <div class="body">
+  <div class="chart"><canvas></canvas></div>
+  <div class="take bld">
+   <div class="big"><span class="num s40">93.2%</span><span class="s20">of real days fall inside the model’s 95% band</span></div>
+   <div class="lim s16">The band is widest near early April and early October.</div>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>window.SLIDE_INIT["tb2"]=function(el){
+ const D=window.D,cv=el.querySelector('canvas'),take=el.querySelector('.take'),stage=el.closest('.stage');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const N=D.temp.length,lo=D.band95.lo,hi=D.band95.hi;
+ let t0=0;cancelAnimationFrame(el._raf);clearTimeout(el._t);
+ function frame(ts){
+  if(!t0)t0=ts;const t=reduce?99:(ts-t0)/1000;
+  const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1,SH=stage.getBoundingClientRect().height;
+  if(cv.width!==Math.round(r.width*dp)||cv.height!==Math.round(r.height*dp)){cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp)}
+  const g=cv.getContext('2d');g.setTransform(dp,0,0,dp,0,0);const W=r.width,H=r.height;g.clearRect(0,0,W,H);
+  const f16=(2.97*SH/100).toFixed(1)+'px "Source Sans 3",sans-serif';
+  const x0=.055*W,x1=W,y0=.13*H,y1=.84*H,X=i=>x0+i/(N-1)*(x1-x0),Y=v=>y1-(v-12)/(40-12)*(y1-y0);
+  g.font=f16;g.lineWidth=1;
+  /* y axis: grid lines and labels */
+  g.fillStyle='#5f6264';g.strokeStyle='rgba(45,41,38,0.14)';g.textAlign='right';g.textBaseline='middle';
+  [15,20,25,30,35,40].forEach(v=>{const y=Y(v);g.fillText(String(v),x0-.012*W,y);g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke()});
+  g.textAlign='left';g.textBaseline='top';g.fillText('Daily mean temperature (°C)',x0-.045*W,0);
+  /* x axis: year boundaries and labels */
+  g.strokeStyle='#8A8D8F';g.beginPath();g.moveTo(x0,y1);g.lineTo(x1,y1);[0,365,730,N-1].forEach(d=>{g.moveTo(X(d),y1);g.lineTo(X(d),y1+.025*H)});g.stroke();
+  g.textAlign='center';g.textBaseline='top';[['2022',182],['2023',547],['2024',913]].forEach(([l,d])=>g.fillText(l,X(d),y1+.035*H));
+  g.textAlign='right';g.fillText('Date',x1,y1+.035*H);
+  /* legend, top right */
+  const ly=.035*H,lx=x1;g.textBaseline='middle';g.textAlign='right';
+  const w1=g.measureText("model's 95% band").width,w2=g.measureText('real daily mean').width,sw=.03*W,gap=.012*W;
+  g.fillStyle='#2D2926';g.fillText("model's 95% band",lx,ly);g.fillStyle='rgba(138,141,143,0.38)';g.fillRect(lx-w1-gap-sw,ly-.022*H,sw,.044*H);
+  const lx2=lx-w1-gap-sw-.03*W;g.fillStyle='#2D2926';g.fillText('real daily mean',lx2,ly);
+  g.strokeStyle='#2D2926';g.lineWidth=2;g.beginPath();g.moveTo(lx2-w2-gap-sw,ly);g.lineTo(lx2-w2-gap,ly);g.stroke();
+  /* 1: band fades in */
+  const a=Math.max(0,Math.min(1,(t-.6)/.5));
+  if(a>0){g.globalAlpha=a;g.fillStyle='rgba(138,141,143,0.38)';g.beginPath();
+   for(let i=0;i<N;i++){const y=Y(hi[i]);i?g.lineTo(X(i),y):g.moveTo(X(i),y)}for(let i=N-1;i>=0;i--)g.lineTo(X(i),Y(lo[i]));g.closePath();g.fill();g.globalAlpha=1}
+  /* 2: the real data draw from left to right in 1.5 s */
+  const p=Math.max(0,Math.min(1,(t-1.2)/1.5)),lim=Math.floor(p*(N-1));
+  if(p>0){g.strokeStyle='#2D2926';g.lineWidth=1.3;g.lineJoin='round';g.beginPath();for(let i=0;i<=lim;i++){const y=Y(D.temp[i]);i?g.lineTo(X(i),y):g.moveTo(X(i),y)}g.stroke()}
+  if(t>2.8)take.classList.remove('wait');
+  if(t<3.4&&el.classList.contains('on'))el._raf=requestAnimationFrame(frame);
+ }
+ if(!reduce)take.classList.add('wait');else take.classList.remove('wait');
+ el._raf=requestAnimationFrame(frame);
+ if(!el._ro){el._ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(el._w===undefined||w===el._w){el._w=w;return}el._w=w;if(el.classList.contains('on')){t0=0;cancelAnimationFrame(el._raf);take.classList.remove('wait');el._raf=requestAnimationFrame(ts=>{t0=ts-99000;frame(ts)})}});el._ro.observe(cv)}
+};</script>

@@ -1,0 +1,44 @@
+<section class="slide" id="sw" data-num="4" data-notes="[draft notes, to be written after the slide text is approved]">
+ <style>
+ #sw .grid{position:absolute;left:6cqw;width:88cqw;top:27cqh;height:50cqh;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:3.2cqw}
+ #sw .col{display:flex;flex-direction:column;gap:1.4cqh;opacity:0;transform:translateY(2cqh);transition:opacity .45s ease-out,transform .45s ease-out}
+ #sw .col.in{opacity:1;transform:none}
+ #sw .job{display:flex;align-items:baseline;gap:.7cqw;color:#2D2926;font-weight:600;border-bottom:.3cqh solid #2D2926;padding-bottom:1cqh}
+ #sw .job .n{font-family:"Source Serif 4",Georgia,serif;color:#A6192E}
+ #sw .tile{position:relative;border-radius:1.2cqh;padding:1.3cqh 1.1cqw 1.4cqh;background:#F4F4F3;display:flex;flex-direction:column;gap:.5cqh;overflow:hidden}
+ #sw .tile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.55cqw;background:var(--c)}
+ #sw .tile .nm{font-weight:600;color:#2D2926}
+ #sw .tile .what{color:#5f6264;line-height:1.2}
+ #sw .loop{position:absolute;left:6cqw;width:88cqw;top:81cqh;height:6cqh;opacity:0;transition:opacity .5s ease-out}
+ #sw .loop.in{opacity:1}
+ #sw .loop svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+ #sw .loop .lab{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:#fff;padding:0 1.4cqw;color:#A6192E;font-weight:600;white-space:nowrap}
+ @media (prefers-reduced-motion:reduce){#sw .col,#sw .loop{transition:none}}
+ </style>
+ <h2 class="st">Software methodology</h2>
+ <div class="grid">
+  <div class="col"><div class="job s20"><span class="n">1</span>Code</div>
+   <div class="tile" style="--c:#3B6EA5"><span class="nm s20">Python</span><span class="what s16">all the code</span></div>
+   <div class="tile" style="--c:#E07A1F"><span class="nm s20">Jupyter</span><span class="what s16">one notebook per step</span></div>
+   <div class="tile" style="--c:#F2A900"><span class="nm s20">Google Colab</span><span class="what s16">runs in the browser</span></div></div>
+  <div class="col"><div class="job s20"><span class="n">2</span>Models</div>
+   <div class="tile" style="--c:#150458"><span class="nm s20">pandas</span><span class="what s16">reads the data</span></div>
+   <div class="tile" style="--c:#4D77CF"><span class="nm s20">NumPy</span><span class="what s16">fits and simulates</span></div>
+   <div class="tile" style="--c:#8CAAE6"><span class="nm s20">SciPy</span><span class="what s16">statistical tests</span></div></div>
+  <div class="col"><div class="job s20"><span class="n">3</span>MINN</div>
+   <div class="tile" style="--c:#EE4C2C"><span class="nm s20">PyTorch</span><span class="what s16">trains the MINN</span></div></div>
+  <div class="col"><div class="job s20"><span class="n">4</span>Figures</div>
+   <div class="tile" style="--c:#11557C"><span class="nm s20">Matplotlib</span><span class="what s16">all the figures</span></div></div>
+  <div class="col"><div class="job s20"><span class="n">5</span>Save</div>
+   <div class="tile" style="--c:#F05032"><span class="nm s20">Git</span><span class="what s16">saves every change</span></div>
+   <div class="tile" style="--c:#2D2926"><span class="nm s20">GitHub</span><span class="what s16">shares the work</span></div></div>
+ </div>
+ <div class="loop"><svg viewBox="0 0 880 80" preserveAspectRatio="none"><path d="M60 10V40H820V10" fill="none" stroke="#A6192E" stroke-width="2.4" stroke-dasharray="7 6"/><path d="M52 18l8-10 8 10" fill="none" stroke="#A6192E" stroke-width="2.4"/></svg><span class="lab s20">repeated for each step, 1 to 4</span></div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["sw"]={count:6,show(el,k){
+ el.querySelectorAll('.col').forEach((c,i)=>c.classList.toggle('in',i<k));
+ el.querySelector('.loop').classList.toggle('in',k>=6);
+}};
+</script>

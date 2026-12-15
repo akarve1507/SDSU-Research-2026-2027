@@ -1,0 +1,32 @@
+<section class="slide" id="s13" data-num="13" data-notes="[2:00] Previous approaches and ours. Read each row left to right: what the group of studies does, and what it leaves out.
+1. Statistical climate-dengue studies in Dhaka (Sharmin 2015, Islam 2018, Rahman 2020, Islam 2021, Hasan 2024): regression or ARIMA between weather and dengue counts; no mosquito mechanism.
+2. Temperature and mosquito biology (Mordecai 2017, Lambrechts 2011, Carrington 2013, Liu-Helmersson 2014): in the lab, fluctuations change mosquito traits; the models mostly use constant or mean temperature.
+3. Temperature-driven models, mosquito and dengue (Vaidya and Wang 2021, Vaidya et al. 2018, El Moustaid and Johnson 2019, Taghikhani and Gumel 2018): temperature enters as a smooth seasonal (and day-night) cycle; no random day-to-day part.
+4. Stochastic temperature models (Alaton 2002, Benth 2005): random daily temperature for finance and weather; not used to drive a mosquito model.
+5. Neural networks with equations (Raissi 2019, Lu 2021, Lenz 2026, Viet Cuong 2024, O'Leary 2022): PINN and MINN; applied to mosquitoes only with smooth (deterministic) inputs.
+Ours (red row): a random daily temperature model for Dhaka drives the mosquito model, and a MINN is built for the temperature model (steps 1 to 4).
+Source: notes/proposal/literature_review.md, section 'Previous approaches and what we do differently', and DECISIONS P34 for the step plan (MINN only for the temperature model).">
+ <style>
+ #s13 table{position:absolute;inset:0;width:100%;border-collapse:collapse;table-layout:fixed}
+ #s13 th{font-weight:600;color:#5f6264;text-align:left;padding:0 1.2cqw 1.2cqh 0;border-bottom:.28cqh solid #2D2926}
+ #s13 td{padding:1.1cqh 1.2cqw 1.15cqh 0;border-bottom:.14cqh solid #c9cbcc;vertical-align:top}
+ #s13 col.a{width:36%}#s13 col.b{width:30%}#s13 col.c{width:34%}
+ #s13 tr.ours td{border-bottom:none;padding-top:1.8cqh;color:#A6192E;font-weight:600}
+ </style>
+ <h2 class="st">Previous approaches and ours</h2>
+ <div class="body">
+  <table class="s20">
+   <colgroup><col class="a"><col class="b"><col class="c"></colgroup>
+   <thead class="s16"><tr><th>Previous work</th><th>What they do</th><th>What is missing</th></tr></thead>
+   <tbody>
+    <tr><td>Climate and dengue in Dhaka</td><td>Statistics on case counts</td><td>No mosquitoes</td></tr>
+    <tr><td>Temperature and mosquito biology</td><td>Fluctuations change traits</td><td>Models mostly use the mean</td></tr>
+    <tr><td>Temperature-driven models</td><td>Smooth seasonal curve</td><td>No day-to-day randomness</td></tr>
+    <tr><td>Stochastic temperature models</td><td>Random daily temperature</td><td>Not linked to mosquitoes</td></tr>
+    <tr><td>Neural networks with equations</td><td>PINN, MINN</td><td>Mosquitoes: smooth inputs only</td></tr>
+    <tr class="ours"><td>Ours</td><td colspan="2">Random daily temperature drives a mosquito model; MINN for the temperature model</td></tr>
+   </tbody>
+  </table>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>

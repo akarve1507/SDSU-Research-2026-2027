@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposal opening: Dhaka comes alive</title>
+<meta name="claude:search" content="The opening of a research proposal talk on dengue in Dhaka. A map of Dhaka city glows on a dark slate stage while a large date ticks from January 2022 to December 2024. The city tints from cool to warm with each day's real temperature, and red dots appear and fade inside it, one for every ten reported dengue cases, swelling into the 2023 wave. A thin timeline at the bottom draws temperature and cases in step. It ends on the total, a question, and the title.">
+__STYLE__
+<style>
+:root{--night:#121A21;--ink:#ECE8E1;--mist:#7F8A93;--red:#A6192E;--dot:#E0475C;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:#0c1116;overflow:hidden}
+body{font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink)}
+.stage{position:absolute;inset:0;margin:auto;width:min(100vw,177.78vh);height:min(56.25vw,100vh);background:var(--night);container-type:size;overflow:hidden}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+.t{position:absolute;opacity:0;transform:translateY(8px);transition:opacity 1s ease-out,transform 1s ease-out;pointer-events:none}
+.t.on{opacity:1;transform:none}
+.serif{font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+#clock{left:7cqw;top:12cqh}
+#date{font-size:7.4cqh;line-height:1;font-variant-numeric:tabular-nums lining-nums;letter-spacing:-.01em}
+#temp{margin-top:2.2cqh;font-size:2.6cqh;color:var(--mist)}
+#temp b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums}
+#legend{left:7cqw;top:44cqh;width:34cqw;font-size:2cqh;line-height:1.5;color:var(--mist)}
+#legend p{margin:0 0 1.6cqh;display:flex;gap:1cqw;align-items:baseline}
+#legend i{flex:none;display:inline-block;width:1.1cqh;height:1.1cqh;border-radius:50%;background:var(--dot);box-shadow:0 0 6px rgba(224,71,92,.6);transform:translateY(-.1cqh)}
+#legend i.sq{border-radius:2px;background:linear-gradient(90deg,#284A68,#68485C,#BA7C3A);box-shadow:none;width:2.4cqh}
+#total{left:7cqw;top:12cqh;width:40cqw;font-size:5.6cqh;line-height:1.12}
+#total small{display:block;margin-top:2cqh;font-family:"Source Sans 3",sans-serif;font-weight:400;font-size:2.4cqh;color:var(--mist);line-height:1.4}
+#question{left:7cqw;top:46cqh;width:38cqw;font-size:4.6cqh;line-height:1.15}
+#title{left:7cqw;top:20cqh;width:62cqw}
+#title h1{margin:0;font-size:7cqh;line-height:1.08}
+#title p{margin:3cqh 0 0;font-size:2.7cqh;line-height:1.4;color:#c9c5be;max-width:52cqw}
+#title .who{margin-top:5.5cqh;font-size:2.2cqh;line-height:1.65;color:#c9c5be}
+#title .who b{display:block;font-weight:600;color:var(--ink)}#title .who span{display:block;color:var(--mist)}
+#hint{position:absolute;right:4cqw;bottom:2.6cqh;font-size:1.7cqh;color:#3d4a55;transition:opacity 1s}
+@media (prefers-reduced-motion:reduce){.t{transition:none}}
+</style></head><body>
+<div class="stage" id="stage"><canvas id="cv"></canvas>
+<div class="t" id="clock"><div class="serif" id="date">1 January 2022</div><div id="temp"><b id="tv">–</b> °C daily mean</div></div>
+<div class="t" id="legend"><p><i></i><span>One dot for every 10 reported dengue cases that week. Dots are placed at random: the data give the city total, not where people lived.</span></p><p><i class="sq"></i><span>The city's colour is that day's mean temperature, from cool to warm.</span></p></div>
+<div class="t serif" id="total">__TOTAL__ reported dengue cases in Dhaka in three years<small>1 January 2022 to 31 December 2024</small></div>
+<div class="t serif" id="question">Can we see the next wave coming before it arrives?</div>
+<div class="t" id="title"><h1 class="serif">Predicting dengue risk in Dhaka from a random temperature model</h1><p>Random temperature, temperature-driven mosquitoes and math-model-informed neural networks</p>
+<div class="who"><b>Anusha A. Karve</b>Advisor: Prof. Naveen K. Vaidya<span>COMP 797 project proposal, San Diego State University, 17 December 2026</span></div></div>
+<div id="hint">→ to begin, space to pause</div>
+</div>
+<script>
+{
+const D=__DATA__;
+const N=D.temp.length, WEEK=new Array(Math.ceil(N/7)).fill(null);
+D.weekly.forEach(([last,v])=>{WEEK[Math.floor(last/7)]=v});
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const stage=document.getElementById('stage'),cv=document.getElementById('cv'),cx=cv.getContext('2d');
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const day0=Date.UTC(2022,0,1);
+const fmtDate=d=>{const t=new Date(day0+Math.floor(d)*864e5);return `${t.getUTCDate()} ${MONTHS[t.getUTCMonth()]} ${t.getUTCFullYear()}`};
+let W,H,paths=[],pool=[],box;
+const COS=Math.cos(23.78*Math.PI/180);
+function layout(){
+ const r=stage.getBoundingClientRect(),dp=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*dp;cv.height=H*dp;cx.setTransform(dp,0,0,dp,0,0);
+ let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;const rings=[];
+ D.map.features.forEach(f=>{const g=f.geometry,ps=g.type==='MultiPolygon'?g.coordinates:[g.coordinates];const rs=[];ps.forEach(p=>p.forEach(r=>{rs.push(r);r.forEach(([x,y])=>{x*=COS;x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)})}));rings.push(rs)});
+ const bx=[.50*W,.07*H,.93*W,.80*H],s=Math.min((bx[2]-bx[0])/(x1-x0),(bx[3]-bx[1])/(y1-y0)),ox=(bx[0]+bx[2])/2-(x0+x1)/2*s,oy=(bx[1]+bx[3])/2+(y0+y1)/2*s;
+ box=[ox+x0*s,oy-y1*s,ox+x1*s,oy-y0*s];
+ paths=rings.map(rs=>{const p=new Path2D();rs.forEach(r=>{r.forEach(([x,y],i)=>{const X=ox+x*COS*s,Y=oy-y*s;i?p.lineTo(X,Y):p.moveTo(X,Y)});p.closePath()});return p});
+ const tc=document.createElement('canvas').getContext('2d');pool=[];let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+ while(pool.length<2400){const x=box[0]+rnd()*(box[2]-box[0]),y=box[1]+rnd()*(box[3]-box[1]);if(paths.some(p=>tc.isPointInPath(p,x,y)))pool.push([x,y])}
+}
+/* state */
+let beat=0,day=0,playing=false,lastTs=0,reveal=0,revealT0=0,mapDim=0,mapDimTarget=0,dots=[],spawnSeed=3;
+const SPEED=30;           /* days per second: three years in about 37 s */
+const LIFE=9,FIN=1.5,FOUT=2.5;
+const rnd2=()=>(spawnSeed=(spawnSeed*48271)%2147483647)/2147483647;
+const mix=(a,b,t)=>a.map((v,i)=>Math.round(v+(b[i]-v)*t));
+const COOL=[40,74,104],MID=[104,72,92],WARM=[186,124,58];
+function tempAt(d){return D.temp[Math.min(N-1,Math.floor(d))]}
+function step(dt){ /* dt in days */
+ if(!playing)return;day=Math.min(N-1,day+dt);
+ const w=WEEK[Math.floor(day/7)],target=w==null?null:Math.round(w/10);
+ dots.forEach(o=>o.age+=dt);dots=dots.filter(o=>o.age<LIFE);
+ if(target!=null){let need=target-dots.length;const cap=Math.max(2,Math.ceil(target*dt/2));while(need-->0&&cap>0){const p=pool[Math.floor(rnd2()*pool.length)];dots.push({x:p[0],y:p[1],age:rnd2()*-1,j:rnd2()*6.28});if(dots.length>=target)break}}
+ if(day>=N-1){playing=false;setTimeout(()=>go(2),900)}
+}
+function draw(ts){
+ const dt=lastTs?Math.min(.05,(ts-lastTs)/1000):0;lastTs=ts;step(dt*SPEED);
+ mapDim+=(mapDimTarget-mapDim)*Math.min(1,dt*2.2);
+ cx.clearRect(0,0,W,H);
+ /* city */
+ const T=tempAt(day),k=Math.max(0,Math.min(1,(T-14)/20)),c=beat<1?COOL:k<.5?mix(COOL,MID,k*2):mix(MID,WARM,(k-.5)*2);
+ const rv=reduce?1:Math.min(1,(ts-revealT0)/2600);
+ const vis=Math.round(rv*paths.length);
+ cx.save();cx.globalAlpha=1-mapDim*.72;
+ for(let i=0;i<vis;i++){cx.fillStyle=`rgba(${c[0]},${c[1]},${c[2]},${beat>=1?.55:.25})`;cx.fill(paths[i]);cx.strokeStyle='rgba(236,232,225,0.13)';cx.lineWidth=.8;cx.stroke(paths[i])}
+ /* dots */
+ cx.globalCompositeOperation='lighter';
+ dots.forEach(o=>{const a=o.age<0?0:o.age<FIN?o.age/FIN:o.age>LIFE-FOUT?(LIFE-o.age)/FOUT:1;if(a<=0)return;
+  const x=o.x+Math.sin(o.j+o.age*.7)*1.6,y=o.y+Math.cos(o.j+o.age*.5)*1.6;
+  cx.fillStyle=`rgba(224,71,92,${.10*a})`;cx.beginPath();cx.arc(x,y,4.2,0,6.283);cx.fill();
+  cx.fillStyle=`rgba(240,110,125,${.85*a})`;cx.beginPath();cx.arc(x,y,1.35,0,6.283);cx.fill()});
+ cx.restore();
+ /* timeline */
+ if(beat>=1){const x0=.07*W,x1=.93*W,yt=.855*H,yc=.95*H,X=i=>x0+i/(N-1)*(x1-x0),lim=Math.floor(day);
+  cx.save();cx.globalAlpha=1-mapDim*.6;cx.lineWidth=1;cx.strokeStyle='rgba(127,138,147,0.55)';cx.beginPath();
+  for(let i=0;i<=lim;i++){const y=yt-(D.temp[i]-14)/20*(.05*H);i?cx.lineTo(X(i),y):cx.moveTo(X(i),y)}cx.stroke();
+  cx.strokeStyle='rgba(224,71,92,0.9)';cx.lineWidth=1.4;cx.beginPath();let pen=false;
+  D.weekly.forEach(([i,v])=>{if(i>lim)return;if(v==null){pen=false;return}const y=yc-v/8100*(.07*H);pen?cx.lineTo(X(i),y):cx.moveTo(X(i),y);pen=true});cx.stroke();
+  cx.fillStyle='#5d6a74';cx.font=`${Math.round(H*.016)}px "Source Sans 3",sans-serif`;cx.textBaseline='bottom';
+  cx.textAlign='left';cx.fillText('Daily mean temperature',x0,yt-.055*H);cx.fillText('Reported dengue cases per week',x0,yc-.075*H);
+  cx.textAlign='center';cx.textBaseline='top';[['2022',182],['2023',547],['2024',912]].forEach(([l,d])=>cx.fillText(l,X(d),yc+.008*H));
+  [365,730].forEach(d=>{cx.fillRect(X(d)-.5,yc+.002*H,1,.006*H)});
+  if(playing||day<N-1){cx.fillStyle='rgba(236,232,225,0.35)';cx.fillRect(X(day)-.5,yt-.045*H,1,yc-yt+.045*H)}
+  cx.restore()}
+ /* text */
+ if(beat>=1){document.getElementById('date').textContent=fmtDate(day);document.getElementById('tv').textContent=T.toFixed(1)}
+ requestAnimationFrame(draw)}
+const show=ids=>document.querySelectorAll('.t').forEach(e=>e.classList.toggle('on',ids.includes(e.id)));
+function go(b){if(b<0||b>4)return;beat=b;document.getElementById('hint').style.opacity=b===0?1:0;
+ if(b===0){day=0;dots=[];playing=false;mapDimTarget=0;show(['clock']);document.getElementById('date').textContent='1 January 2022';document.getElementById('tv').textContent=D.temp[0].toFixed(1)}
+ if(b===1){if(reduce){day=N-1;playing=false}else{playing=true}mapDimTarget=0;show(['clock','legend'])}
+ if(b===2){playing=false;day=N-1;mapDimTarget=.35;show(['total'])}
+ if(b===3){mapDimTarget=.35;show(['total','question'])}
+ if(b===4){mapDimTarget=1;show(['title'])}}
+function next(){if(beat===1&&playing){playing=false;day=N-1;go(2);return}go(beat+1)}
+document.addEventListener('keydown',e=>{
+ if(e.key===' '){e.preventDefault();if(beat===1&&day<N-1)playing=!playing;else next();return}
+ if(['ArrowRight','PageDown'].includes(e.key)){e.preventDefault();next()}
+ if(['ArrowLeft','PageUp'].includes(e.key)){e.preventDefault();go(beat===2||beat===1?0:beat-1)}});
+stage.addEventListener('click',next);
+new ResizeObserver(()=>{layout()}).observe(stage);
+document.fonts.ready.then(()=>{layout();revealT0=performance.now();go(0);requestAnimationFrame(draw)});
+}
+</script></body></html>

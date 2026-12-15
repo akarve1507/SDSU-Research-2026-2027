@@ -1,0 +1,65 @@
+<section class="slide" id="s17" data-num="17" data-notes="[2:30] Step 2: a MINN (Math-model Informed Neural Network) for the step 1 temperature model. Method only; we will build it in the semester. The picture is a diagram, not a result.
+Top row, the MINN:
+- The network takes time t and gives the predicted temperature T-hat(t). (In the code the input is the start day, its temperature and the time ahead; the output is the temperature at that time.)
+- Loss = model part + data part (the professor's form, 7 December).
+- Model part: from the network's output we calculate its derivative dT-hat/dt and ask it to obey the step 1 equation: (dT-hat/dt minus f)^2, where f is the right-hand side of the step 1 model without the random kick (for two waves: the change of the seasonal curve minus r times the gap to it). A perfect network makes this zero, so the network is trained by the model itself.
+- Data part: (T-hat(t_i) minus T_i)^2, the gap to the real daily mean T_i.
+Bottom row, the moment version (professor, 10 December; O'Leary, Paulson and Mesbah 2022, SPINODE):
+- With randomness there is no single solution path, so the network gives the mean m(t) and the spread v(t) (variance) of the temperature instead.
+- We run the step 1 model many times with its random kicks (gray lines, a sketch) and take their mean and variance; the loss is the gap between the network's moments and these: (m minus mean of runs)^2 + (v minus variance of runs)^2.
+- 95% band from the network = m plus or minus 1.96 times the square root of v.
+How it will be checked (DECISIONS C7, C8): against the exact mean and spread of the model, error line and t-test, and against the real data.
+Sources: notes/meetings/2026-12-07_professor_meeting_MINN.md; notes/meetings/2026-12-10_professor_meeting_in_person.md section 3; research_steps/S07_minn_temperature/README.md section 3 (Part A and Part B method 2); docs/09 and docs/11; references/LearyMesbah_SPINODE_arXiv2022.pdf; Lenz et al. 2026 (MINN).">
+ <style>
+ #s17 .row{position:absolute;left:0;right:0;display:flex;align-items:center;gap:1.2cqw}
+ #s17 .r1{top:0;height:24cqh}
+ #s17 .r2{top:33cqh;height:24cqh}
+ #s17 .hd{position:absolute;left:0;top:28.5cqh;color:#5f6264;border-top:.14cqh solid #c9cbcc;width:100%;padding-top:.8cqh}
+ #s17 .bx{border:.28cqh solid #2D2926;border-radius:.6cqh;padding:1.4cqh 1.2cqw;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.4cqh;flex:none}
+ #s17 .bx .w{color:#5f6264}
+ #s17 svg.net{height:17cqh;width:auto;flex:none}
+ #s17 svg.ar{width:3.2cqw;height:auto;flex:none}
+ #s17 .loss{display:flex;flex-direction:column;gap:1.6cqh;margin-left:1cqw;flex:1}
+ #s17 .loss .eqh{font-weight:600}
+ #s17 .part{display:flex;align-items:center;gap:1.2cqw}
+ #s17 .part .w{color:#5f6264}
+ #s17 svg.fan{height:17cqh;width:auto;flex:none}
+ #s17 .katex-display{margin:0}
+ </style>
+ <h2 class="st">Step 2: MINN for the temperature model</h2>
+ <div class="body">
+  <div class="row r1">
+   <div class="bx s20"><span data-tex="t"></span><span class="w s16">time</span></div>
+   <svg class="ar" viewBox="0 0 48 20"><path d="M2 10H40M32 3l9 7-9 7" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg>
+   <svg class="net" viewBox="0 0 150 110" aria-label="neural network"><g stroke="#8A8D8F" stroke-width="1"><path d="M12 55L57 16M12 55L57 42M12 55L57 68M12 55L57 94M57 16L93 16M57 16L93 42M57 16L93 68M57 16L93 94M57 42L93 16M57 42L93 42M57 42L93 68M57 42L93 94M57 68L93 16M57 68L93 42M57 68L93 68M57 68L93 94M57 94L93 16M57 94L93 42M57 94L93 68M57 94L93 94M93 16L138 55M93 42L138 55M93 68L138 55M93 94L138 55"/></g><g fill="#fff" stroke="#2D2926" stroke-width="2"><circle cx="12" cy="55" r="7"/><circle cx="57" cy="16" r="7"/><circle cx="57" cy="42" r="7"/><circle cx="57" cy="68" r="7"/><circle cx="57" cy="94" r="7"/><circle cx="93" cy="16" r="7"/><circle cx="93" cy="42" r="7"/><circle cx="93" cy="68" r="7"/><circle cx="93" cy="94" r="7"/><circle cx="138" cy="55" r="7"/></g></svg>
+   <svg class="ar" viewBox="0 0 48 20"><path d="M2 10H40M32 3l9 7-9 7" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg>
+   <div class="bx s20"><span data-tex="\hat T(t)"></span><span class="w s16">predicted temperature</span></div>
+   <div class="loss s20">
+    <span class="eqh">Loss = model part + data part</span>
+    <div class="part"><span data-tex="\Big(\frac{d\hat T}{dt}-f\big(t,\hat T\big)\Big)^2"></span><span class="w s16">obeys the step 1 model</span></div>
+    <div class="part"><span data-tex="\big(\hat T(t_i)-T_i\big)^2"></span><span class="w s16">close to the real daily mean</span></div>
+   </div>
+  </div>
+  <div class="hd s16">Moment version: mean and spread, as in SPINODE</div>
+  <div class="row r2">
+   <svg class="net" viewBox="0 0 150 110" aria-label="neural network"><g stroke="#8A8D8F" stroke-width="1"><path d="M12 55L57 16M12 55L57 42M12 55L57 68M12 55L57 94M57 16L93 16M57 16L93 42M57 16L93 68M57 16L93 94M57 42L93 16M57 42L93 42M57 42L93 68M57 42L93 94M57 68L93 16M57 68L93 42M57 68L93 68M57 68L93 94M57 94L93 16M57 94L93 42M57 94L93 68M57 94L93 94M93 16L138 35M93 42L138 35M93 68L138 35M93 94L138 35M93 16L138 75M93 42L138 75M93 68L138 75M93 94L138 75"/></g><g fill="#fff" stroke="#2D2926" stroke-width="2"><circle cx="12" cy="55" r="7"/><circle cx="57" cy="16" r="7"/><circle cx="57" cy="42" r="7"/><circle cx="57" cy="68" r="7"/><circle cx="57" cy="94" r="7"/><circle cx="93" cy="16" r="7"/><circle cx="93" cy="42" r="7"/><circle cx="93" cy="68" r="7"/><circle cx="93" cy="94" r="7"/><circle cx="138" cy="35" r="7"/><circle cx="138" cy="75" r="7"/></g></svg>
+   <svg class="ar" viewBox="0 0 48 20"><path d="M2 10H40M32 3l9 7-9 7" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg>
+   <div class="bx s20"><span><span data-tex="m(t)"></span>&ensp;<span class="w s16">mean</span></span><span><span data-tex="v(t)"></span>&ensp;<span class="w s16">spread</span></span></div>
+   <svg class="ar" viewBox="0 0 48 20"><path d="M8 10H40M32 3l9 7-9 7M16 3L7 10l9 7" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg>
+   <svg class="fan" viewBox="0 0 200 100" aria-label="sketch of many random runs"><g fill="none" stroke="#8A8D8F" stroke-width="1.3" stroke-linejoin="round">
+<path d="M4.0 50.0 L8.8 41.7 L13.6 52.5 L18.4 50.7 L23.2 52.9 L28.0 54.6 L32.8 55.3 L37.6 63.2 L42.4 63.5 L47.2 66.3 L52.0 52.1 L56.8 51.1 L61.6 52.4 L66.4 53.5 L71.2 56.0 L76.0 60.0 L80.8 61.1 L85.6 58.6 L90.4 59.1 L95.2 54.8 L100.0 55.4 L104.8 55.0 L109.6 48.5 L114.4 46.4 L119.2 48.6 L124.0 49.4 L128.8 47.3 L133.6 39.6 L138.4 41.2 L143.2 42.6 L148.0 38.9 L152.8 43.0 L157.6 44.5 L162.4 41.2 L167.2 39.3 L172.0 39.4 L176.8 37.3 L181.6 49.3 L186.4 45.2 L191.2 49.3 L196.0 56.1"/>
+<path d="M4.0 50.0 L8.8 47.2 L13.6 49.1 L18.4 53.5 L23.2 53.2 L28.0 53.3 L32.8 47.4 L37.6 44.5 L42.4 44.0 L47.2 39.8 L52.0 41.1 L56.8 45.3 L61.6 43.2 L66.4 41.2 L71.2 42.5 L76.0 46.0 L80.8 45.3 L85.6 55.6 L90.4 52.5 L95.2 50.4 L100.0 57.0 L104.8 56.4 L109.6 60.0 L114.4 56.5 L119.2 64.4 L124.0 67.4 L128.8 63.7 L133.6 58.3 L138.4 66.7 L143.2 67.9 L148.0 65.7 L152.8 67.4 L157.6 60.1 L162.4 64.4 L167.2 62.3 L172.0 65.9 L176.8 59.4 L181.6 59.1 L186.4 60.1 L191.2 66.6 L196.0 59.0"/>
+<path d="M4.0 50.0 L8.8 46.9 L13.6 42.5 L18.4 41.4 L23.2 44.4 L28.0 48.0 L32.8 51.3 L37.6 45.7 L42.4 51.8 L47.2 54.1 L52.0 55.2 L56.8 54.1 L61.6 51.5 L66.4 56.5 L71.2 63.2 L76.0 62.6 L80.8 57.1 L85.6 53.6 L90.4 52.6 L95.2 53.8 L100.0 52.4 L104.8 53.3 L109.6 49.8 L114.4 53.0 L119.2 52.3 L124.0 52.7 L128.8 50.3 L133.6 49.4 L138.4 39.1 L143.2 33.6 L148.0 28.3 L152.8 37.6 L157.6 39.6 L162.4 42.6 L167.2 40.8 L172.0 50.5 L176.8 45.7 L181.6 41.6 L186.4 47.3 L191.2 51.4 L196.0 54.5"/>
+<path d="M4.0 50.0 L8.8 47.4 L13.6 39.2 L18.4 40.6 L23.2 37.9 L28.0 37.9 L32.8 31.3 L37.6 29.2 L42.4 24.7 L47.2 30.3 L52.0 32.0 L56.8 36.2 L61.6 30.8 L66.4 29.1 L71.2 31.3 L76.0 34.1 L80.8 32.9 L85.6 36.6 L90.4 41.0 L95.2 39.5 L100.0 30.0 L104.8 32.0 L109.6 35.1 L114.4 40.6 L119.2 46.4 L124.0 44.5 L128.8 41.3 L133.6 41.7 L138.4 40.8 L143.2 40.7 L148.0 40.6 L152.8 47.3 L157.6 49.3 L162.4 48.8 L167.2 52.1 L172.0 53.9 L176.8 57.0 L181.6 58.0 L186.4 54.2 L191.2 55.6 L196.0 56.0"/>
+<path d="M4.0 50.0 L8.8 47.4 L13.6 40.7 L18.4 49.6 L23.2 46.1 L28.0 48.3 L32.8 47.8 L37.6 44.5 L42.4 40.4 L47.2 36.7 L52.0 36.7 L56.8 30.8 L61.6 32.9 L66.4 34.3 L71.2 31.8 L76.0 34.9 L80.8 26.9 L85.6 23.9 L90.4 16.4 L95.2 18.1 L100.0 21.2 L104.8 22.0 L109.6 20.4 L114.4 24.2 L119.2 23.9 L124.0 25.2 L128.8 19.9 L133.6 24.1 L138.4 21.1 L143.2 25.1 L148.0 30.2 L152.8 34.1 L157.6 39.7 L162.4 39.6 L167.2 35.9 L172.0 35.9 L176.8 34.1 L181.6 28.2 L186.4 28.2 L191.2 28.5 L196.0 30.6"/>
+<path d="M4.0 50.0 L8.8 46.9 L13.6 54.2 L18.4 51.3 L23.2 51.3 L28.0 46.7 L32.8 47.1 L37.6 50.6 L42.4 49.1 L47.2 51.4 L52.0 52.1 L56.8 51.8 L61.6 52.3 L66.4 52.9 L71.2 56.2 L76.0 56.6 L80.8 65.0 L85.6 64.9 L90.4 69.0 L95.2 63.5 L100.0 57.7 L104.8 65.3 L109.6 63.9 L114.4 63.8 L119.2 67.3 L124.0 64.3 L128.8 65.5 L133.6 71.9 L138.4 71.9 L143.2 71.4 L148.0 70.0 L152.8 74.0 L157.6 70.3 L162.4 66.4 L167.2 70.2 L172.0 71.9 L176.8 71.1 L181.6 72.4 L186.4 64.2 L191.2 62.7 L196.0 66.2"/>
+<path d="M4.0 50.0 L8.8 50.2 L13.6 40.9 L18.4 42.1 L23.2 42.0 L28.0 40.3 L32.8 40.9 L37.6 32.1 L42.4 35.1 L47.2 32.8 L52.0 33.0 L56.8 31.3 L61.6 37.0 L66.4 30.5 L71.2 31.9 L76.0 32.7 L80.8 37.3 L85.6 40.9 L90.4 39.0 L95.2 35.6 L100.0 33.2 L104.8 29.2 L109.6 27.3 L114.4 28.3 L119.2 25.9 L124.0 24.7 L128.8 26.4 L133.6 24.6 L138.4 20.6 L143.2 21.1 L148.0 23.9 L152.8 22.3 L157.6 16.0 L162.4 18.5 L167.2 20.4 L172.0 22.4 L176.8 18.8 L181.6 27.7 L186.4 27.3 L191.2 23.6 L196.0 28.2"/>
+</g></svg>
+   <div class="loss s20">
+    <span class="w s16" style="color:#5f6264">many random runs of the step 1 model</span>
+    <div class="part"><span data-tex="\big(m-\text{mean of runs}\big)^2+\big(v-\text{variance of runs}\big)^2"></span></div>
+   </div>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>

@@ -1,0 +1,63 @@
+<section class="slide" id="tb" data-num="6" data-notes="[draft notes, to be written after the slide text is approved]">
+ <style>
+ #tb .st{top:9cqh}
+ #tb .wrap{position:absolute;left:6cqw;width:88cqw;top:23cqh;height:64cqh}
+ #tb .head,#tb .row{display:grid;grid-template-columns:28cqw 6cqw 6cqw 1fr;column-gap:1.4cqw;align-items:center}
+ #tb .head{height:6cqh;color:#5f6264;font-weight:600;border-bottom:.2cqh solid #2D2926}
+ #tb .head .n,#tb .row .n{text-align:right}
+ #tb .months{position:relative;height:100%}
+ #tb .months span{position:absolute;top:50%;transform:translate(-50%,-50%);white-space:nowrap}
+ #tb .row{height:8.4cqh;border-bottom:.14cqh solid #e2e3e3;opacity:.25;transition:opacity .35s,background .35s;cursor:pointer}
+ #tb .row .nm{display:flex;align-items:baseline;gap:.8cqw}
+ #tb .row .nm .k{color:#A6192E;font-family:"Source Serif 4",Georgia,serif;font-weight:600;min-width:1.4cqw}
+ #tb .row.done{opacity:1}
+ #tb .row.on{opacity:1;background:#FBEFF1}
+ #tb .lane{position:relative;height:60%}
+ #tb .bar{position:absolute;top:0;bottom:0;border-radius:.8cqh;background:#2D2926;transform-origin:left center;transform:scaleX(0);transition:transform .5s ease-out}
+ #tb .row.done .bar,#tb .row.on .bar{transform:scaleX(1)}
+ #tb .row.on .bar{background:#A6192E}
+ #tb .row.later{border-bottom:none}
+ #tb .row.later .nm{color:#5f6264}
+ #tb .row.later .bar{background:transparent;border:.28cqh dashed #8A8D8F}
+ #tb .row.tot{border-bottom:none;border-top:.2cqh solid #2D2926;font-weight:600}
+ #tb .grid{position:absolute;left:calc(28cqw + 6cqw + 6cqw + 4.2cqw);right:0;top:6cqh;bottom:0;pointer-events:none}
+ #tb .grid i{position:absolute;top:0;bottom:0;width:.12cqw;background:#e2e3e3}
+ #tb .brk{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(135deg,#f1f1f0 0 .6cqw,#fff .6cqw 1.2cqw)}
+ #tb .brk span{position:absolute;bottom:-4cqh;left:50%;transform:translateX(-50%);white-space:nowrap;color:#5f6264}
+ @media (prefers-reduced-motion:reduce){#tb *{transition:none!important}}
+ </style>
+ <h2 class="st">Time budget</h2>
+ <div class="wrap">
+  <div class="grid"></div>
+  <div class="head s16"><span>Task</span><span class="n">Weeks</span><span class="n">Hours</span><span class="months"></span></div>
+  <div class="row s20" data-pick="1" data-w="0,2"><span class="nm"><span class="k">1</span>Stochastic temperature model</span><span class="n">2</span><span class="n">18</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="2" data-w="2,6"><span class="nm"><span class="k">2</span>MINN for the temperature model</span><span class="n">4</span><span class="n">36</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="3" data-w="6,9"><span class="nm"><span class="k">3</span>Stochastic mosquito model</span><span class="n">3</span><span class="n">27</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="4" data-w="9,13"><span class="nm"><span class="k">4</span>Temperature and mosquito models combined</span><span class="n">3</span><span class="n">27</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20" data-pick="5" data-w="13,16"><span class="nm"><span class="k"></span>Final report and presentation</span><span class="n">3</span><span class="n">27</span><span class="lane"><span class="bar"></span></span></div>
+  <div class="row s20 tot" data-pick="6"><span class="nm"><span class="k"></span>Total, at 9 hours per week</span><span class="n">15</span><span class="n">135</span><span class="lane"></span></div>
+  <div class="row s20 later" data-pick="6"><span class="nm"><span class="k">5</span>Dengue, if time allows</span><span class="n"></span><span class="n"></span><span class="lane"></span></div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_INIT["tb"]=function(el){
+ if(el._ready)return;el._ready=true;
+ /* timeline: 16 calendar weeks from Monday 18 January 2027; week 10 (29 March - 2 April) is spring break */
+ const W=16,pct=w=>(w/W*100)+'%';
+ const g=el.querySelector('.grid');let h='';
+ [['January',0],['February',2],['March',6],['April',10],['May',15]].forEach(()=>{});
+ const mstart=[[0,'Jan'],[2,'Feb'],[6,'Mar'],[10.4,'Apr'],[14.7,'May']];
+ mstart.forEach(([w])=>{if(w>0)h+=`<i style="left:${pct(w)}"></i>`});
+ h+=`<span class="brk" style="left:${pct(10)};width:${pct(1)}"><span class="s16">Spring break</span></span>`;
+ g.innerHTML=h;
+ const m=el.querySelector('.months');m.innerHTML=[[1,'January'],[4,'February'],[8.2,'March'],[12.6,'April'],[15.4,'May']].map(([w,t])=>`<span style="left:${pct(w)}">${t}</span>`).join('');
+ el.querySelectorAll('.row[data-w]').forEach(r=>{const [a,b]=r.dataset.w.split(',').map(Number);const bar=r.querySelector('.bar');
+  if(+r.dataset.pick===4){bar.outerHTML=`<span class="bar" style="left:${pct(9)};width:${pct(1)}"></span><span class="bar" style="left:${pct(11)};width:${pct(2)}"></span>`}
+  else{bar.style.left=pct(a);bar.style.width=pct(b-a)}});
+ el.querySelectorAll('[data-pick]').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();window.setSub(+c.dataset.pick)}));
+};
+window.SLIDE_STEPS["tb"]={count:6,show(el,k){
+ el.querySelectorAll('.row').forEach(r=>{const n=+r.dataset.pick;r.classList.toggle('on',n===k&&n<6);r.classList.toggle('done',n<k||(n===6&&k===6))});
+}};
+</script>

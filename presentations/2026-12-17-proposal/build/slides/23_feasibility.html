@@ -1,0 +1,45 @@
+<section class="slide" id="s23" data-num="23" data-notes="[2:00] Feasibility: can it be done?
+- Left, what is ready.
+- Data: daily Dhaka temperature and dengue hospital admissions, 1 January 2022 to 31 December 2024, are already in the repository (data/dhaka_weather_dengue_2022_2024.xlsx; S01).
+- Computing: a laptop is enough. Every step box ran on a CPU, without a GPU; the longest run, the MINN for temperature (step 2), took under 1 hour per temperature version (S07: 2,549 s and 3,005 s, figures/S07_minn_temperature/*/manifest.json). The other step boxes took seconds to a few minutes. The Colab notebooks run on the free CPU (docs/08).
+- Steps 1 to 4: first versions are already in the repository (step 1: S01 to S03; step 2: S07; steps 3 and 4: S04, with S05 and S06; PROGRESS.md). In Spring 2027 we will complete and check them.
+- Right, the risks and what we will do.
+- The temperature data provider is not yet confirmed (DECISIONS P31; audit B17): we will confirm it before the final report.
+- The dengue data are hospital admissions from DGHS press releases, not all infections (DECISIONS P31): they are used in step 5 only.
+- There are no mosquito count data for Dhaka (DECISIONS D6, G2): the mosquito population is predicted by the model, and we will compare runs with random temperature and runs with smooth temperature (the smooth run in S04).
+- If time is short, we stop after step 4; dengue (step 5) only if time allows (DECISIONS P19, P34).">
+ <h2 class="st">Feasibility · Can it be done?</h2>
+ <div class="body">
+  <div class="fz">
+   <div class="ready">
+    <div class="hd s16">Ready</div>
+    <div class="it"><span class="k s20">Data</span><span class="s20">Dhaka, 2022–2024, in hand</span></div>
+    <div class="it"><span class="k s20">Computing</span><span class="s20">a laptop is enough</span></div>
+    <div class="it"><span class="k s20">Steps 1–4</span><span class="s20">first versions in the repository</span></div>
+   </div>
+   <table class="rk">
+    <thead><tr><th class="s16">Risk</th><th class="s16">What we will do</th></tr></thead>
+    <tbody>
+     <tr><td class="s20">Temperature data provider not yet confirmed</td><td class="s20">Confirm it before the final report</td></tr>
+     <tr><td class="s20">Dengue data are hospital admissions</td><td class="s20">Use them in step 5 only</td></tr>
+     <tr><td class="s20">No mosquito count data</td><td class="s20">Compare random and smooth temperature</td></tr>
+     <tr><td class="s20">Time runs short</td><td class="s20">Stop after step 4</td></tr>
+    </tbody>
+   </table>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<style>
+#s23 .fz{position:absolute;inset:0;display:grid;grid-template-columns:30cqw 1fr;column-gap:4cqw;align-items:start}
+#s23 .hd,#s23 th{color:#5f6264;font-weight:400;text-align:left}
+#s23 .ready{display:flex;flex-direction:column;gap:3.4cqh;padding-right:3cqw;border-right:.2cqh solid #8A8D8F;min-height:52cqh}
+#s23 .hd{padding-bottom:.6cqh}
+#s23 .it{display:flex;flex-direction:column;gap:.4cqh}
+#s23 .k{font-weight:600}
+#s23 .rk{border-collapse:collapse;width:100%}
+#s23 th{padding:0 1.2cqw 1.4cqh 0;border-bottom:.2cqh solid #8A8D8F}
+#s23 td{padding:1.8cqh 1.2cqw 1.8cqh 0;border-bottom:.15cqh solid #D5D6D7;vertical-align:top}
+#s23 td:first-child{width:50%}
+#s23 tr:last-child td{border-bottom:none}
+</style>

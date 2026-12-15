@@ -1,0 +1,38 @@
+<section class="slide" id="da" data-num="14" data-notes="[1:30] Data
+- Two sources, 1 January 2022 to 31 December 2024, 1,096 days. These are the same data shown in the Dhaka film.
+- Temperature: historical weather records for Dhaka, daily mean, maximum and minimum temperature. No missing days. Used in steps 1 to 4.
+- Dengue: daily dengue hospital admissions in Dhaka from the DGHS Bangladesh press releases. 8 days have no value (11 January 2023, 16 February 2023, 18 to 23 July 2024). Total 188,187 admissions on the days with data. Used only in step 5, if time allows.
+- There are no mosquito counts for Dhaka. Predicted peaks will be compared with published Dhaka mosquito surveys and dengue data (see Feasibility).
+- In the later steps, the year 2024 will be kept aside as a test year.">
+ <style>
+ #da .st{top:7cqh}
+ #da .row{position:absolute;left:6cqw;width:88cqw;top:20cqh;display:grid;grid-template-columns:1fr 1fr;gap:2cqw}
+ #da .card{box-sizing:border-box;border:.3cqh solid #2D2926;border-radius:1.4cqh;background:#fff;padding:2.2cqh 1.8cqw;display:flex;flex-direction:column;gap:1.4cqh;opacity:0;transition:opacity .5s}
+ #da .card.in{opacity:1}
+ #da .card .n{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#2D2926}
+ #da .card .who{color:#8A8D8F;font-weight:600}
+ #da .card ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:1cqh}
+ #da .card li{display:flex;gap:.9cqw;align-items:baseline;color:#2D2926}
+ #da .card li b{flex:none;width:1cqh;height:1cqh;border-radius:50%;background:#A6192E;transform:translateY(-.3cqh)}
+ #da .card .use{margin-top:auto;padding-top:1.2cqh;border-top:.22cqh solid #D5D6D7;color:#A6192E;font-weight:600}
+ #da .note{position:absolute;left:6cqw;width:88cqw;top:74cqh;box-sizing:border-box;padding:1.6cqh 1.8cqw;border-radius:1.2cqh;background:#F1F1F0;color:#2D2926;opacity:0;transition:opacity .5s}
+ #da .note.in{opacity:1}
+ @media (prefers-reduced-motion:reduce){#da *{transition:none!important}}
+ </style>
+ <h2 class="st">Data</h2>
+ <div class="row">
+  <div class="card s20" data-k="1"><span class="n s40" style="font-size:4.6cqh">Daily temperature</span><span class="who">Historical weather records for Dhaka</span>
+   <ul><li><b></b><span>Daily mean, maximum and minimum temperature</span></li><li><b></b><span>2022 to 2024, 1,096 days</span></li><li><b></b><span>No missing days</span></li></ul>
+   <span class="use">Used in steps 1 to 4</span></div>
+  <div class="card s20" data-k="2"><span class="n s40" style="font-size:4.6cqh">Dengue hospital admissions</span><span class="who">DGHS Bangladesh press releases</span>
+   <ul><li><b></b><span>Daily dengue admissions in Dhaka</span></li><li><b></b><span>Same 1,096 days</span></li><li><b></b><span>8 days with no value</span></li></ul>
+   <span class="use">Used only in step 5, if time allows</span></div>
+ </div>
+ <div class="note s20" data-k="3">There are no mosquito counts for Dhaka.</div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["da"]={count:3,show(el,k){
+ el.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('in',+e.dataset.k<=k));
+}};
+</script>

@@ -1,0 +1,48 @@
+<section class="slide" id="s22" data-num="22" data-notes="[1:30] Software methodology: workflow.
+- Top row (how a result is made): all settings are written once, in one settings file (research_steps/config/tracks.yaml). Each part of the work is a step box (research_steps/S01 to S10) with its own code, README and checks. One runner (research_steps/run.py) runs the steps in order; when a setting or an input changes, it reruns that step and every later step that uses it. Results go to figures/<step>/<track>/; old results are moved to an archive folder, never deleted. The Colab notebooks are rebuilt from the step code (tools/build_step_notebooks.py), and tools/verify_notebooks.py checks that every notebook runs.
+- Bottom row (how a result is checked): every task has a doer, a separate verifier and a separate supervisor. The verifier checks the math, the code and every number against the saved outputs and lists problems; the supervisor checks each problem, and confirms each fix. The doer, verifier and supervisor are separate AI-assistant (Claude) sessions, each starting fresh (DECISIONS H3; CLAUDE.md).
+- Nothing goes to GitHub until the supervisor confirms.
+- We will use this workflow for every step in Spring 2027.
+Sources: research_steps/README.md; research_steps/run.py (docstring, ORDER); DECISIONS P8, P12, H3; CLAUDE.md (three roles, save-and-verify workflow); research_steps/*/checks/ (verifier and supervisor reports).">
+ <h2 class="st">Software methodology · Workflow</h2>
+ <div class="body">
+  <div class="wf">
+   <div class="rl s16">Run</div>
+   <div class="b s20">Settings file</div><div class="ar"></div>
+   <div class="b s20">Step boxes</div><div class="ar"></div>
+   <div class="b s20">Results</div><div class="ar"></div>
+   <div class="b s20">Notebooks</div>
+   <div></div>
+   <div class="u s16">tracks.yaml</div><div></div>
+   <div class="u s16">one runner: run.py</div><div></div>
+   <div class="u s16">saved for each step</div><div></div>
+   <div class="u s16">rebuilt from the steps</div>
+   <div class="rl s16 r2">Check</div>
+   <div class="b s20 r2">Doer</div><div class="ar r2"></div>
+   <div class="b s20 r2">Verifier</div><div class="ar r2"></div>
+   <div class="b s20 r2">Supervisor</div><div class="ar r2"></div>
+   <div class="b s20 r2 gh">Git and GitHub</div>
+   <div class="r2u"></div>
+   <div class="u s16 r2u">does the work</div><div class="r2u"></div>
+   <div class="u s16 r2u">lists the problems</div><div class="r2u"></div>
+   <div class="u s16 r2u">confirms each fix</div><div class="r2u"></div>
+   <div class="u s16 r2u">only after the supervisor</div>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<style>
+#s22 .wf{position:absolute;inset:0;display:grid;grid-template-columns:7cqw 1fr 3.4cqw 1fr 3.4cqw 1fr 3.4cqw 1fr;grid-template-rows:auto auto 10cqh auto auto;align-content:start;align-items:center;row-gap:1cqh;top:2cqh}
+#s22 .rl{color:#5f6264}
+#s22 .b{border:.28cqh solid #2D2926;border-radius:.6cqh;padding:2cqh 1cqw;text-align:center;background:#fff}
+#s22 .gh{border-color:#A6192E;color:#A6192E;font-weight:600}
+#s22 .u{color:#5f6264;text-align:center;align-self:start}
+#s22 .ar{height:.28cqh;background:#8A8D8F;position:relative;margin:0 .5cqw}
+#s22 .ar::after{content:"";position:absolute;right:-.2cqw;top:50%;transform:translateY(-50%);border-left:1.2cqh solid #8A8D8F;border-top:.8cqh solid transparent;border-bottom:.8cqh solid transparent}
+#s22 .rl.r2{grid-row:4;grid-column:1}
+#s22 .r2{grid-row:4}
+#s22 .r2u{grid-row:5}
+#s22.on .r2,#s22.on .r2u{animation:s22in .5s ease-out .9s both}
+@keyframes s22in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#s22.on .r2,#s22.on .r2u{animation:none}}
+</style>

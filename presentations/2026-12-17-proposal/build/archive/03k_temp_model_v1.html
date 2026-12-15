@@ -1,0 +1,54 @@
+<section class="slide" id="tq" data-num="14" data-notes="[2:30] Preliminary result: the temperature model
+- Fitted to Dhaka daily temperature, 1 January 2022 to 31 December 2024 (1,096 days). Time t in days, t = 0 on 1 January 2022.
+- Line 1: temperature = average T_m + seasonal part A + day–night part B.
+- Line 2, the seasonal part: A = eps_m sin(theta_m). Its size is pulled back to the average 4.54 °C at rate r_m = 0.111 per day; sigma_m dW_m adds the random kicks (sigma_m = 1.04 °C per square-root day). The third term moves the wave with the season.
+- Line 3, the day–night part: B = eps_d sin(theta_d); its size is pulled back to 3.86 °C at rate r_d = 0.278 per day, with random kicks sigma_d = 0.884.
+- theta_m = 2 pi (t + phi_m)/365 with phi_m = 268.4 days; theta_d = 2 pi (t + phi_d) with phi_d = 0.625 day, a 3 PM peak (assumed, no hourly data).
+- How it was fitted: T_m is the average daily mean; eps_m and phi_m from a yearly sine fit (4.31, 4.26, 5.06 °C, average 4.54); r_m and sigma_m by regression on day-to-day changes (1,026 of 1,095 pairs; days with |sin theta_m| below 0.1 left out); the day–night size is half the daily range.
+- Source of the equations: the professor’s final boxed equations, extending Vaidya and Wang (2022).">
+ <style>
+ #tq .st{top:7cqh;width:90cqw;white-space:nowrap}
+ #tq .eqs{position:absolute;left:6cqw;width:58cqw;top:19cqh;display:flex;flex-direction:column;gap:2cqh}
+ #tq .ln{opacity:0;transition:opacity .5s}
+ #tq .ln.in{opacity:1}
+ #tq .ln .lb{color:#A6192E;font-weight:600;margin-bottom:.4cqh}
+ #tq .ln .tx{color:#2D2926}
+ #tq .ln .tx .katex-display{margin:.2cqh 0;text-align:left}
+ #tq .ln .tx .katex-display>.katex{text-align:left}
+ #tq .ln .ex{color:#5f6264}
+ #tq .vals{position:absolute;left:65cqw;width:29cqw;top:19cqh;opacity:0;transition:opacity .5s}
+ #tq .vals.in{opacity:1}
+ #tq .vals .h{color:#8A8D8F;font-weight:600;margin-bottom:1cqh}
+ #tq .vals table{border-collapse:collapse;width:100%}
+ #tq .vals td{padding:.55cqh .4cqw;border-bottom:.2cqh solid #E3E4E5;color:#2D2926}
+ #tq .vals td:last-child{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+ #tq .vals .nd{margin-top:1.2cqh;color:#5f6264}
+ @media (prefers-reduced-motion:reduce){#tq *{transition:none!important}}
+ </style>
+ <h2 class="st">Preliminary result: the temperature model</h2>
+ <div class="eqs">
+  <div class="ln" data-k="1"><div class="lb s16">Temperature</div><div class="tx s20" data-tex="T(t)=T_m+A(t)+B(t)" data-display="1"></div><div class="ex s16">average + seasonal part + day–night part</div></div>
+  <div class="ln" data-k="2"><div class="lb s16">Seasonal part, with random kicks</div><div class="tx s20" data-tex="A=\varepsilon_m(t)\sin\theta_m" data-display="1"></div><div class="tx s20" data-tex="dA=\Big[r_m\bar\varepsilon_m\sin\theta_m-r_mA+\tfrac{2\pi}{365}A\,\tfrac{\cos\theta_m}{\sin\theta_m}\Big]dt+\sigma_m\,dW_m" data-display="1"></div></div>
+  <div class="ln" data-k="3"><div class="lb s16">Day–night part, with random kicks</div><div class="tx s20" data-tex="B=\varepsilon_d(t)\sin\theta_d,\qquad d\varepsilon_d=r_d(\bar\varepsilon_d-\varepsilon_d)\,dt+\sigma_d\,dW_d" data-display="1"></div><div class="ex s16" data-tex="\theta_m=\tfrac{2\pi}{365}(t+\phi_m),\qquad \theta_d=2\pi(t+\phi_d)"></div></div>
+ </div>
+ <div class="vals s16" data-k="4">
+  <div class="h">Fitted to Dhaka, 2022–2024</div>
+  <table>
+   <tr><td>Average</td><td data-tex="T_m=27.11\ ^\circ\mathrm{C}"></td></tr>
+   <tr><td>Seasonal size</td><td data-tex="\bar\varepsilon_m=4.54\ ^\circ\mathrm{C}"></td></tr>
+   <tr><td>Seasonal timing</td><td data-tex="\phi_m=268.4\ \mathrm{days}"></td></tr>
+   <tr><td style="white-space:nowrap">Seasonal pull-back</td><td data-tex="r_m=0.111\ /\mathrm{day}"></td></tr>
+   <tr><td>Seasonal noise</td><td data-tex="\sigma_m=1.04"></td></tr>
+   <tr><td>Day–night size</td><td data-tex="\bar\varepsilon_d=3.86\ ^\circ\mathrm{C}"></td></tr>
+   <tr><td style="white-space:nowrap">Day–night pull-back</td><td data-tex="r_d=0.278\ /\mathrm{day}"></td></tr>
+   <tr><td>Day–night noise</td><td data-tex="\sigma_d=0.884"></td></tr>
+  </table>
+  <div class="nd">1,096 days of daily temperature</div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["tq"]={count:4,show(el,k){
+ el.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('in',+e.dataset.k<=k));
+}};
+</script>

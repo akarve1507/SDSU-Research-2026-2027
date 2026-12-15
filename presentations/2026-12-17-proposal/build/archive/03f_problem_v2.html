@@ -1,0 +1,41 @@
+<section class="slide" id="ps" data-num="9" data-notes="[draft notes, to be written after the slide text is approved] Problem statement from the written proposal: mosquito population models describe temperature as a constant, a seasonal mean or a smooth periodic curve (Mordecai et al. 2017; Vaidya and Wang 2022); statistical studies of dengue in Dhaka link weather to case counts but do not model the mosquito life cycle (Sharmin et al. 2015; Islam et al. 2021); no study found that shows how much day-to-day randomness in temperature changes the mosquito population of Dhaka. Proposed solution: stochastic temperature model fitted to Dhaka daily data; MINN (Math-model Informed Neural Network) that learns the temperature model; stochastic mosquito model (aquatic and adult mosquitoes); combined, they predict the mosquito population with its spread.">
+ <style>
+ #ps .st{top:7cqh;width:90cqw;white-space:nowrap}
+ #ps .lbl{position:absolute;left:6cqw;color:#8A8D8F;font-weight:600}
+ #ps .pb{position:absolute;left:6cqw;width:88cqw;top:23.5cqh;box-sizing:border-box;padding:2.2cqh 2cqw;border-radius:1.2cqh;background:#FBEFF1;border:.3cqh solid #A6192E;color:#2D2926}
+ #ps .pb b{font-weight:600;color:#A6192E}
+ #ps .rule{position:absolute;left:6cqw;width:88cqw;top:46cqh;border-top:.22cqh solid #D5D6D7}
+ #ps .sol{position:absolute;left:6cqw;width:88cqw;top:52cqh;color:#2D2926}
+ #ps .pipe{position:absolute;left:6cqw;width:88cqw;top:64.5cqh;height:21cqh;display:flex;align-items:stretch}
+ #ps .bx{flex:1;box-sizing:border-box;padding:1.4cqh 1.2cqw;border:.3cqh solid #2D2926;border-radius:1.2cqh;background:#fff;display:flex;flex-direction:column;justify-content:center;gap:.5cqh}
+ #ps .bx .n{font-weight:600;color:#2D2926;line-height:1.15}
+ #ps .bx .d{color:#5f6264}
+ #ps .bx .pill{align-self:flex-start;margin-top:.4cqh;padding:.2cqh .7cqw;border-radius:1cqh;border:.22cqh dashed #8A8D8F;color:#2D2926}
+ #ps .bx.out{border-color:#A6192E;background:#FBEFF1}
+ #ps .bx.out .n{color:#A6192E}
+ #ps .arw{flex:none;width:5cqw;display:flex;align-items:center;justify-content:center}
+ #ps .arw svg{width:4cqw;height:3cqh}
+ #ps .fd{opacity:0;transition:opacity .5s}
+ #ps .fd.in{opacity:1}
+ @media (prefers-reduced-motion:reduce){#ps *{transition:none!important}}
+ </style>
+ <h2 class="st">Problem statement and proposed solution</h2>
+ <div class="lbl s16 fd" data-k="1" style="top:19cqh">Problem statement</div>
+ <div class="pb s20 fd" data-k="1">Mosquito population models treat temperature as a constant or a smooth seasonal curve, but Dhaka’s real daily temperature has random swings. <b>How much these swings change the mosquito population in Dhaka is not yet known.</b></div>
+ <div class="rule fd" data-k="2"></div>
+ <div class="lbl s16 fd" data-k="2" style="top:48cqh">Proposed solution</div>
+ <div class="sol s20 fd" data-k="2">We will build a stochastic temperature model for Dhaka, with a MINN that learns it, and use it to drive a stochastic mosquito model that predicts the mosquito population and its spread.</div>
+ <div class="pipe">
+  <div class="bx fd" data-k="3" style="flex:1.25"><span class="n s20">Stochastic temperature model</span><span class="d s16">Seasonal pattern plus random swings</span><span class="pill s16">+ MINN</span></div>
+  <div class="arw fd" data-k="4"><svg viewBox="0 0 40 20"><path d="M2 10 H34 M26 3 L36 10 L26 17" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg></div>
+  <div class="bx fd" data-k="4"><span class="n s20">Stochastic mosquito model</span><span class="d s16">Aquatic and adult mosquitoes</span></div>
+  <div class="arw fd" data-k="5"><svg viewBox="0 0 40 20"><path d="M2 10 H34 M26 3 L36 10 L26 17" fill="none" stroke="#8A8D8F" stroke-width="2.4"/></svg></div>
+  <div class="bx out fd" data-k="5"><span class="n s20">Predicted mosquito population</span><span class="d s16">Mean and spread over time</span></div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["ps"]={count:5,show(el,k){
+ el.querySelectorAll('.fd').forEach(e=>e.classList.toggle('in',+e.dataset.k<=k));
+}};
+</script>

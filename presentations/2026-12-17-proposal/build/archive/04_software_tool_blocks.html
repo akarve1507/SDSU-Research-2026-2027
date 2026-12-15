@@ -1,0 +1,98 @@
+<section class="slide" id="sw" data-num="4" data-notes="[draft notes, to be written after the slide text is approved]">
+ <style>
+ #sw .st{top:9cqh}
+ #sw .lane{position:absolute;left:6cqw;width:88cqw;top:23cqh;height:25.5cqh;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:100%;column-gap:2.2cqw}
+ #sw .card{position:relative;box-sizing:border-box;height:100%;overflow:hidden;border:.28cqh dashed #b8babb;border-radius:1cqh;padding:1.3cqh .5cqw 1.2cqh;display:flex;flex-direction:column;gap:.6cqh;background:#fff;cursor:pointer;transition:border-color .35s,background .35s,transform .35s,box-shadow .35s,opacity .35s;opacity:.55}
+ #sw .card .k{color:#8A8D8F;font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+ #sw .card .nm{font-weight:600;line-height:1.15}
+ #sw .card .ch{margin-top:auto;display:flex;flex-wrap:wrap;gap:.5cqh .5cqw}
+ #sw .chip{display:inline-block;padding:.15cqh .4cqw;border-radius:2cqh;background:#EDEDEC;color:#2D2926;white-space:nowrap}
+ #sw.k0 .card{opacity:1;border:.22cqh solid #b8babb}
+ #sw.k0 .card .k{color:#5f6264}
+ #sw .card.done{border:.28cqh solid #2D2926;opacity:1}
+ #sw .card.done .k{color:#2D2926}
+ #sw .card.on{border:.36cqh solid #A6192E;background:#FBEFF1;opacity:1;transform:translateY(-.8cqh);box-shadow:0 1.2cqh 2.4cqh rgba(166,25,46,.14)}
+ #sw .card.on .k{color:#A6192E}
+ #sw .card.on .chip{background:#A6192E;color:#fff}
+ #sw svg.flow{position:absolute;left:6cqw;width:88cqw;top:23cqh;height:25.5cqh;pointer-events:none;overflow:visible}
+ #sw svg.flow .ln{fill:none;stroke:#b8babb;stroke-width:3.5;stroke-linecap:round}
+ #sw svg.flow .hd{fill:#b8babb;stroke:none}
+ #sw svg.flow .ln.live{stroke:#A6192E;stroke-dasharray:7 6;stroke-linecap:butt;animation:swdash .8s linear infinite}
+ #sw svg.flow .hd.live{fill:#A6192E}
+ @keyframes swdash{to{stroke-dashoffset:-12}}
+ #sw .git{position:absolute;left:6cqw;width:88cqw;top:51.5cqh;height:8cqh;box-sizing:border-box;border-radius:.8cqh;border:.22cqh solid #c9cbcc;color:#5f6264;transition:all .4s;cursor:pointer}
+ #sw .git .lab{position:absolute;left:1.4cqw;bottom:.4cqh;display:flex;align-items:center;gap:.6cqw}
+ #sw .git .lab svg{height:2.8cqh;flex:none;margin-right:.4cqw}
+ #sw .git .rail{position:absolute;top:2.45cqh;height:.3cqh;background:#c9cbcc;transition:background .4s}
+ #sw .git .cm{position:absolute;top:2.6cqh;width:1.5cqh;height:1.5cqh;margin:-.75cqh 0 0 -.75cqh;border-radius:50%;background:#fff;border:.3cqh solid #b8babb;box-sizing:border-box;transition:all .4s}
+ #sw .git.on{border-color:#A6192E;color:#2D2926;background:#FBEFF1}
+ #sw .git.on .rail{background:#A6192E}
+ #sw .git.on .cm{background:#A6192E;border-color:#A6192E}
+ #sw .git b{font-weight:600}
+ #sw .panel{position:absolute;left:6cqw;width:88cqw;top:62.5cqh;height:25cqh}
+ #sw .pg{position:absolute;inset:0;display:grid;grid-template-columns:27cqw 1fr;column-gap:2.5cqw;align-items:start;opacity:0;transform:translateY(1cqh);transition:opacity .35s,transform .35s;pointer-events:none}
+ #sw .pg.on{opacity:1;transform:none}
+ #sw .pg .h{display:flex;flex-direction:column;gap:1cqh;border-left:.5cqw solid #A6192E;padding-left:1.4cqw}
+ #sw .pg .h .k{color:#A6192E;font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+ #sw .pg .h .nm{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.1}
+ #sw .pg ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2cqh}
+ #sw .pg li{position:relative;padding-left:1.6cqw;line-height:1.25}
+ #sw .pg li::before{content:"";position:absolute;left:0;top:.55em;width:.6cqw;height:.6cqw;border-radius:50%;background:#A6192E}
+ #sw .pg li b{font-weight:700;color:#A6192E}
+ #sw .tools{display:flex;gap:4cqw;align-items:flex-start}
+ #sw .tl{display:flex;flex-direction:column;gap:1.4cqh}
+ #sw .tn{align-self:flex-start;background:#A6192E;color:#fff;font-weight:600;padding:.4cqh 1.1cqw;border-radius:2.4cqh}
+ #sw .tl ul{gap:1cqh}
+ #sw .tl li{white-space:nowrap}
+ @media (prefers-reduced-motion:reduce){#sw *{transition:none!important;animation:none!important}}
+ </style>
+ <h2 class="st">Software methodology</h2>
+
+ <svg class="flow" viewBox="0 0 1690 275" preserveAspectRatio="none"></svg>
+ <div class="lane">
+  <div class="card" data-pick="1"><span class="k s16">Data</span><span class="nm s20">Daily Dhaka data</span><span class="ch s16"><span class="chip">pandas</span><span class="chip">Matplotlib</span></span></div>
+  <div class="card" data-pick="2"><span class="k s16">Step 1</span><span class="nm s20">Temperature model</span><span class="ch s16"><span class="chip">NumPy</span></span></div>
+  <div class="card" data-pick="3"><span class="k s16">Step 2</span><span class="nm s20">MINN</span><span class="ch s16"><span class="chip">PyTorch</span><span class="chip">SciPy</span></span></div>
+  <div class="card" data-pick="4"><span class="k s16">Step 3</span><span class="nm s20">Mosquito model</span><span class="ch s16"><span class="chip">NumPy</span></span></div>
+  <div class="card" data-pick="5"><span class="k s16">Step 4</span><span class="nm s20">Combined models</span><span class="ch s16"><span class="chip">NumPy</span></span></div>
+  <div class="card" data-pick="6"><span class="k s16">Results</span><span class="nm s20">Figures and notebooks</span><span class="ch s16"><span class="chip">Matplotlib</span><span class="chip">Jupyter</span><span class="chip">Colab</span></span></div>
+ </div>
+ <div class="git s16" data-pick="7"><span class="rail"></span><span class="lab"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="8" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 8.6v6.8M18 10.6c0 4-6 3-11 5.6" fill="none" stroke="currentColor" stroke-width="2"/></svg><b>Git and GitHub</b><span>· version control for every step</span></span></div>
+ <div class="panel">
+  <div class="pg" data-k="0"><div class="h"><span class="k s16">Overview</span><span class="nm s20">From data to prediction</span></div><div class="tools"><div class="tl"><span class="tn s20">Python</span><ul class="s20"><li>Write every step</li><li>Rerun from the raw data</li></ul></div><div class="tl"><span class="tn s20">Laptop</span><ul class="s20"><li>HP Omen 16 Max</li><li>32 GB RAM</li><li>NVIDIA RTX 5080 GPU</li></ul></div></div></div>
+  <div class="pg" data-k="1"><div class="h"><span class="k s16">Data</span><span class="nm s20">Dhaka temperature and dengue data</span></div><div class="tools"><div class="tl"><span class="tn s20">pandas</span><ul class="s20"><li>Read the daily data</li><li>Clean it</li><li>Summarise the records</li></ul></div><div class="tl"><span class="tn s20">Matplotlib</span><ul class="s20"><li>Visualise the records</li></ul></div></div></div>
+  <div class="pg" data-k="2"><div class="h"><span class="k s16">Step 1</span><span class="nm s20">Stochastic temperature model</span></div><div class="tools"><div class="tl"><span class="tn s20">NumPy</span><ul class="s20"><li>Fit the temperature model</li><li>Simulate many random paths</li></ul></div></div></div>
+  <div class="pg" data-k="3"><div class="h"><span class="k s16">Step 2</span><span class="nm s20">MINN: Math&#8209;model Informed Neural Network</span></div><div class="tools"><div class="tl"><span class="tn s20">PyTorch</span><ul class="s20"><li>Build the neural network</li><li>Train it</li></ul></div><div class="tl"><span class="tn s20">SciPy</span><ul class="s20"><li>Test its predictions</li></ul></div></div></div>
+  <div class="pg" data-k="4"><div class="h"><span class="k s16">Step 3</span><span class="nm s20">Temperature-driven stochastic mosquito model</span></div><div class="tools"><div class="tl"><span class="tn s20">NumPy</span><ul class="s20"><li>Simulate the stochastic mosquito model</li></ul></div></div></div>
+  <div class="pg" data-k="5"><div class="h"><span class="k s16">Step 4</span><span class="nm s20">Temperature and mosquito models combined</span></div><div class="tools"><div class="tl"><span class="tn s20">NumPy</span><ul class="s20"><li>Combine both models</li><li>Predict the mosquito population</li></ul></div></div></div>
+  <div class="pg" data-k="6"><div class="h"><span class="k s16">Results</span><span class="nm s20">Figures and notebooks</span></div><div class="tools"><div class="tl"><span class="tn s20">Matplotlib</span><ul class="s20"><li>Make the figures</li></ul></div><div class="tl"><span class="tn s20">Jupyter, Colab</span><ul class="s20"><li>Run each step</li></ul></div></div></div>
+  <div class="pg" data-k="7"><div class="h"><span class="k s16">Version control</span><span class="nm s20">Git and GitHub</span></div><div class="tools"><div class="tl"><span class="tn s20">Git</span><ul class="s20"><li>Record every change</li></ul></div><div class="tl"><span class="tn s20">GitHub</span><ul class="s20"><li>Host the project</li></ul></div></div></div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_INIT["sw"]=function(el){
+ if(el._ready)return;el._ready=true;
+ const svg=el.querySelector('svg.flow');let d='';
+ const W=1690,H=275,g=W*2.2/88,cw=(W-5*g)/6,y=137,cx=i=>i*(cw+g)+cw/2;
+ const arrow=(x1,x2,on)=>`<path class="ln" data-on="${on}" d="M${x1+4} ${y}H${x2-11}"/><path class="hd" data-on="${on}" d="M${x2-2} ${y}L${x2-12} ${y-6.5}V${y+6.5}Z"/>`;
+ [[0,2],[1,3],[3,5],[4,6]].forEach(([i,on])=>{const x1=(i+1)*cw+i*g;d+=arrow(x1,x1+g,on)});
+ const arc=(a,b,y0,yp,dir,on)=>{const x1=cx(a)+18,x2=cx(b)-18,r=16,s=Math.sign(yp-y0);
+  return `<path class="ln" data-on="${on}" d="M${x1} ${y0}V${yp-s*r}Q${x1} ${yp} ${x1+r} ${yp}H${x2-r}Q${x2} ${yp} ${x2} ${yp-s*r}V${y0+s*11}"/>`+
+   `<path class="hd" data-on="${on}" d="M${x2} ${y0+s*2}L${x2-6.5} ${y0+s*12}H${x2+6.5}Z"/>`};
+ d+=arc(1,4,-4,-30,-1,5);
+ d+=arc(0,2,H+4,H+27,1,3);
+ svg.innerHTML=d;
+ const git=el.querySelector('.git'),G=2.2,C=(88-5*G)/6,pc=i=>(i*(C+G)+C/2)/88*100;
+ const rail=git.querySelector('.rail');rail.style.left=pc(0)+'%';rail.style.width=(pc(5)-pc(0))+'%';
+ for(let i=0;i<6;i++){const c=document.createElement('span');c.className='cm';c.style.left=pc(i)+'%';git.appendChild(c)}
+ el.querySelectorAll('[data-pick]').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();window.setSub(+c.dataset.pick)}));
+};
+window.SLIDE_STEPS["sw"]={count:7,show(el,k){
+ el.classList.toggle('k0',k===0);
+ el.querySelectorAll('.card').forEach((c,i)=>{const n=i+1;c.classList.toggle('on',n===k);c.classList.toggle('done',k===7||n<k)});
+ el.querySelectorAll('svg.flow [data-on]').forEach(p=>p.classList.toggle('live',+p.dataset.on===k));
+ el.querySelector('.git').classList.toggle('on',k===7);
+ el.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',+p.dataset.k===k));
+}};
+</script>

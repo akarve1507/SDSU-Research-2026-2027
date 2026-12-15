@@ -1,0 +1,49 @@
+<section class="slide" id="s25" data-num="25" data-notes="[2:00] Feasibility: development stages. Each stage builds on the one before it (DECISIONS P19, P34).
+- Stage 1, stochastic temperature model: delivers the temperature model for Dhaka, checked against the daily data.
+- Stage 2, MINN for the temperature model: delivers a network that predicts temperature (loss = model + data; also the moment version, as in the SPINODE paper).
+- Stage 3, stochastic mosquito model, without dengue and without a network: delivers the random model of aquatic mosquitoes A and adults M.
+- Stage 4, temperature and mosquito models combined: delivers the predicted mosquito population under random temperature (no mosquito count data).
+- Stage 5, dengue, dashed: only if steps 1 to 4 are finished in time.
+- Expected outcomes (bottom): the code and results in the GitHub repository, and the final report with the final presentation.
+Sources: DECISIONS P19, P30, P34; notes/proposal/content_map.md (slide 27 row).">
+ <h2 class="st">Feasibility · Development stages</h2>
+ <div class="body">
+  <div class="dv">
+   <div class="st5"><div class="nb">1</div><div class="nmx s20">Stochastic temperature model</div><div class="dl s16">temperature model checked against the data</div></div>
+   <div class="ar"></div>
+   <div class="st5"><div class="nb">2</div><div class="nmx s20">MINN for the temperature model</div><div class="dl s16">network that predicts temperature</div></div>
+   <div class="ar"></div>
+   <div class="st5"><div class="nb">3</div><div class="nmx s20">Stochastic mosquito model</div><div class="dl s16">random model of aquatic and adult mosquitoes</div></div>
+   <div class="ar"></div>
+   <div class="st5"><div class="nb">4</div><div class="nmx s20">Temperature and mosquito models combined</div><div class="dl s16">predicted mosquito population</div></div>
+   <div class="ar dsh"></div>
+   <div class="st5 lt"><div class="nb">5</div><div class="nmx s20">Dengue</div><div class="dl s16">if time allows</div></div>
+  </div>
+  <div class="out">
+   <div class="hd s16">Expected outcomes</div>
+   <div class="its"><span class="s20">Code and results in the GitHub repository</span><span class="s20">Final report and presentation</span></div>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<style>
+#s25 .dv{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:1fr 2.6cqw 1fr 2.6cqw 1fr 2.6cqw 1fr 2.6cqw 1fr;align-items:stretch}
+#s25 .st5{border:.28cqh solid #2D2926;border-radius:.6cqh;padding:1.8cqh 1cqw;background:#fff;display:flex;flex-direction:column;gap:1.2cqh}
+#s25 .st5.lt{border-style:dashed;border-color:#8A8D8F;color:#5f6264}
+#s25 .nb{color:#A6192E;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:3.71cqh;line-height:1}
+#s25 .lt .nb{color:#8A8D8F}
+#s25 .nmx{font-weight:600}
+#s25 .dl{color:#5f6264;margin-top:auto}
+#s25 .ar{align-self:center;height:.28cqh;background:#8A8D8F;position:relative;margin:0 .3cqw}
+#s25 .ar::after{content:"";position:absolute;right:-.2cqw;top:50%;transform:translateY(-50%);border-left:1.2cqh solid #8A8D8F;border-top:.8cqh solid transparent;border-bottom:.8cqh solid transparent}
+#s25 .ar.dsh{background:none;height:0;border-top:.28cqh dashed #8A8D8F}
+#s25 .out{position:absolute;left:0;bottom:0;display:flex;flex-direction:column;gap:1.2cqh;padding-left:1.2cqw;border-left:.35cqh solid #A6192E}
+#s25 .hd{color:#5f6264}
+#s25 .its{display:flex;gap:5cqw}
+#s25.on .st5,#s25.on .ar{animation:s25in .45s ease-out both}
+#s25.on .dv>:nth-child(1){animation-delay:.35s}#s25.on .dv>:nth-child(2),#s25.on .dv>:nth-child(3){animation-delay:.55s}
+#s25.on .dv>:nth-child(4),#s25.on .dv>:nth-child(5){animation-delay:.75s}#s25.on .dv>:nth-child(6),#s25.on .dv>:nth-child(7){animation-delay:.95s}
+#s25.on .dv>:nth-child(8),#s25.on .dv>:nth-child(9){animation-delay:1.15s}
+@keyframes s25in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#s25.on .st5,#s25.on .ar{animation:none}}
+</style>

@@ -1,0 +1,53 @@
+<section class="slide" id="bg" data-num="13" data-notes="[3:00] Problem background
+- For each part of the plan, the paper we started from, its drawback, and how this work overcomes it.
+- Mosquito model. Vaidya and Wang (2022) give temperature-dependent rates for each life stage of Aedes aegypti. Drawback: temperature is a smooth seasonal and day–night curve, and the model has no randomness. We drive it with a random temperature model and add a random term for each event (Allen 2017).
+- Random temperature. Alaton et al. (2002) and Benth and Šaltytė-Benth (2005) model daily temperature as a seasonal pattern plus a random part pulled back to it. Drawback: made for finance and weather, never fitted to Dhaka and never linked to mosquitoes. We fit it to Dhaka’s daily data, in sin/cos form, and use it to drive the mosquito model.
+- Neural network. Lenz, Gan, Wang and Vaidya (2027) built the MINN, a network trained with the model equations and the data. Drawback: not yet used for a random temperature model, and the one mosquito network I found used smooth inputs (Viet Cuong et al. 2024). We build a MINN for the random temperature model that learns its mean and spread, as in SPINODE (O’Leary et al. 2022).
+- Close: this work combines the three parts, each with its drawback resolved.">
+ <style>
+ #bg .st{top:7cqh}
+ #bg .row{position:absolute;left:6cqw;width:88cqw;top:19cqh;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
+ #bg .card{box-sizing:border-box;border:.3cqh solid #2D2926;border-radius:1.4cqh;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+ #bg .part{padding:1cqh 1.2cqw;display:flex;flex-direction:column;gap:.5cqh;opacity:0;transition:opacity .5s}
+ #bg .part.in{opacity:1}
+ #bg .card .n{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#2D2926}
+ #bg .card .ref{color:#8A8D8F;font-weight:600}
+ #bg .lab{font-weight:600}
+ #bg .p1 .d{color:#2D2926}
+ #bg .p2{border-top:.22cqh solid #D5D6D7}
+ #bg .p2 .lab{color:#5f6264}
+ #bg .p2 .d{color:#5f6264}
+ #bg .p3{border-top:.22cqh solid #E9C3CA;background:#FBEFF1;margin-top:auto}
+ #bg .p3 .lab{color:#A6192E}
+ #bg .p3 .d{color:#2D2926;white-space:nowrap}
+ #bg .join{position:absolute;left:6cqw;width:70cqw;top:81cqh;box-sizing:border-box;padding:1.4cqh 1.6cqw;border-radius:1.2cqh;border:.3cqh solid #A6192E;background:#fff;color:#2D2926;opacity:0;transition:opacity .5s}
+ #bg .join.in{opacity:1}
+ #bg .join b{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#A6192E}
+ @media (prefers-reduced-motion:reduce){#bg *{transition:none!important}}
+ </style>
+ <h2 class="st">Problem background</h2>
+ <div class="row">
+  <div class="card">
+   <div class="part p1" data-k="1"><span class="n s20">Mosquito model</span><span class="ref s16">Vaidya and Wang (2022)</span><span class="d s16">Temperature-dependent rates for each life stage of the mosquito.</span></div>
+   <div class="part p2" data-k="2"><span class="lab s16">Drawback</span><span class="d s16">Temperature is a smooth curve, and the model has no randomness.</span></div>
+   <div class="part p3" data-k="2"><span class="lab s16">How we overcome it</span><span class="d s16">Add random temperature and events.</span></div>
+  </div>
+  <div class="card">
+   <div class="part p1" data-k="3"><span class="n s20">Random temperature</span><span class="ref s16">Alaton et al. (2002), Benth and Šaltytė-Benth (2005)</span><span class="d s16">Daily temperature is a seasonal pattern plus a random part pulled back to it.</span></div>
+   <div class="part p2" data-k="4"><span class="lab s16">Drawback</span><span class="d s16">Made for finance and weather. Never fitted to Dhaka or linked to mosquitoes.</span></div>
+   <div class="part p3" data-k="4"><span class="lab s16">How we overcome it</span><span class="d s16">Fit it to Dhaka’s daily data.</span></div>
+  </div>
+  <div class="card">
+   <div class="part p1" data-k="5"><span class="n s20">Neural network (MINN)</span><span class="ref s16">Lenz, Gan, Wang and Vaidya (2027)</span><span class="d s16">A network trained with the model equations and the data.</span></div>
+   <div class="part p2" data-k="6"><span class="lab s16">Drawback</span><span class="d s16">Not yet used for a random temperature model.</span></div>
+   <div class="part p3" data-k="6"><span class="lab s16">How we overcome it</span><span class="d s16">A MINN for random temperature.</span></div>
+  </div>
+ </div>
+ <div class="join s20" data-k="7"><b>This work combines the three parts,</b> each with its drawback resolved.</div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["bg"]={count:7,show(el,k){
+ el.querySelectorAll('[data-k]').forEach(e=>e.classList.toggle('in',+e.dataset.k<=k));
+}};
+</script>

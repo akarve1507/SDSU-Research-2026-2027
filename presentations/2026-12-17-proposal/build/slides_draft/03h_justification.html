@@ -1,0 +1,73 @@
+<section class="slide" id="ju" data-num="11" data-notes="[3:00] Justification
+- Ask the question on the slide: why not just use a smooth temperature curve?
+- Click: the answer. Mosquito rates follow curves, not straight lines.
+- x axis: temperature (°C). y axis: development rate from the aquatic stage to adult (per day), from the Vaidya and Wang (2022) model.
+- Click: black dot, the rate at Dhaka’s average temperature, 27.1 °C, which is 0.124 per day.
+- Click: red line and dot. If the temperature were half the time 20 °C and half the time 34 °C, the average rate would be 0.108 per day, about 13% lower. This is an illustration, not a Dhaka result.
+- Click: they are not the same. Lab studies show the same thing (Lambrechts et al. 2011; Carrington et al. 2013).
+- Click: so a smooth temperature curve can give a biased mosquito population, and keeping the randomness will show how large this bias is.
+- If asked: Dhaka’s daily mean ranged from 14.1 to 33.8 °C in 2022–2024; with a typical day–night swing of about ±3.9 °C the gap is smaller but still there (0.1195 vs 0.1238 per day).">
+ <style>
+ #ju .st{top:7cqh}
+ #ju .lead{position:absolute;left:6cqw;top:16cqh;color:#A6192E;font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+ #ju .ans{position:absolute;left:6cqw;top:21cqh;color:#2D2926;opacity:0;transition:opacity .5s}
+ #ju .ans.in{opacity:1}
+ #ju svg.ch{position:absolute;left:0;top:0;width:100%;height:100%}
+ #ju .ax{stroke:#8A8D8F;stroke-width:2}
+ #ju .gr{stroke:#E3E4E5;stroke-width:1.5}
+ #ju .tk{fill:#5f6264;font-family:"Source Sans 3",sans-serif;font-size:26.7px}
+ #ju .cv{fill:none;stroke:#2D2926;stroke-width:4}
+ #ju .g1,#ju .g2,#ju .g3{opacity:0;transition:opacity .5s}
+ #ju .g1.in,#ju .g2.in,#ju .g3.in{opacity:1}
+ #ju .side{position:absolute;left:62cqw;width:32cqw;display:flex;flex-direction:column;gap:2.2cqh}
+ #ju .it{opacity:0;transition:opacity .5s;display:flex;gap:1cqw;align-items:flex-start}
+ #ju .it.in{opacity:1}
+ #ju .it i{flex:none;width:1.6cqh;height:1.6cqh;border-radius:50%;margin-top:.9cqh}
+ #ju .it b{font-weight:600}
+ #ju .msg{position:absolute;left:6cqw;width:80cqw;top:83.5cqh;display:flex;flex-direction:column;gap:.5cqh;font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#2D2926;opacity:0;transition:opacity .5s}
+ #ju .msg.in{opacity:1}
+ #ju .msg .m2{font-family:"Source Sans 3",sans-serif;font-weight:400;color:#5f6264}
+ @media (prefers-reduced-motion:reduce){#ju *{transition:none!important}}
+ </style>
+ <h2 class="st">Justification</h2>
+ <div class="lead s20">Why not just use a smooth temperature curve?</div>
+ <div class="ans s20">Because mosquito rates follow curves, not straight lines.</div>
+ <svg class="ch" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+ <div class="side" style="top:31cqh">
+  <div class="it s16" data-k="2"><i style="background:#2D2926"></i><span><b>Rate at the average temperature</b><br>Dhaka averages 27.1 °C</span></div>
+  <div class="it s16" data-k="3"><i style="background:#A6192E"></i><span><b>Average rate when temperature swings</b><br>For example, half the time at 20 °C and half at 34 °C</span></div>
+  <div class="it s16" data-k="4"><i style="background:#fff;border:.3cqh solid #A6192E"></i><span><b>They are not the same</b><br>Here the swings lower the average rate.<br>Lab studies show that daily swings change mosquito survival and development, even when the mean temperature is the same.</span></div>
+ </div>
+ <div class="msg s20"><span>A smooth temperature curve can give a biased mosquito population.</span><span class="m2 s16">Keeping the randomness will show how large this bias is, and the range of likely mosquito numbers.</span></div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_INIT["ju"]=function(el){
+ const sv=el.querySelector('svg.ch');if(sv.dataset.done)return;sv.dataset.done=1;
+ const a0=8.044e-5,a1=11.386,a2=40.1461,ep=1e-6;
+ const th=T=>(T>=a1&&T<=a2)?ep+a0*T*(T-a1)*Math.sqrt(a2-T):ep;
+ const X0=150,X1=900,Y0=630,Y1=305,TL=12,TH=40,RL=0,RH=0.16;
+ const X=t=>X0+(X1-X0)*(t-TL)/(TH-TL),Y=r=>Y0-(Y0-Y1)*(r-RL)/(RH-RL);
+ let h='';
+ [0,0.05,0.10,0.15].forEach(v=>{h+=`<line class="gr" x1="${X0}" x2="${X1}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${X0-14}" y="${Y(v)+9}" text-anchor="end">${v.toFixed(2)}</text>`});
+ [15,20,25,30,35,40].forEach(t=>{h+=`<line class="ax" x1="${X(t)}" x2="${X(t)}" y1="${Y0}" y2="${Y0+10}"/><text class="tk" x="${X(t)}" y="${Y0+42}" text-anchor="middle">${t}</text>`});
+ h+=`<line class="ax" x1="${X0}" x2="${X1}" y1="${Y0}" y2="${Y0}"/><line class="ax" x1="${X0}" x2="${X0}" y1="${Y1-10}" y2="${Y0}"/>`;
+ h+=`<text class="tk" x="${(X0+X1)/2}" y="${Y0+84}" text-anchor="middle">Temperature (°C)</text><text class="tk" x="${X0-50}" y="${Y1-36}" text-anchor="start">Development rate, aquatic stage to adult (per day)</text>`;
+ let d='';for(let t=TL;t<=TH+1e-9;t+=0.1){d+=(d?'L':'M')+X(t).toFixed(1)+' '+Y(th(t)).toFixed(1)}
+ h+=`<path class="cv" d="${d}"/>`;
+ const m=27.11,lo=m-7,hi=m+7,rm=th(m),ra=(th(lo)+th(hi))/2;
+ h+=`<g class="g1"><line x1="${X(m)}" x2="${X(m)}" y1="${Y0}" y2="${Y(rm)}" stroke="#2D2926" stroke-width="2" stroke-dasharray="6 6"/><circle cx="${X(m)}" cy="${Y(rm)}" r="12" fill="#2D2926"/></g>`;
+ h+=`<g class="g2"><line x1="${X(lo)}" x2="${X(hi)}" y1="${Y(th(lo))}" y2="${Y(th(hi))}" stroke="#A6192E" stroke-width="3"/><circle cx="${X(lo)}" cy="${Y(th(lo))}" r="9" fill="#A6192E"/><circle cx="${X(hi)}" cy="${Y(th(hi))}" r="9" fill="#A6192E"/><circle cx="${X(m)}" cy="${Y(ra)}" r="12" fill="#A6192E"/></g>`;
+ h+=`<g class="g3"><circle cx="${X(m)}" cy="${(Y(rm)+Y(ra))/2}" r="${(Y(ra)-Y(rm))/2+20}" fill="none" stroke="#A6192E" stroke-width="3"/></g>`;
+ sv.innerHTML=h;
+};
+window.SLIDE_STEPS["ju"]={count:5,show(el,k){
+ if(window.SLIDE_INIT["ju"])window.SLIDE_INIT["ju"](el);
+ el.querySelectorAll('.g1').forEach(e=>e.classList.toggle('in',k>=2));
+ el.querySelectorAll('.g2').forEach(e=>e.classList.toggle('in',k>=3));
+ el.querySelectorAll('.g3').forEach(e=>e.classList.toggle('in',k>=4));
+ el.querySelectorAll('.it').forEach(e=>e.classList.toggle('in',+e.dataset.k<=k));
+ el.querySelector('.msg').classList.toggle('in',k>=5);
+ el.querySelector('.ans').classList.toggle('in',k>=1);
+}};
+</script>

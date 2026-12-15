@@ -1,0 +1,29 @@
+<section class="slide" id="dh" data-num="7" data-notes="[draft notes, to be written after the slide text is approved] Dhaka film: map of Dhaka city, dengue hospital admissions week by week 2022-2024 (DGHS press releases), daily temperature (historical weather data for Dhaka); about 188,000 admissions in three years. Click 1: the film plays (click again to pause or resume); click 2: the total. The slider under the timeline moves to any day; the button plays or pauses.">
+ <style>
+ #dh .dt-title{position:absolute;left:6cqw;top:2.6cqh;margin:0;font-family:"Source Serif 4",Georgia,serif;font-weight:600;font-size:4.6cqh;color:#E8E6E3;letter-spacing:.01em}
+ #dh .ctl{position:absolute;left:56.5cqw;width:36cqw;bottom:1.6cqh;display:flex;align-items:center;gap:1cqw;opacity:0;pointer-events:none;transition:opacity .4s}
+ #dh .ctl.show{opacity:1;pointer-events:auto}
+ #dh .ctl button{flex:none;width:3.6cqh;height:3.6cqh;border-radius:50%;border:.2cqh solid #8A8D8F;background:transparent;color:#E8E6E3;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+ #dh .ctl button svg{width:55%;height:55%;fill:currentColor}
+ #dh .ctl input{flex:1;accent-color:#E0475C;cursor:pointer;height:2cqh}
+ #dh .ctl .dt{flex:none;width:9cqw;color:#C9C7C4;white-space:nowrap;font-variant-numeric:tabular-nums}
+ </style>
+ <h2 class="dt-title">Dengue in Dhaka, 2022–2024</h2>
+ <div class="ctl s16" data-pick="1"><button type="button" aria-label="Play or pause"><svg viewBox="0 0 10 10"><path class="ic" d="M2 1 L9 5 L2 9 Z"/></svg></button><input type="range" min="0" max="1095" step="1" value="0" aria-label="Move through time"><span class="dt">1 Jan 2022</span></div>
+</section>
+<script>
+window.SLIDE_INIT["dh"]=function(el){
+ if(el._ready){return}el._ready=true;
+ const ctl=el.querySelector('.ctl'),r=ctl.querySelector('input'),btn=ctl.querySelector('button'),ic=ctl.querySelector('.ic'),dt=ctl.querySelector('.dt');
+ const M=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+ const lab=d=>{const x=new Date(Date.UTC(2022,0,1)+Math.round(d)*864e5);return x.getUTCDate()+' '+M[x.getUTCMonth()]+' '+x.getUTCFullYear()};
+ let drag=false;
+ ['pointerdown','click','mousedown'].forEach(ev=>ctl.addEventListener(ev,e=>e.stopPropagation()));
+ r.addEventListener('pointerdown',()=>{drag=true});r.addEventListener('pointerup',()=>{drag=false;r.blur()});
+ r.addEventListener('input',()=>{window.dhSeek(+r.value);dt.textContent=lab(+r.value)});
+ r.addEventListener('keydown',e=>{e.stopPropagation()});
+ btn.addEventListener('click',e=>{e.stopPropagation();window.dhPlay();btn.blur()});
+ (function loop(){if(el.classList.contains('on')){const s=window.dhInfo();ctl.classList.toggle('show',s.beat===1||s.beat===2);r.max=s.N-1;if(!drag)r.value=Math.round(s.day);dt.textContent=lab(s.day);ic.setAttribute('d',s.playing?'M2 1 H4 V9 H2 Z M6 1 H8 V9 H6 Z':'M2 1 L9 5 L2 9 Z')}requestAnimationFrame(loop)})();
+};
+window.SLIDE_STEPS["dh"]={count:1,show(el,k){window.goBeat(k+1);if(k===1&&window.__atEnd)window.dhSeek(window.dhInfo().N-1)}};
+</script>

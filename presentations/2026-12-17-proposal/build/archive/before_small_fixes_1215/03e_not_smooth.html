@@ -1,0 +1,65 @@
+<section class="slide" id="ns" data-num="8" data-notes="[draft notes, to be written after the slide text is approved] x axis: date, 1 Jan 2022 to 31 Dec 2024. y axis: daily mean temperature in Dhaka, deg C. Grey line: real daily mean temperature (1,096 days, figures/S01_data/common/daily_data.csv). Red line: smooth seasonal curve of the temperature model, T_m + eps_m sin(2 pi (t + phi_m) / 365), with T_m = 27.11, eps_m = 4.54, phi_m = 268.40 (fitted on all years, figures/S02_temperature_fit/one_wave/results.json). Largest gap: 22 Jan 2024, real 14.1 C, curve 22.7 C, 8.7 C below. Note for questions: the smooth one-wave pattern sits about 3 C above the data on average in January, so part of this gap is the pattern missing the winter low, not only that cold spell.">
+ <style>
+ #ns .st{top:7cqh}
+ #ns .lead{position:absolute;left:6cqw;top:16.5cqh;color:#5f6264}
+ #ns svg.ch{position:absolute;inset:0;width:100%;height:100%}
+ #ns .ax{stroke:#8A8D8F;stroke-width:2}
+ #ns .gr{stroke:#E3E4E5;stroke-width:1.5}
+ #ns .tk{fill:#5f6264;font-family:"Source Sans 3",sans-serif;font-size:26.7px}
+ #ns .yl{fill:#5f6264;font-family:"Source Sans 3",sans-serif;font-size:26.7px}
+ #ns .real{fill:none;stroke:#5f6264;stroke-width:1.8;stroke-linejoin:round}
+ #ns .smooth{fill:none;stroke:#A6192E;stroke-width:5;stroke-linecap:round;opacity:0;transition:opacity .6s}
+ #ns .smooth.in,#ns .lg1.in,#ns .call.in{opacity:1}
+ #ns .lg{position:absolute;top:22cqh;display:flex;align-items:center;gap:.7cqw;white-space:nowrap}
+ #ns .lg i{display:inline-block;width:3cqw;height:.55cqh;border-radius:.3cqh}
+ #ns .lg1{left:66cqw;color:#A6192E;font-weight:600;opacity:0;transition:opacity .6s}
+ #ns .lg1 i{background:#A6192E}
+ #ns .lg2{left:38cqw;color:#2D2926}
+ #ns .lg2 i{background:#5f6264;height:.3cqh}
+ #ns .call{opacity:0;transition:opacity .5s}
+ #ns .call circle{fill:none;stroke:#A6192E;stroke-width:4}
+ #ns .call line{stroke:#A6192E;stroke-width:2.5;stroke-dasharray:6 5}
+ #ns .call text{font-family:"Source Sans 3",sans-serif;font-size:26.7px;fill:#2D2926}
+ #ns .call .cb{font-weight:600;fill:#A6192E}
+ #ns .msg{position:absolute;left:6cqw;width:86cqw;top:83cqh;display:flex;flex-direction:column;gap:.6cqh;font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#2D2926;opacity:0;transition:opacity .5s}
+ #ns .msg.in{opacity:1}
+ #ns .msg .m2{font-family:"Source Sans 3",sans-serif;font-weight:400;color:#5f6264}
+ @media (prefers-reduced-motion:reduce){#ns *{transition:none!important}}
+ </style>
+ <h2 class="st">Temperature in Dhaka, 2022–2024</h2>
+ <div class="lead s20">Daily mean temperature on the same days as the map</div>
+ <div class="lg lg1 s16"><i></i>Smooth seasonal pattern</div>
+ <div class="lg lg2 s16"><i></i>Daily mean temperature (data)</div>
+ <svg class="ch" viewBox="0 0 1600 900" aria-hidden="true"></svg>
+ <div class="msg s20"><span>Temperature follows a seasonal pattern, with random swings that can last for days.</span><span class="m2">A model of Dhaka temperature has to capture both.</span></div>
+</section>
+<script>
+window.SLIDE_INIT["ns"]=function(el){
+ const sv=el.querySelector('svg.ch');if(sv.dataset.done)return;sv.dataset.done=1;
+ const T=window.D.temp,P=window.D.season1,N=T.length;
+ const X0=150,X1=1500,Y0=625,Y1=250,LO=12,HI=34;
+ const X=i=>X0+(X1-X0)*i/(N-1),Y=v=>Y0-(Y0-Y1)*(v-LO)/(HI-LO);
+ const S=i=>P.T_m+P.eps_m_bar*Math.sin(2*Math.PI/365*(i+P.phi_m));
+ let h='';
+ [15,20,25,30].forEach(v=>{h+=`<line class="gr" x1="${X0}" x2="${X1}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tk" x="${X0-14}" y="${Y(v)+9}" text-anchor="end">${v}</text>`});
+ h+=`<text class="yl" x="${X0-50}" y="${Y1-22}" text-anchor="start">Daily mean temperature (°C)</text><text class="yl" x="${(X0+X1)/2}" y="${Y0+84}" text-anchor="middle">Year</text>`;
+ h+=`<line class="ax" x1="${X0}" x2="${X1}" y1="${Y0}" y2="${Y0}"/>`;
+ [[0,'2022'],[365,'2023'],[730,'2024']].forEach(([d,l])=>{h+=`<line class="ax" x1="${X(d)}" x2="${X(d)}" y1="${Y0}" y2="${Y0+12}"/><text class="tk" x="${X(d+182)}" y="${Y0+44}" text-anchor="middle">${l}</text>`});
+ h+=`<line class="ax" x1="${X(N-1)}" x2="${X(N-1)}" y1="${Y0}" y2="${Y0+12}"/>`;
+ let r='',s='';for(let i=0;i<N;i++){r+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(T[i]).toFixed(1);s+=(i?'L':'M')+X(i).toFixed(1)+' '+Y(S(i)).toFixed(1)}
+ h+=`<path class="real" d="${r}"/><path class="smooth" d="${s}"/>`;
+ let m=0;for(let i=1;i<N;i++)if(Math.abs(T[i]-S(i))>Math.abs(T[m]-S(m)))m=i;
+ const dt=new Date(Date.UTC(2022,0,1+m)),lab=dt.getUTCDate()+' '+dt.toLocaleString('en-GB',{month:'short',timeZone:'UTC'})+' '+dt.getUTCFullYear();
+ const gap=S(m)-T[m],cx=X(m),cy=Y(T[m]),ty=Y0+0;
+ h+=`<g class="call"><line x1="${cx}" x2="${cx}" y1="${Y(S(m))}" y2="${cy}"/><circle cx="${cx}" cy="${cy}" r="11"/>`+
+    `<text x="${cx-30}" y="${cy-62}" text-anchor="end"><tspan class="cb">${lab}: ${T[m].toFixed(1)} °C</tspan></text>`+
+    `<text x="${cx-30}" y="${cy-28}" text-anchor="end">${gap.toFixed(1)} °C below the pattern</text></g>`;
+ sv.innerHTML=h;
+};
+window.SLIDE_STEPS["ns"]={count:3,show(el,k){
+ if(window.SLIDE_INIT["ns"])window.SLIDE_INIT["ns"](el);
+ el.querySelectorAll('.smooth,.lg1').forEach(e=>e.classList.toggle('in',k>=1));
+ el.querySelectorAll('.call').forEach(e=>e.classList.toggle('in',k>=2));
+ el.querySelector('.msg').classList.toggle('in',k>=3);
+}};
+</script>

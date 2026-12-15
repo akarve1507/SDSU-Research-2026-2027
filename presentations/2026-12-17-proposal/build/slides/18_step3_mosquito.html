@@ -1,0 +1,41 @@
+<section class="slide" id="s18" data-num="18" data-notes="[2:00] Step 3: the stochastic mosquito model. Method only; no dengue and no MINN in this step.
+- Two groups: A = aquatic mosquitoes (eggs, larvae, pupae); M = adult female mosquitoes. Model of Vaidya and Wang 2021 (only the A and M equations, the dengue part removed; professor, 10 December).
+- Top row, the four events and how often each happens per day (its rate):
+  1. eggs laid: lambda_1 = k delta(T) (1 - A/C) M; k = 0.5; C = 10,000 is the carrying capacity of the aquatic stage (professor: 10,000 or more).
+  2. aquatic to adult: lambda_2 = theta(T) A.
+  3. aquatic deaths: lambda_3 = mu_a(T) A.
+  4. adult deaths: lambda_4 = mu_m(T) M.
+- delta, theta, mu_a, mu_m are the temperature-dependent rates from Vaidya and Wang Table 2.1 (egg laying, development, aquatic death, adult death); T is the temperature from step 1.
+- Bottom, the equations: the dt part is the average change (births in minus moves and deaths out). The square-root part is the randomness of the events themselves: each event has its own Wiener process W_1 to W_4 (Allen 2017; professor, 10 December). lambda_2 appears in both lines because a mosquito that leaves A enters M.
+- In the code A and M are kept at zero or above, one step is one hour, and the model starts at A = M = C/2 with one warm-up year.
+Sources: docs/04_mosquito_model.md section 1; research_steps/S04_mosquito/README.md section 3; research_steps/config/tracks.yaml (mosquito: k 0.5, C 10000, dt_hours 1); DECISIONS G6, G7; notes/meetings/2026-12-10 section 5.">
+ <style>
+ #s18 .ev{position:absolute;left:0;right:0;top:0;display:grid;grid-template-columns:1.55fr 1fr 1fr 1fr;gap:1.4cqw}
+ #s18 .ev .bx{border:.28cqh solid #2D2926;border-radius:.6cqh;padding:1.4cqh .8cqw 1.2cqh;display:flex;flex-direction:column;align-items:center;gap:1cqh;text-align:center}
+ #s18 .ev .w{font-weight:600}
+ #s18 .eqs{position:absolute;left:0;right:0;top:21cqh;justify-items:start;display:grid;grid-template-columns:auto auto auto;justify-content:center;column-gap:1.2cqw;row-gap:1.2cqh;align-items:center}
+ #s18 .eqs .lb{justify-self:stretch;color:#5f6264;text-align:center;border-top:.2cqh solid #8A8D8F;padding-top:.8cqh}
+ #s18 .eqs .lb.red{color:#A6192E;border-top-color:#A6192E}
+ #s18 .eqs .rnd{color:#A6192E}
+ #s18 .key{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:3.4cqw;color:#5f6264}
+ #s18 .katex-display{margin:0}
+ #s18 .ev .katex{white-space:nowrap}
+ </style>
+ <h2 class="st">Step 3: the stochastic mosquito model</h2>
+ <div class="body">
+  <div class="ev">
+   <div class="bx"><span class="s20 w">eggs laid</span><span class="s20" data-tex="\lambda_1=k\,\delta(T)\big(1-\tfrac{A}{C}\big)M"></span></div>
+   <div class="bx"><span class="s20 w">aquatic → adult</span><span class="s20" data-tex="\lambda_2=\theta(T)\,A"></span></div>
+   <div class="bx"><span class="s20 w">aquatic deaths</span><span class="s20" data-tex="\lambda_3=\mu_a(T)\,A"></span></div>
+   <div class="bx"><span class="s20 w">adult deaths</span><span class="s20" data-tex="\lambda_4=\mu_m(T)\,M"></span></div>
+  </div>
+  <div class="eqs s20">
+   <span data-tex="dA=" data-display="1"></span><span data-tex="(\lambda_1-\lambda_2-\lambda_3)\,dt" data-display="1"></span><span class="rnd" data-tex="+\sqrt{\lambda_1}\,dW_1-\sqrt{\lambda_2}\,dW_2-\sqrt{\lambda_3}\,dW_3" data-display="1"></span>
+   <span data-tex="dM=" data-display="1"></span><span data-tex="(\lambda_2-\lambda_4)\,dt" data-display="1"></span><span class="rnd" data-tex="+\sqrt{\lambda_2}\,dW_2-\sqrt{\lambda_4}\,dW_4" data-display="1"></span>
+   <span></span><span class="lb s16">average change</span><span class="lb red s16">random events</span>
+  </div>
+  <div class="key s16"><span>A: eggs, larvae, pupae</span><span>M: adult females</span><span>T: temperature from step 1</span></div>
+ </div>
+ <span class="src s12">Vaidya and Wang 2021; Allen 2017</span>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>

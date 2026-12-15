@@ -1,11 +1,12 @@
 # Progress, open questions and next steps
 
-Last updated: **2026-12-14**
+Last updated: **2026-12-15**
 
 ## Done ✅
 
 | Stage | What | Where |
 |---|---|---|
+| proposal (2026-12-15) | **Proposal deck v2 built and reviewed slide by slide with Anusha (24 pages), final**; speaker notes for every page (DECISIONS P35–P38). Speaking script and the written proposal (new formatted outline with the SDSU title page) still in progress | `presentations/2026-12-17-proposal/build/slides_v2/`, `sample/deck.html` · https://claude.ai/artifact/XqvShATJYsYfQbBBGEz5uD |
 | 1 | Temperature model equations (sin/cos form), analytical solution, mean | `docs/01_temperature_model.md`, paper §3 |
 | 2 | Parameter estimation from Dhaka data (2022–2024) | `docs/02_parameter_estimation_and_simulation.md`, paper §6 |
 | 3 | Simulation: seasonal, diurnal, complete T(t); 200-run bands (95/90/85%); data 95% band | `notebooks/01_temperature/`, `figures/temperature/` |
@@ -85,6 +86,13 @@ All research before the proposal on 17 Dec; then Paper 1 and Paper 2, finished a
 5. Should the mosquito MMNN report only adults, or adults + aquatic?
 
 ## Next steps ▶️
+
+**From 2026-12-15 (proposal deck v2):**
+1. Deck v2 final (Anusha, 15 Dec); round-1 review fixes applied, round 2 automated check passed.
+2. Written proposal: redraft section by section in the new formatted outline (SDSU seal title page), then check every page.
+3. Speaking script: finish and rehearse against the 50-minute slot.
+4. Open: weather data provider still to be confirmed (cited as "historical weather records for Dhaka"); test-year (2024) check not shown in the proposal.
+5. Commit and push only after the supervisor and Anusha approve.
 
 **From 2026-12-13 (step boxes, both tracks; DECISIONS P8–P10):**
 1. **For Anusha:** review the S09 results (S09 README §8) and the choices in P24 (tracker Q17); review the decisions taken under autopilot (P20–P22). Steps 1–5 are built for both tracks (checkpoint decided 14 Dec: full model, P23).

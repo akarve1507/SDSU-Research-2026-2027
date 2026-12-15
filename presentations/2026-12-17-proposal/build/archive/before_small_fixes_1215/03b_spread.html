@@ -1,0 +1,55 @@
+<section class="slide" id="sp" data-num="5" data-notes="[draft notes, to be written after the slide text is approved] Source: WHO fact sheet 'Dengue and severe dengue', Transmission: infected female mosquitoes, primarily Aedes aegypti; virus multiplies in the mosquito midgut then reaches the salivary glands; extrinsic incubation about 8-12 days at 25-28 C, affected by ambient temperature and daily temperature swings; once infectious, a mosquito can transmit for the rest of its life. Origin box: Vasilakis et al. 2011, Nat Rev Microbiol 9:532 (doi 10.1038/nrmicro2595): ancestral (sylvatic) dengue viruses circulate in a forest cycle between non-human primates and canopy-dwelling Aedes mosquitoes; PubMed 21666708: the four human dengue serotypes emerged independently from these ancestral forest viruses.">
+ <style>
+ #sp .st{top:9cqh}
+ #sp svg.cyc{position:absolute;left:6cqw;width:88cqw;top:22cqh;height:44cqh;overflow:visible}
+ #sp svg.loop{position:absolute;left:6cqw;width:88cqw;top:67cqh;height:16cqh;overflow:visible}
+ #sp .lp{position:absolute;left:25cqw;width:50cqw;top:81.5cqh;text-align:center;color:#A6192E;font-weight:600}
+ #sp .node{position:absolute;display:flex;flex-direction:column;align-items:center;gap:1.2cqh;text-align:center}
+ #sp .node .lab{font-weight:600;color:#2D2926;white-space:nowrap}
+ #sp .node .sub{color:#5f6264;white-space:nowrap}
+ #sp .n1{left:6cqw;top:40cqh;width:20cqw}
+ #sp .n2{left:40cqw;top:31cqh;width:20cqw}
+ #sp .n3{left:74cqw;top:40cqh;width:20cqw}
+ #sp .fade{opacity:.2;transition:opacity .45s}
+ #sp .fade.in{opacity:1}
+ #sp .arc{fill:none;stroke:#c9cbcc;stroke-width:3;stroke-dasharray:8 8;transition:stroke .45s}
+ #sp .arc.in{stroke:#A6192E;animation:spdash 1s linear infinite}
+ @keyframes spdash{to{stroke-dashoffset:-16}}
+ #sp .bite{position:absolute;color:#5f6264;font-weight:600;white-space:nowrap}
+ #sp .b1{left:30.6cqw;top:22.5cqh}
+ #sp .b2{left:64.6cqw;top:22.5cqh}
+ #sp .origin{position:absolute;left:56cqw;top:3.5cqh;width:38cqw;box-sizing:border-box;padding:1.4cqh 1.2cqw;border-radius:1.2cqh;border:.24cqh solid #c9cbcc;background:#F6F6F5;display:grid;grid-template-columns:auto 1fr;column-gap:.9cqw;row-gap:.6cqh;align-items:start}
+ #sp .origin .q{grid-row:1/3;width:4cqh;height:4cqh;border-radius:50%;background:#A6192E;color:#fff;font-weight:600;display:flex;align-items:center;justify-content:center;font-family:"Source Serif 4",Georgia,serif}
+ #sp .origin b{grid-column:2;grid-row:1;font-weight:600;color:#2D2926}
+ #sp .origin span.ex{grid-column:2;grid-row:2;color:#2D2926;line-height:1.28}
+ #sp .box{position:absolute;left:33cqw;top:55cqh;width:34cqw;padding:1.2cqh 1.2cqw!important;box-sizing:border-box;align-items:center;text-align:center;padding:1.8cqh 1.6cqw;border-radius:1.2cqh;border:.3cqh solid #A6192E;background:#FBEFF1;display:flex;flex-direction:column;gap:.8cqh}
+ #sp .box b{font-family:"Source Serif 4",Georgia,serif;font-weight:600;color:#A6192E}
+ #sp .life{position:absolute;left:68cqw;top:68cqh;width:26cqw;color:#2D2926}
+ @media (prefers-reduced-motion:reduce){#sp *{transition:none!important;animation:none!important}}
+ </style>
+ <h2 class="st">How dengue spreads</h2>
+ <svg class="cyc" viewBox="0 0 880 440" preserveAspectRatio="none" aria-hidden="true">
+  <path class="arc a1" d="M150 150 C 220 30, 330 30, 390 110"/>
+  <path class="arc a2" d="M490 110 C 550 30, 660 30, 730 150"/>
+  <path d="M378 96 l14 16 -21 4" fill="none" stroke="#c9cbcc" stroke-width="3" class="ah1"/>
+  <path d="M718 136 l14 16 -21 4" fill="none" stroke="#c9cbcc" stroke-width="3" class="ah2"/>
+ </svg>
+ <div class="node n1 fade" data-k="1"><svg viewBox="0 0 48 64" style="height:13cqh"><circle cx="24" cy="14" r="11" fill="#A6192E"/><path d="M4 62V44a20 20 0 0 1 40 0v18z" fill="#A6192E"/></svg><span class="lab s20">Infected person</span></div>
+ <div class="bite b1 s16 fade" data-k="1">bite</div>
+ <div class="node n2 fade" data-k="1"><svg viewBox="0 0 120 80" style="height:15cqh"><g stroke="#2D2926" stroke-width="3" fill="none" stroke-linecap="round"><path d="M38 44 L10 70 M50 46 L40 76 M66 46 L76 76 M78 44 L108 70"/><path d="M30 38 L6 30"/></g><ellipse cx="60" cy="40" rx="30" ry="9" fill="#2D2926"/><circle cx="28" cy="38" r="8" fill="#2D2926"/><g fill="#d4d5d6" stroke="#8A8D8F" stroke-width="2"><ellipse cx="62" cy="20" rx="20" ry="9" transform="rotate(-20 62 20)"/><ellipse cx="78" cy="22" rx="18" ry="8" transform="rotate(15 78 22)"/></g><g fill="#fff"><rect x="56" y="36" width="4" height="9"/><rect x="68" y="36" width="4" height="9"/><rect x="80" y="36" width="4" height="8"/></g></svg><span class="lab s20">Female <i>Aedes aegypti</i> mosquito</span></div>
+ <div class="bite b2 s16 fade" data-k="3">bite</div>
+ <div class="node n3 fade" data-k="3"><svg viewBox="0 0 48 64" style="height:13cqh"><circle cx="24" cy="14" r="11" fill="#8A8D8F"/><path d="M4 62V44a20 20 0 0 1 40 0v18z" fill="#8A8D8F"/></svg><span class="lab s20">Healthy person</span><span class="sub s16">becomes infected</span></div>
+ <svg class="loop" viewBox="0 0 880 160" preserveAspectRatio="none" aria-hidden="true"><path class="arc a3" d="M780 10 C 760 150, 120 150, 100 10"/><path class="ah3" d="M86 26 l14 -18 12 20" fill="none" stroke="#c9cbcc" stroke-width="3"/></svg>
+ <div class="lp s20 fade" data-k="4">The newly infected person starts the cycle again</div>
+ <div class="origin fade" data-k="5"><span class="q s20">?</span><b class="s16">Where did dengue come from?</b><span class="ex s16">Dengue first spread in forests, between monkeys and forest mosquitoes. It later moved to people and took hold in cities.</span></div>
+ <div class="box fade" data-k="2"><b class="s20">8–12 days inside the mosquito at 25–28 °C</b><span class="s16">depends on temperature and daily swings</span></div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+window.SLIDE_STEPS["sp"]={count:5,show(el,k){
+ el.querySelectorAll('.fade').forEach(f=>f.classList.toggle('in',+f.dataset.k<=k));
+ el.querySelector('.a1').classList.toggle('in',k>=1);el.querySelector('.a2').classList.toggle('in',k>=3);
+ el.querySelector('.ah1').setAttribute('stroke',k>=1?'#A6192E':'#c9cbcc');el.querySelector('.ah2').setAttribute('stroke',k>=3?'#A6192E':'#c9cbcc');
+ el.querySelector('.a3').classList.toggle('in',k>=4);el.querySelector('.ah3').setAttribute('stroke',k>=4?'#A6192E':'#c9cbcc');
+}};
+</script>

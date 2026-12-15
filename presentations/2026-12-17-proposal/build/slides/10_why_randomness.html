@@ -1,0 +1,42 @@
+<section class="slide" id="s10" data-num="10" data-notes="[1:30] Why randomness matters. 1) Lab evidence: when temperature goes up and down within a day, Aedes aegypti mosquitoes develop, survive and reproduce differently than at a constant temperature with the same mean (Carrington et al. 2013, PLoS ONE: larval development time, larval survival and adult reproduction depend on the mean and on the size of the swings). Mosquitoes died faster under larger daily swings around the same mean (Lambrechts et al. 2011, PNAS). These studies are about swings within a day; our randomness is from day to day, but the lesson is the same: the mean temperature alone is not enough. 2) The reason in maths: the mosquito rates are curved in temperature. Chart: x axis = temperature, degrees C (14 to 34, the Dhaka range); y axis = adult death rate, per day, from the formula of Vaidya and Wang 2021 (Table 2.1): mu_m(T) = 0.1901 - 0.0134 T + 0.0002739 T^2. This is the published formula, not a result of our runs. Take one day at 20 degrees C and one day at 30 degrees C. Their average temperature is 25 degrees C. The average of the two days' death rates (red dot, on the dashed line) is higher than the death rate at 25 degrees C (black dot, on the curve). So a cold day and a warm day do not cancel out. 3) Therefore a smooth temperature curve may give a different mosquito population than a random one; the plan measures how different. Sources: notes/proposal/literature_review.md rows C2, C3 (abstracts checked on PubMed); docs/04_mosquito_model.md sections 1 and 2; research_steps/S04_mosquito/README.md section 3.">
+ <h2 class="st">Why randomness matters</h2>
+ <style>
+  #s10 .txt{position:absolute;left:0;top:4cqh;width:38cqw;display:flex;flex-direction:column;gap:4cqh}
+  #s10 svg{position:absolute;right:0;top:0;width:46cqw;height:57cqh}
+ </style>
+ <div class="body">
+  <div class="txt s20">
+   <p>In the lab, daily temperature swings change how mosquitoes grow, survive and lay eggs, even at the same mean</p>
+   <p>The mosquito rates are curved: a cold day and a warm day do not cancel out</p>
+  </div>
+  <svg viewBox="0 0 883 616" role="img" aria-label="Adult death rate against temperature, a U-shaped curve; the average of the rates at 20 and 30 degrees C is above the rate at 25 degrees C"><g id="s10g"></g></svg>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>
+(function(){
+ const NS='http://www.w3.org/2000/svg',g=document.getElementById('s10g');
+ function el(t,a){const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);g.appendChild(e);return e}
+ function tx(s,a){el('text',Object.assign({'font-size':32,fill:'#5f6264'},a)).textContent=s}
+ /* adult death rate, Vaidya and Wang 2021 Table 2.1 (docs/04 section 1) */
+ const mu=T=>0.1901-0.0134*T+2.739e-4*T*T;
+ const X0=130,X1=860,Y0=80,Y1=520,TL=14,TH=34,RL=0.02,RH=0.06;
+ const X=T=>X0+(T-TL)/(TH-TL)*(X1-X0),Y=r=>Y1-(r-RL)/(RH-RL)*(Y1-Y0);
+ [0.02,0.04,0.06].forEach(r=>{el('path',{d:`M${X0},${Y(r)} H${X1}`,stroke:'#d5d6d7','stroke-width':1.5});tx(r.toFixed(2),{x:X0-14,y:Y(r)+11,'text-anchor':'end'})});
+ el('path',{d:`M${X0},${Y0} V${Y1} H${X1}`,fill:'none',stroke:'#8A8D8F','stroke-width':2});
+ [15,20,25,30].forEach(T=>{el('path',{d:`M${X(T)},${Y1} v10`,stroke:'#8A8D8F','stroke-width':2});tx(String(T),{x:X(T),y:Y1+44,'text-anchor':'middle'})});
+ tx('Temperature (°C)',{x:X1,y:Y1+90,'text-anchor':'end'});
+ tx('Adult death rate (per day)',{x:X0-14,y:Y0-40,'text-anchor':'start'});
+ let d='';for(let T=TL;T<=TH+1e-9;T+=0.1)d+=(d?'L':'M')+X(T).toFixed(1)+','+Y(mu(T)).toFixed(1);
+ el('path',{d,fill:'none',stroke:'#2D2926','stroke-width':4});
+ const a=20,b=30,m=(a+b)/2,ra=mu(a),rb=mu(b),avg=(ra+rb)/2;
+ el('path',{d:`M${X(a)},${Y(ra)} L${X(b)},${Y(rb)}`,stroke:'#8A8D8F','stroke-width':3,'stroke-dasharray':'9 7'});
+ [[a,ra],[b,rb]].forEach(([T,r])=>el('circle',{cx:X(T),cy:Y(r),r:9,fill:'#fff',stroke:'#2D2926','stroke-width':3}));
+ tx('cold day',{x:X(a)-18,y:Y(ra)+44,'text-anchor':'end'});
+ tx('warm day',{x:X(b)+18,y:Y(rb)+44,'text-anchor':'start'});
+ el('circle',{cx:X(m),cy:Y(mu(m)),r:10,fill:'#2D2926'});
+ el('circle',{cx:X(m),cy:Y(avg),r:10,fill:'#A6192E'});
+ el('text',{x:X(m)-10,y:Y(avg)-50,'font-size':32,'font-weight':600,fill:'#A6192E','text-anchor':'middle'}).textContent='average of the two days’ rates';
+ tx('rate at the average temperature',{x:X(m),y:Y(mu(m))+48,'text-anchor':'middle',fill:'#2D2926'});
+})();
+</script>

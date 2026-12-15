@@ -1,0 +1,28 @@
+<section class="slide" id="s21" data-num="21" data-notes="[1:30] Software methodology: tools.
+- All the code is written in Python.
+- NumPy, SciPy and pandas: reading the Dhaka data, fitting the temperature model, simulating the stochastic equations; SciPy also gives the t-test.
+- PyTorch: the MINN (the neural network guided by the model equations).
+- Matplotlib: every figure. Jupyter notebooks: one notebook per step, made to run in Google Colab.
+- Git and GitHub: every change is saved with its history; the repository is on GitHub.
+- We will keep using the same tools in Spring 2027.
+Sources: requirements.txt (numpy, pandas, openpyxl, matplotlib, scipy, torch); imports in research_steps/*/step_code.py (torch in S07 and S08; scipy.stats in S07); tools/build_step_notebooks.py (nbformat, jupyter nbconvert); research_steps/README.md (notebooks with full code cells for Colab); docs/08_how_to_run.md (Google Colab); git remote origin on github.com.">
+ <h2 class="st">Software methodology · Tools</h2>
+ <div class="body">
+  <div class="tl">
+   <div class="grp"><div class="lab s16">Models and data</div><div class="tool s20">NumPy</div><div class="tool s20">SciPy</div><div class="tool s20">pandas</div></div>
+   <div class="grp"><div class="lab s16">MINN</div><div class="tool s20">PyTorch</div></div>
+   <div class="grp"><div class="lab s16">Figures and notebooks</div><div class="tool s20">Matplotlib</div><div class="tool s20">Jupyter notebooks</div><div class="tool s20">Google Colab</div></div>
+   <div class="grp vc"><div class="lab s16">Version control</div><div class="tool s20">Git</div><div class="tool s20">GitHub</div></div>
+   <div class="py s20">Python</div>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<style>
+#s21 .tl{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;grid-template-rows:auto auto;align-content:start;column-gap:2.4cqw;row-gap:3.4cqh}
+#s21 .grp{display:flex;flex-direction:column;gap:1.6cqh}
+#s21 .lab{color:#5f6264;margin-bottom:.4cqh}
+#s21 .tool{border:.28cqh solid #2D2926;border-radius:.6cqh;padding:1.6cqh 1.2cqw;background:#fff}
+#s21 .vc{grid-row:1 / span 2;grid-column:4;padding-left:2.4cqw;border-left:.2cqh solid #8A8D8F}
+#s21 .py{grid-column:1 / span 3;grid-row:2;background:#2D2926;color:#fff;border-radius:.6cqh;padding:1.4cqh 1.2cqw;text-align:center;font-weight:600}
+</style>
