@@ -1,5 +1,7 @@
 """S09_dengue_model: the full dengue model of Vaidya and Wang (Eq. 2.1, Table 2.1) driven by each track's temperature model
-(DECISIONS G9; Anusha's decision of 14 Dec to build it, P23).
+(DECISIONS G9; Anusha's decision of 14 Dec to build it, P23). The model is the dengue plug-in chosen for S09 in the settings
+(now vaidya_wang_table21, plugins/dengue/vaidya_wang_table21.py; DECISIONS P41); this step does the fit, the random version,
+the bands and the tables, for any dengue model (S09c-S09e call run() with their own model).
 Mosquitoes: A (aquatic), Ms, Me, Mi (adult females: susceptible, exposed, infectious); humans: Hs, He, Hi, Hr.
 Mosquito rates delta, theta, mu_a, mu_m from S04; dengue rates gamma_m(T), beta_m(T), beta_h(T) and the human rates from Table 2.1.
 Choices not given in the paper (Claude's choices, tracker Q17, to be checked with the professor):
@@ -14,12 +16,16 @@ Fit (no randomness: smooth temperature with the mean day-night wave): for each d
   per week, y = real cases per week; best rho = (sum sqrt(x y) / sum x)^2 (at most 1).
 Random version: the 16 events (8 mosquito, 8 human) and the imports each get one sqrt(rate) dW term (Allen's method, as S04),
   with the random temperature of S04; `random_runs` runs per dengue column; 95/90/85% bands of the predicted reported cases."""
-import os, importlib.util
+import os, sys, importlib.util
 import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from plugins import context as plugin_context
 
 STEP = 'S09_dengue_model'
-DEPENDS = ['S01_data', 'S02_temperature_fit', 'S04_mosquito']   # S04: mosquito rates (code)
+DEPENDS = ['S01_data', 'S02_temperature_fit', 'S04_mosquito']   # S04: the mosquito plug-in (its rates)
 PER_TRACK = True
+USES = {'temperature': 'code', 'mosquito': 'code', 'dengue_s09': 'run'}   # plug-in roles (DECISIONS P41)
+PROVIDES = {'dengue_weekly_cases': 'file:weekly_cases.csv', 'dengue_fitted_values': 'file:fitted_values.csv'}
 OMEGA = 2 * np.pi / 365.0
 N_DAYS = 1096                     # 1 Jan 2022 - 31 Dec 2024
 COLUMNS = {'Dengue Cases in dhaka': 'dengue_cases_dhaka', 'cases_corrected': 'dengue_cases_corrected'}
@@ -39,76 +45,19 @@ def quick(c):
         d.update(ratio_grid=[6, 40, 5], susceptible_grid=[0.2, 1.0, 3], refine_points=3, random_runs=4, import_sensitivity=[1.0])
     return d
 
-# ---- Dengue rates (Vaidya and Wang, Table 2.1), as in explore_full_model.py ----
-def gamma_m(T):                   # exposed -> infectious mosquito
-    return np.exp(0.0768 * T) / (5e4 / 3)
+# ---- the model: the dengue plug-in (rates gamma_m, beta_m, beta_h and simulate() are in
+#      plugins/dengue/vaidya_wang_table21.py since 16 Dec 2026; these names are kept for code outside the steps) ----
+def _model():
+    from plugins import registry
+    return registry.get('dengue', 'vaidya_wang_table21').model(None)
 
-def beta_m(T):                    # human -> mosquito transmission probability
-    x = np.maximum(T, 0); return 1e-6 + x**7 / (18.9871**7 + x**7)
-
-def beta_h(T):                    # mosquito -> human transmission probability
-    ins = (T >= 12.286) & (T <= 32.461)
-    return np.where(ins, 1e-6 + 1.044e-3 * T * (T - 12.286) * np.sqrt(np.clip(32.461 - T, 0, None)), 1e-6)
+def gamma_m(T): return _model().gamma_m(T)
+def beta_m(T): return _model().beta_m(T)
+def beta_h(T): return _model().beta_h(T)
 
 def simulate(S4, p, c, d, ratio, s0, rng=None, imports=None, adults=False):
-    """Hourly full model for parameter sets ratio, s0 (arrays of equal length G). rng None: no randomness (smooth temperature
-    with the mean day-night wave); otherwise random temperature (as S04) and one sqrt(rate) dW per event.
-    ratio = carrying capacity of the aquatic stage per person (C / N_H).
-    Returns daily new infectious humans (He -> Hi plus imports), shape (N_DAYS, G); with adults=True also the end-of-day
-    adult female mosquitoes per person (Ms + Me + Mi) / N_H."""
-    ratio = np.asarray(ratio, float); s0 = np.asarray(s0, float); G = len(ratio); NH = d['N_H']; C = ratio * NH
-    mu_h, b, gh, ah, k = d['mu_h'], d['bite_rate'], d['gamma_h'], d['alpha_h'], c['mosquito']['k']
-    imp = d['imports_per_day'] if imports is None else imports; Lam = mu_h * NH
-    dt = d['dt_hours'] / 24.0; W = c['warmup_days']; per_day = int(round(1 / dt)); sq = np.sqrt(dt)
-    A = C / 2; Ms = C / 2; Me = np.zeros(G); Mi = np.zeros(G)
-    Hs = s0 * NH; He = np.zeros(G); Hi = np.zeros(G); Hr = (1 - s0) * NH
-    one = p['temperature_model'] == 'one_wave_amplitude_eq4'; rnd = rng is not None
-    eps_d = np.full(G, p['eps_d_bar'])
-    if one:
-        Atemp = np.full(G, p['eps_m_bar'] * np.sin(OMEGA * (-W + p['phi_m']))); lim = c['sin_limit']
-    else:
-        X = np.zeros(G); a_ou = np.exp(-p['r'] * dt); sd_ou = p['sigma'] * np.sqrt((1 - a_ou**2) / (2 * p['r']))
-    out = np.zeros((N_DAYS, G)); acc = np.zeros(G); ad = np.zeros((N_DAYS, G))
-    for n in range(int(round((W + N_DAYS) / dt))):
-        t = -W + n * dt; dn = eps_d * np.sin(2 * np.pi * (t + p['phi_d']))
-        if one:
-            th = OMEGA * (t + p['phi_m']); s, cth = np.sin(th), np.cos(th)
-            seas = p['T_m'] + (Atemp if rnd else p['eps_m_bar'] * s)
-        else:
-            seas = S4.smooth_curve(p, t) + (X if rnd else 0.0)
-        T = seas + dn
-        Nh = Hs + He + Hi + Hr; mum = S4.mu_m(T); bmT = beta_m(T); bhT = beta_h(T); gmT = gamma_m(T)
-        ev = np.stack([k * S4.delta(T) * np.maximum(1 - A / C, 0) * (Ms + Me + Mi),   # 0 eggs -> A
-                       S4.theta(T) * A,                                               # 1 A -> Ms
-                       S4.mu_a(T) * A,                                                # 2 A dies
-                       b * bmT * Ms * Hi / Nh,                                        # 3 Ms -> Me (bites infectious human)
-                       gmT * Me,                                                      # 4 Me -> Mi
-                       mum * Ms, mum * Me, mum * Mi,                                  # 5-7 adult deaths
-                       np.full(G, Lam),                                               # 8 births -> Hs
-                       b * bhT * Hs * Mi / Nh,                                        # 9 Hs -> He (bitten by infectious mosquito)
-                       gh * He,                                                       # 10 He -> Hi
-                       ah * Hi,                                                       # 11 Hi -> Hr
-                       mu_h * Hs, mu_h * He, mu_h * Hi, mu_h * Hr,                    # 12-15 human deaths
-                       np.full(G, float(imp))])                                       # 16 imported infection Hs -> Hi (fixed number per day)
-        f = ev * dt
-        if rnd:
-            f = f + np.sqrt(ev) * rng.standard_normal(ev.shape) * sq
-        A = np.maximum(A + f[0] - f[1] - f[2], 0); Ms = np.maximum(Ms + f[1] - f[3] - f[5], 0)
-        Me = np.maximum(Me + f[3] - f[4] - f[6], 0); Mi = np.maximum(Mi + f[4] - f[7], 0)
-        Hs = np.maximum(Hs + f[8] - f[9] - f[12] - f[16], 0); He = np.maximum(He + f[9] - f[10] - f[13], 0)
-        Hi = np.maximum(Hi + f[10] + f[16] - f[11] - f[14], 0); Hr = np.maximum(Hr + f[11] - f[15], 0)
-        if rnd:
-            if one:
-                ss = np.where(abs(s) < lim, np.where(s >= 0, lim, -lim), s)
-                Atemp = Atemp + (p['r_m'] * p['eps_m_bar'] * s - p['r_m'] * Atemp + OMEGA * Atemp * cth / ss) * dt + p['sigma_m'] * sq * rng.standard_normal(G)
-            else:
-                X = a_ou * X + sd_ou * rng.standard_normal(G)
-            eps_d = eps_d + p['r_d'] * (p['eps_d_bar'] - eps_d) * dt + p['sigma_d'] * sq * rng.standard_normal(G)
-        if t >= -1e-9:
-            acc += np.maximum(f[10] + f[16], 0)
-            if (n + 1) % per_day == 0:
-                out[int(round(t + dt)) - 1] = acc; acc[:] = 0; ad[int(round(t + dt)) - 1] = (Ms + Me + Mi) / NH
-    return (out, ad) if adults else out
+    """The S09 model (plug-in vaidya_wang_table21); S4 = the mosquito model (its rates)."""
+    return _model().simulate(S4, p, c, d, ratio, s0, rng, imports, adults)
 
 def real_weekly(daily, col, week):
     """Real cases per week and whether the week is complete (no missing day in that column)."""
@@ -133,10 +82,19 @@ def scores(pred, y):
     return {'correlation': r, 'R^2': float(1 - np.sum((y - pred) ** 2) / np.sum((y - y.mean()) ** 2)),
             'real total': float(y.sum()), 'predicted total': float(pred.sum())}
 
-def run(c, inputs, out):
+def run(c, inputs, out, model=None, depends=None):
+    """The S09 fit, random version, bands and tables for a dengue model module (default: the plug-in chosen for S09).
+    S09c, S09d and S09e call this with their own model (model=...) and their own DEPENDS."""
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.dates as mdates, matplotlib.ticker
-    S4 = s04(); d = quick(c); p = inputs['S02_temperature_fit']['results']['params_without_test_year']; cc = dict(c); cc['dengue'] = d
-    daily = pd.read_csv(inputs['S01_data']['daily_data.csv']); dates = pd.to_datetime(daily['date'])
+    ctx = plugin_context.Context(c, inputs, STEP, depends or DEPENDS)
+    if model is None:
+        dm = plugin_context.resolve_role(c, 'dengue_s09'); view = ctx.view(dm); model = dm.model(c)
+        S4 = view['mosquito_model']; p = view['temperature_params_train']
+    else:
+        S4 = ctx['mosquito_model']; p = ctx['temperature_params_train']
+    simulate = model.simulate
+    d = quick(c); cc = dict(c); cc['dengue'] = d
+    daily = ctx['daily_data']; dates = pd.to_datetime(daily['date'])
     assert len(daily) == N_DAYS and str(dates.iloc[0].date()) == '2022-01-01'
     week = np.arange(N_DAYS) // 7; nw = week.max() + 1
     wk_end = np.array([dates.iloc[min(7 * w + 6, N_DAYS - 1)] for w in range(nw)]); full = np.bincount(week) == 7

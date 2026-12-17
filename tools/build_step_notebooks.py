@@ -1,6 +1,7 @@
 """Build one Colab notebook per research step (DECISIONS P8), saved WITH outputs.
 Each notebook shows the real code as normal, readable cells: one %%writefile cell per file
-(config, shared helpers, and every step the chosen step depends on), then a cell that loads each file
+(config, shared helpers, the plug-in files in research_steps/plugins/ (DECISIONS P41), and every step the chosen step
+depends on), then a cell that loads each file
 as its own module (so steps that use the same names stay separate) and runs them for every track.
 Output: notebooks/<STEP>/<STEP>.ipynb.   Usage: python tools/build_step_notebooks.py [--no-run]"""
 import os, sys, shutil, tempfile, subprocess
@@ -18,6 +19,16 @@ def chain(step, mods):
         if s not in need: need.append(s); todo += mods[s].DEPENDS
     return [s for s in runner.ORDER if s in need]
 
+def plugin_files():
+    """Every plug-in code file (relative to research_steps/), the package files first; tests are left out."""
+    base = os.path.join(ROOT, 'research_steps')
+    out = []
+    for d, _, fs in os.walk(os.path.join(base, 'plugins')):
+        if '__pycache__' in d: continue
+        for f in fs:
+            if f.endswith('.py') and f != 'test_contracts.py': out.append(os.path.relpath(os.path.join(d, f), base))
+    return sorted(out, key=lambda f: (f.count(os.sep), not f.endswith('__init__.py'), f))
+
 def build(step, mods):
     steps = chain(step, mods)
     readme = open(os.path.join(ROOT, 'research_steps', step, 'README.md')).read()
@@ -27,10 +38,14 @@ def build(step, mods):
         f"# {step}\n\n{purpose}\n\nBuilt automatically by `tools/build_step_notebooks.py` from `research_steps/`: edit the code there and rebuild, not here. "
         f"The cells below are copies of the repo files; running them runs {', '.join(steps)} for every track."
         + (f"\n\nThe saved outputs below come from a check run with reduced settings (environment variable RESEARCH_QUICK=1). Without it, the notebook runs the full settings; the full results are in `figures/{step}/`." if step in HEAVY else ''))]
+    plug = plugin_files()
+    pdirs = sorted({os.path.dirname(f) for f in plug})
     cells.append(nbf.v4.new_code_cell("# Make the folders the next cells write into\nimport os\n"
-        + "\n".join(f"os.makedirs('research_steps/{d}', exist_ok=True)" for d in ['config'] + steps)))
+        + "\n".join(f"os.makedirs('research_steps/{d}', exist_ok=True)" for d in ['config'] + pdirs + steps)))
     cells.append(nbf.v4.new_code_cell("%%writefile research_steps/config/tracks.yaml\n" + rd('research_steps', 'config', 'tracks.yaml')))
     cells.append(nbf.v4.new_code_cell("%%writefile research_steps/common.py\n" + rd('research_steps', 'common.py')))
+    for f in plug:                                    # the plug-ins (DECISIONS P41)
+        cells.append(nbf.v4.new_code_cell(f"%%writefile research_steps/{f}\n" + rd('research_steps', f)))
     for s in steps:
         cells.append(nbf.v4.new_code_cell(f"%%writefile research_steps/{s}/step_code.py\n" + rd('research_steps', s, 'step_code.py')))
     cells.append(nbf.v4.new_code_cell(

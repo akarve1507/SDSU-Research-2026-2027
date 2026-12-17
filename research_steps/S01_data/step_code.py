@@ -1,28 +1,27 @@
-"""S01_data: read the Dhaka data file and write one clean daily table (track-independent)."""
-import os
+"""S01_data: read the data with the data plug-in chosen in the settings (now: dhaka_2022_2024) and write one clean daily
+table (track-independent). The table follows the data slot contract (plugins/data/base.py)."""
+import os, sys
 import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from plugins import context as plugin_context
 
 STEP = 'S01_data'
 DEPENDS = []
 PER_TRACK = False
+USES = {'data': 'run'}                                  # plug-in roles (DECISIONS P41): the data source
+PROVIDES = {'daily_data': 'file:daily_data.csv'}
 
 def settings(c):
     return {'data_file': c['data_file']}
 
 def load_daily(path):
-    df = pd.read_excel(path)
-    df['datetime'] = pd.to_datetime(df['datetime'])
-    df = df.sort_values('datetime').reset_index(drop=True)
-    f2c = lambda x: (x - 32) * 5 / 9                       # the file stores temperatures in deg F
-    out = pd.DataFrame({'date': df['datetime'].dt.strftime('%Y-%m-%d'),
-                        'T_mean': f2c(df['temp']), 'T_max': f2c(df['tempmax']), 'T_min': f2c(df['tempmin'])})
-    out['eps_d_obs'] = (out['T_max'] - out['T_min']) / 2  # observed day-night amplitude (docs/02, Eq. 11)
-    out['dengue_cases_dhaka'] = df['Dengue Cases in dhaka']
-    out['dengue_cases_corrected'] = df['cases_corrected']
-    return out
+    """Kept for code outside the steps: the Dhaka file reader, now in plugins/data/dhaka_2022_2024.py."""
+    from plugins.data.dhaka_2022_2024 import load_daily as f
+    return f(path)
 
 def run(c, inputs, out):
-    daily = load_daily(os.path.join(c['root'], c['data_file']))
+    data = plugin_context.resolve_role(c, 'data')          # the data plug-in chosen in the settings
+    daily = data.load(c)
     daily.to_csv(os.path.join(out, 'daily_data.csv'), index=False)
     d = pd.to_datetime(daily['date'])
     summary = {'days': len(daily), 'first day': daily['date'].iloc[0], 'last day': daily['date'].iloc[-1],

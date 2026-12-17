@@ -3,6 +3,17 @@
 # Change a setting here, then run:  python research_steps/run.py   (reruns the changed step and every step after it)
 
 common:
+  plugins:                          # which plug-in fills each role (DECISIONS P41; list: research_steps/plugins/README.md)
+    data: dhaka_2022_2024           # S01: data source
+    mosquito: vaidya_wang_allen     # S04-S06, S08, S09 family: mosquito model
+    learner_temperature_part_a: residual_loss_minn                          # S07 Part A (7 Dec loss)
+    learner_temperature_part_b: [moment_equation_minn, moment_matching_minn]  # S07 Part B: method 1, method 2 (in this order)
+    learner_mosquito: mosquito_moment_matching_minn                          # S08
+    dengue_s09: vaidya_wang_table21   # S09 dengue model
+    dengue_s09c: mordecai_rates       # S09c
+    dengue_s09d: waning_immunity      # S09d
+    dengue_s09e: seeded_start         # S09e
+    prepare: []                     # optional preparation plug-ins (e.g. [weekly_cases, temperature_paths])
   data_file: data/dhaka_weather_dengue_2022_2024.xlsx
   dengue_column: both               # "Dengue Cases in dhaka" and "cases_corrected", compared in S10 (DECISIONS P15)
   test_year: 2024                   # out-of-sample check: fit on the other years, test on this one
@@ -76,8 +87,10 @@ common:
 
 tracks:
   one_wave:                         # the current model, as shared with the professor (docs/01, docs/02)
+    plugins: {temperature: one_wave}  # temperature plug-in (its MODEL_ID is temperature_model below)
     temperature_model: one_wave_amplitude_eq4
     sin_limit: 0.1                  # |sin theta_m| >= 0.1 in Eq. 10 and Eq. 12 (DECISIONS A8, A9)
     temperature_dt_days: 1          # Eq. 12 daily step for A (docs/02)
   two_waves:                        # parallel track (DECISIONS P7)
+    plugins: {temperature: two_waves}
     temperature_model: two_waves_ou

@@ -6,12 +6,17 @@ Sweeps (one value at a time, all others at their fitted values):
   noise sizes   one_wave: sigma_m, sigma_d      two_waves: sigma (random part X), sigma_d
   wave sizes    one_wave: eps_m_bar, eps_d_bar  two_waves: eps_1, eps_2, eps_d_bar
   carrying capacity C and time step (dt_hours)."""
-import os, copy, importlib.util
+import os, sys, copy, importlib.util
 import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from plugins import context as plugin_context
+from plugins.temperature.base import temperature_for
 
 STEP = 'S06_experiments'
 DEPENDS = ['S02_temperature_fit', 'S04_mosquito']
 PER_TRACK = True
+USES = {'temperature': 'code', 'mosquito': 'run'}   # plug-in roles (DECISIONS P41)
+PROVIDES = {'experiments': 'file:experiments.csv'}
 
 NAMES = {'sigma_m': 'σm, seasonal noise', 'sigma': 'σ, daily temperature noise (X)', 'sigma_d': 'σd, day-night noise',
          'eps_m_bar': 'ε̄m, seasonal wave size', 'eps_1': 'ε1, yearly wave size', 'eps_2': 'ε2, half-year wave size',
@@ -37,10 +42,12 @@ def run(c, inputs, out):
     if os.environ.get('RESEARCH_QUICK') == '1':   # reduced settings for the notebook check run only
         import copy as _cp; c = _cp.deepcopy(c); c['mosquito']['runs'] = 10; c['mosquito']['seeds'] = c['mosquito']['seeds'][:1]
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-    sim = s04().simulate; p0 = inputs['S02_temperature_fit']['results']['params_all_years']; e = c['experiments']
+    ctx = plugin_context.Context(c, inputs, STEP, DEPENDS); mos = plugin_context.resolve_role(c, 'mosquito')
+    sim = mos.simulate; p0 = ctx.view(mos)['temperature_params']; e = c['experiments']
     runs, seed = c['mosquito']['runs'], c['mosquito']['seeds'][0]
-    one = p0['temperature_model'] == 'one_wave_amplitude_eq4'
-    noise = ['sigma_m', 'sigma_d'] if one else ['sigma', 'sigma_d']; waves = ['eps_m_bar', 'eps_d_bar'] if one else ['eps_1', 'eps_2', 'eps_d_bar']
+    tm = temperature_for(p0, c)                       # the values swept are named by the temperature plug-in
+    noise = list(tm.NOISE_KEYS); waves = list(tm.WAVE_KEYS)
+    for k in noise + waves: NAMES.setdefault(k, tm.PARAM_LABELS.get(k, k))
     rows = []; fitted = one_setting(sim, p0, c, runs, seed)
     for group, keys, factors in [('noise size', noise, e['noise_factors']), ('wave size', waves, e['wave_factors'])]:
         for k in keys:

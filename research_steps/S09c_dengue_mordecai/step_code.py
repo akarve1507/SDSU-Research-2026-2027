@@ -1,5 +1,6 @@
 """S09c_dengue_mordecai: test of other temperature curves for the dengue rates (Anusha 14 Dec; DECISIONS P27).
-The S09 full dengue model, fit and random version run unchanged (S09's own code), except four dengue rates, which use the
+The S09 full dengue model, fit and random version run unchanged (S09's own code), with the dengue plug-in chosen for S09c
+(now mordecai_rates, plugins/dengue/mordecai_rates.py; DECISIONS P41): the S09 model except four dengue rates, which use the
 Aedes aegypti thermal responses fitted by Mordecai et al. 2017 (PLoS NTD 11: e0005568), as listed in Table 3 of
 Nature Communications 12: 1233 (2021). All are Briere curves f(T) = c T (T - T0) sqrt(Tm - T) for T0 < T < Tm, else 0:
     biting rate a(T)                      c = 2.02e-4, T0 = 13.35, Tm = 40.08  (per day)
@@ -13,13 +14,16 @@ Here b beta_m(T) is replaced by a(T) pMI(T), b beta_h(T) by a(T) b(T), and gamma
 Checks added (verifier 62): (1) the warm-up year: new infectious people in 2021 and the not-immune share on 1 Jan 2022 at the fitted
 values; (2) a second fit without randomness (coarse grid only) in which imports start only on 1 Jan 2022 (no dengue in the warm-up
 year); births in 2021 raise the not-immune share a little by 1 Jan 2022, which is also saved."""
-import os, inspect, importlib.util
+import os, sys, importlib.util
 import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from plugins import context as plugin_context
+from plugins.dengue.mordecai_rates import BRIERE, briere   # the Mordecai rates (kept names)
 
 STEP = 'S09c_dengue_mordecai'
 DEPENDS = ['S01_data', 'S02_temperature_fit', 'S04_mosquito', 'S09_dengue_model']   # S04, S09: their code
 PER_TRACK = True
-BRIERE = {'a': (2.02e-4, 13.35, 40.08), 'pMI': (4.91e-4, 12.22, 37.46), 'b': (8.49e-4, 17.05, 35.83), 'PDR': (6.65e-5, 10.68, 45.90)}
+USES = {'temperature': 'code', 'mosquito': 'code', 'dengue_s09c': 'run'}   # plug-in roles (DECISIONS P41)
 
 def settings(c):
     return {k: c.get(k) for k in ['temperature_model', 'sin_limit', 'warmup_days', 'mosquito', 'dengue', 'dengue_mordecai', 'test_year']}
@@ -29,31 +33,18 @@ def load(name, rel):
     spec = importlib.util.spec_from_file_location(name, path); mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod); return mod
 
-def briere(T, key):
-    c0, T0, Tm = BRIERE[key]; T = np.asarray(T, float)
-    return np.where((T > T0) & (T < Tm), c0 * T * (T - T0) * np.sqrt(np.clip(Tm - T, 0, None)), 0.0)
-
 def s09_copy(name, b0, imports_from_2022=False, extra=()):
-    """A private copy of S09's code with the Mordecai rates; its simulate() also records the warm-up year (LAST_DIAG).
-    imports_from_2022: no imports before 1 Jan 2022 (t < 0). extra: more (old, new) text changes of simulate() (used by S09d)."""
-    S9 = load(name, os.path.join('S09_dengue_model', 'step_code.py'))   # S09 itself is not changed
-    S9.beta_m = lambda T: briere(T, 'a') * np.minimum(briere(T, 'pMI'), 1.0) / b0        # so that b beta_m = a pMI
-    S9.beta_h = lambda T: briere(T, 'a') * np.minimum(briere(T, 'b'), 1.0) / b0          # so that b beta_h = a b
-    S9.gamma_m = lambda T: briere(T, 'PDR')
-    src = inspect.getsource(S9.simulate)
-    for o, n in [("ad = np.zeros((N_DAYS, G))", "ad = np.zeros((N_DAYS, G)); warm = np.zeros(G); s_at0 = np.full(G, np.nan)"),
-                 ("        if t >= -1e-9:\n", "        if t < -1e-9:\n            warm += np.maximum(f[10] + f[16], 0)\n        elif np.isnan(s_at0[0]):\n            s_at0 = Hs / (Hs + He + Hi + Hr)\n        if t >= -1e-9:\n"),
-                 ("    return (out, ad) if adults else out", "    global LAST_DIAG; LAST_DIAG = (warm, s_at0)\n    return (out, ad) if adults else out")] + \
-                ([("np.full(G, float(imp))])", "np.full(G, float(imp) if t >= 0 else 0.0)])")] if imports_from_2022 else []) + list(extra):
-        assert src.count(o) == 1, o; src = src.replace(o, n)
-    exec(src, S9.__dict__); return S9
+    """Kept name: the S09 model copy with the Mordecai rates (now in plugins/dengue/mordecai_rates.py)."""
+    from plugins.dengue.mordecai_rates import s09_copy as f
+    return f(name, b0, imports_from_2022, extra)
 
 def run(c, inputs, out):
-    S4 = load('S04_for_S09c', os.path.join('S04_mosquito', 'step_code.py'))
-    b0 = c['dengue']['bite_rate']; S9 = s09_copy('S09_for_S09c', b0)
+    ctx = plugin_context.Context(c, inputs, STEP, DEPENDS); dm = plugin_context.resolve_role(c, 'dengue_s09c'); view = ctx.view(dm)
+    S4 = view['mosquito_model']; S9p = load('S09_procedure_for_S09c', os.path.join('S09_dengue_model', 'step_code.py'))   # S09's fit and tables
+    b0 = c['dengue']['bite_rate']; S9 = dm.model(c, 'S09_for_S09c')
     cc = dict(c); d = dict(c['dengue']); d.update(c['dengue_mordecai']); cc['dengue'] = d
-    res = S9.run(cc, inputs, out)
-    p = inputs['S02_temperature_fit']['results']['params_without_test_year']
+    res = S9p.run(cc, inputs, out, model=S9, depends=DEPENDS)
+    p = view['temperature_params_train']
     fv = pd.read_csv(os.path.join(out, 'fitted_values.csv'))
     # (1) warm-up year at the fitted values (no randomness)
     wrows = []
@@ -63,22 +54,22 @@ def run(c, inputs, out):
                       'new infectious people in the warm-up year 2021': float(warm[0]), 'not-immune share on 1 Jan 2022': float(s_at0[0])})
     W = pd.DataFrame(wrows); W.to_csv(os.path.join(out, 'warmup_check.csv'), index=False)
     # (2) fit without randomness when imports start only on 1 Jan 2022
-    S9v = s09_copy('S09v_for_S09c', b0, imports_from_2022=True)
-    daily = pd.read_csv(inputs['S01_data']['daily_data.csv']); dates = pd.to_datetime(daily['date']); N = S9.N_DAYS
+    S9v = dm.model(c, 'S09v_for_S09c', imports_from_2022=True)
+    daily = ctx['daily_data']; dates = pd.to_datetime(daily['date']); N = S9.N_DAYS
     week = np.arange(N) // 7; nw = week.max() + 1; full = np.bincount(week) == 7
     wk_end = np.array([dates.iloc[min(7 * w_ + 6, N - 1)] for w_ in range(nw)]); yrs = pd.DatetimeIndex(wk_end).year
     train = (yrs != c['test_year']) & full; testw = (yrs == c['test_year']) & full
     r_lo, r_hi, r_n = d['ratio_grid']; s_lo, s_hi, s_n = d['susceptible_grid']
     R1, S1 = [a.ravel() for a in np.meshgrid(np.geomspace(r_lo, r_hi, int(r_n)), np.linspace(s_lo, s_hi, int(s_n)), indexing='ij')]
-    X = S9v.weekly(S9v.simulate(S4, p, cc, d, R1, S1), week); vrows = []
-    for name, col in S9v.COLUMNS.items():
-        y, okw = S9v.real_weekly(daily, col, week); tr = train & okw
-        rho = S9v.best_rho(X[tr], y[tr]); Ls = S9v.loss(X[tr], y[tr], rho); j = int(np.argmin(Ls)); pr = rho[j] * X[:, j]
+    X = S9p.weekly(S9v.simulate(S4, p, cc, d, R1, S1), week); vrows = []
+    for name, col in S9p.COLUMNS.items():
+        y, okw = S9p.real_weekly(daily, col, week); tr = train & okw
+        rho = S9p.best_rho(X[tr], y[tr]); Ls = S9p.loss(X[tr], y[tr], rho); j = int(np.argmin(Ls)); pr = rho[j] * X[:, j]
         S9v.simulate(S4, p, cc, d, [R1[j]], [S1[j]]); s_at0 = float(S9v.LAST_DIAG[1][0])
         row = {'dengue column': name, 'carrying capacity per person (C / N_H)': R1[j], 'not-immune share at the start of the warm-up year': S1[j],
                'not-immune share on 1 Jan 2022': s_at0, 'reported share': rho[j], 'loss (training weeks)': Ls[j]}
         for part, m in [('training weeks', tr), (f'{c["test_year"]} weeks', testw & okw)]:
-            sc = S9v.scores(pr[m], y[m]); row.update({f'{part}: correlation': sc['correlation'], f'{part}: R^2': sc['R^2'], f'{part}: real total': sc['real total'], f'{part}: predicted total': sc['predicted total']})
+            sc = S9p.scores(pr[m], y[m]); row.update({f'{part}: correlation': sc['correlation'], f'{part}: R^2': sc['R^2'], f'{part}: real total': sc['real total'], f'{part}: predicted total': sc['predicted total']})
         for Y in (2022, 2023, 2024):
             m = (yrs == Y) & full; row[f'peak week {Y} (predicted)'] = str(pd.Timestamp(wk_end[m][int(np.argmax(pr[m]))]).date())
         vrows.append(row)
@@ -91,7 +82,7 @@ def run(c, inputs, out):
                   'PDR(T) (per day)': gm, 'mean days exposed -> infectious (1 / PDR)': np.where(gm > 0, 1 / np.where(gm > 0, gm, 1), np.inf),
                   'share of exposed mosquitoes that live to be infectious': gm / (gm + mu), 'theta': th, 'mu_m': mu,
                   'relative suitability (R0 shape, max = 1)': suit / suit.max()}).to_csv(os.path.join(out, 'temperature_suitability.csv'), index=False)
-    daily = pd.read_csv(inputs['S01_data']['daily_data.csv']); dates = pd.to_datetime(daily['date'])
+    daily = ctx['daily_data']; dates = pd.to_datetime(daily['date'])
     mT = daily.groupby(dates.dt.month)['T_mean'].mean()
     pd.DataFrame({'month': mT.index, 'mean daily temperature 2022-2024 (C)': mT.values,
                   'relative suitability at that temperature': np.interp(mT.values, Tg, suit / suit.max())}).to_csv(os.path.join(out, 'monthly_suitability.csv'), index=False)

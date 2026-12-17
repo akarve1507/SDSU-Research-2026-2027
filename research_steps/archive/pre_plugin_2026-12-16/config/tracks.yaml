@@ -1,0 +1,83 @@
+# ONE place for every setting and choice (DECISIONS P8). Fitted values are NOT written here:
+# each step fits them from the data and saves them in figures/<step>/<track>/results.json.
+# Change a setting here, then run:  python research_steps/run.py   (reruns the changed step and every step after it)
+
+common:
+  data_file: data/dhaka_weather_dengue_2022_2024.xlsx
+  dengue_column: both               # "Dengue Cases in dhaka" and "cases_corrected", compared in S10 (DECISIONS P15)
+  test_year: 2024                   # out-of-sample check: fit on the other years, test on this one
+  band_runs: 200                    # runs per band (95/90/85%)
+  band_seeds: 20                    # seeds averaged for band coverage
+  data_band_levels: [90, 95]        # the data's own band (DECISIONS A12, P13)
+  data_band_window_days: 31         # centred window for the data's own band (DECISIONS A12)
+  sample_paths: 5                   # random runs drawn in the sample-path figure (DECISIONS A13)
+  day_night_plot_start: '2023-05-01'  # first day of the 14-day day-night zoom in S03 (DECISIONS A10, tracker R-A8)
+  day_night_plot_days: 14
+  warmup_days: 365                  # warm-up year before 1 Jan 2022
+  day_night:
+    phi_d: 0.625                    # day-night timing in days (peak at 3 PM), assumed (DECISIONS A6)
+  experiments:                      # S06: one value at a time, all others fitted (docs/12 design)
+    noise_factors: [0.0, 0.5, 1.0, 1.5, 2.0]
+    wave_factors: [0.5, 0.75, 1.0, 1.25, 1.5]
+    C_values: [10000, 20000, 50000]
+    dt_hours: [1, 0.5]
+  minn:                             # S07 MINN for temperature (docs/09, docs/11 settings)
+    horizons: [1, 7]                # days ahead (DECISIONS C2; question Q13 for the professor)
+    runs: 5                         # independent runs (seeds 0..runs-1)
+    iters: 3000                     # training steps per run
+    batch: 256                      # start days per training step
+    n_col: 8                        # random times s per start day (equation parts)
+    width: 32
+    layers: 3
+    lr: 0.01                        # Adam, divided by 10 after 60% of the steps
+    lambdas: [0.0, 1.0]             # Part A data weight: 0 = model only, 1 = model + data
+    mc_paths: 2000                  # Monte Carlo paths per day for the Part A reference
+    k_paths: 64                     # Part B method 2: random paths per start day
+  minn_mosquito:                    # S08 MINN for the temperature + mosquito model (moment matching)
+    horizon: 7                      # days ahead (the network gives s = 1..7)
+    start_runs: 4                   # random S04 runs that give the mosquito start states on each day
+    k_paths: 64                     # random paths per start point for the sample moments
+    runs: 5
+    iters: 10000                    # training is cheap here (about 17–28 s per run); 10,000 steps chosen in the development tests
+    batch: 256
+    width: 32
+    layers: 3
+    hidden_layers: [1, 2, 3, 4]       # hidden-layer table: one run (seed 0) per number of hidden layers (3 = the main runs)
+    lr: 0.01
+    mc_paths: 2000                  # large Monte Carlo for the check
+    check_days: 10                  # check start days per year
+  dengue:                           # S09 full dengue model (Vaidya and Wang Eq. 2.1, Table 2.1); choices marked * are Claude's (tracker Q17)
+    N_H: 10278882                   # people in Dhaka city (North 5,979,537 + South 4,299,345; BBS Census 2022, preliminary)
+    mu_h: 4.22e-5                   # human death rate per day (Table 2.1); births Lambda_h = mu_h N_H*
+    bite_rate: 0.1                  # b (Table 2.1)
+    gamma_h: 0.1                    # human exposed -> infectious per day (Table 2.1)
+    alpha_h: 0.1                    # human recovery per day (Table 2.1)
+    imports_per_day: 1.0            # * imported infections per day (a fixed number, moved from Hs to Hi)
+    import_sensitivity: [0.1, 1.0, 10.0]   # * other import numbers checked with the same fitted values
+    ratio_grid: [4, 256, 49]        # * carrying capacity of the aquatic stage per person C / N_H: from, to, number of points (log spaced)
+    susceptible_grid: [0.2, 1.0, 17]  # * not-immune share at the start: from, to, points (at least 20% not immune: >80% of Dhaka had antibodies to any dengue type, Salje et al. 2019)
+    refine_points: 15               # finer grid around the best coarse point (points per value)
+    random_runs: 200                # random runs per dengue column
+    seed: 1
+    dt_hours: 1
+  dengue_mordecai:                  # S09c: S09 with the Mordecai et al. 2017 dengue rates (DECISIONS P27); overrides of `dengue`
+    ratio_grid: [0.02, 64, 49]      # C / N_H: from, to, points (log spaced); waves start at much lower C / N_H with these rates
+  dengue_waning:                    # S09d (step 5, part b): S09c with imports only from 1 Jan 2022 and fading immunity (DECISIONS P28); overrides of `dengue`
+    immunity_years: [0.5, 1, 2, 3, 5, 10, null]   # mean years a recovered person stays immune; null = lifelong (as S09c)
+    immunity_years_main: 2          # main run: fixed from the literature (Reich et al. 2013: cross-protection about 1-3 years), not fitted
+  dengue_seed:                      # S09e (step 5, part c): S09d with I0 infectious people on 1 Jan 2022 (DECISIONS P29)
+    seed_infectious: [0, 10, 30, 100, 300, 1000, 3000, 10000, 30000, 100000]   # I0 values tried; 0 = S09d (range widened after the first run put the best value at 10,000, the old upper edge)
+  mosquito:                         # Vaidya-Wang A and M (used from S04)
+    k: 0.5
+    C: 10000                        # professor: 10,000 or more (DECISIONS G7)
+    dt_hours: 1
+    runs: 200
+    seeds: [1, 2, 3]
+
+tracks:
+  one_wave:                         # the current model, as shared with the professor (docs/01, docs/02)
+    temperature_model: one_wave_amplitude_eq4
+    sin_limit: 0.1                  # |sin theta_m| >= 0.1 in Eq. 10 and Eq. 12 (DECISIONS A8, A9)
+    temperature_dt_days: 1          # Eq. 12 daily step for A (docs/02)
+  two_waves:                        # parallel track (DECISIONS P7)
+    temperature_model: two_waves_ou

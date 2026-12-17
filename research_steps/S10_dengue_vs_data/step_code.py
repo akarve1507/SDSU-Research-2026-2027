@@ -5,12 +5,16 @@
 The band of the prediction is alpha times the 2.5-97.5% band of M. Reported: alpha, RMSE, correlation and R^2 on the
 training years and on the test year, for each column. This check has a known drawback: it assumes cases follow the
 mosquito numbers with no delay and no human immunity (the professor asked to state this)."""
-import os
+import os, sys
 import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from plugins import context as plugin_context
 
 STEP = 'S10_dengue_vs_data'
 DEPENDS = ['S01_data', 'S04_mosquito']
 PER_TRACK = True
+USES = {}                                          # no plug-in: reads the saved outputs of S01 and S04 (DECISIONS P41)
+PROVIDES = {'alpha_check': 'file:alpha_check.csv'}
 COLUMNS = {'Dengue Cases in dhaka': 'dengue_cases_dhaka', 'cases_corrected': 'dengue_cases_corrected'}
 
 def settings(c):
@@ -27,8 +31,9 @@ def scores(pred, y):
 
 def run(c, inputs, out):
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.dates as mdates
-    daily = pd.read_csv(inputs['S01_data']['daily_data.csv']); dates = pd.to_datetime(daily['date']); years = dates.dt.year.to_numpy()
-    mos = pd.read_csv(inputs['S04_mosquito']['daily_adults.csv'])
+    ctx = plugin_context.Context(c, inputs, STEP, DEPENDS)
+    daily = ctx['daily_data']; dates = pd.to_datetime(daily['date']); years = dates.dt.year.to_numpy()
+    mos = ctx['mosquito_daily_adults']
     assert (mos['date'].to_numpy() == daily['date'].to_numpy()).all(), 'S04 and S01 dates differ'
     M = mos['M random mean (seed 1)'].to_numpy(); M_lo = mos['M random 2.5%'].to_numpy(); M_hi = mos['M random 97.5%'].to_numpy()
     train = years != c['test_year']; rows, preds = [], {}

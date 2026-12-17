@@ -16,7 +16,14 @@ def track_cfg(cfg, track):
     """common settings + this track's settings."""
     c = copy.deepcopy(cfg['common']); c['track'] = track
     if track != 'common':
-        c.update(copy.deepcopy(cfg['tracks'][track]))
+        t = copy.deepcopy(cfg['tracks'][track])
+        plug = dict(c.get('plugins') or {}); plug.update(t.pop('plugins', None) or {})   # plug-in choices: common + track (DECISIONS P41)
+        c.update(t); c['plugins'] = plug
+        if 'temperature' in plug and 'temperature_model' not in c:   # a new track may name only the temperature plug-in
+            import sys
+            if STEPS_DIR not in sys.path: sys.path.insert(0, STEPS_DIR)
+            from plugins import registry
+            c['temperature_model'] = registry.get('temperature', plug['temperature']).MODEL_ID
     return c
 
 def out_dir(step, track):
@@ -49,12 +56,16 @@ def file_hash(path):
         for chunk in iter(lambda: f.read(1 << 20), b''): h.update(chunk)
     return h.hexdigest()
 
-def fingerprint(step_code_path, settings, input_fps, input_files=()):
-    """Hash of the step's code, the shared helpers, run.py (except its ORDER line), the settings it reads, the fingerprints of its inputs
-    and the CONTENT of its input files (data file for S01; earlier steps' output files, except manifest.json)."""
+def fingerprint(step_code_path, settings, input_fps, input_files=(), plugin_files=(), plugin_settings=None):
+    """Hash of the step's code, the shared helpers, run.py (except its ORDER line), the settings it reads, the fingerprints of its inputs,
+    the CONTENT of its input files (data file for S01; earlier steps' output files, except manifest.json) and (DECISIONS P41)
+    the source files and settings sections of the plug-ins it uses, so editing a plug-in reruns that step and every later step."""
     h = hashlib.sha256()
     for p in (step_code_path, os.path.join(STEPS_DIR, 'common.py')):
         h.update(open(p, 'rb').read())
+    for p in plugin_files:
+        h.update(os.path.relpath(p, STEPS_DIR).encode()); h.update(open(p, 'rb').read())
+    if plugin_settings: h.update(json.dumps(plugin_settings, sort_keys=True, default=str).encode())
     # run.py without its ORDER line (any line starting with ORDER), so adding a new step at the end does not rerun the earlier ones
     h.update(b''.join(l for l in open(os.path.join(STEPS_DIR, 'run.py'), 'rb') if not l.startswith(b'ORDER')))
     h.update(json.dumps(settings, sort_keys=True).encode())

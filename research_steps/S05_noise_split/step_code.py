@@ -1,15 +1,19 @@
 """S05_noise_split: which randomness changes the mosquito numbers? (step ④a; professor 10 Dec §1: randomness from two
-sources, temperature and the mosquito events). Uses the coupled model of S04 unchanged and switches each source on or off:
+sources, temperature and the mosquito events). Uses the coupled model of S04 (the mosquito plug-in) unchanged and switches each source on or off:
   smooth (nothing random) · temperature only (daily mean part + day-night size) · daily mean temperature only · day-night size only
   · mosquito events only · everything random.
 For each case and each seed: mean adults M and aquatic A over all days 2022-2024 and runs, change in M vs the smooth run,
 and a 95% confidence interval of that change over the runs."""
-import os, importlib.util
+import os, sys, importlib.util
 import numpy as np, pandas as pd
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from plugins import context as plugin_context
 
 STEP = 'S05_noise_split'
 DEPENDS = ['S02_temperature_fit', 'S04_mosquito']
 PER_TRACK = True
+USES = {'temperature': 'code', 'mosquito': 'run'}   # plug-in roles (DECISIONS P41)
+PROVIDES = {'noise_split': 'file:noise_split.csv'}
 
 CASES = [  # name, random_T (daily mean part: one_wave A_temp, two_waves X), random_dn (day-night size), random_mosq (mosquito events)
     ('smooth (nothing random)', False, False, False),
@@ -25,7 +29,7 @@ def settings(c):
     return {k: c.get(k) for k in ['temperature_model', 'sin_limit', 'warmup_days', 'mosquito']}
 
 def s04():
-    """The S04 code (the coupled temperature + mosquito model), loaded from its step box so both steps use one copy."""
+    """The S04 step code (kept; the model itself is now the mosquito plug-in, used directly in run())."""
     path = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'S04_mosquito', 'step_code.py')
     spec = importlib.util.spec_from_file_location('S04_for_S05', path); mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod); return mod
@@ -34,7 +38,8 @@ def run(c, inputs, out):
     if os.environ.get('RESEARCH_QUICK') == '1':   # reduced settings for the notebook check run only
         import copy as _cp; c = _cp.deepcopy(c); c['mosquito']['runs'] = 10; c['mosquito']['seeds'] = c['mosquito']['seeds'][:1]
     import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt, matplotlib.dates as mdates, matplotlib.ticker
-    sim = s04().simulate; p = inputs['S02_temperature_fit']['results']['params_all_years']; m = c['mosquito']
+    ctx = plugin_context.Context(c, inputs, STEP, DEPENDS); mos = plugin_context.resolve_role(c, 'mosquito')
+    sim = mos.simulate; p = ctx.view(mos)['temperature_params']; m = c['mosquito']
     A0, M0, _ = sim(p, c, 1, 0, False, False, False); smooth_M = float(M0.mean())
     rows, daily = [], {}
     for name, rT, rD, rM in CASES:

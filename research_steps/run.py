@@ -1,7 +1,8 @@
 """Run the research steps in order for every track (DECISIONS P8).
 
-A step reruns only if its code, the settings it reads (config/tracks.yaml) or any of its inputs changed;
-then every later step that uses it reruns too. Old outputs are moved to figures/<step>/archive/ (never deleted).
+A step reruns only if its code, the settings it reads (config/tracks.yaml), the plug-ins it uses (their files and settings;
+DECISIONS P41) or any of its inputs changed; then every later step that uses it reruns too.
+Before anything runs, every plug-in's REQUIRES is checked against what earlier steps provide (research_steps/plugins/context.py). Old outputs are moved to figures/<step>/archive/ (never deleted).
 Usage (from the repo root):
   python research_steps/run.py                 # all steps, all tracks
   python research_steps/run.py --track two_waves
@@ -10,6 +11,7 @@ Usage (from the repo root):
 import os, sys, json, time, datetime, importlib.util, argparse
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common
+from plugins import context as plugin_context
 
 ORDER = ['S01_data', 'S02_temperature_fit', 'S03_temperature_check', 'S04_mosquito', 'S07_minn_temperature', 'S05_noise_split', 'S06_experiments', 'S08_minn_mosquito', 'S09_dengue_model', 'S09c_dengue_mordecai', 'S09d_dengue_waning', 'S09e_dengue_seed', 'S10_dengue_vs_data']
 
@@ -57,6 +59,11 @@ def main():
     mods = {}; paths = {}
     for s in ORDER: mods[s], paths[s] = load_step(s)
     check_order(mods)
+    msgs = []                                         # every plug-in must get the named inputs it REQUIRES (DECISIONS P41)
+    for s in ORDER:
+        for t in (tracks if mods[s].PER_TRACK else ['common']):
+            msgs += [m for m in plugin_context.check_step(s, mods, common.track_cfg(cfg, t), ORDER) if m not in msgs]
+    if msgs: sys.exit('run.py: plug-in inputs missing:\n  ' + '\n  '.join(msgs))
     forced = downstream(a.force, mods)               # --force S reruns S and every later step that uses it
     for s in ORDER:
         mod = mods[s]; run_tracks = tracks if mod.PER_TRACK else ['common']
@@ -64,7 +71,8 @@ def main():
             c = common.track_cfg(cfg, t if mod.PER_TRACK else 'common'); c['root'] = common.ROOT
             inp, in_fps, in_files = inputs_for(mod.DEPENDS, t, mods)
             if s == 'S01_data': in_files = [os.path.join(common.ROOT, c['data_file'])]   # notice changes inside the data file
-            fp = common.fingerprint(paths[s], mod.settings(c), in_fps, in_files)
+            fp = common.fingerprint(paths[s], mod.settings(c), in_fps, in_files,
+                                    plugin_context.plugin_files(mod, c), plugin_context.plugin_settings(mod, c))
             old = common.read_manifest(s, t)
             if old and old.get('fingerprint') == fp and s not in forced:
                 print(f'{s} [{t}]: up to date ({fp})'); continue
@@ -72,6 +80,7 @@ def main():
             out = common.out_dir(s, t); t0 = time.time()
             res = mod.run(c, inp, out)
             man = {'step': s, 'track': t, 'fingerprint': fp, 'settings': mod.settings(c), 'inputs': dict(zip(mod.DEPENDS, in_fps)),
+                   'plugins': plugin_context.plugin_names(mod, c),
                    'run_at': datetime.datetime.now().strftime('%Y-%m-%d %H:%M'), 'seconds': round(time.time() - t0, 1),
                    'previous_outputs_archived_to': common.rel(moved)}
             common.write_results(s, t, res, man)
