@@ -58,6 +58,7 @@ Details: `PROGRESS.md`.
 |---|---|
 | `START_HERE.md` | this file |
 | `DECISIONS.md` | every decision we made, with reasons |
+| `research_steps/plugins/` | every model version as a plug-in (DECISIONS P41): how to add a new model or switch versions in `research_steps/plugins/README.md`; overview `docs/14_plugin_architecture.md` |
 | `PROGRESS.md` | done / pending / next steps / open questions |
 | `docs/` | full explanations with all equations and all numbers (read in order 01 → 08) |
 | `data/` | the Dhaka dataset (xlsx) |

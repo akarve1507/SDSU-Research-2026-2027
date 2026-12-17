@@ -1,7 +1,7 @@
 {
   "step": "S07_minn_temperature",
   "track": "two_waves",
-  "fingerprint": "c6f8fa1d67a8178a",
+  "fingerprint": "baf658ff01c61e34",
   "settings": {
     "temperature_model": "two_waves_ou",
     "sin_limit": null,
@@ -27,10 +27,18 @@
     }
   },
   "inputs": {
-    "S01_data": "3e76095f5d2645ba",
-    "S02_temperature_fit": "fdfd8615980a2087"
+    "S01_data": "69a0adf0a4844b28",
+    "S02_temperature_fit": "c743d8be10fdb5bb"
   },
-  "run_at": "2026-12-13 21:43",
-  "seconds": 3004.9,
-  "previous_outputs_archived_to": "figures/S07_minn_temperature/archive/2026-12-13_205332_two_waves_fa599ac35de1209e"
+  "plugins": {
+    "temperature": "two_waves",
+    "learner_temperature_part_a": "residual_loss_minn",
+    "learner_temperature_part_b": [
+      "moment_equation_minn",
+      "moment_matching_minn"
+    ]
+  },
+  "run_at": "2026-12-16 23:07",
+  "seconds": 1851.4,
+  "previous_outputs_archived_to": "figures/S07_minn_temperature/archive/2026-12-16_223700_two_waves_c6f8fa1d67a8178a"
 }

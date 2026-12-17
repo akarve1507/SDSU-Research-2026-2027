@@ -1,0 +1,2 @@
+comparison,error slope,error intercept,fit slope m,fit intercept c,t,p-value
+"mean adults M at 7 days, network (run 0) vs sample mean of 64 paths, all start points",0.004619,-133.127096,1.004619,-133.127096,-0.201118,0.840611

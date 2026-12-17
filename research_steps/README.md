@@ -2,7 +2,8 @@
 
 **How it works**
 - `config/tracks.yaml`: every setting and choice, written once, per track (`one_wave` = current model as shared with the professor; `two_waves` = parallel version).
-- `run.py`: runs the steps in order for every track. A step reruns only if its code, the shared helpers, `run.py` (except its `ORDER` line, so adding a step does not rerun the earlier ones), the settings it reads, its inputs' fingerprints or the content of its input files changed (for S01: the content of the data file); then every later step that uses it reruns. `--force S` reruns S and every later step that uses it. Not detected automatically: changes in installed library versions (use `--force S01_data` after updating libraries). Old results are moved to `figures/<STEP>/archive/` (never deleted).
+- `plugins/`: every model version as a registered plug-in (DECISIONS P41); `config/tracks.yaml` `plugins:` chooses one per role and track. New model = one plug-in file + one line in the settings. How to: `plugins/README.md`; tests: `python research_steps/plugins/test_contracts.py`.
+- `run.py`: runs the steps in order for every track. A step reruns only if its code, the plug-ins it uses (their files and settings sections), the shared helpers, `run.py` (except its `ORDER` line, so adding a step does not rerun the earlier ones), the settings it reads, its inputs' fingerprints or the content of its input files changed (for S01: the content of the data file); then every later step that uses it reruns. `--force S` reruns S and every later step that uses it. Not detected automatically: changes in installed library versions (use `--force S01_data` after updating libraries). Old results are moved to `figures/<STEP>/archive/` (never deleted).
 - Each box `S0X_name/` has `README.md` (purpose, why, equations, inputs, outputs, results filled automatically, status, notes, change log, shown to the professor?), `step_code.py`, `checks/` (verifier and supervisor reports).
 - Notebook per step: `notebooks/<STEP>/<STEP>.ipynb`, built by `tools/build_step_notebooks.py` with full code cells for Colab.
 - Results per step and track: `figures/<STEP>/<track>/` (results.json, manifest.json, CSVs, figures).
@@ -47,5 +48,7 @@ python tools/verify_notebooks.py                # check that every notebook runs
 **Archive note 3:** the `2026-12-13_1657*` folders in `figures/S01–S04/archive/` come from the rerun after the round-1 fixes to S04 (run.py step-list check, whole numbers with commas in README tables). Their numbers are identical to the current ones; the S04 folders still have the old figure labels and number format.
 
 **Archive note 4:** the `2026-12-13_17*` folders in `figures/S01–S04/archive/` come from the rerun after the round-2 fixes (S04 docstring; the fingerprint now skips any line of run.py starting with `ORDER`). Their numbers are identical to the current ones.
+
+**Archive note 5:** the `2026-12-16_*` folders in `figures/S01–S10/archive/` come from the full rerun after the plug-in change (DECISIONS P41); their numbers are identical to the current ones (`plugins/regression_report_2026-12-16.md`).
 
 **Rule for `run.py`:** keep `ORDER` on one line and list every step after the steps it uses; `run.py` stops with a message otherwise.

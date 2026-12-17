@@ -1,0 +1,49 @@
+{
+  "summary": {
+    "Dengue Cases in dhaka: mean adult female mosquitoes per person, 2022-2024 (no randomness)": 114.4,
+    "Dengue Cases in dhaka: carrying capacity per person (C / N_H) / not-immune share / reported share": "32.80 / 0.736 / 0.0195",
+    "Dengue Cases in dhaka, training weeks: correlation / R^2 (mean of random runs)": "0.543 / 0.186",
+    "Dengue Cases in dhaka, training weeks: real / predicted total cases": "148,912 / 81,491",
+    "Dengue Cases in dhaka, training weeks: real weeks inside the 95/90/85% bands (%)": "16.7 / 13.7 / 13.7",
+    "Dengue Cases in dhaka, 2024 weeks: correlation / R^2 (mean of random runs)": "-0.633 / -0.837",
+    "Dengue Cases in dhaka, 2024 weeks: real / predicted total cases": "38,546 / 35,893",
+    "Dengue Cases in dhaka, 2024 weeks: real weeks inside the 95/90/85% bands (%)": "16.0 / 14.0 / 10.0",
+    "Dengue Cases in dhaka: peak week real / predicted": "2022: 2022-11-04 / 2022-12-23; 2023: 2023-07-28 / 2023-11-24; 2024: 2024-11-08 / 2024-01-05",
+    "cases_corrected: mean adult female mosquitoes per person, 2022-2024 (no randomness)": 209.8,
+    "cases_corrected: carrying capacity per person (C / N_H) / not-immune share / reported share": "60.16 / 0.371 / 0.0392",
+    "cases_corrected, training weeks: correlation / R^2 (mean of random runs)": "0.530 / 0.172",
+    "cases_corrected, training weeks: real / predicted total cases": "157,091 / 86,861",
+    "cases_corrected, training weeks: real weeks inside the 95/90/85% bands (%)": "18.6 / 14.7 / 12.7",
+    "cases_corrected, 2024 weeks: correlation / R^2 (mean of random runs)": "-0.638 / -0.838",
+    "cases_corrected, 2024 weeks: real / predicted total cases": "41,698 / 38,934",
+    "cases_corrected, 2024 weeks: real weeks inside the 95/90/85% bands (%)": "12.0 / 12.0 / 12.0",
+    "cases_corrected: peak week real / predicted": "2022: 2022-11-04 / 2022-12-16; 2023: 2023-07-28 / 2023-11-24; 2024: 2024-11-01 / 2024-01-05"
+  },
+  "settings_used": {
+    "N_H": 10278882,
+    "mu_h": 4.22e-05,
+    "bite_rate": 0.1,
+    "gamma_h": 0.1,
+    "alpha_h": 0.1,
+    "imports_per_day": 1.0,
+    "import_sensitivity": [
+      0.1,
+      1.0,
+      10.0
+    ],
+    "ratio_grid": [
+      4,
+      256,
+      49
+    ],
+    "susceptible_grid": [
+      0.2,
+      1.0,
+      17
+    ],
+    "refine_points": 15,
+    "random_runs": 200,
+    "seed": 1,
+    "dt_hours": 1
+  }
+}

@@ -1,7 +1,7 @@
 {
   "step": "S09d_dengue_waning",
   "track": "one_wave",
-  "fingerprint": "c8f2d7d9bcc712a2",
+  "fingerprint": "60257b962f9b751e",
   "settings": {
     "temperature_model": "one_wave_amplitude_eq4",
     "sin_limit": 0.1,
@@ -66,13 +66,18 @@
     "test_year": 2024
   },
   "inputs": {
-    "S01_data": "3e76095f5d2645ba",
-    "S02_temperature_fit": "4d658719e2ce361e",
-    "S04_mosquito": "129a68a547abf981",
-    "S09_dengue_model": "3c0664865112bdda",
-    "S09c_dengue_mordecai": "02416c8194301dc3"
+    "S01_data": "69a0adf0a4844b28",
+    "S02_temperature_fit": "cfa6321f1760b3b1",
+    "S04_mosquito": "7e2a132483a87de3",
+    "S09_dengue_model": "57ca1d17cd512f47",
+    "S09c_dengue_mordecai": "16efcbf5ffadf8dd"
   },
-  "run_at": "2026-12-14 14:05",
-  "seconds": 72.5,
-  "previous_outputs_archived_to": "figures/S09d_dengue_waning/archive/2026-12-14_140435_one_wave_26c498f837a759fa"
+  "plugins": {
+    "temperature": "one_wave",
+    "mosquito": "vaidya_wang_allen",
+    "dengue_s09d": "waning_immunity"
+  },
+  "run_at": "2026-12-16 23:22",
+  "seconds": 93.3,
+  "previous_outputs_archived_to": "figures/S09d_dengue_waning/archive/2026-12-16_232058_one_wave_c8f2d7d9bcc712a2"
 }

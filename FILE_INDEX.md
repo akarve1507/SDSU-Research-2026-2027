@@ -282,6 +282,7 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 - `archive/test_presentation_v2_scroll_story.js`
 - `archive/test_presentation_v1_12_slides.js`
 - `verify_notebooks.py` (4 KB)
+- `compare_results.py` (compares two runs of the step boxes value by value; DECISIONS P41)
 
 ## Step boxes (`research_steps/S01…S10`, results in `figures/<STEP>/<track>/`)
 
@@ -295,3 +296,15 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 - S09e (step ⑤ part c): `seed_comparison.csv`, `loss_by_seed.png`, `start_share_check.csv` and the S09 outputs (`figures/S09e_dengue_seed/<track>/`)
 - S09b (archived, P26): `research_steps/archive/S09b_dengue_rain/`, `figures/archive/S09b_dengue_rain/`, `notebooks/archive/S09b_dengue_rain/`
 - S09 exploration: `figures/S09_dengue_model_explore/explore_table.csv`
+
+## Plug-ins (`research_steps/plugins/`, DECISIONS P41, added 16 Dec)
+
+- `README.md` (how to add or switch a plug-in; table of every plug-in), `registry.py`, `context.py`, `test_contracts.py`, `regression_report_2026-12-16.md`
+- `data/`: `base.py`, `dhaka_2022_2024.py`
+- `temperature/`: `base.py`, `one_wave.py`, `two_waves.py`
+- `mosquito/`: `base.py`, `vaidya_wang_allen.py` (plug-ins `vaidya_wang_allen`, `vaidya_wang_smooth`)
+- `learner/`: `base.py`, `_moments_common.py`, `residual_loss_minn.py`, `moment_equation_minn.py`, `moment_matching_minn.py`, `mosquito_moment_matching_minn.py`
+- `dengue/`: `base.py`, `vaidya_wang_table21.py`, `mordecai_rates.py`, `waning_immunity.py`, `seeded_start.py`
+- `prepare/`: `base.py`, `weekly_cases.py`, `temperature_paths.py`
+- `research_steps/archive/pre_plugin_2026-12-16/`: the step code, `run.py`, `common.py` and `config/tracks.yaml` as they were before the change
+- `docs/14_plugin_architecture.md`: overview with a diagram

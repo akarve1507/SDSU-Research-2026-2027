@@ -17,7 +17,7 @@ Temperatures in the file are in °F: T_°C = (T_°F − 32)·5/9. Observed day�
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S01_data/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `common`** (run 2026-12-13 17:04, fingerprint `3e76095f5d2645ba`)
+**Track `common`** (run 2026-12-16 21:09, fingerprint `69a0adf0a4844b28`)
 
 | Result | Value |
 |---|---|

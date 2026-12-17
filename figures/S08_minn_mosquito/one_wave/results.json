@@ -1,7 +1,7 @@
 {
   "summary": {
     "start points (days \u00d7 start runs)": 4356,
-    "seconds to make the path bank": 10.4,
+    "seconds to make the path bank": 12.0,
     "M at 7 days: mean error vs Monte Carlo, mean of runs (%)": 0.219,
     "M at 7 days: sd error vs Monte Carlo, mean of runs (%)": 6.77,
     "A at 7 days: mean error vs Monte Carlo, mean of runs (%)": 0.013,

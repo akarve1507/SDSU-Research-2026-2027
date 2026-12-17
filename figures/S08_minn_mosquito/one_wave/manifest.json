@@ -1,7 +1,7 @@
 {
   "step": "S08_minn_mosquito",
   "track": "one_wave",
-  "fingerprint": "5f1c65769f426787",
+  "fingerprint": "66b00c74b575be64",
   "settings": {
     "temperature_model": "one_wave_amplitude_eq4",
     "sin_limit": 0.1,
@@ -39,11 +39,16 @@
     "test_year": 2024
   },
   "inputs": {
-    "S01_data": "3e76095f5d2645ba",
-    "S02_temperature_fit": "4d658719e2ce361e",
-    "S04_mosquito": "129a68a547abf981"
+    "S01_data": "69a0adf0a4844b28",
+    "S02_temperature_fit": "cfa6321f1760b3b1",
+    "S04_mosquito": "7e2a132483a87de3"
   },
-  "run_at": "2026-12-14 00:11",
-  "seconds": 147.9,
-  "previous_outputs_archived_to": "figures/S08_minn_mosquito/archive/2026-12-14_000842_one_wave_6695339affcf85d0"
+  "plugins": {
+    "temperature": "one_wave",
+    "mosquito": "vaidya_wang_allen",
+    "learner_mosquito": "mosquito_moment_matching_minn"
+  },
+  "run_at": "2026-12-16 23:14",
+  "seconds": 144.2,
+  "previous_outputs_archived_to": "figures/S08_minn_mosquito/archive/2026-12-16_231208_one_wave_5f1c65769f426787"
 }

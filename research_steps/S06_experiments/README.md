@@ -22,7 +22,7 @@ S02 (params_all_years); S04's code (`simulate`). S04's output files are not read
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S06_experiments/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-13 21:55, fingerprint `b14845b060f0343f`)
+**Track `one_wave`** (run 2026-12-16 23:10, fingerprint `843baa252e1f2339`)
 
 | Result | Value |
 |---|---|
@@ -38,7 +38,7 @@ S02 (params_all_years); S04's code (`simulate`). S04's output files are not read
 | carrying capacity: change over 10000, 20000, 50000 (%) | -7.15 / -7.14 / -7.14 |
 | time step: change over 1, 0.5 (%) | -7.15 / -7.06 |
 
-**Track `two_waves`** (run 2026-12-13 21:56, fingerprint `87561293b7b85e76`)
+**Track `two_waves`** (run 2026-12-16 23:12, fingerprint `bcfa33784fdadb7b`)
 
 | Result | Value |
 |---|---|

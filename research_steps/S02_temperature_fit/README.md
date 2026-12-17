@@ -21,7 +21,7 @@ S01 `daily_data.csv`; settings `temperature_model`, `sin_limit`, `day_night`, `t
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S02_temperature_fit/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-13 17:04, fingerprint `4d658719e2ce361e`)
+**Track `one_wave`** (run 2026-12-16 21:09, fingerprint `cfa6321f1760b3b1`)
 
 | Result | Value |
 |---|---|
@@ -48,7 +48,7 @@ S01 `daily_data.csv`; settings `temperature_model`, `sin_limit`, `day_night`, `t
 | sigma_d (fit without 2024) | 0.857226 |
 | phi_d (fit without 2024) | 0.625 |
 
-**Track `two_waves`** (run 2026-12-13 17:04, fingerprint `fdfd8615980a2087`)
+**Track `two_waves`** (run 2026-12-16 21:09, fingerprint `c743d8be10fdb5bb`)
 
 | Result | Value |
 |---|---|

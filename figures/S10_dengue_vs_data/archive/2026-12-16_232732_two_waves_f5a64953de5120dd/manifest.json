@@ -1,0 +1,16 @@
+{
+  "step": "S10_dengue_vs_data",
+  "track": "two_waves",
+  "fingerprint": "f5a64953de5120dd",
+  "settings": {
+    "dengue_column": "both",
+    "test_year": 2024
+  },
+  "inputs": {
+    "S01_data": "3e76095f5d2645ba",
+    "S04_mosquito": "ee848a3d562a9500"
+  },
+  "run_at": "2026-12-13 22:23",
+  "seconds": 0.3,
+  "previous_outputs_archived_to": "figures/S10_dengue_vs_data/archive/2026-12-13_222344_two_waves_455195c24b5af61b"
+}

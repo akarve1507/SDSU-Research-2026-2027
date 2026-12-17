@@ -1,7 +1,7 @@
 {
   "step": "S09c_dengue_mordecai",
   "track": "one_wave",
-  "fingerprint": "02416c8194301dc3",
+  "fingerprint": "16efcbf5ffadf8dd",
   "settings": {
     "temperature_model": "one_wave_amplitude_eq4",
     "sin_limit": 0.1,
@@ -54,12 +54,17 @@
     "test_year": 2024
   },
   "inputs": {
-    "S01_data": "3e76095f5d2645ba",
-    "S02_temperature_fit": "4d658719e2ce361e",
-    "S04_mosquito": "129a68a547abf981",
-    "S09_dengue_model": "3c0664865112bdda"
+    "S01_data": "69a0adf0a4844b28",
+    "S02_temperature_fit": "cfa6321f1760b3b1",
+    "S04_mosquito": "7e2a132483a87de3",
+    "S09_dengue_model": "57ca1d17cd512f47"
   },
-  "run_at": "2026-12-14 13:16",
-  "seconds": 76.9,
-  "previous_outputs_archived_to": "figures/S09c_dengue_mordecai/archive/2026-12-14_131514_one_wave_f48ea89d1c5af1db"
+  "plugins": {
+    "temperature": "one_wave",
+    "mosquito": "vaidya_wang_allen",
+    "dengue_s09c": "mordecai_rates"
+  },
+  "run_at": "2026-12-16 23:19",
+  "seconds": 78.2,
+  "previous_outputs_archived_to": "figures/S09c_dengue_mordecai/archive/2026-12-16_231822_one_wave_02416c8194301dc3"
 }

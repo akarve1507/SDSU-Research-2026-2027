@@ -46,6 +46,8 @@ def run(nb_path):
         plt.savefig(os.path.join(out_dir, f'fig{n_fig[0]}.png'), dpi=50); plt.close('all'); n_fig[0] += 1
     plt.show = show
     ns = {'__name__': '__main__'}
+    for m in [m for m in sys.modules if m == 'plugins' or m.startswith('plugins.')]:
+        del sys.modules[m]                         # each step notebook writes its own research_steps/plugins/ (DECISIONS P41): load it fresh
     cwd = os.getcwd(); os.chdir(out_dir)
     t0 = time.time(); errors = []
     for i, c in enumerate(cells):

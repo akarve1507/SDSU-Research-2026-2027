@@ -21,7 +21,7 @@ S01 (daily_data.csv), S04 (daily_adults.csv); settings `dengue_column`, `test_ye
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S10_dengue_vs_data/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-13 22:23, fingerprint `fbd9305b56dfcca5`)
+**Track `one_wave`** (run 2026-12-16 23:27, fingerprint `5c69dd5ef6822961`)
 
 | Result | Value |
 |---|---|
@@ -36,7 +36,7 @@ S01 (daily_data.csv), S04 (daily_adults.csv); settings `dengue_column`, `test_ye
 | cases_corrected, 2024: correlation / R^2 | 0.591 / -0.352 |
 | cases_corrected, 2024: real / predicted total cases | 42,374 / 79,550 |
 
-**Track `two_waves`** (run 2026-12-13 22:23, fingerprint `f5a64953de5120dd`)
+**Track `two_waves`** (run 2026-12-16 23:27, fingerprint `7d7d8e26a9233d68`)
 
 | Result | Value |
 |---|---|

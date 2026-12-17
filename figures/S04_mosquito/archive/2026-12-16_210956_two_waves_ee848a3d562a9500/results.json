@@ -1,0 +1,68 @@
+{
+  "summary": {
+    "smooth run: mean adults M": 34247,
+    "smooth run: mean aquatic A": 9843,
+    "random runs, seed 1: mean adults M": 33012,
+    "random runs, mean of seeds: mean adults M": 32998,
+    "change in M, seed 1 (%)": -3.61,
+    "change in M, mean of seeds (%)": -3.65,
+    "smooth run: lowest daily M": 23152,
+    "smooth run: highest daily M": 38810,
+    "95% band of adults, mean width (seed 1)": 5837,
+    "90% band of adults, mean width (seed 1)": 4927,
+    "85% band of adults, mean width (seed 1)": 4327
+  },
+  "runs": [
+    {
+      "run": "smooth (no randomness)",
+      "seed": "",
+      "mean aquatic A": 9842.814018284907,
+      "mean adults M": 34247.21134594949,
+      "change in M vs smooth (%)": 0.0
+    },
+    {
+      "run": "random (200 runs)",
+      "seed": 1,
+      "mean aquatic A": 9835.601627948368,
+      "mean adults M": 33012.38806358553,
+      "change in M vs smooth (%)": -3.6056170235011065
+    },
+    {
+      "run": "random (200 runs)",
+      "seed": 2,
+      "mean aquatic A": 9835.209023257747,
+      "mean adults M": 32967.038813768486,
+      "change in M vs smooth (%)": -3.738034373804311
+    },
+    {
+      "run": "random (200 runs)",
+      "seed": 3,
+      "mean aquatic A": 9835.584537335937,
+      "mean adults M": 33015.82062685506,
+      "change in M vs smooth (%)": -3.595594124892365
+    }
+  ],
+  "adult_bands": [
+    {
+      "band (%)": 95,
+      "percentiles": "2.5-97.5",
+      "mean width (adults)": 5836.688480422938,
+      "lowest lower edge (adults)": 17808.07063830158,
+      "highest upper edge (adults)": 39231.80007689647
+    },
+    {
+      "band (%)": 90,
+      "percentiles": "5-95",
+      "mean width (adults)": 4927.301656213608,
+      "lowest lower edge (adults)": 18636.305362880466,
+      "highest upper edge (adults)": 39081.457937276435
+    },
+    {
+      "band (%)": 85,
+      "percentiles": "7.5-92.5",
+      "mean width (adults)": 4326.717516076551,
+      "lowest lower edge (adults)": 19051.176383896713,
+      "highest upper edge (adults)": 38832.642971746965
+    }
+  ]
+}

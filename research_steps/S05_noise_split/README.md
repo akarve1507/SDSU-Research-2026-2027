@@ -24,7 +24,7 @@ S02 (params_all_years); S04's code (`simulate`). S04's output files are not read
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S05_noise_split/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-13 21:53, fingerprint `b97d59f2a5d3ceee`)
+**Track `one_wave`** (run 2026-12-16 23:08, fingerprint `b4dedc70e7bc79af`)
 
 | Result | Value |
 |---|---|
@@ -36,7 +36,7 @@ S02 (params_all_years); S04's code (`simulate`). S04's output files are not read
 | everything random: change in M, mean of seeds (%) | -7.17 |
 | temperature only, as a share of the change with everything random (%) | 99.4 (95% interval 95.8 to 103.1) |
 
-**Track `two_waves`** (run 2026-12-13 21:53, fingerprint `e81d0a783e310bb4`)
+**Track `two_waves`** (run 2026-12-16 23:09, fingerprint `1d180f290f700acd`)
 
 | Result | Value |
 |---|---|

@@ -30,7 +30,7 @@ S01 (daily_data.csv: both dengue columns), S02 (`params_without_test_year`), S04
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S09_dengue_model/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-14 01:22, fingerprint `3c0664865112bdda`)
+**Track `one_wave`** (run 2026-12-16 23:17, fingerprint `57ca1d17cd512f47`)
 
 | Result | Value |
 |---|---|
@@ -53,7 +53,7 @@ S01 (daily_data.csv: both dengue columns), S02 (`params_without_test_year`), S04
 | cases_corrected, 2024 weeks: real weeks inside the 95/90/85% bands (%) | 34.0 / 26.0 / 24.0 |
 | cases_corrected: peak week real / predicted | 2022: 2022-11-04 / 2022-12-30 (still rising at the end of the year); 2023: 2023-07-28 / 2023-12-29; 2024: 2024-11-01 / 2024-04-12 |
 
-**Track `two_waves`** (run 2026-12-14 01:23, fingerprint `3604709bf58b90b9`)
+**Track `two_waves`** (run 2026-12-16 23:18, fingerprint `f532296db85baa4d`)
 
 | Result | Value |
 |---|---|

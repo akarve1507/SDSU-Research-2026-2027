@@ -81,3 +81,5 @@ A **preparation** plug-in (slot `prepare`) can make such a new input from existi
   are listed as archived versions in the plug-in README, section 7; they were not turned into plug-ins because no saved
   step results exist to check them against.
 - The step notebooks (`notebooks/<STEP>/`) now also write the plug-in files (`tools/build_step_notebooks.py`).
+  `tools/verify_notebooks.py` runs all notebooks in one Python process, so it now loads each step notebook's own copy of
+  the plug-ins fresh.

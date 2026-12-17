@@ -1,7 +1,7 @@
 {
   "step": "S09_dengue_model",
   "track": "one_wave",
-  "fingerprint": "3c0664865112bdda",
+  "fingerprint": "57ca1d17cd512f47",
   "settings": {
     "temperature_model": "one_wave_amplitude_eq4",
     "sin_limit": 0.1,
@@ -47,11 +47,16 @@
     "test_year": 2024
   },
   "inputs": {
-    "S01_data": "3e76095f5d2645ba",
-    "S02_temperature_fit": "4d658719e2ce361e",
-    "S04_mosquito": "129a68a547abf981"
+    "S01_data": "69a0adf0a4844b28",
+    "S02_temperature_fit": "cfa6321f1760b3b1",
+    "S04_mosquito": "7e2a132483a87de3"
   },
-  "run_at": "2026-12-14 01:22",
-  "seconds": 60.4,
-  "previous_outputs_archived_to": "figures/S09_dengue_model/archive/2026-12-14_012156_one_wave_fac6f593f36857d8"
+  "plugins": {
+    "temperature": "one_wave",
+    "mosquito": "vaidya_wang_allen",
+    "dengue_s09": "vaidya_wang_table21"
+  },
+  "run_at": "2026-12-16 23:17",
+  "seconds": 47.2,
+  "previous_outputs_archived_to": "figures/S09_dengue_model/archive/2026-12-16_231649_one_wave_3c0664865112bdda"
 }
