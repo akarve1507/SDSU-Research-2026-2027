@@ -25,12 +25,12 @@ S01 (daily_data.csv), S02 (params_all_years), S04 (its code); settings `temperat
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S08_minn_mosquito/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-16 23:14, fingerprint `66b00c74b575be64`)
+**Track `one_wave`** (run 2026-12-17 03:13, fingerprint `4380b5f93cb43e3f`)
 
 | Result | Value |
 |---|---|
 | start points (days × start runs) | 4,356 |
-| seconds to make the path bank | 12.0 |
+| seconds to make the path bank | 11.2 |
 | M at 7 days: mean error vs Monte Carlo, mean of runs (%) | 0.219 |
 | M at 7 days: sd error vs Monte Carlo, mean of runs (%) | 6.77 |
 | A at 7 days: mean error vs Monte Carlo, mean of runs (%) | 0.013 |
@@ -43,12 +43,12 @@ S01 (daily_data.csv), S02 (params_all_years), S04 (its code); settings `temperat
 | C8 t-test p-value (run 0 vs path bank, M) | 0.8452 |
 | C7 error slope / intercept (M) | -0.0051 / 184.3 |
 
-**Track `two_waves`** (run 2026-12-16 23:16, fingerprint `c7d3000f9a6cf12b`)
+**Track `two_waves`** (run 2026-12-17 03:15, fingerprint `15e944a63ec41dde`)
 
 | Result | Value |
 |---|---|
 | start points (days × start runs) | 4,356 |
-| seconds to make the path bank | 11.1 |
+| seconds to make the path bank | 10.3 |
 | M at 7 days: mean error vs Monte Carlo, mean of runs (%) | 0.097 |
 | M at 7 days: sd error vs Monte Carlo, mean of runs (%) | 2.67 |
 | A at 7 days: mean error vs Monte Carlo, mean of runs (%) | 0.011 |

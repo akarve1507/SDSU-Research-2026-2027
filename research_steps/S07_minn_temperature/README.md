@@ -38,7 +38,7 @@ S01 (daily_data.csv), S02 (params_all_years). The temperature parameters are fit
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S07_minn_temperature/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-16 22:37, fingerprint `1ad4c7afbb99ecc9`)
+**Track `one_wave`** (run 2026-12-17 02:31, fingerprint `77219547caf73611`)
 
 | Result | Value |
 |---|---|
@@ -79,7 +79,7 @@ S01 (daily_data.csv), S02 (params_all_years). The temperature parameters are fit
 | C, 7 d, part B, method 1: t-test p-value (x = exact mean) | 0.9946 |
 | C, 7 d, part B, method 2: t-test p-value (x = exact mean) | 0.9982 |
 
-**Track `two_waves`** (run 2026-12-16 23:07, fingerprint `baf658ff01c61e34`)
+**Track `two_waves`** (run 2026-12-17 03:06, fingerprint `c026df993c0f3022`)
 
 | Result | Value |
 |---|---|

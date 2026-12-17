@@ -49,6 +49,8 @@ python tools/verify_notebooks.py                # check that every notebook runs
 
 **Archive note 4:** the `2026-12-13_17*` folders in `figures/S01–S04/archive/` come from the rerun after the round-2 fixes (S04 docstring; the fingerprint now skips any line of run.py starting with `ORDER`). Their numbers are identical to the current ones.
 
-**Archive note 5:** the `2026-12-16_*` folders in `figures/S01–S10/archive/` come from the full rerun after the plug-in change (DECISIONS P41); their numbers are identical to the current ones (`plugins/regression_report_2026-12-16.md`).
+**Archive note 5:** the `2026-12-16_*` folders in `figures/S01–S10/archive/` hold the outputs from before the plug-in change (DECISIONS P41), moved there by the full rerun after it; their numbers are identical to the current ones (`plugins/regression_report_2026-12-16.md`). The step code from before the change is in `research_steps/archive/pre_plugin_2026-12-16/`; the old step READMEs, notebooks and the two tools as they were are in git commit `a5d2cfa`.
+
+**Archive note 6:** the `2026-12-17_*` folders in `figures/S01–S10/archive/` hold the outputs of the first plug-in run, moved there by the full rerun after the plug-in fixes (fingerprint includes plug-in names; each step gets only the preparation plug-ins it needs; standard names moved to `plugins/names.py`), and, for S02–S04 only, the outputs of a run stopped after about a minute to add one more fix (the current S01 output comes from that stopped run; S01 did not change in the final run). Their numbers are identical to the current ones (`plugins/regression_report_2026-12-17.md`).
 
 **Rule for `run.py`:** keep `ORDER` on one line and list every step after the steps it uses; `run.py` stops with a message otherwise.

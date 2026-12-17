@@ -1,12 +1,12 @@
 # Progress, open questions and next steps
 
-Last updated: **2026-12-16**
+Last updated: **2026-12-17**
 
 ## Done ✅
 
 | Stage | What | Where |
 |---|---|---|
-| step boxes (2026-12-16, night) | **Plug-in architecture** (DECISIONS P41, branch `plugin-architecture`, not merged): every model version is a registered plug-in (data, temperature, mosquito, learner, dengue, prepare) chosen in `research_steps/config/tracks.yaml` (`plugins:`); each plug-in declares what it needs and gives, checked before a run; contract tests; nothing removed (old step code archived); full rerun gives identical results | `research_steps/plugins/` (README, regression report), `docs/14_plugin_architecture.md` |
+| step boxes (2026-12-16, night) | **Plug-in architecture** (DECISIONS P41, branch `plugin-architecture`, not merged): every model version is a registered plug-in (data, temperature, mosquito, learner, dengue, prepare) chosen in `research_steps/config/tracks.yaml` (`plugins:`); each plug-in declares what it needs and gives, checked before a run; contract tests; nothing removed (old step code archived); full rerun gives identical results. 17 Dec: verifier (check 87) and supervisor (check 88) found two must-fix bugs, both fixed: switching to another plug-in in the same file now reruns the step (plug-in names in the fingerprint), and each step gets only the preparation plug-ins it needs; also a clear message for a misspelt name and the standard names moved to `plugins/names.py`; full rerun again | `research_steps/plugins/` (README, regression reports), `docs/14_plugin_architecture.md` |
 | proposal (2026-12-16, evening) | **Final copies:** deck `presentations/2026-12-17-proposal/sample/deck.html` and `deck.pdf` (24 slides); speaking script `script/speaking_script.pdf` (about 45 min, matches the final deck, checked: checks/85); index in `presentations/2026-12-17-proposal/README.md` | `presentations/2026-12-17-proposal/` |
 | proposal (2026-12-16) | **Professor's deck review applied; final deck 24 slides** (DECISIONS P39); meeting notes `notes/meetings/2026-12-16_professor_deck_review.md`; review tracker `presentations/2026-12-17-proposal/prof_review_tracker.md`; **written proposal redrafted as a formal document** (P40, draft, review section by section in progress) | `presentations/2026-12-17-proposal/` |
 | proposal (2026-12-15) | **Proposal deck v2 built and reviewed slide by slide with Anusha (24 pages), final**; speaker notes for every page (DECISIONS P35–P38). Speaking script and the written proposal (new formatted outline with the SDSU title page) still in progress | `presentations/2026-12-17-proposal/build/slides_v2/`, `sample/deck.html` · https://claude.ai/artifact/XqvShATJYsYfQbBBGEz5uD |
@@ -89,6 +89,11 @@ All research before the proposal on 17 Dec; then Paper 1 and Paper 2, finished a
 5. Should the mosquito MMNN report only adults, or adults + aquatic?
 
 ## Next steps ▶️
+
+**From 2026-12-17 (plug-in architecture, branch `plugin-architecture`):**
+1. ✅ Fixes from checks 87/88 done; full rerun: 25 of 25 identical, 50 figures byte for byte; step notebooks rebuilt, all 27 notebooks OK.
+2. ✅ Verifier round 2 (check 89), supervisor approved (check 90); merged into `main` and pushed (with the change register, commit `a5d2cfa`).
+3. Open for Anusha: MINN order (Anusha thinks step 2 temperature, extended in step 4, as the professor said; to confirm); data source given by Anusha on 17 Dec as the Dhaka official website; the written proposal keeps it general ("daily weather records for Dhaka, 2022–2024"), Anusha's choice.
 
 **From 2026-12-15 (proposal deck v2):**
 1. Deck v2 final (Anusha, 15 Dec); round-1 review fixes applied, round 2 automated check passed.

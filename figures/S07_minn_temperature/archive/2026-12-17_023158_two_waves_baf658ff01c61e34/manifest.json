@@ -1,0 +1,44 @@
+{
+  "step": "S07_minn_temperature",
+  "track": "two_waves",
+  "fingerprint": "baf658ff01c61e34",
+  "settings": {
+    "temperature_model": "two_waves_ou",
+    "sin_limit": null,
+    "test_year": 2024,
+    "minn": {
+      "horizons": [
+        1,
+        7
+      ],
+      "runs": 5,
+      "iters": 3000,
+      "batch": 256,
+      "n_col": 8,
+      "width": 32,
+      "layers": 3,
+      "lr": 0.01,
+      "lambdas": [
+        0.0,
+        1.0
+      ],
+      "mc_paths": 2000,
+      "k_paths": 64
+    }
+  },
+  "inputs": {
+    "S01_data": "69a0adf0a4844b28",
+    "S02_temperature_fit": "c743d8be10fdb5bb"
+  },
+  "plugins": {
+    "temperature": "two_waves",
+    "learner_temperature_part_a": "residual_loss_minn",
+    "learner_temperature_part_b": [
+      "moment_equation_minn",
+      "moment_matching_minn"
+    ]
+  },
+  "run_at": "2026-12-16 23:07",
+  "seconds": 1851.4,
+  "previous_outputs_archived_to": "figures/S07_minn_temperature/archive/2026-12-16_223700_two_waves_c6f8fa1d67a8178a"
+}

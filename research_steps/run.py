@@ -72,7 +72,8 @@ def main():
             inp, in_fps, in_files = inputs_for(mod.DEPENDS, t, mods)
             if s == 'S01_data': in_files = [os.path.join(common.ROOT, c['data_file'])]   # notice changes inside the data file
             fp = common.fingerprint(paths[s], mod.settings(c), in_fps, in_files,
-                                    plugin_context.plugin_files(mod, c), plugin_context.plugin_settings(mod, c))
+                                    plugin_context.plugin_files(mod, c), plugin_context.plugin_settings(mod, c),
+                                    plugin_context.plugin_names(mod, c))
             old = common.read_manifest(s, t)
             if old and old.get('fingerprint') == fp and s not in forced:
                 print(f'{s} [{t}]: up to date ({fp})'); continue

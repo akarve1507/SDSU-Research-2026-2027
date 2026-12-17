@@ -30,7 +30,7 @@ S01 (daily_data.csv), S02 (`params_without_test_year`), S04 and S09 (their code)
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S09c_dengue_mordecai/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-16 23:19, fingerprint `16efcbf5ffadf8dd`)
+**Track `one_wave`** (run 2026-12-17 03:18, fingerprint `0af2a843d61d9904`)
 
 | Result | Value |
 |---|---|
@@ -62,7 +62,7 @@ S01 (daily_data.csv), S02 (`params_without_test_year`), S04 and S09 (their code)
 | cases_corrected, 2024 weeks: real weeks inside the 95/90/85% bands (%) | 60.0 / 54.0 / 52.0 |
 | cases_corrected: peak week real / predicted | 2022: 2022-11-04 / 2022-11-04; 2023: 2023-07-28 / 2023-11-03; 2024: 2024-11-01 / 2024-10-11 |
 
-**Track `two_waves`** (run 2026-12-16 23:20, fingerprint `372f775fcb76a9ee`)
+**Track `two_waves`** (run 2026-12-17 03:19, fingerprint `821881e95320da7c`)
 
 | Result | Value |
 |---|---|

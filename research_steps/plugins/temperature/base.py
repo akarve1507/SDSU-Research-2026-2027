@@ -44,11 +44,13 @@ class TemperatureModel(ABC):
 
     def fit(self, c, daily, mask):
         import pandas as pd
+        if self.MODEL_ID is not None and c['temperature_model'] != self.MODEL_ID:
+            raise ValueError(f"settings: temperature_model is {c['temperature_model']!r} but the temperature plug-in {self.NAME!r} is {self.MODEL_ID!r}")
         T = daily['T_mean'].to_numpy(); t = np.arange(len(T), dtype=float)
         years = pd.to_datetime(daily['date']).dt.year.to_numpy()
         p = self.fit_seasonal(T, t, years, mask, c)
         p.update(self.fit_day_night(daily['eps_d_obs'].to_numpy(), mask)); p['phi_d'] = c['day_night']['phi_d']
-        p['temperature_model'] = c['temperature_model']
+        p['temperature_model'] = c['temperature_model']   # = MODEL_ID (checked above)
         return p
 
     # ---- smooth curve and daily simulation ----

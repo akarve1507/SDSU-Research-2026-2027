@@ -8,7 +8,8 @@ How it works, in four parts:
    A step may also make names inside itself before it calls its plug-ins:  MAKES = ['minn_problem', ...].
 2. Each plug-in says what it needs and what it gives:  REQUIRES = ['daily_data'],  PROVIDES = ['temperature_params'].
 3. Before anything runs, check_step() makes sure every REQUIRES name is given by a step the step uses (DEPENDS), by the
-   step itself (MAKES) or by a preparation plug-in chosen in the settings (`plugins: prepare: [...]`). If not, it stops with
+   step itself (MAKES) or by a preparation plug-in chosen in the settings (`plugins: prepare: [...]`); a step is given
+   only the preparation plug-ins it needs (needed_preparations). If not, it stops with
        learner 'X' needs 'Y', which no earlier slot provides; add a plug-in or a preparation step that provides 'Y'
 4. While a step runs, Context(...) gives each plug-in a view with only the names in its REQUIRES (view()).
    Preparation plug-ins are run only when one of their names is asked for.
@@ -17,36 +18,8 @@ import os, importlib.util
 
 STEPS_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-# The standard names (the "language" between steps and plug-ins). A new name is added here with one line.
-NAMES = {
-    'daily_data': 'clean daily table: date, T_mean, T_max, T_min (°C), eps_d_obs, dengue columns (S01)',
-    'temperature_model': 'the temperature plug-in chosen for the track (S02)',
-    'temperature_params': 'fitted temperature values, all years (S02 results.json params_all_years)',
-    'temperature_params_train': 'fitted temperature values without the test year (S02 params_without_test_year)',
-    'temperature_bands': 'model band coverage table 95/90/85% (S03 bands.csv)',
-    'mosquito_model': 'the mosquito plug-in chosen for the track (S04)',
-    'mosquito_daily_adults': 'daily adult mosquitoes: smooth run, mean and percentiles of the random runs (S04 daily_adults.csv)',
-    'mosquito_runs': 'mean A and M of the smooth run and of each seed (S04 runs.csv)',
-    'noise_split': 'which randomness matters (S05 noise_split.csv)',
-    'experiments': 'noise, wave, C and step-size sweeps (S06 experiments.csv)',
-    'minn_problem': 'MINN start states, days, horizon and the temperature model in linear form (made inside S07)',
-    'moment_reference': 'exact mean and variance and the Monte Carlo mean for each start day (made inside S07)',
-    'minn_temperature_predictions': 'MINN predictions table (S07 predictions.csv)',
-    'mosquito_start_states': 'start points for the mosquito MINN: features, A0, M0, training points (made inside S08)',
-    'path_bank': 'sample mean and variance of random model paths from each start point (made inside S08)',
-    'minn_mosquito_check': 'mosquito MINN against a large Monte Carlo (S08 check_vs_monte_carlo.csv)',
-    'dengue_model_base': 'the dengue model of S09 (made from the dengue plug-in chosen for S09)',
-    'dengue_weekly_cases': 'weekly real and predicted dengue cases with bands (S09 weekly_cases.csv)',
-    'dengue_fitted_values': 'fitted C / N_H, not-immune share and reported share (S09 fitted_values.csv)',
-    'alpha_check': 'cases = alpha x M check (S10 alpha_check.csv)',
-    'weekly_cases': 'real dengue cases per week, both columns (preparation plug-in weekly_cases)',
-    'temperature_paths': 'random daily mean temperature paths of the track model (preparation plug-in temperature_paths)',
-    # what plug-ins give back (output contracts in each slot's base.py)
-    'predicted_state': 'learner output: expected (y1, eps_d) at t0 + h for every start day',
-    'predicted_mean': 'learner output: predicted mean at the requested horizons',
-    'predicted_variance': 'learner output: predicted variance at the requested horizons',
-    'daily_new_infections': 'dengue model output: daily new infectious people, shape (days, parameter sets)',
-}
+# The standard names live in plugins/names.py (outside every fingerprint, so adding one reruns nothing).
+from plugins.names import NAMES
 
 def roles_of(c):
     return c.get('plugins', {}) or {}
@@ -60,18 +33,46 @@ def resolve_role(c, role):
     return registry.find(names)
 
 def plugins_of_step(mod, c, mode=None):
-    """(role, plug-in) pairs a step uses; mode 'run' = called with a context (REQUIRES checked), 'code' = functions only."""
+    """(role, plug-in) pairs a step uses: its USES roles, then the preparation plug-ins it needs (needed_preparations).
+    mode 'run' = called with a context (REQUIRES checked), 'code' = functions only."""
     out = []
     for role, m in getattr(mod, 'USES', {}).items():
         if mode and m != mode: continue
         p = resolve_role(c, role)
         for q in (p if isinstance(p, list) else [p]): out.append((role, q))
-    for q in prepare_plugins(c): out.append(('prepare', q))
+    for q in needed_preparations(mod, c): out.append(('prepare', q))
     return out
 
 def prepare_plugins(c):
     from plugins import registry
     return [registry.get('prepare', n) for n in roles_of(c).get('prepare', []) or []]
+
+def _given_by_step(mod):
+    """Names a step can give without preparation plug-ins: PROVIDES of the steps in its DEPENDS and its own MAKES."""
+    have = set(getattr(mod, 'MAKES', []))
+    for d in getattr(mod, 'DEPENDS', []): have.update(_provides_of(d))
+    return have
+
+def needed_preparations(mod, c):
+    """Only the chosen preparation plug-ins this step actually needs: those that make a name one of its 'run' plug-ins
+    REQUIRES (and that nothing else gives it), then, in turn, those that make what those preparation plug-ins need.
+    A preparation plug-in that a step does not need is not checked for it and is not part of its fingerprint."""
+    preps = prepare_plugins(c)
+    if not preps: return []
+    have = _given_by_step(mod); want = []
+    for role, m in getattr(mod, 'USES', {}).items():
+        if m != 'run': continue
+        p = resolve_role(c, role)
+        for q in (p if isinstance(p, list) else [p]):
+            want += [r for r in getattr(q, 'REQUIRES', []) if r not in have and r not in want]
+    out = []
+    while want:
+        r = want.pop(0)
+        for p in preps:
+            if r in p.PROVIDES and p not in out:
+                out.append(p)
+                want += [x for x in p.REQUIRES if x not in have and x not in want]
+    return [p for p in preps if p in out]          # in the order of the settings
 
 def plugin_files(mod, c):
     """Source files of every plug-in the step uses (for the fingerprint)."""
@@ -90,19 +91,22 @@ def plugin_settings(mod, c):
     return out
 
 def plugin_names(mod, c):
+    """The plug-ins chosen for each role the step uses, and the preparation plug-ins it needs (for the fingerprint and the
+    manifest): switching a role to another plug-in, even one in the same file, reruns the step."""
     out = {}
     for role in getattr(mod, 'USES', {}):
         out[role] = roles_of(c).get(role)
-    if roles_of(c).get('prepare'): out['prepare'] = roles_of(c)['prepare']
+    preps = needed_preparations(mod, c)
+    if preps: out['prepare'] = [p.NAME for p in preps]
     return out
 
 def available_names(step, mods, c):
-    """Names a step can give its plug-ins: PROVIDES of the steps it uses, its own MAKES, and preparation plug-ins."""
+    """Names a step can give its plug-ins: PROVIDES of the steps it uses, its own MAKES, and the preparation plug-ins it needs."""
     mod = mods[step]; have = {}
     for d in mod.DEPENDS:
         for n in getattr(mods[d], 'PROVIDES', {}): have[n] = d
     for n in getattr(mod, 'MAKES', []): have[n] = step
-    grew = True; preps = prepare_plugins(c)
+    grew = True; preps = needed_preparations(mod, c)
     while grew:                                   # preparation plug-ins whose own needs are met add their names
         grew = False
         for p in preps:
@@ -112,18 +116,23 @@ def available_names(step, mods, c):
     return have
 
 def check_step(step, mods, c, order):
-    """Messages for every REQUIRES name that nothing gives this step (empty list = all fine)."""
+    """Messages for every REQUIRES name that nothing gives this step (empty list = all fine). Checks the step's 'run'
+    plug-ins and the preparation plug-ins it needs; a misspelt plug-in name gives a message too, not a Python error."""
+    try:
+        run_plugins = plugins_of_step(mods[step], c, mode='run'); all_plugins = plugins_of_step(mods[step], c)
+    except KeyError as e:
+        return [f'{step}: ' + str(e.args[0] if e.args else e)]
     have = available_names(step, mods, c); msgs = []
-    for role, p in plugins_of_step(mods[step], c, mode='run'):
+    for role, p in run_plugins:
         for r in getattr(p, 'REQUIRES', []):
             if r in have: continue
             msg = f"{p.SLOT} '{p.NAME}' needs '{r}', which no earlier slot provides; add a plug-in or a preparation step that provides '{r}'"
             earlier = [s for s in order[:order.index(step)] if r in getattr(mods[s], 'PROVIDES', {})]
             if earlier: msg += f" (step {earlier[0]} saves '{r}': add {earlier[0]} to DEPENDS of {step})"
             msgs.append(f'{step}: ' + msg)
-    for _, p in plugins_of_step(mods[step], c):
+    for _, p in all_plugins:
         for r in getattr(p, 'REQUIRES', []):
-            if r not in NAMES: msgs.append(f"{step}: {p.SLOT} '{p.NAME}' needs '{r}', which is not a standard name; add one line for it to NAMES in research_steps/plugins/context.py")
+            if r not in NAMES: msgs.append(f"{step}: {p.SLOT} '{p.NAME}' needs '{r}', which is not a standard name; add one line for it to NAMES in research_steps/plugins/names.py")
     return msgs
 
 _STEP_MODS = {}

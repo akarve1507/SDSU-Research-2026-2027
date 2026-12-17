@@ -31,10 +31,11 @@ The results did not change: the whole pipeline was rerun after the change and ev
    **what they must return** (shapes and units). Because every plug-in returns the same kind of thing, the steps after it
    never change when a plug-in is swapped.
 4. Each plug-in says what it **needs** (`REQUIRES`), what it **gives** (`PROVIDES`) and which **settings** sections it reads
-   (`SETTINGS`). The names come from one list, `NAMES` in `context.py` (for example `daily_data`, `temperature_params`).
-5. The runner (`run.py`) checks **before running anything** that every need is met, puts every plug-in's files into the
-   step's fingerprint (edit a plug-in and that step and every later step rerun), and writes the plug-in names into each
-   `manifest.json`.
+   (`SETTINGS`). The names come from one list, `NAMES` in `names.py` (for example `daily_data`, `temperature_params`).
+5. The runner (`run.py`) checks **before running anything** that every need is met, puts every plug-in's files, settings and
+   chosen names into the step's fingerprint (edit a plug-in, or switch a role to another plug-in, even one in the same
+   file, and that step and every later step rerun), and writes the plug-in names into each `manifest.json`. A misspelt
+   plug-in name stops the run with a clear message.
 
 ## 2. Which plug-in does each track use? (the settings)
 
@@ -193,11 +194,13 @@ and the one line in the settings is
     prepare: [temperature_paths]
 ```
 
-Now the check passes. The preparation plug-in runs only when a plug-in asks for `temperature_paths`, and its file is part
-of the fingerprint of the step that uses it. No existing step was changed.
+Now the check passes for every step. A step is given only the preparation plug-ins its own plug-ins need: here only S07
+gets `temperature_paths`, so its file is part of the S07 fingerprint and of no other step's, and no other step reruns.
+The preparation plug-in runs only when a plug-in asks for `temperature_paths`. No existing step was changed
+(`test_contracts.py` checks this example for both tracks).
 
 If the input is new, write a new preparation plug-in in `plugins/prepare/` (copy `weekly_cases.py`) and add one line for
-the new name to `NAMES` in `context.py`. A plug-in can only read the names it lists in `REQUIRES`; asking for any other
+the new name to `NAMES` in `names.py` (that file is in no fingerprint, so this reruns nothing). A plug-in can only read the names it lists in `REQUIRES`; asking for any other
 name stops with a message.
 
 Where the names come from:
@@ -217,7 +220,7 @@ Nothing is removed from this table. New plug-ins are added at the end of their s
 | `one_wave` | temperature | the current model: one seasonal wave with a random amplitude A (Eq. 4/12, \|sin\| ≥ sin_limit), as shared with the professor | 7 Dec (docs/02); plug-in 16 Dec | docs/02 Eq. 9–12; DECISIONS A6, A8, A9 | `temperature/one_wave.py`, `temperature/base.py` |
 | `two_waves` | temperature | 1 and 2 cycles per year + OU random part X (exact OU steps) | 12 Dec; plug-in 16 Dec | DECISIONS P7 | `temperature/two_waves.py`, `temperature/base.py` |
 | `vaidya_wang_allen` | mosquito | Vaidya–Wang A and M, hourly steps, one sqrt(rate) dW per event (Allen); also the torch paths for S08 | 13 Dec (S04); plug-in 16 Dec | Vaidya and Wang; professor 10 Dec (C ≥ 10,000, G7); src/mosquito_combined_model.py | `mosquito/vaidya_wang_allen.py` |
-| `vaidya_wang_smooth` | mosquito | the same model with no randomness (the S04 smooth comparison run) | 16 Dec | S04 smooth run | `mosquito/vaidya_wang_allen.py` |
+| `vaidya_wang_smooth` | mosquito | the same model with no randomness, as in the S04 smooth run; not used by any step (S04 makes its smooth run by calling the chosen plug-in with the random flags off) | 16 Dec | DECISIONS P41 | `mosquito/vaidya_wang_allen.py` |
 | `residual_loss_minn` | learner | MINN with the professor's 7 Dec loss: equation residual + start + λ × data (expected value) | 7 Dec (notebook 05); S07 Part A 13 Dec; plug-in 16 Dec | 7 Dec loss (docs/09); DECISIONS C2 | `learner/residual_loss_minn.py`, `learner/base.py` |
 | `moment_equation_minn` | learner | MINN for mean and variance, method 1: moment equations forced | 11 Dec (notebook 07); S07 Part B 13 Dec; plug-in 16 Dec | professor 10 Dec; docs/11 | `learner/moment_equation_minn.py`, `learner/_moments_common.py` |
 | `moment_matching_minn` | learner | MINN for mean and variance, method 2: matches sample moments of random paths | 11 Dec (notebook 07); S07 Part B 13 Dec; plug-in 16 Dec | professor 10 Dec; docs/11 | `learner/moment_matching_minn.py`, `learner/_moments_common.py` |
@@ -246,11 +249,13 @@ To print the list from the code: `python -c "import sys; sys.path.insert(0,'rese
 | File | What |
 |---|---|
 | `registry.py` | the list: `register`, `get`, `find`, `list_plugins`, `files_of` |
-| `context.py` | the standard names (`NAMES`), the check of `REQUIRES`, and the context/view that gives each plug-in its inputs |
+| `names.py` | the standard names (`NAMES`); in no fingerprint |
+| `context.py` | the check of `REQUIRES` (and which preparation plug-ins each step needs), and the context/view that gives each plug-in its inputs |
 | `<slot>/base.py` | the slot's contract |
 | `<slot>/<name>.py` | one or more plug-ins |
 | `test_contracts.py` | checks every plug-in against its contract on a small input (`python research_steps/plugins/test_contracts.py`) |
 | `regression_report_2026-12-16.md` | proof that the results are identical after the change |
+| `regression_report_2026-12-17.md` | proof that the results are still identical after the 17 Dec fixes |
 
 ## 9. Rules
 

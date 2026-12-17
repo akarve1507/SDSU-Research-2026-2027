@@ -19,7 +19,7 @@ S01, S02; settings `temperature_model`, `sin_limit`, `temperature_dt_days`, `ban
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S03_temperature_check/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-16 21:09, fingerprint `61d2faf264824187`)
+**Track `one_wave`** (run 2026-12-17 01:56, fingerprint `0ca4699014b8e2eb`)
 
 | Result | Value |
 |---|---|
@@ -42,7 +42,7 @@ S01, S02; settings `temperature_model`, `sin_limit`, `temperature_dt_days`, `ban
 | "mimic" run: number of the run closest to the real data (of 200, seed 1) | 102 |
 | "mimic" run: RMSE to the real daily mean (C) | 2.846 |
 
-**Track `two_waves`** (run 2026-12-16 21:09, fingerprint `4897557859204fa6`)
+**Track `two_waves`** (run 2026-12-17 01:56, fingerprint `5eea10edd5c93dfd`)
 
 | Result | Value |
 |---|---|

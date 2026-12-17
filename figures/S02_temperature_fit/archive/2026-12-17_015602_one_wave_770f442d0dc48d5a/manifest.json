@@ -1,0 +1,22 @@
+{
+  "step": "S02_temperature_fit",
+  "track": "one_wave",
+  "fingerprint": "770f442d0dc48d5a",
+  "settings": {
+    "temperature_model": "one_wave_amplitude_eq4",
+    "sin_limit": 0.1,
+    "day_night": {
+      "phi_d": 0.625
+    },
+    "test_year": 2024
+  },
+  "inputs": {
+    "S01_data": "12abf487dcf6ca7e"
+  },
+  "plugins": {
+    "temperature": "one_wave"
+  },
+  "run_at": "2026-12-17 01:54",
+  "seconds": 0.0,
+  "previous_outputs_archived_to": "figures/S02_temperature_fit/archive/2026-12-17_015454_one_wave_cfa6321f1760b3b1"
+}

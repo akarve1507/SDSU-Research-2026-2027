@@ -34,7 +34,7 @@ S02 (`params_all_years`); settings `temperature_model`, `sin_limit`, `warmup_day
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S04_mosquito/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-16 21:09, fingerprint `7e2a132483a87de3`)
+**Track `one_wave`** (run 2026-12-17 01:56, fingerprint `77a726ffd0cff0d5`)
 
 | Result | Value |
 |---|---|
@@ -50,7 +50,7 @@ S02 (`params_all_years`); settings `temperature_model`, `sin_limit`, `warmup_day
 | 90% band of adults, mean width (seed 1) | 9,517 |
 | 85% band of adults, mean width (seed 1) | 8,277 |
 
-**Track `two_waves`** (run 2026-12-16 21:10, fingerprint `6468ed9382eb5c82`)
+**Track `two_waves`** (run 2026-12-17 01:56, fingerprint `3288b79ed639928b`)
 
 | Result | Value |
 |---|---|

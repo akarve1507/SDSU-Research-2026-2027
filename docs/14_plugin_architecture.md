@@ -30,8 +30,8 @@ flowchart LR
     S02 --> S07["S07 MINN temperature"]
     S04 --> S09["S09 dengue"] --> S09c["S09c"] --> S09d["S09d"] --> S09e["S09e"]
     D -.-> S01
-    T -.-> S02 & S03 & S04 & S07 & S08 & S09
-    M -.-> S04 & S05 & S06 & S08 & S09
+    T -.-> S02 & S03 & S04 & S05 & S06 & S07 & S08 & S09 & S09c & S09d & S09e
+    M -.-> S04 & S05 & S06 & S08 & S09 & S09c & S09d & S09e
     L -.-> S07 & S08
     G -.-> S09 & S09c & S09d & S09e
 ```
@@ -42,9 +42,10 @@ flowchart LR
 |---|---|---|
 | Registry | `research_steps/plugins/registry.py` | `@register(slot, name)` adds a plug-in; `get`, `find`, `list_plugins` find them |
 | Contracts | `research_steps/plugins/<slot>/base.py` | the functions each slot's plug-ins must have and what they must return |
-| Context | `research_steps/plugins/context.py` | the standard input names (`NAMES`); `check_step` (every `REQUIRES` is provided); `Context`/`View` (each plug-in reads only what it lists) |
+| Names | `research_steps/plugins/names.py` | the standard input names (`NAMES`); not part of any fingerprint, so adding a name reruns nothing |
+| Context | `research_steps/plugins/context.py` | `check_step` (every `REQUIRES` is provided); `Context`/`View` (each plug-in reads only what it lists) |
 | Settings | `research_steps/config/tracks.yaml` (`plugins:`) | role → plug-in name, common and per track |
-| Runner | `research_steps/run.py` | checks all `REQUIRES` before running; the fingerprint now includes the plug-in files and their settings sections; `manifest.json` lists the plug-ins used |
+| Runner | `research_steps/run.py` | checks all `REQUIRES` before running; the fingerprint now includes the plug-in files, their settings sections and the plug-in names chosen (switching to another plug-in, even one in the same file, reruns the step); a misspelt plug-in name stops with a clear message; `manifest.json` lists the plug-ins used |
 | Tests | `research_steps/plugins/test_contracts.py` | every plug-in against its contract, on a small input |
 | Regression check | `tools/compare_results.py` | compares two runs value by value |
 
@@ -60,7 +61,8 @@ learner 'X' needs 'Y', which no earlier slot provides; add a plug-in or a prepar
 ```
 
 A **preparation** plug-in (slot `prepare`) can make such a new input from existing ones (for example `weekly_cases` from
-`daily_data`) and is switched on with one line (`plugins: prepare: [weekly_cases]`). Worked examples:
+`daily_data`) and is switched on with one line (`plugins: prepare: [weekly_cases]`). Each step is given only the preparation plug-ins its
+own plug-ins need, so switching one on changes nothing in the other steps. Worked examples:
 `research_steps/plugins/README.md` sections 4–6.
 
 ## 4. Roles used by the steps

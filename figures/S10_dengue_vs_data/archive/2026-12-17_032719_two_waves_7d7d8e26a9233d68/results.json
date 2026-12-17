@@ -1,0 +1,82 @@
+{
+  "summary": {
+    "Dengue Cases in dhaka: alpha (cases per adult mosquito per day)": 0.00666724,
+    "Dengue Cases in dhaka, training years: correlation / R^2": "0.477 / 0.084",
+    "Dengue Cases in dhaka, training years: real / predicted total cases": "149,054 / 160,430",
+    "Dengue Cases in dhaka, 2024: correlation / R^2": "0.509 / -0.398",
+    "Dengue Cases in dhaka, 2024: real / predicted total cases": "39,133 / 79,028",
+    "cases_corrected: alpha (cases per adult mosquito per day)": 0.00703527,
+    "cases_corrected, training years: correlation / R^2": "0.487 / 0.088",
+    "cases_corrected, training years: real / predicted total cases": "157,235 / 169,120",
+    "cases_corrected, 2024: correlation / R^2": "0.529 / -0.370",
+    "cases_corrected, 2024: real / predicted total cases": "42,374 / 83,391"
+  },
+  "rows": [
+    {
+      "dengue column": "Dengue Cases in dhaka",
+      "alpha (cases per adult mosquito)": 0.00666724443789117,
+      "period": "training years",
+      "days": 728,
+      "RMSE (cases)": 286.93800781578227,
+      "correlation": 0.476542161204219,
+      "R^2": 0.08435377100830821,
+      "real total": 149054.0,
+      "predicted total": 160430.13071541715
+    },
+    {
+      "dengue column": "Dengue Cases in dhaka",
+      "alpha (cases per adult mosquito)": 0.00666724443789117,
+      "period": "2024",
+      "days": 360,
+      "RMSE (cases)": 174.24350999446068,
+      "correlation": 0.5093876651476656,
+      "R^2": -0.3977852362689198,
+      "real total": 39133.0,
+      "predicted total": 79028.37852826223
+    },
+    {
+      "dengue column": "Dengue Cases in dhaka",
+      "alpha (cases per adult mosquito)": 0.00666724443789117,
+      "period": "all years",
+      "days": 1088,
+      "RMSE (cases)": 255.21872518040806,
+      "correlation": 0.4599777284578971,
+      "R^2": 0.06136657146889013,
+      "real total": 188187.0,
+      "predicted total": 239458.50924367935
+    },
+    {
+      "dengue column": "cases_corrected",
+      "alpha (cases per adult mosquito)": 0.007035270714465517,
+      "period": "training years",
+      "days": 727,
+      "RMSE (cases)": 293.9941664028576,
+      "correlation": 0.4871534345015221,
+      "R^2": 0.08840984794262352,
+      "real total": 157235.0,
+      "predicted total": 169119.69144087197
+    },
+    {
+      "dengue column": "cases_corrected",
+      "alpha (cases per adult mosquito)": 0.007035270714465517,
+      "period": "2024",
+      "days": 360,
+      "RMSE (cases)": 180.3796770713209,
+      "correlation": 0.5285906747479859,
+      "R^2": -0.36973223200073635,
+      "real total": 42374.0,
+      "predicted total": 83390.67845057673
+    },
+    {
+      "dengue column": "cases_corrected",
+      "alpha (cases per adult mosquito)": 0.007035270714465517,
+      "period": "all years",
+      "days": 1087,
+      "RMSE (cases)": 261.88358886696864,
+      "correlation": 0.4725950998474435,
+      "R^2": 0.06604619206722984,
+      "real total": 199609.0,
+      "predicted total": 252510.3698914487
+    }
+  ]
+}

@@ -1,17 +1,17 @@
 {
   "step": "S10_dengue_vs_data",
   "track": "two_waves",
-  "fingerprint": "7d7d8e26a9233d68",
+  "fingerprint": "f22b368acec4c183",
   "settings": {
     "dengue_column": "both",
     "test_year": 2024
   },
   "inputs": {
-    "S01_data": "69a0adf0a4844b28",
-    "S04_mosquito": "6468ed9382eb5c82"
+    "S01_data": "12abf487dcf6ca7e",
+    "S04_mosquito": "3288b79ed639928b"
   },
   "plugins": {},
-  "run_at": "2026-12-16 23:27",
-  "seconds": 0.3,
-  "previous_outputs_archived_to": "figures/S10_dengue_vs_data/archive/2026-12-16_232732_two_waves_f5a64953de5120dd"
+  "run_at": "2026-12-17 03:27",
+  "seconds": 0.4,
+  "previous_outputs_archived_to": "figures/S10_dengue_vs_data/archive/2026-12-17_032719_two_waves_7d7d8e26a9233d68"
 }

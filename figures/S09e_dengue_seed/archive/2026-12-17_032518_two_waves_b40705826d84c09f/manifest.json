@@ -1,0 +1,98 @@
+{
+  "step": "S09e_dengue_seed",
+  "track": "two_waves",
+  "fingerprint": "b40705826d84c09f",
+  "settings": {
+    "temperature_model": "two_waves_ou",
+    "sin_limit": null,
+    "warmup_days": 365,
+    "mosquito": {
+      "k": 0.5,
+      "C": 10000,
+      "dt_hours": 1,
+      "runs": 200,
+      "seeds": [
+        1,
+        2,
+        3
+      ]
+    },
+    "dengue": {
+      "N_H": 10278882,
+      "mu_h": 4.22e-05,
+      "bite_rate": 0.1,
+      "gamma_h": 0.1,
+      "alpha_h": 0.1,
+      "imports_per_day": 1.0,
+      "import_sensitivity": [
+        0.1,
+        1.0,
+        10.0
+      ],
+      "ratio_grid": [
+        4,
+        256,
+        49
+      ],
+      "susceptible_grid": [
+        0.2,
+        1.0,
+        17
+      ],
+      "refine_points": 15,
+      "random_runs": 200,
+      "seed": 1,
+      "dt_hours": 1
+    },
+    "dengue_mordecai": {
+      "ratio_grid": [
+        0.02,
+        64,
+        49
+      ]
+    },
+    "dengue_waning": {
+      "immunity_years": [
+        0.5,
+        1,
+        2,
+        3,
+        5,
+        10,
+        null
+      ],
+      "immunity_years_main": 2
+    },
+    "dengue_seed": {
+      "seed_infectious": [
+        0,
+        10,
+        30,
+        100,
+        300,
+        1000,
+        3000,
+        10000,
+        30000,
+        100000
+      ]
+    },
+    "test_year": 2024
+  },
+  "inputs": {
+    "S01_data": "69a0adf0a4844b28",
+    "S02_temperature_fit": "c743d8be10fdb5bb",
+    "S04_mosquito": "6468ed9382eb5c82",
+    "S09_dengue_model": "f532296db85baa4d",
+    "S09c_dengue_mordecai": "372f775fcb76a9ee",
+    "S09d_dengue_waning": "173fbf3bc114748e"
+  },
+  "plugins": {
+    "temperature": "two_waves",
+    "mosquito": "vaidya_wang_allen",
+    "dengue_s09e": "seeded_start"
+  },
+  "run_at": "2026-12-16 23:27",
+  "seconds": 97.2,
+  "previous_outputs_archived_to": "figures/S09e_dengue_seed/archive/2026-12-16_232555_two_waves_962840ba7d18f8f0"
+}

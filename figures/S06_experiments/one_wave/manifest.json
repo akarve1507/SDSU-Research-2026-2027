@@ -1,7 +1,7 @@
 {
   "step": "S06_experiments",
   "track": "one_wave",
-  "fingerprint": "843baa252e1f2339",
+  "fingerprint": "bd10291940d0326f",
   "settings": {
     "temperature_model": "one_wave_amplitude_eq4",
     "sin_limit": 0.1,
@@ -44,14 +44,14 @@
     }
   },
   "inputs": {
-    "S02_temperature_fit": "cfa6321f1760b3b1",
-    "S04_mosquito": "7e2a132483a87de3"
+    "S02_temperature_fit": "c688ca13fbe7a425",
+    "S04_mosquito": "77a726ffd0cff0d5"
   },
   "plugins": {
     "temperature": "one_wave",
     "mosquito": "vaidya_wang_allen"
   },
-  "run_at": "2026-12-16 23:10",
-  "seconds": 87.6,
-  "previous_outputs_archived_to": "figures/S06_experiments/archive/2026-12-16_230901_one_wave_b14845b060f0343f"
+  "run_at": "2026-12-17 03:09",
+  "seconds": 82.6,
+  "previous_outputs_archived_to": "figures/S06_experiments/archive/2026-12-17_030747_one_wave_843baa252e1f2339"
 }

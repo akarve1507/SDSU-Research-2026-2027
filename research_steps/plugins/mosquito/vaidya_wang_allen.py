@@ -2,7 +2,7 @@
 temperature plug-in; random version with one sqrt(rate) dW term per event (Allen's method).
 Rates, k, C, the noise terms and the step rules are copied unchanged from src/mosquito_combined_model.py (one_wave) and
 src/two_waves_model.py (two_waves), via research_steps/S04_mosquito/step_code.py (moved here on 16 Dec 2026, DECISIONS P41).
-`vaidya_wang_smooth` is the same model with all randomness switched off (the smooth comparison run of S04)."""
+`vaidya_wang_smooth` is the same model with all randomness switched off (as in the smooth comparison run of S04; not used by any step)."""
 import numpy as np
 from plugins.registry import register
 from plugins.mosquito.base import MosquitoModel, N_DAYS
@@ -95,6 +95,8 @@ class VaidyaWangAllen(MosquitoModel):
 
 @register('mosquito', 'vaidya_wang_smooth')
 class VaidyaWangSmooth(VaidyaWangAllen):
-    """The same model with no randomness anywhere (smooth temperature with the mean day-night wave): the S04 smooth run."""
+    """The same model with no randomness anywhere (smooth temperature with the mean day-night wave), as in the S04 smooth run."""
+    ADDED = '2026-12-16 (plug-in only; not used by any step)'
+    SOURCE = 'DECISIONS P41: the S04 smooth run as its own plug-in (S04 makes its smooth run by calling the chosen plug-in with the random flags off)'
     def simulate(self, p, c, n_runs, seed, random_T=False, random_dn=False, random_mosq=False, n_days=N_DAYS):
         return simulate(p, c, n_runs, seed, False, False, False, n_days)

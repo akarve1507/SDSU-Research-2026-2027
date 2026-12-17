@@ -56,16 +56,18 @@ def file_hash(path):
         for chunk in iter(lambda: f.read(1 << 20), b''): h.update(chunk)
     return h.hexdigest()
 
-def fingerprint(step_code_path, settings, input_fps, input_files=(), plugin_files=(), plugin_settings=None):
+def fingerprint(step_code_path, settings, input_fps, input_files=(), plugin_files=(), plugin_settings=None, plugin_names=None):
     """Hash of the step's code, the shared helpers, run.py (except its ORDER line), the settings it reads, the fingerprints of its inputs,
     the CONTENT of its input files (data file for S01; earlier steps' output files, except manifest.json) and (DECISIONS P41)
-    the source files and settings sections of the plug-ins it uses, so editing a plug-in reruns that step and every later step."""
+    the source files, settings sections and chosen names of the plug-ins it uses, so editing a plug-in, or switching a role to
+    another plug-in (even one in the same file), reruns that step and every later step."""
     h = hashlib.sha256()
     for p in (step_code_path, os.path.join(STEPS_DIR, 'common.py')):
         h.update(open(p, 'rb').read())
     for p in plugin_files:
         h.update(os.path.relpath(p, STEPS_DIR).encode()); h.update(open(p, 'rb').read())
     if plugin_settings: h.update(json.dumps(plugin_settings, sort_keys=True, default=str).encode())
+    if plugin_names: h.update(b'plugins:' + json.dumps(plugin_names, sort_keys=True, default=str).encode())
     # run.py without its ORDER line (any line starting with ORDER), so adding a new step at the end does not rerun the earlier ones
     h.update(b''.join(l for l in open(os.path.join(STEPS_DIR, 'run.py'), 'rb') if not l.startswith(b'ORDER')))
     h.update(json.dumps(settings, sort_keys=True).encode())

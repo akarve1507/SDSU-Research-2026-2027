@@ -22,7 +22,7 @@ S01 (daily_data.csv), S02 (`params_without_test_year`), S04, S09 and S09c (their
 
 ## 6. Results (filled in automatically by `run.py` from `figures/S09d_dengue_waning/<track>/results.json`)
 <!-- RESULTS:START -->
-**Track `one_wave`** (run 2026-12-16 23:22, fingerprint `60257b962f9b751e`)
+**Track `one_wave`** (run 2026-12-17 03:21, fingerprint `5f7c8aa4a3407d48`)
 
 | Result | Value |
 |---|---|
@@ -66,7 +66,7 @@ S01 (daily_data.csv), S02 (`params_without_test_year`), S04, S09 and S09c (their
 | cases_corrected, 2024 weeks: real weeks inside the 95/90/85% bands (%) | 48.0 / 46.0 / 42.0 |
 | cases_corrected: peak week real / predicted | 2022: 2022-11-04 / 2022-11-25; 2023: 2023-07-28 / 2023-10-13; 2024: 2024-11-01 / 2024-09-20 |
 
-**Track `two_waves`** (run 2026-12-16 23:24, fingerprint `173fbf3bc114748e`)
+**Track `two_waves`** (run 2026-12-17 03:23, fingerprint `4476e437c4eac47f`)
 
 | Result | Value |
 |---|---|

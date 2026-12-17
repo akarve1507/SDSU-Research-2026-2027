@@ -1,7 +1,7 @@
 {
   "step": "S01_data",
   "track": "common",
-  "fingerprint": "69a0adf0a4844b28",
+  "fingerprint": "12abf487dcf6ca7e",
   "settings": {
     "data_file": "data/dhaka_weather_dengue_2022_2024.xlsx"
   },
@@ -9,7 +9,7 @@
   "plugins": {
     "data": "dhaka_2022_2024"
   },
-  "run_at": "2026-12-16 21:09",
+  "run_at": "2026-12-17 01:54",
   "seconds": 0.3,
-  "previous_outputs_archived_to": "figures/S01_data/archive/2026-12-16_210944_common_3e76095f5d2645ba"
+  "previous_outputs_archived_to": "figures/S01_data/archive/2026-12-17_015453_common_69a0adf0a4844b28"
 }

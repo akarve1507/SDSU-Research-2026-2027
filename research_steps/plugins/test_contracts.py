@@ -168,6 +168,56 @@ def main():
         check('a plug-in cannot read names it does not list in REQUIRES', not leaked)
     finally:
         registry._PLUGINS['learner'].pop('test_needs_weekly', None)
+    # 10b. preparation plug-ins: chosen in the settings, they are given only to the steps that need them (every step, both tracks)
+    for prep in (['temperature_paths'], ['weekly_cases'], ['weekly_cases', 'temperature_paths']):
+        for t in tracks:
+            for s in runner.ORDER:
+                tt = t if mods[s].PER_TRACK else 'common'
+                c4 = common.track_cfg(cfg, tt); c4['plugins'] = dict(c4.get('plugins') or {}, prepare=prep)
+                msgs = context.check_step(s, mods, c4, runner.ORDER)
+                check(f'prepare {prep} [{tt}] {s}: the check passes', not msgs, '; '.join(msgs))
+                c0 = common.track_cfg(cfg, tt)
+                check(f'prepare {prep} [{tt}] {s}: an unused preparation plug-in does not change what the step uses',
+                      context.needed_preparations(mods[s], c4) == [] and context.plugin_files(mods[s], c4) == context.plugin_files(mods[s], c0)
+                      and context.plugin_names(mods[s], c4) == context.plugin_names(mods[s], c0))
+    # 10c. README section 6, worked example 3: a learner that needs temperature_paths, fixed by prepare: [temperature_paths]
+    class PathLearner(TemperatureLearner):
+        """test only"""
+        KIND = 'moments'; REQUIRES = ['minn_problem', 'temperature_paths']; ADDED = 'test'; SOURCE = 'test'
+        def fit_predict(self, view, mc, h, setting, run_id): return {}
+    registry.register('learner', 'test_path_learner')(PathLearner)
+    try:
+        for t in tracks:
+            c5 = common.track_cfg(cfg, t); c5['plugins']['learner_temperature_part_b'] = ['moment_matching_minn', 'test_path_learner']
+            msgs = context.check_step('S07_minn_temperature', mods, c5, runner.ORDER)
+            check(f'README example 3 [{t}]: without the preparation plug-in the check stops', any("needs 'temperature_paths'" in m for m in msgs), str(msgs))
+            c5['plugins']['prepare'] = ['temperature_paths']
+            bad = [m for s in runner.ORDER for m in context.check_step(s, mods, dict(c5) if mods[s].PER_TRACK else dict(common.track_cfg(cfg, 'common'), plugins=dict(cfg['common']['plugins'], prepare=['temperature_paths'])), runner.ORDER)]
+            check(f'README example 3 [{t}]: with prepare: [temperature_paths] the check passes for every step', not bad, '; '.join(bad))
+            check(f'README example 3 [{t}]: temperature_paths is part of S07 only', [p.NAME for p in context.needed_preparations(mods['S07_minn_temperature'], c5)] == ['temperature_paths']
+                  and all(not context.needed_preparations(mods[s], c5) for s in runner.ORDER if s != 'S07_minn_temperature'))
+    finally:
+        registry._PLUGINS['learner'].pop('test_path_learner', None)
+    # 10d. switching a role to another plug-in in the same file changes the step's fingerprint (it reruns)
+    s04, s04_path = runner.load_step('S04_mosquito')
+    def fp_of(cc):
+        return common.fingerprint(s04_path, s04.settings(cc), ['x'], [], context.plugin_files(s04, cc), context.plugin_settings(s04, cc), context.plugin_names(s04, cc))
+    ca = common.track_cfg(cfg, tracks[0]); cb = common.track_cfg(cfg, tracks[0]); cb['plugins'] = dict(cb['plugins'], mosquito='vaidya_wang_smooth')
+    check('vaidya_wang_allen and vaidya_wang_smooth share one file', registry.get('mosquito', 'vaidya_wang_allen').FILE == registry.get('mosquito', 'vaidya_wang_smooth').FILE)
+    check('switching mosquito to another plug-in in the same file changes the S04 fingerprint', fp_of(ca) != fp_of(cb))
+    check('the same settings give the same fingerprint', fp_of(ca) == fp_of(common.track_cfg(cfg, tracks[0])))
+    # 10e. a misspelt plug-in name gives a clear message, not a Python error
+    c6 = common.track_cfg(cfg, tracks[0]); c6['plugins'] = dict(c6['plugins'], mosquito='vaidya_wang_alen')
+    try: msgs = context.check_step('S04_mosquito', mods, c6, runner.ORDER); ok = any("vaidya_wang_alen" in m for m in msgs)
+    except Exception as e: ok = False; msgs = [repr(e)]
+    check('a misspelt plug-in name gives a clear message', ok, str(msgs))
+    c6 = common.track_cfg(cfg, tracks[0]); c6['plugins'] = dict(c6['plugins'], prepare=['weekly_case'])
+    try: msgs = context.check_step('S04_mosquito', mods, c6, runner.ORDER); ok = any("weekly_case" in m for m in msgs)
+    except Exception as e: ok = False; msgs = [repr(e)]
+    check('a misspelt preparation plug-in name gives a clear message', ok, str(msgs))
+    # 10f. the standard names are outside every fingerprint (adding one reruns nothing)
+    nf = os.path.join(HERE, 'names.py')
+    check('names.py is in no step fingerprint', all(nf not in context.plugin_files(mods[s], common.track_cfg(cfg, t if mods[s].PER_TRACK else 'common')) for s in runner.ORDER for t in tracks))
     # 11. old names kept for code outside the steps (presentations/2026-12-17-proposal build scripts)
     s03 = runner.load_step('S03_temperature_check')[0]
     p1, c1 = params['one_wave']

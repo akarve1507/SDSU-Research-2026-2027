@@ -299,7 +299,7 @@ Every file in this repo, by folder (sizes rounded). Regenerate after adding file
 
 ## Plug-ins (`research_steps/plugins/`, DECISIONS P41, added 16 Dec)
 
-- `README.md` (how to add or switch a plug-in; table of every plug-in), `registry.py`, `context.py`, `test_contracts.py`, `regression_report_2026-12-16.md`
+- `README.md` (how to add or switch a plug-in; table of every plug-in), `registry.py`, `names.py` (the standard input names), `context.py`, `test_contracts.py`, `regression_report_2026-12-16.md`, `regression_report_2026-12-17.md` (after the 17 Dec fixes)
 - `data/`: `base.py`, `dhaka_2022_2024.py`
 - `temperature/`: `base.py`, `one_wave.py`, `two_waves.py`
 - `mosquito/`: `base.py`, `vaidya_wang_allen.py` (plug-ins `vaidya_wang_allen`, `vaidya_wang_smooth`)

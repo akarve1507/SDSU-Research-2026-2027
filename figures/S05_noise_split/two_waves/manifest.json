@@ -1,7 +1,7 @@
 {
   "step": "S05_noise_split",
   "track": "two_waves",
-  "fingerprint": "1d180f290f700acd",
+  "fingerprint": "72b5f2102c14c321",
   "settings": {
     "temperature_model": "two_waves_ou",
     "sin_limit": null,
@@ -19,14 +19,14 @@
     }
   },
   "inputs": {
-    "S02_temperature_fit": "c743d8be10fdb5bb",
-    "S04_mosquito": "6468ed9382eb5c82"
+    "S02_temperature_fit": "9e53bbf4f612e3f3",
+    "S04_mosquito": "3288b79ed639928b"
   },
   "plugins": {
     "temperature": "two_waves",
     "mosquito": "vaidya_wang_allen"
   },
-  "run_at": "2026-12-16 23:09",
-  "seconds": 33.8,
-  "previous_outputs_archived_to": "figures/S05_noise_split/archive/2026-12-16_230828_two_waves_e81d0a783e310bb4"
+  "run_at": "2026-12-17 03:07",
+  "seconds": 29.1,
+  "previous_outputs_archived_to": "figures/S05_noise_split/archive/2026-12-17_030718_two_waves_1d180f290f700acd"
 }

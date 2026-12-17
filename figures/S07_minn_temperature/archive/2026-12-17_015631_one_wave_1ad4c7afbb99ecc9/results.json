@@ -1,0 +1,59 @@
+{
+  "summary": {
+    "A, 1 d, lambda 0.0: rel. error vs exact mean, mean (%)": 0.032,
+    "A, 1 d, lambda 0.0: largest error vs exact mean (C)": 0.274,
+    "A, 1 d, lambda 0.0: RMSE vs data, mean, all days / 2024 (C)": "1.031 / 1.177",
+    "A, 1 d, lambda 1.0: rel. error vs exact mean, mean (%)": 1.67,
+    "A, 1 d, lambda 1.0: largest error vs exact mean (C)": 4.659,
+    "A, 1 d, lambda 1.0: RMSE vs data, mean, all days / 2024 (C)": "0.863 / 1.209",
+    "A, 1 d, stochastic equations (Monte Carlo): rel. error vs exact mean, mean (%)": 0.068,
+    "A, 1 d, stochastic equations (Monte Carlo): RMSE vs data, mean, all days / 2024 (C)": "1.031 / 1.174",
+    "A, 1 d, exact mean: RMSE vs data, mean, all days / 2024 (C)": "1.031 / 1.177",
+    "B, 1 d, method 1: temperature spread (sd) error vs exact (%)": 0.196,
+    "B, 1 d, method 1: real day inside 95% band, all days / 2024 (%)": "93.86 / 90.11",
+    "B, 1 d, method 2: temperature spread (sd) error vs exact (%)": 0.775,
+    "B, 1 d, method 2: real day inside 95% band, all days / 2024 (%)": "94.01 / 90.22",
+    "B, 1 d, exact: real day inside 95% band, all days / 2024 (%)": "93.88 / 90.16",
+    "A, 7 d, lambda 0.0: rel. error vs exact mean, mean (%)": 0.502,
+    "A, 7 d, lambda 0.0: largest error vs exact mean (C)": 3.092,
+    "A, 7 d, lambda 0.0: RMSE vs data, mean, all days / 2024 (C)": "1.890 / 2.070",
+    "A, 7 d, lambda 1.0: rel. error vs exact mean, mean (%)": 4.69,
+    "A, 7 d, lambda 1.0: largest error vs exact mean (C)": 5.043,
+    "A, 7 d, lambda 1.0: RMSE vs data, mean, all days / 2024 (C)": "1.409 / 2.139",
+    "A, 7 d, stochastic equations (Monte Carlo): rel. error vs exact mean, mean (%)": 0.149,
+    "A, 7 d, stochastic equations (Monte Carlo): RMSE vs data, mean, all days / 2024 (C)": "1.897 / 2.054",
+    "A, 7 d, exact mean: RMSE vs data, mean, all days / 2024 (C)": "1.891 / 2.045",
+    "B, 7 d, method 1: temperature spread (sd) error vs exact (%)": 0.441,
+    "B, 7 d, method 1: real day inside 95% band, all days / 2024 (%)": "94.34 / 92.08",
+    "B, 7 d, method 2: temperature spread (sd) error vs exact (%)": 1.723,
+    "B, 7 d, method 2: real day inside 95% band, all days / 2024 (%)": "94.69 / 92.40",
+    "B, 7 d, exact: real day inside 95% band, all days / 2024 (%)": "94.31 / 92.08",
+    "C, 1 d, part A, lambda = 0.0: t-test p-value (x = exact mean)": 0.9975,
+    "C, 1 d, part A, lambda = 1.0: t-test p-value (x = exact mean)": 0.3463,
+    "C, 1 d, part B, method 1: t-test p-value (x = exact mean)": 0.9948,
+    "C, 1 d, part B, method 2: t-test p-value (x = exact mean)": 0.9921,
+    "C, 7 d, part A, lambda = 0.0: t-test p-value (x = exact mean)": 0.7905,
+    "C, 7 d, part A, lambda = 1.0: t-test p-value (x = exact mean)": 0.083,
+    "C, 7 d, part B, method 1: t-test p-value (x = exact mean)": 0.9946,
+    "C, 7 d, part B, method 2: t-test p-value (x = exact mean)": 0.9982
+  },
+  "settings_used": {
+    "horizons": [
+      1,
+      7
+    ],
+    "runs": 5,
+    "iters": 3000,
+    "batch": 256,
+    "n_col": 8,
+    "width": 32,
+    "layers": 3,
+    "lr": 0.01,
+    "lambdas": [
+      0.0,
+      1.0
+    ],
+    "mc_paths": 2000,
+    "k_paths": 64
+  }
+}

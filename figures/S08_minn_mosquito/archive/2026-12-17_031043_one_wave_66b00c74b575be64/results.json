@@ -1,0 +1,36 @@
+{
+  "summary": {
+    "start points (days \u00d7 start runs)": 4356,
+    "seconds to make the path bank": 12.0,
+    "M at 7 days: mean error vs Monte Carlo, mean of runs (%)": 0.219,
+    "M at 7 days: sd error vs Monte Carlo, mean of runs (%)": 6.77,
+    "A at 7 days: mean error vs Monte Carlo, mean of runs (%)": 0.013,
+    "A at 7 days: sd error vs Monte Carlo, mean of runs (%)": 4.11,
+    "M at 7 days, 2024 check days: sd error (%)": 6.4,
+    "M at 7 days: share of Monte Carlo paths inside the 95% band, mean of runs (%)": 94.37,
+    "M at 7 days: share of Monte Carlo paths inside the 90% band, mean of runs (%)": 90.8,
+    "M at 7 days: share of Monte Carlo paths inside the 85% band, mean of runs (%)": 86.78,
+    "M at 7 days: RMSE of predicted sd vs Monte Carlo, mean of runs (mosquitoes)": 98.3,
+    "C8 t-test p-value (run 0 vs path bank, M)": 0.8452,
+    "C7 error slope / intercept (M)": "-0.0051 / 184.3"
+  },
+  "settings_used": {
+    "horizon": 7,
+    "start_runs": 4,
+    "k_paths": 64,
+    "runs": 5,
+    "iters": 10000,
+    "batch": 256,
+    "width": 32,
+    "layers": 3,
+    "hidden_layers": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "lr": 0.01,
+    "mc_paths": 2000,
+    "check_days": 10
+  }
+}
