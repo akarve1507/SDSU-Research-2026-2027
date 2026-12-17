@@ -87,7 +87,7 @@ Full list, row by row: `presentations/2026-12-17-proposal/prof_review_tracker.md
 | R-H4 | Dengue risk in the solution, proportional to the mosquito population; full dengue model only if time allows (16 Dec §4) | ✅ final deck | slides 8, 9, 13 |
 | R-H5 | Model-versus-observed graph (16 Dec §7) | ✅ final deck | slide 18: complete model vs observed daily range, averages within 0.5 °C; the 2024 test is in the written proposal only (Figure 5) |
 | R-H6 | Remove the limited-time risk; mention a paper in the time budget (16 Dec §9) | ✅ final deck | slides 20, 21 |
-| R-H7 | 30 min talk + 30 min questions; send him the deck (16 Dec §1) | ⬜ / 🔄 | speaking script to rewrite and cut; deck PDF ready to send |
+| R-H7 | 30 min talk + 30 min questions; send him the deck (16 Dec §1) | ✅ / 🔄 | speaking script rewritten for the final deck at about 45 min (Anusha's choice; cut list ready for 30 min); deck PDF ready to send |
 
 ## Questions to take to him
 
