@@ -6,6 +6,7 @@ Last updated: **2026-12-16**
 
 | Stage | What | Where |
 |---|---|---|
+| proposal (2026-12-16, evening) | **Final copies:** deck `presentations/2026-12-17-proposal/sample/deck.html` and `deck.pdf` (24 slides); speaking script `script/speaking_script.pdf` (about 45 min, matches the final deck, checked: checks/85); index in `presentations/2026-12-17-proposal/README.md` | `presentations/2026-12-17-proposal/` |
 | proposal (2026-12-16) | **Professor's deck review applied; final deck 24 slides** (DECISIONS P39); meeting notes `notes/meetings/2026-12-16_professor_deck_review.md`; review tracker `presentations/2026-12-17-proposal/prof_review_tracker.md`; **written proposal redrafted as a formal document** (P40, draft, review section by section in progress) | `presentations/2026-12-17-proposal/` |
 | proposal (2026-12-15) | **Proposal deck v2 built and reviewed slide by slide with Anusha (24 pages), final**; speaker notes for every page (DECISIONS P35–P38). Speaking script and the written proposal (new formatted outline with the SDSU title page) still in progress | `presentations/2026-12-17-proposal/build/slides_v2/`, `sample/deck.html` · https://claude.ai/artifact/XqvShATJYsYfQbBBGEz5uD |
 | 1 | Temperature model equations (sin/cos form), analytical solution, mean | `docs/01_temperature_model.md`, paper §3 |
@@ -91,7 +92,7 @@ All research before the proposal on 17 Dec; then Paper 1 and Paper 2, finished a
 **From 2026-12-15 (proposal deck v2):**
 1. Deck v2 final (Anusha, 15 Dec); round-1 review fixes applied, round 2 automated check passed.
 2. Written proposal: redraft section by section in the new formatted outline (SDSU seal title page), then check every page.
-3. Speaking script: rewrite for the final 24-slide deck and cut to about 30 minutes (talk = 30 min + 30 min questions, professor 16 Dec).
+3. Speaking script done (about 45 min, Anusha's choice); if the professor holds the talk to 30 min, cut the references, the step-folder paragraph, background detail and one model run.
 4. Open: weather data provider still to be confirmed (cited as "historical weather records for Dhaka"); MINN order (step 2 temperature, extended to the mosquito model in step 4) to confirm with the professor. The 2024 test is in the written proposal (Figure 5), not in the deck.
 5. Commit and push only after the supervisor and Anusha approve.
 

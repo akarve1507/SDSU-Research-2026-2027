@@ -21,7 +21,7 @@ Status: ✅ done in the final deck · 🔄 waiting · ❓ open question · ⬜ n
 | 13 | New slide before Software: MINN with moment matching, figure from the reference | Slide "Proposed method: MINN with moments" (adapted from O'Leary, Paulson and Mesbah 2022) was made, then removed from the deck at Anusha's request. The method stays in the written proposal, Section 5.5.1, Eq. (8) | — | ✂ |
 | 14 | Feasibility: remove the limited-time risk | Risk 2 removed; heading "Risk and how we will handle it" | 20 | ✅ |
 | 15 | Time budget: mention publishing a paper | Last row "Paper, report and presentation"; notes say we plan to publish the work as a paper | 21 | ✅ |
-| 16 | Talk is 30 min + 30 min questions | Speaking script (15 Dec, about 49 min, not on GitHub) must be rewritten for the final 24-slide deck and cut to about 30 min | script | ⬜ |
+| 16 | Talk is 30 min + 30 min questions | Speaking script rewritten for the final 24-slide deck at about 45 min (Anusha's choice); cut list ready if 30 min is required | script | ✅ |
 | 17 | Send him the final deck today or tomorrow | Final deck ready (`sample/deck.pdf`, 24 pages); Anusha to send | — | 🔄 |
 
 ## Open questions
