@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Proposal: title slide and Dhaka opening</title>
-<meta name="claude:search" content="The first part of a research proposal talk. A white formal title slide gives the project title, the student, the advisor and the course. It then gives way to a dark stage with the real map of Dhaka city, a legend and empty timeline axes. On a key press, a month-and-year clock runs from January 2022 to December 2024: the city tints with each day's mean temperature and red dots appear for dengue hospital admissions, while a timeline at the bottom draws temperature and weekly admissions in step. It ends on the three-year total and a question about mosquitoes.">
+<meta name="claude:search" content="The first part of a research proposal talk. A white formal title slide gives the project title, the student, the advisor and the course. It then gives way to a dark stage with the real map of Dhaka city, a legend and empty timeline axes. On a key press, a month-and-year clock runs from January 2022 to December 2024: the city tints with each day's mean temperature and red dots appear for dengue hospital cases, while a timeline at the bottom draws temperature and weekly cases in step. It ends on the three-year total and a question about mosquitoes.">
 <style>__KATEX_CSS__</style>
 <style>
 __FONTS__
@@ -29,10 +29,12 @@ canvas{position:absolute;inset:0;width:100%;height:100%}
 #title .seal{position:absolute;left:50%;top:13cqh;height:46cqh;transform:translateX(-50%)}
 #title .occ{position:absolute;left:0;right:0;bottom:13cqh;display:flex;flex-direction:column;align-items:center;gap:1cqh}
 #title .occ .val{font-weight:600}
-#title h1{position:absolute;left:39cqw;top:24cqh;width:55cqw;margin:0;color:var(--black);text-wrap:balance}
-#title .meta{position:absolute;left:39cqw;top:60cqh;display:flex;gap:4cqw}
+#title h1{position:absolute;left:39cqw;top:17cqh;width:55cqw;margin:0;color:var(--black);text-wrap:balance}
+#title .meta{position:absolute;left:39cqw;top:52cqh;display:flex;gap:4cqw}
 #title .meta div{white-space:nowrap;display:flex;flex-direction:column;gap:.8cqh;padding-left:1.2cqw;border-left:.35cqh solid #A6192E}
 #title .lab{color:#5f6264}
+#title .meta.cmt{top:69cqh}
+#title .meta>div:first-child{flex:none;width:23cqw;box-sizing:border-box}
 #title .meta .val{color:var(--black);font-weight:600}
 #title .wm{position:absolute;right:5cqw;bottom:6.5cqh;height:4.6cqh}
 #abstract{inset:0;color:var(--black)}
@@ -105,19 +107,11 @@ section.slide svg text{font-family:"Source Sans 3",sans-serif}
   <div><span class="s16 lab">Presented by</span><span class="s20 val">Anusha A. Karve</span></div>
   <div><span class="s16 lab">Advisor</span><span class="s20 val">Prof. Naveen K. Vaidya</span></div>
  </div>
+ <div class="meta cmt">
+  <div><span class="s16 lab">Committee member</span><span class="s20 val">Prof. Barbara A. Bailey</span><span class="s16 lab">Mathematics and Statistics</span></div>
+  <div><span class="s16 lab">Committee member</span><span class="s20 val">Prof. Parag Katira</span><span class="s16 lab">Mechanical Engineering</span></div>
+ </div>
  <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
-</div>
-<div class="t" id="abstract">
- <h1 class="serif s40">Abstract</h1>
- <p class="lead s20">We propose a Math-model Informed Neural Network (MINN) framework for data-driven stochastic modeling of temperature and mosquito dynamics in Dhaka, as a step toward predicting dengue risk.</p>
- <ol class="steps s20">
-  <li><span class="n serif">1</span><span>A stochastic temperature model for Dhaka</span></li>
-  <li><span class="n serif">2</span><span>A MINN for the temperature model</span></li>
-  <li><span class="n serif">3</span><span>A stochastic mosquito model, without dengue</span></li>
-  <li><span class="n serif">4</span><span>The temperature and mosquito models combined to predict the mosquito population</span></li>
- </ol>
- <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
- <canvas id="abscv"></canvas>
 </div>
 <div class="t" id="outline">
  <h1 class="serif s40">Outline</h1>
@@ -135,14 +129,14 @@ section.slide svg text{font-family:"Source Sans 3",sans-serif}
 </div>
 <div class="t" id="clock"><div class="serif s40" id="date">January 2022</div></div>
 <div class="t" id="legend">
- <div class="row s20"><span class="key"></span><span>One dot: about 10 hospital admissions</span></div>
+ <div class="row s20"><span class="key"></span><span>One dot: about 10 hospital cases</span></div>
  <div class="s16 sub">Dots are placed at random within the city.</div>
  <div class="s20 bt">Temperature that day</div><span class="bar" id="bar"><span class="knob" id="knob"></span></span><div class="ends s16"><span>18 °C</span><span>32 °C</span></div>
  <div class="row s16 gap"><span class="miss"></span><span>Gray bars: weeks with some days missing</span></div></div>
-<div class="t s12" id="src"><b>Dengue admissions:</b> DGHS Bangladesh<br><b>Daily temperature:</b> historical weather records for Dhaka<br><b>City map:</b> geoBoundaries</div>
+<div class="t s12" id="src"><b>Dengue cases:</b> DGHS Bangladesh<br><b>Daily temperature:</b> historical weather records for Dhaka<br><b>City map:</b> geoBoundaries</div>
 
 <div class="t s16" id="nodata">Some days missing this week</div>
-<div class="t serif s40" id="total"><span class="hot">About 188,000</span> dengue hospital admissions in Dhaka in three years<p class="s20">1&nbsp;January&nbsp;2022 to 31&nbsp;December&nbsp;2024</p></div>
+<div class="t serif s40" id="total"><span class="hot">About 188,000</span> dengue hospital cases in Dhaka in three years<p class="s20">1&nbsp;January&nbsp;2022 to 31&nbsp;December&nbsp;2024</p></div>
 <div class="t serif s40" id="question">How does day-to-day randomness in temperature change the mosquitoes behind these waves?</div>
 <div id="num" class="s16"></div>
 __SLIDES__
@@ -158,7 +152,7 @@ const N=D.temp.length;                       /* days, 1 Jan 2022 = day 0 */
 const NW=Math.floor(N/7);                    /* full 7-day blocks */
 let PEAK=0;
 const WEEK=new Array(NW).fill(null);D.weekly.forEach(([last,v])=>{WEEK[Math.floor(last/7)]=v;if(v!=null&&v>PEAK)PEAK=v});
-const SECTIONS=['Title and Abstract','Introduction','Problem statement and proposed solution','Objectives','Justification and importance','Problem background','Software methodology','Feasibility','References'];
+const SECTIONS=['Title','Introduction','Problem statement and proposed solution','Objectives','Justification and importance','Problem background','Software methodology','Feasibility','References'];
 const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const stage=document.getElementById('stage'),cv=document.getElementById('cv'),cx=cv.getContext('2d');
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
@@ -241,7 +235,7 @@ function timeline(){
  const YT=v=>tA[1]-(v-14)/(34-14)*(tA[1]-tA[0]),YC=v=>cA[1]-v/8100*(cA[1]-cA[0]);
  cx.save();cx.globalAlpha=tlA;cx.font=f16;cx.fillStyle='#A3ACB4';cx.strokeStyle='rgba(163,172,180,0.45)';cx.lineWidth=1;
  cx.textAlign='left';cx.textBaseline='bottom';
- cx.fillText('Temperature (°C)',x0,tA[0]-.008*H);cx.fillText('Hospital admissions per week',x0,cA[0]-.008*H);
+ cx.fillText('Temperature (°C)',x0,tA[0]-.008*H);cx.fillText('Hospital cases per week',x0,cA[0]-.008*H);
 
  cx.textAlign='right';cx.textBaseline='middle';
  [[15,'15'],[30,'30']].forEach(([v,l])=>{const y=YT(v);cx.fillText(l,x0-10,y);cx.beginPath();cx.moveTo(x0,y);cx.lineTo(x1,y);cx.stroke()});
@@ -265,7 +259,7 @@ function timeline(){
 const show=ids=>document.querySelectorAll('.t').forEach(e=>e.classList.toggle('on',ids.includes(e.id)));
 const NOTES=[
  '[0:30] Title slide\n- Read the project title.\n- Introduce yourself and your advisor, Prof. Naveen K. Vaidya.',
- '[1:30] Abstract\n- Read the one-line aim.\n- Then the four steps: 1 a stochastic temperature model for Dhaka; 2 a MINN for the temperature model; 3 a stochastic mosquito model, without dengue; 4 the temperature and mosquito models combined to predict the mosquito population.\n- Preliminary work: step 1 was fitted to Dhaka daily temperatures, 2022 to 2024; its seasonal curve is shown on slide 8.',
+ '',
  '[0:30] Outline\n- The sections of the proposal, in order.'];
 let wake=null;
 function endState(){day=N-1;finished=true;playing=false;dots=[];curWeek=-1;setWeek(NW-1,true)}
@@ -312,7 +306,7 @@ function drawAbstract(ts){const c=document.getElementById('abscv'),r=c.getBoundi
   g.font=`600 ${(2.97*H/100).toFixed(1)}px "Source Sans 3",sans-serif`;g.textAlign='left';g.textBaseline='middle';
   const lx=bx+.012*W,ly=(ya+yb)/2;g.lineJoin='round';g.strokeStyle='#fff';g.lineWidth=8;g.strokeText('day-to-day randomness',lx,ly);
   g.fillStyle='#2D2926';g.fillText('day-to-day randomness',lx,ly);g.globalAlpha=1}
- document.getElementById('abstract').classList.toggle('show-plan',t>3.6);
+ 
  if(t<4.5)absRaf=requestAnimationFrame(drawAbstract);}
 let page=0;
 const SLIDES=[...document.querySelectorAll('section.slide')];
@@ -321,7 +315,7 @@ window.SLIDE_STEPS=window.SLIDE_STEPS||{};let sub=0;
 function stepsOf(s){return s&&window.SLIDE_STEPS[s.id]}
 function showSub(s,k){const st=stepsOf(s);if(st){try{st.show(s,k)}catch(e){console.error(e)}}}
 window.SLIDE_INIT=window.SLIDE_INIT||{};
-function goPage(p,atEnd){if(p<0||p>LAST)return;page=p;if(p!==1){document.getElementById('abstract').classList.remove('show-plan')}
+function goPage(p,atEnd){if(p===1)p=atEnd?0:2;if(p<0||p>LAST)return;page=p;
  SLIDES.forEach(s=>s.classList.remove('on'));
  if(p>=3){const s=SLIDES[p-3];go(0);stage.classList.remove('cover');stage.classList.remove('first');show([]);s.classList.add('on');
   document.getElementById('sec').textContent='';document.getElementById('num').textContent=s.dataset.num||'';
@@ -329,7 +323,7 @@ function goPage(p,atEnd){if(p<0||p>LAST)return;page=p;if(p!==1){document.getElem
   const st=stepsOf(s);sub=st&&atEnd?st.count:0;window.__atEnd=!!atEnd;showSub(s,sub);window.__atEnd=false;notesOut();return}
  if(p===1){go(0);stage.classList.remove('cover');stage.classList.remove('first');show(['abstract']);
   document.getElementById('sec').textContent='';document.getElementById('num').textContent='2';notesOut();return}
- if(p===2){go(0);stage.classList.remove('cover');stage.classList.remove('first');show(['outline']);document.getElementById('sec').textContent='';document.getElementById('num').textContent='3';notesOut();return}
+ if(p===2){go(0);stage.classList.remove('cover');stage.classList.remove('first');show(['outline']);document.getElementById('sec').textContent='';document.getElementById('num').textContent='2';notesOut();return}
  go(p===0?0:p-2);}
 let pres=null;
 function noteText(){return page>=3?(SLIDES[page-3].dataset.notes||''):(NOTES[page]||'')}

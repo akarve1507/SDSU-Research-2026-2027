@@ -13,7 +13,7 @@ flowchart TD
   S7 --> S8["8. MINN for mosquito model ✅<br/>S08 for both tracks (start state in; mean and spread 1–7 days)"]
   S8 --> S9["9. Full dengue model ✅ S09, both tracks<br/>fitted to 2022–2023, tested on 2024 (P23, P24)<br/>rain test S09b: no help, archived (P25, P26)<br/>test S09c, Mordecai dengue rates: timing much better; no 2024 wave when 2022–2023 fit well (P27, Q21)<br/>step ⑤ part b, S09d: immunity fades after 2 years, a 2024 wave (P28)<br/>step ⑤ part c, S09e: dengue present on 1 Jan 2022, better only with an unrealistic start (P29)"]
   S9 --> S10["10. Compare with Dhaka dengue cases (α × M), both columns ✅ both tracks (S10): does not match the data"]
-  S10 --> S11["11. Proposal presentation, 17 Dec 🔄<br/>deck v2 (24 pages), notes, script, document; final checks"]
+  S10 --> S11["11. Proposal presentation, 17 Dec 🔄<br/>final deck (24 slides, professor's review applied), notes; formal written proposal in review; script to cut to 30 min"]
   S11 --> S12["12. Paper 1, ready to send by 25 Dec ⬜"]
   S11 --> S13["13. Paper 2, ready to send by 25 Dec ⬜"]
   S12 --> G["End goal: dengue risk ⬜"]

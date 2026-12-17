@@ -1,10 +1,10 @@
-<section class="slide" id="tb2" data-num="18" data-notes="[2:00] Preliminary result: checking the model
+<section class="slide" id="tb2" data-num="17" data-notes="[2:00] Preliminary result: checking the model
 - x axis: date, 1 January 2022 to 31 December 2024. y axis: daily mean temperature (°C).
 - Gray band: the model’s 95% band. I simulated 200 random paths of the daily mean temperature with the fitted model, and for each day took the middle 95% of the paths. The band shown is from one random seed.
 - Black line: the real daily mean temperature.
 - 93.2% of the 1,096 real days fall inside the band, averaged over 20 random seeds (standard deviation 0.34 percentage points), close to the expected 95%.
 - Limit: the band is wide, and it bulges near early April and early October, where sin(theta_m) is close to zero.
-- This is step 1, the preliminary work. Steps 2 to 4 come next.
+- Next: the complete model, with the day–night part, against the observed daily range.
 - If asked why the band bulges in early April and early October: the equation divides by sin(theta_m), which is close to zero there; in simulation |sin(theta_m)| is kept at 0.1 or more.
 - If asked why 93.2% and not 95%: it is close; on some days the model band is slightly too narrow.">
  <style>

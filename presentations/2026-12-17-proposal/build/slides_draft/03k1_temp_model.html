@@ -1,4 +1,4 @@
-<section class="slide" id="tq" data-num="15" data-notes="[2:30] Preliminary result: the temperature model
+<section class="slide" id="tq" data-num="14" data-notes="[2:30] Preliminary result: the temperature model
 - Bridge: of the four steps, step 1 is already fitted and checked. The strip at the top shows where we are. Steps 2 to 4 are planned for Spring 2027.
 - Fitted to Dhaka daily temperature, 1 January 2022 to 31 December 2024 (1,096 days). Time t in days, t = 0 on 1 January 2022.
 - Line 1: temperature = average T_m + seasonal part A + day–night part B.
@@ -40,7 +40,7 @@
  #tq .clk.in{opacity:1}
  </style>
  <h2 class="st">Preliminary result: the temperature model</h2>
- <div class="prog s16"><span class="pill done"><b>1</b>Temperature model, fitted</span><span class="pill"><b>2</b>MINN</span><span class="pill"><b>3</b>Mosquito model</span><span class="pill"><b>4</b>Combined models</span></div>
+ <div class="prog s16"><span class="pill done"><b>1</b>Temperature model, fitted</span><span class="pill"><b>2</b>MINN</span><span class="pill"><b>3</b>Mosquito model</span><span class="pill"><b>4</b>Final results</span></div>
  <div class="eqs">
   <div class="ln" data-k="1"><div class="lb s16">Temperature on day t</div><div class="tx s20" data-tex="T(t)=\underbrace{T_m}_{\text{average, 27.11}\,{}^{\circ}\text{C}}+\underbrace{A(t)}_{\text{seasonal part}}+\underbrace{B(t)}_{\text{day–night part}}" data-display="1"></div></div>
   <div class="ln" data-k="2"><div class="lb s16">Seasonal part, a sine wave whose size drifts at random but is pulled back to its average</div><div class="tx s16" style="font-size:3.3cqh" data-tex="A=\varepsilon_m(t)\sin\theta_m,\qquad dA=\Big[\underbrace{r_m\bar\varepsilon_m\sin\theta_m-r_mA}_{\text{pulled back to the seasonal wave}}+\underbrace{\tfrac{2\pi}{365}A\,\tfrac{\cos\theta_m}{\sin\theta_m}}_{\text{moves with the season}}\Big]dt+\underbrace{\sigma_m\,dW_m}_{\text{random kicks}}" data-display="1"></div><div class="ex s16">From A = ε<sub>m</sub> sin θ<sub>m</sub>, using the product rule and the pull-back rule for ε<sub>m</sub>, then adding random kicks</div></div>

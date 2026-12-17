@@ -75,6 +75,20 @@ Status: ✅ done · 🔄 in progress · ⬜ not started · ⏸ later (he said so
 | R-G3 | Journal format later; write now (10 Dec §8) | ⏸ | |
 | R-G4 | MSC codes 60H10, 65C30, 92D25, 92D30 to be confirmed by him (DEC B6) | ❓ | Q15 |
 
+## H. Proposal deck review (16 Dec 2026)
+
+Full list, row by row: `presentations/2026-12-17-proposal/prof_review_tracker.md` (meeting notes: `notes/meetings/2026-12-16_professor_deck_review.md`). Deck finalized at 24 slides (DECISIONS P39).
+
+| # | What he asked (source) | Status | Where / what is left |
+|---|---|---|---|
+| R-H1 | Committee members on the title slide; no abstract slide; "cases" not "admissions" (16 Dec §2–3) | ✅ final deck | slides 1, 2, 6, 11, 13, 20 |
+| R-H2 | No "combined models"; the mosquito model already contains the temperature randomness plus its own (16 Dec §4–5) | ✅ final deck | problem, objectives, background, software, time budget |
+| R-H3 | Neural network trained by the temperature + mosquito model; moment-matching slide from SPINODE (16 Dec §4, §8) | ✅ / ✂ · ❓ | solution chain and objective 2 in the deck; the moment-matching slide was made and then removed at Anusha's request, method kept in the written proposal §5.5.1; MINN order to confirm |
+| R-H4 | Dengue risk in the solution, proportional to the mosquito population; full dengue model only if time allows (16 Dec §4) | ✅ final deck | slides 8, 9, 13 |
+| R-H5 | Model-versus-observed graph (16 Dec §7) | ✅ final deck | slide 18: complete model vs observed daily range, averages within 0.5 °C; the 2024 test is in the written proposal only (Figure 5) |
+| R-H6 | Remove the limited-time risk; mention a paper in the time budget (16 Dec §9) | ✅ final deck | slides 20, 21 |
+| R-H7 | 30 min talk + 30 min questions; send him the deck (16 Dec §1) | ⬜ / 🔄 | speaking script to rewrite and cut; deck PDF ready to send |
+
 ## Questions to take to him
 
 Q1. Two-wave temperature track (R-A1, R-A4): may we use it? Show the one_wave problem near sin θ_m = 0: the mosquito band drops around 7 April and 7 October, and the random daily mean reaches 40.6 °C, above the 40.15 °C where maturation stops (PROGRESS, `figures/S04_mosquito/`).

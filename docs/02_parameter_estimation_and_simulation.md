@@ -59,6 +59,8 @@ $$\varepsilon_{d,n+1}=\varepsilon_{d,n}+r_d(\bar\varepsilon_d-\varepsilon_{d,n})
 | Median day–night amplitude | 3.88 °C | 3.97 °C |
 
 - Average curve vs data: RMSE 2.36 °C, $R^2=0.649$.
+
+**Current one_wave model, complete model vs data (2026-12-16, proposal Table 3 and slide 18):** averages over the 1,096 days, data vs model (mean of 200 runs, seed 1; daily part = S03 band runs, B with ε_d stepped hourly, per-day max/min/mean of 24 hours): daily mean 27.11 vs 27.09 °C, daily max 31.28 vs 31.01 °C, daily min 23.56 vs 23.15 °C, day–night size (half range) 3.86 vs 3.93 °C. Computed (with asserts) in `presentations/2026-12-17-proposal/document/build/make_figures.py` and `build/build_opening.py`. The table above is older and kept as the record.
 - Real amplitude is larger in the dry season (about 4.5–5 °C) than in the monsoon (about 2.6–3 °C); the model uses one average size.
 - Winter cold spells (Jan 2023: 16.2 °C, Jan 2024: 14.1 °C) are colder than the model.
 

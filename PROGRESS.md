@@ -1,11 +1,12 @@
 # Progress, open questions and next steps
 
-Last updated: **2026-12-15**
+Last updated: **2026-12-16**
 
 ## Done ✅
 
 | Stage | What | Where |
 |---|---|---|
+| proposal (2026-12-16) | **Professor's deck review applied; final deck 24 slides** (DECISIONS P39); meeting notes `notes/meetings/2026-12-16_professor_deck_review.md`; review tracker `presentations/2026-12-17-proposal/prof_review_tracker.md`; **written proposal redrafted as a formal document** (P40, draft, review section by section in progress) | `presentations/2026-12-17-proposal/` |
 | proposal (2026-12-15) | **Proposal deck v2 built and reviewed slide by slide with Anusha (24 pages), final**; speaker notes for every page (DECISIONS P35–P38). Speaking script and the written proposal (new formatted outline with the SDSU title page) still in progress | `presentations/2026-12-17-proposal/build/slides_v2/`, `sample/deck.html` · https://claude.ai/artifact/XqvShATJYsYfQbBBGEz5uD |
 | 1 | Temperature model equations (sin/cos form), analytical solution, mean | `docs/01_temperature_model.md`, paper §3 |
 | 2 | Parameter estimation from Dhaka data (2022–2024) | `docs/02_parameter_estimation_and_simulation.md`, paper §6 |
@@ -90,8 +91,8 @@ All research before the proposal on 17 Dec; then Paper 1 and Paper 2, finished a
 **From 2026-12-15 (proposal deck v2):**
 1. Deck v2 final (Anusha, 15 Dec); round-1 review fixes applied, round 2 automated check passed.
 2. Written proposal: redraft section by section in the new formatted outline (SDSU seal title page), then check every page.
-3. Speaking script: finish and rehearse against the 50-minute slot.
-4. Open: weather data provider still to be confirmed (cited as "historical weather records for Dhaka"); test-year (2024) check not shown in the proposal.
+3. Speaking script: rewrite for the final 24-slide deck and cut to about 30 minutes (talk = 30 min + 30 min questions, professor 16 Dec).
+4. Open: weather data provider still to be confirmed (cited as "historical weather records for Dhaka"); MINN order (step 2 temperature, extended to the mosquito model in step 4) to confirm with the professor. The 2024 test is in the written proposal (Figure 5), not in the deck.
 5. Commit and push only after the supervisor and Anusha approve.
 
 **From 2026-12-13 (step boxes, both tracks; DECISIONS P8–P10):**
@@ -150,3 +151,6 @@ Older list:
 | 2026-12-14 | Anusha: test other dengue rates in a separate folder: S09c built with the Mordecai et al. 2017 rates (P27). |
 | 2026-12-14 | Anusha: start fixing as step ⑤ part b, own folder: S09d built (fading immunity, 2 years from the literature, P28). |
 | 2026-12-14 | Anusha: "start fixes": step ⑤ part c, S09e built (dengue already present on 1 Jan 2022, P29). |
+
+| 2026-12-15 | Deck v2 reviewed slide by slide with Anusha (24 pages); pushed to GitHub (P35–P38). |
+| 2026-12-16 | Meeting with Prof. Vaidya: review of the deck (notes `notes/meetings/2026-12-16_professor_deck_review.md`); all changes applied, deck finalized at 24 slides (P39); written proposal redrafted as a formal document (P40). |

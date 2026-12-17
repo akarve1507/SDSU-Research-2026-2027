@@ -1,0 +1,73 @@
+\usepackage{newunicodechar}
+\newunicodechar{■}{$\blacksquare$}
+\newunicodechar{□}{$\square$}
+\newunicodechar{√}{$\surd$}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\definecolor{sdsured}{HTML}{A6192E}
+\definecolor{sdsublack}{HTML}{2D2926}
+\definecolor{sdsugray}{HTML}{5F6264}
+\usepackage[scaled=0.95]{helvet}
+\usepackage{titlesec}
+\titleformat{\section}{\sffamily\Large\bfseries\color{sdsured}}{\thesection}{0.7em}{}
+\titleformat{\subsection}{\sffamily\large\bfseries\color{sdsublack}}{\thesubsection}{0.6em}{}
+\titleformat{\subsubsection}{\sffamily\normalsize\bfseries\color{sdsugray}}{\thesubsubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{18pt plus 2pt minus 2pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+\usepackage{hanging}
+\usepackage{etoolbox}
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\sffamily\Large\bfseries\color{sdsured}}
+\renewcommand{\cftsecfont}{\sffamily\bfseries}
+\renewcommand{\cftsecpagefont}{\sffamily\bfseries}
+\setlength{\cftbeforesecskip}{6pt}
+\renewcommand{\cftsubsecfont}{\sffamily}
+\renewcommand{\cftsubsecpagefont}{\sffamily}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+  \centering
+  \vspace*{0.6cm}
+  \includegraphics[width=4.2cm]{build/sdsu_seal.png}\par
+  \vspace{0.9cm}
+  {\sffamily\large\color{sdsugray} San Diego State University\par}
+  \vspace{0.15cm}
+  {\sffamily\normalsize\color{sdsugray} Computational Science Research Center\par}
+  \vspace{1.6cm}
+  {\color{sdsured}\rule{0.6\textwidth}{1.2pt}\par}
+  \vspace{0.7cm}
+  {\sffamily\huge\bfseries\color{sdsublack} \@title\par}
+  \vspace{0.7cm}
+  {\color{sdsured}\rule{0.6\textwidth}{1.2pt}\par}
+  \vspace{1.4cm}
+  {\sffamily\large COMP 797 Project Proposal\par}
+  \vfill
+  {\sffamily\large\bfseries Anusha A. Karve\par}
+  \vspace{0.25cm}
+  {\sffamily\normalsize Advisor: Prof. Naveen K. Vaidya\par}
+  \vspace{0.15cm}
+  {\sffamily\normalsize Committee members: Prof. Barbara A. Bailey and Prof. Parag Katira\par}
+  \vspace{1.2cm}
+  {\sffamily\normalsize\color{sdsugray} \@date\par}
+  \vspace*{0.4cm}
+  \end{titlepage}
+  \pagenumbering{roman}\setcounter{page}{1}}
+\makeatother
+\setlength{\parskip}{5pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.2}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{keybox}[1]{enhanced,breakable,colback=sdsured!5,colframe=sdsured,boxrule=0.5pt,leftrule=3pt,arc=1.5pt,
+  left=8pt,right=8pt,top=5pt,bottom=6pt,before skip=8pt,after skip=10pt,
+  title={#1},fonttitle=\sffamily\bfseries\small,coltitle=sdsured,colbacktitle=sdsured!5,
+  attach title to upper={\par\smallskip},boxed title style={empty}}
+\usepackage{colortbl}
+\arrayrulecolor{sdsured}
+\usepackage{caption}
+\captionsetup{font=small,labelfont={bf,sf,color=sdsured},textfont=sf,labelsep=period,skip=5pt}
+\captionsetup[table]{position=top}
+\usepackage{float}
+\floatplacement{figure}{H}
+\newtcolorbox{keyboxnt}{enhanced,breakable,colback=sdsured!5,colframe=sdsured,boxrule=0.5pt,leftrule=3pt,arc=1.5pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=8pt,after skip=10pt}

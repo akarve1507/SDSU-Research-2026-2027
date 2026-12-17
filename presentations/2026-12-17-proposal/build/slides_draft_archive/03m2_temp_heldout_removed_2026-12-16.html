@@ -1,0 +1,74 @@
+<section class="slide" id="ho" data-num="19" data-notes="[1:30] Preliminary result: predicting an unseen year (alternative to the previous slide, for the professor to choose)
+- Question: can the model predict a year it has not seen?
+- I fitted the model again using only 2022 and 2023, then simulated 200 random paths for 2024 and took the middle 95% on each day.
+- x axis: date, 1 January 2022 to 31 December 2024. y axis: daily mean temperature (°C).
+- Gray band: 2022 and 2023, the years used for the fit. Red band: 2024, predicted. The band drawn is from one random seed; the 87.8% is the mean of 20 seeds. Black line: the real daily mean temperature.
+- 87.8% of the 366 real days of 2024 fall inside the predicted band, averaged over 20 random seeds.
+- If asked why not 95%: about half of the missed days are in a cold spell in January 2024 (the coldest day was 14.1 °C). Without January, about 94% of the 2024 days fall inside.
+- So the model does reasonably well on a year it has not seen, apart from the January cold spell.">
+ <style>
+ #ho .chart{position:absolute;left:0;right:0;top:-3cqh;height:44cqh}
+ #ho canvas{position:absolute;inset:0;width:100%;height:100%}
+ #ho .take{position:absolute;left:0;right:0;bottom:-2cqh;display:flex;flex-direction:column;gap:1cqh}
+ #ho .take .big{display:flex;align-items:baseline;gap:1.4cqw}
+ #ho .take .num{color:#A6192E;font-family:"Source Serif 4",Georgia,serif;font-weight:600}
+ #ho .take .lim{color:#5f6264}
+ #ho .bld{transition:opacity .5s ease-out,transform .5s ease-out}
+ #ho .bld.wait{opacity:0;transform:translateY(6px)}
+ @media (prefers-reduced-motion:reduce){#ho .bld{transition:none}}
+ </style>
+ <style>#ho .st{top:7cqh;width:90cqw;white-space:nowrap}</style>
+ <h2 class="st">Preliminary result: predicting an unseen year</h2>
+ <div class="body">
+  <div class="chart"><canvas></canvas></div>
+  <div class="take bld">
+   <div class="big"><span class="num s40">87.8%</span><span class="s20">of real 2024 days fall inside the band predicted from 2022 and 2023 alone</span></div>
+   <div class="lim s16">The model never saw 2024. Checked with 200 random runs, repeated with 20 random seeds.</div>
+  </div>
+ </div>
+ <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
+</section>
+<script>window.SLIDE_INIT["ho"]=function(el){
+ const D=window.D,cv=el.querySelector('canvas'),take=el.querySelector('.take'),stage=el.closest('.stage');
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const N=D.temp.length,lo=D.held95.lo,hi=D.held95.hi;
+ let t0=0;cancelAnimationFrame(el._raf);clearTimeout(el._t);
+ function frame(ts){
+  if(!t0)t0=ts;const t=reduce?99:(ts-t0)/1000;
+  const r=cv.getBoundingClientRect(),dp=devicePixelRatio||1,SH=stage.getBoundingClientRect().height;
+  if(cv.width!==Math.round(r.width*dp)||cv.height!==Math.round(r.height*dp)){cv.width=Math.round(r.width*dp);cv.height=Math.round(r.height*dp)}
+  const g=cv.getContext('2d');g.setTransform(dp,0,0,dp,0,0);const W=r.width,H=r.height;g.clearRect(0,0,W,H);
+  const f16=(2.97*SH/100).toFixed(1)+'px "Source Sans 3",sans-serif';
+  const x0=.055*W,x1=W,y0=.13*H,y1=.84*H,X=i=>x0+i/(N-1)*(x1-x0),Y=v=>y1-(v-12)/(40-12)*(y1-y0);
+  g.font=f16;g.lineWidth=1;
+  /* y axis: grid lines and labels */
+  g.fillStyle='#5f6264';g.strokeStyle='rgba(45,41,38,0.14)';g.textAlign='right';g.textBaseline='middle';
+  [15,20,25,30,35,40].forEach(v=>{const y=Y(v);g.fillText(String(v),x0-.012*W,y);g.beginPath();g.moveTo(x0,y);g.lineTo(x1,y);g.stroke()});
+  g.textAlign='left';g.textBaseline='top';g.fillText('Daily mean temperature (°C)',x0-.045*W,0);
+  /* x axis: year boundaries and labels */
+  g.strokeStyle='#8A8D8F';g.beginPath();g.moveTo(x0,y1);g.lineTo(x1,y1);[0,365,730,N-1].forEach(d=>{g.moveTo(X(d),y1);g.lineTo(X(d),y1+.025*H)});g.stroke();
+  g.textAlign='center';g.textBaseline='top';[['2022',182],['2023',547],['2024',913]].forEach(([l,d])=>g.fillText(l,X(d),y1+.035*H));
+  g.textAlign='right';g.fillText('Year',x1,y1+.035*H);
+  /* legend, top right */
+  const ly=.035*H,lx=x1;g.textBaseline='middle';g.textAlign='right';
+  const L=[['predicted band, 2024','rgba(166,25,46,0.22)','box'],['fitted band, 2022–2023','rgba(138,141,143,0.38)','box'],['real daily mean','#2D2926','line']];
+  let xx=lx;const sw=.03*W,gap=.012*W;
+  L.forEach(([t,c,k])=>{const w=g.measureText(t).width;g.fillStyle='#2D2926';g.fillText(t,xx,ly);
+   if(k==='box'){g.fillStyle=c;g.fillRect(xx-w-gap-sw,ly-.022*H,sw,.044*H)}else{g.strokeStyle=c;g.lineWidth=2;g.beginPath();g.moveTo(xx-w-gap-sw,ly);g.lineTo(xx-w-gap,ly);g.stroke()}
+   xx-=w+gap+sw+.03*W});
+  /* 1: band fades in */
+  const a=Math.max(0,Math.min(1,(t-.6)/.5));
+  const band=(i0,i1,c)=>{g.fillStyle=c;g.beginPath();for(let i=i0;i<=i1;i++){const y=Y(hi[i]);i>i0?g.lineTo(X(i),y):g.moveTo(X(i),y)}for(let i=i1;i>=i0;i--)g.lineTo(X(i),Y(lo[i]));g.closePath();g.fill()};
+  if(a>0){g.globalAlpha=a;band(0,730,'rgba(138,141,143,0.38)');g.globalAlpha=1}
+  const a2=Math.max(0,Math.min(1,(t-1.1)/.5));
+  if(a2>0){g.globalAlpha=a2;band(730,N-1,'rgba(166,25,46,0.22)');g.strokeStyle='#A6192E';g.lineWidth=1.5;g.setLineDash([6,5]);g.beginPath();g.moveTo(X(730),y0);g.lineTo(X(730),y1);g.stroke();g.setLineDash([]);g.globalAlpha=1}
+  /* 2: the real data draw from left to right in 1.5 s */
+  const p=Math.max(0,Math.min(1,(t-1.7)/1.5)),lim=Math.floor(p*(N-1));
+  if(p>0){g.strokeStyle='#2D2926';g.lineWidth=1.3;g.lineJoin='round';g.beginPath();for(let i=0;i<=lim;i++){const y=Y(D.temp[i]);i?g.lineTo(X(i),y):g.moveTo(X(i),y)}g.stroke()}
+  if(t>3.3)take.classList.remove('wait');
+  if(t<3.9&&el.classList.contains('on'))el._raf=requestAnimationFrame(frame);
+ }
+ if(!reduce)take.classList.add('wait');else take.classList.remove('wait');
+ el._raf=requestAnimationFrame(frame);
+ if(!el._ro){el._ro=new ResizeObserver(en=>{const w=Math.round(en[0].contentRect.width);if(el._w===undefined||w===el._w){el._w=w;return}el._w=w;if(el.classList.contains('on')){t0=0;cancelAnimationFrame(el._raf);take.classList.remove('wait');el._raf=requestAnimationFrame(ts=>{t0=ts-99000;frame(ts)})}});el._ro.observe(cv)}
+};</script>

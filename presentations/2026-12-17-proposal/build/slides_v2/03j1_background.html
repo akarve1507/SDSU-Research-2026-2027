@@ -1,9 +1,9 @@
-<section class="slide" id="bg" data-num="13" data-notes="[3:00] Problem background
+<section class="slide" id="bg" data-num="12" data-notes="[3:00] Problem background
 - For each part of the plan, the paper we started from, its drawback, and how this work overcomes it.
 - Mosquito model. Vaidya and Wang (2022) give temperature-dependent rates for each life stage of Aedes aegypti. Drawback: temperature is a smooth seasonal and day–night curve, and the model has no randomness. We drive it with a random temperature model and add a random term for each event (Allen 2017).
 - Random temperature. Alaton et al. (2002) and Benth and Šaltytė-Benth (2005) model daily temperature as a seasonal pattern plus a random part pulled back to it. Drawback: made for finance and weather, never fitted to Dhaka and never linked to mosquitoes. We fit it to Dhaka’s daily data, in sin/cos form, and use it to drive the mosquito model.
-- Neural network. Lenz, Gan, Wang and Vaidya (2027) built the MINN, a network trained with the model equations and the data. Drawback: not yet used for a random temperature model. We build a MINN for the random temperature model that learns its mean and spread, as in SPINODE (O’Leary et al. 2022).
-- Close: this work will combine the three parts and address each drawback.">
+- Neural network. Lenz, Gan, Wang and Vaidya (2027) built the MINN, a network trained with the model equations and the data. Drawback: not yet used for random temperature or mosquito models. We will build a MINN that learns their mean and spread by moment matching, as in SPINODE (O’Leary et al. 2022).
+- Close: this work will address each drawback within one temperature-driven mosquito model.">
  <style>
  #bg .st{top:7cqh}
  #bg .row{position:absolute;left:6cqw;width:88cqw;top:19cqh;display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw}
@@ -39,11 +39,11 @@
   </div>
   <div class="card">
    <div class="part p1" data-k="5"><span class="n s20">Neural network (MINN)</span><span class="ref s16">Lenz, Gan, Wang and Vaidya (2027)</span><span class="d s16">A network trained with the model equations and the data.</span></div>
-   <div class="part p2" data-k="6"><span class="lab s16">Drawback</span><span class="d s16">Not yet used for a random temperature model.</span></div>
-   <div class="part p3" data-k="6"><span class="lab s16">How we overcome it</span><span class="d s16">A MINN for random temperature.</span></div>
+   <div class="part p2" data-k="6"><span class="lab s16">Drawback</span><span class="d s16">Not yet used for random temperature or mosquito models.</span></div>
+   <div class="part p3" data-k="6"><span class="lab s16">How we overcome it</span><span class="d s16">A MINN with moment matching.</span></div>
   </div>
  </div>
- <div class="join s20" data-k="7"><b>This work will combine the three parts</b> and address each drawback.</div>
+ <div class="join s20" data-k="7"><b>This work will address each drawback</b> within one temperature-driven mosquito model.</div>
  <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
 </section>
 <script>

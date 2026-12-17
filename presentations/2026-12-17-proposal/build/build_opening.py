@@ -61,6 +61,34 @@ data["paths3"] = [[round(float(v), 2) for v in _sim[:, j]] for j in range(3)]   
 data["season1"] = {k: _p2[k] for k in ("T_m", "eps_m_bar", "phi_m")}   # smooth seasonal curve of the temperature model (one_wave, all years)
 data["band95"] = {"lo": [round(float(v), 2) for v in _lo], "hi": [round(float(v), 2) for v in _hi]}
 
+# Held-out check (professor's review, 16 Dec: "model versus observed"): the model fitted WITHOUT 2024
+# (S02 params_without_test_year), simulated with the same S03 step code and settings, seed 1; band = 2.5-97.5 percentiles.
+_ptr = json.loads((ROOT / "figures" / "S02_temperature_fit" / "one_wave" / "results.json").read_text())["params_without_test_year"]
+_simt = _s03.simulate_daily_mean(_ptr, _set3, len(daily), _set3["band_runs"], 1)
+_lot, _hit = np.percentile(_simt, [2.5, 97.5], axis=1)
+_test = pd.to_datetime(daily["date"]).dt.year.to_numpy() == 2024
+_covt = 100 * float(((_T >= _lot) & (_T <= _hit))[_test].mean())
+assert abs(_covt - _res3["coverage_test_by_seed"][0]) < 1e-9, (_covt, _res3["coverage_test_by_seed"][0])   # same as S03, seed 1
+data["held95"] = {"lo": [round(float(v), 2) for v in _lot], "hi": [round(float(v), 2) for v in _hit]}
+
+# Complete model versus observed (professor's review, 16 Dec: "model versus observed, which we have"). Same method as the
+# S03 day-night figure (day_night_plot): daily part = the 200 band runs (seed 1), joined linearly between day centres,
+# plus B = eps_d sin(2 pi (t + phi_d)) with eps_d stepped hourly (DECISIONS A10), rng seed 1. Per day: max, min, mean of the 24 hours.
+_n = len(daily); _dt = 1 / 24; _th = np.arange(_n * 24) * _dt; _mid = np.arange(_n) + 0.5; _R = _sim.shape[1]
+_rng = np.random.default_rng(1); _eps = np.empty((_n * 24, _R)); _e = np.full(_R, _p2["eps_d_bar"])
+for _k in range(_n * 24):
+    _eps[_k] = _e; _e = _e + _p2["r_d"] * (_p2["eps_d_bar"] - _e) * _dt + _p2["sigma_d"] * np.sqrt(_dt) * _rng.standard_normal(_R)
+_wave = np.sin(2 * np.pi * (_th + _p2["phi_d"]))
+_Th = (np.stack([np.interp(_th, _mid, _sim[:, j]) for j in range(_R)], 1) + _eps * _wave[:, None]).reshape(_n, 24, _R)
+_mx, _mn, _me = _Th.max(1), _Th.min(1), _Th.mean(1)
+_cmp = {"mean": (float(daily["T_mean"].mean()), float(_me.mean())), "max": (float(daily["T_max"].mean()), float(_mx.mean())),
+        "min": (float(daily["T_min"].mean()), float(_mn.mean())),
+        "half": (float(((daily["T_max"] - daily["T_min"]) / 2).mean()), float(((_mx - _mn) / 2).mean()))}
+assert [round(v, 2) for v in _cmp["mean"]] == [27.11, 27.09] and [round(v, 2) for v in _cmp["max"]] == [31.28, 31.01]
+assert [round(v, 2) for v in _cmp["min"]] == [23.56, 23.15] and [round(v, 2) for v in _cmp["half"]] == [3.86, 3.93]
+data["obs"] = {"tmax": [round(float(v), 2) for v in daily["T_max"]], "tmin": [round(float(v), 2) for v in daily["T_min"]],
+               "mmax": [round(float(v), 2) for v in _mx[:, 0]], "mmin": [round(float(v), 2) for v in _mn[:, 0]]}
+
 total = int(daily["dengue_cases_dhaka"].sum())
 missing = int(daily["dengue_cases_dhaka"].isna().sum())
 peak = max(v for _, v in weekly if v is not None)

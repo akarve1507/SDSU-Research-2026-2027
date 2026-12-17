@@ -1,0 +1,24 @@
+\usepackage{newunicodechar}
+\newunicodechar{■}{$\blacksquare$}
+\newunicodechar{□}{$\square$}
+\newunicodechar{√}{$\surd$}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{14pt plus 2pt minus 2pt}{6pt}
+\titlespacing*{\subsection}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+\usepackage{hanging}
+\usepackage{etoolbox}
+\makeatletter
+\renewcommand{\@maketitle}{%
+  \newpage\null\vskip 1em
+  \begin{center}
+  {\LARGE\bfseries \@title \par}\vskip 1.2em
+  {\normalsize \lineskip .4em \begin{tabular}[t]{c}\@author\end{tabular}\par}\vskip 0.8em
+  {\normalsize \@date}
+  \end{center}\par\vskip 1em}
+\makeatother
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\usepackage{needspace}

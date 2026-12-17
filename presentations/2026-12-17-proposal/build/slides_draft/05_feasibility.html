@@ -1,12 +1,11 @@
 <section class="slide" id="fe" data-num="20" data-notes="[3:00] Feasibility
 - Resources: a laptop with 32 GB RAM and an RTX 5080 laptop GPU; free, open-source Python tools.
 - Time: one semester, Spring 2027, with a week-by-week plan (next slide).
-- Data: daily Dhaka temperature and dengue admission counts, 2022–2024; published studies for the model parameters.
+- Data: daily Dhaka temperature and dengue case counts, 2022–2024; published studies for the model parameters.
 - Ethics: public, aggregated data only; no personal or patient information.
 - Research environment: guidance from my advisor, Prof. Naveen K. Vaidya, and support from San Diego State University.
 - Practical impact: lays the groundwork for dengue risk prediction in Dhaka.
-- Risk 1, no mosquito count data for Dhaka: I will compare predicted peaks with Dhaka mosquito surveys and dengue data.
-- Risk 2, limited time: I will finish steps 1–4 first; dengue only if time allows.">
+- Risk, no mosquito count data for Dhaka: I will compare predicted peaks with Dhaka mosquito surveys and dengue data.">
  <style>
  #fe .st{top:9cqh}
  #fe .grid{position:absolute;left:6cqw;width:44cqw;top:24cqh;height:62cqh;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr);gap:2.2cqh 1.6cqw}
@@ -56,13 +55,12 @@
  <div class="side">
   <div class="dp" data-k="1"><span class="k s20">Resources</span><ul class="s20"><li>A laptop with 32 GB RAM and an RTX 5080 laptop GPU</li><li>Free, open-source Python tools</li></ul></div>
   <div class="dp" data-k="2"><span class="k s20">Time constraints</span><ul class="s20"><li>One semester: Spring 2027</li><li>A week-by-week plan, shown next</li></ul></div>
-  <div class="dp" data-k="3"><span class="k s20">Data availability</span><ul class="s20"><li>Daily Dhaka temperature and dengue admission counts, 2022–2024</li><li>Published studies for the model parameters</li></ul></div>
+  <div class="dp" data-k="3"><span class="k s20">Data availability</span><ul class="s20"><li>Daily Dhaka temperature and dengue case counts, 2022–2024</li><li>Published studies for the model parameters</li></ul></div>
   <div class="dp" data-k="4"><span class="k s20">Ethical considerations</span><ul class="s20"><li>Public, aggregated data only</li><li>No personal or patient information</li></ul></div>
   <div class="dp" data-k="5"><span class="k s20">Research environment</span><ul class="s20"><li>Guidance from the advisor, Prof.&nbsp;Naveen&nbsp;K.&nbsp;Vaidya</li><li>Support from San Diego State University</li></ul></div>
   <div class="dp" data-k="6"><span class="k s20">Practical impact</span><ul class="s20"><li>Will lay the groundwork for dengue risk prediction in Dhaka</li></ul></div>
-  <div class="risks"><span class="k s20">Risks and how we will handle them</span>
+  <div class="risks"><span class="k s20">Risk and how we will handle it</span>
    <div class="risk" data-pick="7"><span class="rq s20"><svg viewBox="0 0 24 24"><path d="M12 3L22 20H2Z" fill="none" stroke="#2D2926" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5M12 17v.6" stroke="#2D2926" stroke-width="2.2" stroke-linecap="round"/></svg>No mosquito count data for Dhaka</span><span class="ra s20"><span class="arr">→</span><span>I will compare predicted peaks with Dhaka mosquito surveys and dengue data</span></span></div>
-   <div class="risk" data-pick="8"><span class="rq s20"><svg viewBox="0 0 24 24"><path d="M12 3L22 20H2Z" fill="none" stroke="#2D2926" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5M12 17v.6" stroke="#2D2926" stroke-width="2.2" stroke-linecap="round"/></svg>Limited time (one semester)</span><span class="ra s20"><span class="arr">→</span><span>I will finish steps 1–4 first; dengue only if time allows</span></span></div>
   </div>
  </div>
  <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
@@ -72,7 +70,7 @@ window.SLIDE_INIT["fe"]=function(el){
  if(el._ready)return;el._ready=true;
  el.querySelectorAll('[data-pick]').forEach(c=>c.addEventListener('click',e=>{e.stopPropagation();window.setSub(+c.dataset.pick)}));
 };
-window.SLIDE_STEPS["fe"]={count:8,show(el,k){
+window.SLIDE_STEPS["fe"]={count:7,show(el,k){
  el.querySelectorAll('.bx').forEach((t,i)=>{const n=i+1;t.classList.toggle('on',n===k);t.classList.toggle('done',n<k)});
  el.querySelectorAll('.dp').forEach(p=>p.classList.toggle('on',+p.dataset.k===k));
  el.querySelector('.risks').classList.toggle('show',k>=7);

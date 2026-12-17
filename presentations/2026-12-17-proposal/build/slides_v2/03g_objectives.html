@@ -1,11 +1,11 @@
-<section class="slide" id="ob" data-num="10" data-notes="[2:30] Objectives
+<section class="slide" id="ob" data-num="9" data-notes="[2:30] Objectives
 - General objective: read the red box. It answers the research question.
 - Specific objectives: the four steps. Each one is a piece of work that can be finished and checked.
 - 1 Temperature model: a seasonal part in sin/cos form plus a random part, fitted to the 2022–2024 daily data.
-- 2 MINN: a neural network whose loss combines the model equations and the data.
-- 3 Mosquito model: aquatic and adult female mosquitoes, temperature-dependent rates, a random term for each event; no dengue.
-- 4 Combined models: the temperature model drives the mosquito model; show how much the randomness changes the population, by comparing with a smooth temperature curve.
-- 5 Dengue only if steps 1–4 are finished in time.">
+- 2 MINN: a neural network trained by the temperature model and then the mosquito model. Its loss compares the mean and variance (the moments) of the model with those of the data, because with random noise the equation has no single solution (moment matching, as in SPINODE).
+- 3 Mosquito model: aquatic and adult female mosquitoes. Its rates follow the random temperature, and each life event (egg laying, maturation, deaths) adds its own random term. No dengue equations.
+- 4 Final results: the predicted mosquito population, its mean and spread, and the dengue risk, taken as proportional to the mosquito population. Show how much the temperature randomness changes them, by comparing with a smooth temperature curve.
+- A full dengue model only if steps 1–4 are finished in time.">
  <style>
  #ob .st{top:7cqh}
  #ob .gen{position:absolute;left:6cqw;width:88cqw;top:21cqh;box-sizing:border-box;padding:1.8cqh 2cqw;border-radius:1.2cqh;background:#FBEFF1;border:.3cqh solid #A6192E}
@@ -25,15 +25,15 @@
  @media (prefers-reduced-motion:reduce){#ob *{transition:none!important}}
  </style>
  <h2 class="st">Objectives</h2>
- <div class="gen fd" data-k="1"><div class="h s16">General objective</div><div class="q s20">To show, with models, how random variation in temperature, across seasons and from day to day, changes the predicted mosquito population in Dhaka.</div></div>
+ <div class="gen fd" data-k="1"><div class="h s16">General objective</div><div class="q s20">To show how random variation in temperature, across seasons and from day to day, changes the predicted mosquito population and dengue risk in Dhaka.</div></div>
  <div class="lbl s16 fd" data-k="2">Specific objectives</div>
  <div class="row">
   <div class="ob fd" data-k="2"><span class="hd"><span class="k s20">1</span><span class="n s20">Temperature model</span></span><span class="d s16">Create a stochastic temperature model for Dhaka, fitted to daily data from 2022 to 2024.</span></div>
-  <div class="ob fd" data-k="3"><span class="hd"><span class="k s20">2</span><span class="n s20">MINN</span></span><span class="d s16">Build a MINN that learns the temperature model from its equations and the data.</span></div>
-  <div class="ob fd" data-k="4"><span class="hd"><span class="k s20">3</span><span class="n s20">Mosquito model</span></span><span class="d s16">Build a stochastic mosquito model for aquatic and adult female mosquitoes, with temperature-dependent rates.</span></div>
-  <div class="ob fd" data-k="5"><span class="hd"><span class="k s20">4</span><span class="n s20">Combined models</span></span><span class="d s16">Combine the two models to predict the mosquito population and show how much the randomness changes it.</span></div>
+  <div class="ob fd" data-k="3"><span class="hd"><span class="k s20">2</span><span class="n s20">MINN</span></span><span class="d s16">Build a MINN that learns the temperature and mosquito models by moment matching.</span></div>
+  <div class="ob fd" data-k="4"><span class="hd"><span class="k s20">3</span><span class="n s20">Mosquito model</span></span><span class="d s16">Build a stochastic mosquito model for aquatic and adult female mosquitoes, driven by the random temperature and random life events.</span></div>
+  <div class="ob fd" data-k="5"><span class="hd"><span class="k s20">4</span><span class="n s20">Final results</span></span><span class="d s16">Predict the mosquito population and dengue risk, and show how much temperature randomness changes them.</span></div>
  </div>
- <div class="opt s16 fd" data-k="6"><b>If time allows:</b> extend to dengue and compare with Dhaka’s hospital admissions.</div>
+ <div class="opt s16 fd" data-k="6"><b>If time allows:</b> build a full dengue model and compare it with Dhaka’s hospital cases.</div>
  <img class="wm" src="__WORDMARK__" alt="SDSU, San Diego State University">
 </section>
 <script>
