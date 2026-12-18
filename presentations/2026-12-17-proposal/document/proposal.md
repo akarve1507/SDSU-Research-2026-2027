@@ -9,7 +9,7 @@ toc: false
 \begin{center}{\large\bfseries Abstract}\end{center}
 ```
 
-Dengue is a growing public-health problem in Dhaka, Bangladesh, where more than 188,000 dengue hospital cases were reported between 2022 and 2024. The disease is spread by the mosquito *Aedes aegypti*, whose egg laying, development and mortality depend nonlinearly on temperature. Because of this nonlinearity, random fluctuations in temperature can change the size of the mosquito population even when the average temperature stays the same. Most mechanistic mosquito models, however, represent temperature by a constant or by a smooth seasonal curve, so the effect of these fluctuations is not known. This project will use models to predict that effect for Dhaka. A stochastic differential equation model of daily temperature, with random seasonal and day–night components, will be fitted to observed data and used to drive a stochastic model of aquatic and adult female mosquitoes in which egg laying, development and death also occur at random. A Math-model Informed Neural Network (MINN), trained to match the mean and variance of these models, will provide fast predictions of the mosquito population and its uncertainty. Dengue risk will be taken as proportional to the predicted number of adult mosquitoes, and the results will be compared with those of the same model driven by a smooth temperature curve. In preliminary work, the temperature model was fitted to daily data for 2022–2024. The observed daily mean temperature fell inside the model's 95% band on 93.2% of the days, and the model reproduced the average daily mean, maximum and minimum temperatures to within 0.5 °C. If time permits, the framework will be extended to a full dengue transmission model.
+Dengue is a growing public-health problem in Dhaka, Bangladesh, where more than 188,000 dengue hospital cases were reported between 2022 and 2024. The disease is spread by the mosquito *Aedes aegypti*, whose egg laying, development and mortality depend nonlinearly on temperature. Because of this nonlinearity, random fluctuations in temperature can change the size of the mosquito population even when the average temperature stays the same. Most mechanistic mosquito models, however, represent temperature by a constant or by a smooth seasonal curve, so the effect of these fluctuations on the mosquito population has not been quantified. This project will use models to predict that effect for Dhaka. A stochastic differential equation model of daily temperature, with random seasonal and day–night components, will be fitted to observed data and used to drive a stochastic model of aquatic and adult female mosquitoes in which egg laying, development and death also occur at random. A Math-model Informed Neural Network (MINN), trained to match the mean and variance of these models, will provide fast predictions of the mosquito population and its uncertainty. Dengue risk will be taken as proportional to the predicted number of adult female mosquitoes, and the results will be compared with those of the same model driven by a smooth temperature curve. In preliminary work, the temperature model was fitted to daily data for 2022–2024. The observed daily mean temperature fell inside the model's 95% band on 93.2% of the days, and the model reproduced the average daily mean, maximum and minimum temperatures to within 0.5 °C. If time permits, the framework will be extended to a full dengue transmission model.
 
 **Keywords:** dengue; *Aedes aegypti*; stochastic differential equations; temperature variability; mosquito population dynamics; neural networks; Dhaka
 
@@ -33,19 +33,19 @@ Dengue is a growing public-health problem in Dhaka, Bangladesh, where more than 
 
 ## Dengue as a global health problem
 
-Dengue is a viral disease transmitted to humans by the bite of infected female *Aedes* mosquitoes, mainly *Aedes aegypti*, and it can progress to a severe, potentially fatal form (WHO, 2025). Cases reported worldwide rose from about 0.5 million in 2000 to 14.6 million in 2024, and more than 12,000 deaths were reported in 2024 (WHO, 2025). Roughly half of the world's population now lives where dengue can be transmitted, and although part of the rise reflects better reporting, the disease has also spread to new regions (WHO, 2025).
+Dengue is a viral disease transmitted to humans by the bite of infected female *Aedes* mosquitoes, mainly *Aedes aegypti*, and it can progress to a severe, potentially fatal form (WHO, 2025). About half of the world's population is now at risk of dengue, and an estimated 100–400 million infections occur each year (WHO, 2025). Cases reported worldwide rose from about 0.5 million in 2000 to 14.6 million in 2024, and more than 12,000 deaths were reported in 2024 (WHO, 2025). The disease is endemic in more than 100 countries and is spreading to new areas (WHO, 2025).
 
 ## Dengue in Dhaka
 
-Bangladesh reported dengue in every year from 2000 to 2022, with a rising trend and a strong seasonal pattern (Hasan et al., 2024). The 2023 outbreak was the largest in the country's history, with 321,179 reported cases and 1,705 deaths (Hasan et al., 2025). In Dhaka, the capital, the daily press releases of the Directorate General of Health Services (DGHS, 2022–2024) record 188,187 dengue hospital cases from 1 January 2022 to 31 December 2024. Cases rose in the second half of every year, but the peak did not come at the same time. In 2022 and 2024 weekly cases peaked in late October or early November. In 2023 the peak came more than three months earlier, with 8,059 cases in the week of 22–28 July.
+In Dhaka, the capital of Bangladesh, the daily press releases of the Directorate General of Health Services (DGHS, 2022–2024) record about 188,000 dengue hospital cases from 1 January 2022 to 31 December 2024. Cases rose in the second half of every year, but the peak did not come at the same time. In 2022 and 2024 weekly cases peaked in late October or early November. In 2023 the peak came more than three months earlier, with 8,059 cases in the week of 22–28 July. The cases did not simply rise and fall with temperature, and there is no direct, linear link between the two (Figure 3). This is why a nonlinear mosquito model, with a life cycle, delays and randomness, is needed.
 
 ## Temperature and the mosquito life cycle
 
-*Aedes aegypti* cannot regulate its body temperature, so its rates of egg laying, development and death all depend on the temperature of its surroundings (Mordecai et al., 2017; Vaidya & Wang, 2022). These relationships are nonlinear. Egg laying and development are fastest, and mortality is lowest, at intermediate temperatures; mortality rises toward both extremes. As a result, two places with the same average temperature but different amounts of variation can support different mosquito populations. Mosquitoes reared under fluctuating temperatures differed in survival, development time and virus transmission from mosquitoes reared at a constant temperature with the same mean (Lambrechts et al., 2011; Carrington et al., 2013).
+A female *Aedes aegypti* mosquito takes in the dengue virus when it bites an infected person. The virus grows inside the mosquito for about 8–12 days at 25–28 °C before the mosquito can infect a healthy person, and this time also depends on the size of the daily temperature swings (WHO, 2025). The newly infected person can then start the cycle again. The life cycle of *Aedes aegypti* has four stages: egg, larva, pupa and adult. Eggs, larvae and pupae live in water and together form the aquatic stage. The mosquito cannot regulate its body temperature, so its rates of egg laying, development and death all depend on the temperature of its surroundings. These relationships are nonlinear. In the temperature-dependent rates of the mosquito model of Vaidya and Wang (2022), development from the aquatic stage to the adult stage is fastest near 33 °C, aquatic survival is best near 17 °C, adult survival is best near 24 °C, and egg laying rises with warmth and levels off above 30 °C. No single temperature is therefore best for every stage. Combining the temperature responses of the mosquito and the virus, models predict that dengue spreads between about 18 °C and 34 °C and fastest between 26 °C and 29 °C (Mordecai et al., 2017).
 
 ## Temperature variation in Dhaka
 
-Temperature in Dhaka varies in two ways. It follows a regular annual cycle, cool from December to February and warm from April to September. It also departs from that cycle irregularly, by different amounts each year and each day. Between 2022 and 2024 the daily mean temperature ranged from 14.1 °C to 33.8 °C. Mordecai et al. (2017) estimated that dengue transmission is possible between about 18 °C and 34 °C. The coldest days in Dhaka fell below the lower limit, and the warmest came close to the upper limit. Temperature-dependent mosquito and transmission models generally leave the irregular part out. For example, Mordecai et al. (2017) evaluated mosquito traits at constant temperatures, and Vaidya and Wang (2022) described temperature with smooth seasonal and daily sine waves. To our knowledge, how much the irregular departures change the mosquito population, and with it the risk of dengue, has not been quantified for Dhaka.
+Temperature in Dhaka varies in two ways. It follows a regular annual cycle, cool from December to February and warm from April to September. It also departs from that cycle irregularly, by different amounts each year and each day, and these departures can last for several days. The largest, on 22 January 2024, was 8.7 °C below the smooth seasonal pattern. Between 2022 and 2024 the daily mean temperature ranged from 14.1 °C to 33.8 °C, so the coldest days fell below the lower limit of the range for dengue spread given in Section 1.3, and the warmest came close to its upper limit. A model of Dhaka's temperature therefore has to capture both the seasonal pattern and the random departures.
 
 ## Aim and structure of this proposal
 
@@ -57,18 +57,22 @@ Section 2 states the problem and the proposed solution. Section 3 sets out the o
 
 ## Gap in existing work
 
-Statistical studies relate weather to dengue cases in Dhaka. Sharmin et al. (2015) analyzed monthly dengue counts together with daily temperature records and found that high mean temperatures combined with a small daily temperature range (daily maximum minus minimum) were associated with more dengue cases one month later. Islam et al. (2021) related temperature, rainfall and humidity to mosquito larval indices and to dengue cases. These studies identify associations, but they do not represent the mosquito life cycle, so they cannot show how temperature acts through it. The mechanistic studies discussed in Sections 1.3 and 1.4 describe how temperature affects each trait and life stage of the mosquito, but they generally leave out its irregular departures.
+Statistical studies relate weather to dengue cases in Dhaka. Sharmin et al. (2015) analyzed monthly dengue counts together with daily temperature records and found that high mean temperatures combined with a small daily temperature range (daily maximum minus minimum) were associated with more dengue cases one month later. Islam et al. (2021) related temperature, rainfall and humidity to mosquito larval indices and to dengue cases. These studies identify associations, but they do not represent the mosquito life cycle, so they cannot show how temperature acts through it. Mechanistic mosquito models, in contrast, use a constant or a smooth periodic temperature curve. For example, Mordecai et al. (2017) evaluated mosquito traits at constant temperatures, and Vaidya and Wang (2022) described temperature with smooth seasonal and daily sine waves. We found no study that measures what the random variation of Dhaka's temperature does to its mosquito population.
+
+```{=latex}
+\needspace{9\baselineskip}
+```
 
 ## Problem statement
 
 ::: {.keybox title="Problem statement"}
-Mosquito population models generally represent temperature as a constant or a smooth periodic curve, whereas the temperature of Dhaka varies at random, across seasons and from day to day. As a result, the effect of this random variation on the mosquito population of Dhaka, and therefore on dengue risk, has not been quantified.
+Mosquito population models generally represent temperature as a constant or a smooth periodic curve, whereas the temperature of Dhaka varies at random, across seasons and from day to day. As a result, to our knowledge, the effect of this random variation on the mosquito population of Dhaka, and therefore on dengue risk, has not been quantified.
 :::
 
 ## Research question
 
 ::: {.keybox title="Research question"}
-How does random variation in temperature, across seasons and from day to day, change the predicted mosquito population and dengue risk in Dhaka?
+How does random variation in temperature, across seasons and from day to day, change the mosquito population in Dhaka?
 :::
 
 ## Proposed solution
@@ -97,17 +101,13 @@ To show how random variation in temperature, across seasons and from day to day,
 
 ## Specific objectives
 
-The work is organized in four steps, each with its own specific objective, and a fifth step that will be carried out if time allows.
+The work is organized into four steps, each with its own specific objective, and a fifth step that will be carried out if time allows.
 
 1. **Temperature model.** Create a stochastic temperature model for Dhaka and fit it to the daily temperature data from 2022 to 2024. This step has been completed, and its results are presented in Section 5.4.
 2. **MINN.** Build a Math-model Informed Neural Network (MINN) that learns the temperature model and the mosquito model by moment matching, that is, by matching the mean and the variance of each model. It will learn the temperature model first and, in step 4, the mosquito model built in step 3.
 3. **Mosquito model.** Build a stochastic model of aquatic and adult female mosquitoes that is driven by the random temperature of step 1 and in which egg laying, development and death occur as random life events.
 4. **Final results.** Predict the mosquito population and the dengue risk in Dhaka, and show how much the randomness in temperature changes them.
 5. **Dengue model (if time allows).** Build a full dengue transmission model and compare its predictions with the dengue hospital cases reported in Dhaka.
-
-```{=latex}
-\needspace{8\baselineskip}
-```
 
 # Justification and importance
 
@@ -126,7 +126,7 @@ with $a_{0\theta}=8.044\times10^{-5}$, $a_{1\theta}=11.386$, $a_{2\theta}=40.146
 
 ## Importance
 
-The burden of dengue in Bangladesh makes this work important: in 2023 alone, 321,179 dengue cases were reported in the country and 1,705 people died (Hasan et al., 2025). The project contributes in four ways.
+The burden of dengue in Bangladesh makes this work important: in 2023 alone, the worst year on record, 321,179 dengue cases were reported in the country and 1,705 people died (Hasan et al., 2025). The project contributes in four ways.
 
 **Public health.** Predicted mosquito numbers, together with their range, could help plan mosquito control in Dhaka before dengue cases rise.
 
@@ -139,16 +139,14 @@ The burden of dengue in Bangladesh makes this work important: in 2023 alone, 321
 The project is a first step toward predicting dengue risk in Dhaka.
 
 ```{=latex}
-\needspace{8\baselineskip}
+\clearpage
 ```
 
 # Problem background
 
 ## What is known
 
-The life cycle of *Aedes aegypti* has four stages: egg, larva, pupa and adult. Eggs, larvae and pupae live in water and together form the aquatic stage. Every stage depends on temperature. In the temperature-dependent rates of the mosquito model of Vaidya and Wang (2022), development from the aquatic stage to the adult stage is fastest near 33 °C, aquatic survival is best near 17 °C, adult survival is best near 24 °C, and egg laying rises with warmth and levels off above 30 °C. No single temperature is therefore best for every stage. Temperature also acts on the virus: after a female mosquito takes in the virus from an infected person, the virus grows inside the mosquito for 8–12 days at 25–28 °C before the mosquito can infect a healthy person (WHO, 2025), and this time changes with temperature and with daily temperature swings (Lambrechts et al., 2011). Combining the temperature responses of the mosquito and the virus, models predict that dengue spreads between about 18 °C and 34 °C and fastest between 26 °C and 29 °C (Mordecai et al., 2017).
-
-Laboratory studies have also shown that daily temperature swings change mosquito survival and development even when the mean temperature is the same (Carrington et al., 2013). In Dhaka, statistical studies have linked weather to dengue cases (Sharmin et al., 2015; Islam et al., 2021), but, as Section 2.1 explains, they leave out the mosquito life cycle. What is not yet known is how the random variation of a real city's temperature changes its mosquito population.
+Sections 1.3 and 1.4 describe how temperature acts on the mosquito and the virus and how it varies in Dhaka, and Section 2.1 describes the statistical studies that link weather to dengue in Dhaka and the gap that this work addresses.
 
 ## Previous approaches and how this work will overcome them
 
@@ -158,7 +156,7 @@ This work starts from three earlier approaches, one for each part of the plan. T
 |:----------------|:-------------------------------|:-------------------------------|:-------------------------------|
 | Mosquito model | Vaidya and Wang (2022): temperature-dependent rates for each life stage of *Aedes aegypti* | Temperature is a smooth curve, and the model has no randomness | Add random temperature and random life events |
 | Random temperature | Alaton et al. (2002); Benth and Šaltytė-Benth (2005): a seasonal pattern plus a random part pulled back to it | Made for finance and weather; never fitted to Dhaka or linked to mosquitoes | Fit the model to the daily data of Dhaka |
-| Neural network (MINN) | Lenz et al. (2027): a network trained with the model equations and the data | Not yet used for random temperature or mosquito models | A MINN with moment matching |
+| Neural network (MINN) | Lenz et al. (2027): a network trained with the model equations | Not yet used for models with randomness | A MINN with moment matching |
 
 : Earlier approaches, their drawbacks, and how this work will overcome them.
 
@@ -166,15 +164,13 @@ This work starts from three earlier approaches, one for each part of the plan. T
 
 **Random temperature.** Alaton et al. (2002) and Benth and Šaltytė-Benth (2005) model daily temperature as a seasonal pattern plus a random part that is pulled back toward it. These models were made for finance and weather applications, and they have never been fitted to Dhaka or linked to mosquitoes. This work will fit such a model, written in sine–cosine form, to the daily temperature data of Dhaka and will use it to drive the mosquito model.
 
-**Neural network.** Lenz et al. (2027) built the MINN, a neural network trained with the model equations and the data. It has not yet been used for random temperature or mosquito models. This work will build a MINN that learns the mean and spread of these models by moment matching, as in SPINODE (O'Leary et al., 2022).
+**Neural network.** Lenz et al. (2027) built the MINN, a neural network trained with the model equations. It has not yet been used for models with randomness. This work will build a MINN that learns the mean and spread of the random temperature and mosquito models by moment matching, as in SPINODE (O'Leary et al., 2022).
 
 This work will therefore address each of these drawbacks within one temperature-driven mosquito model.
 
 ## Data
 
-The project uses two data sets, both covering the 1,096 days from 1 January 2022 to 31 December 2024 (Figure 3). The first is the daily temperature of Dhaka, taken from historical weather records for the city: the daily mean, maximum and minimum temperature, with no missing days. These data are used in step 1 and will be used in steps 2 to 4. The second is the daily number of dengue hospital cases in Dhaka, taken from the press releases of the Directorate General of Health Services (DGHS, 2022–2024). Eight days have no value (11 January 2023, 16 February 2023 and 18–23 July 2024), and the days with data give a total of 188,187 cases. These data will be used to check the predicted dengue risk, which is taken as proportional to the predicted number of adult female mosquitoes, and, if time allows, to test a full dengue transmission model. There are no mosquito counts for Dhaka.
-
-Figure 3 shows that the dengue cases do not simply rise and fall with temperature: the yearly waves of cases come at different times of the year (Section 1.2), and there is no simple, linear link between temperature and cases. This is why a nonlinear mosquito model, with a life cycle, delays and randomness, is needed.
+The project uses two data sets, both covering the 1,096 days from 1 January 2022 to 31 December 2024 (Figure 3). The first is the daily temperature of Dhaka, taken from historical weather records for the city: the daily mean, maximum and minimum temperature, with no missing days. These data were used in step 1 and will be used in steps 2 to 4. The second is the daily number of dengue hospital cases in Dhaka, taken from the press releases of the Directorate General of Health Services (DGHS, 2022–2024). Eight days have no value (11 January 2023, 16 February 2023 and 18–23 July 2024), and the days with data give a total of 188,187 cases. These data will be used to check the predicted dengue risk, which is taken as proportional to the predicted number of adult female mosquitoes, and, if time allows, to test a full dengue transmission model. There are no mosquito counts for Dhaka.
 
 ![Daily temperature in Dhaka (top) and weekly dengue hospital cases (bottom), 1 January 2022 to 31 December 2024. Gray bars mark weeks with missing days. Sources: historical weather records for Dhaka and DGHS (2022–2024).](figures/fig2_data.pdf){width=100%}
 
@@ -218,10 +214,6 @@ r_m&=\frac{\sum_i X_iY_i}{\sum_i X_i^2},\qquad \sigma_m=\mathrm{SD}(Y_i-r_mX_i).
 $$
 
 Days with $|\sin\theta_m|<0.1$, near early April and early October, were left out because the equation divides by almost zero there, so 1,026 of the 1,095 one-day pairs were used. The day–night amplitude on day $i$ was taken as half the daily range, $\varepsilon_{d,i}=(T^{\max}_i-T^{\min}_i)/2$; its average is $\bar\varepsilon_d$, and $r_d$ and $\sigma_d$ were estimated by the same type of regression. Because the data have no hourly values, the daily maximum was assumed to occur at 3 p.m. ($\phi_d=0.625$ day). Table 2 lists the fitted values.
-
-```{=latex}
-\needspace{6\baselineskip}
-```
 
 | **Parameter** | **Meaning** | **Fitted value** |
 |:-------------|:-----------------------------------------------------|-------------:|
@@ -307,7 +299,7 @@ Every step of the project is written, or will be written, in Python and can be r
 
 **Time constraints.** The remaining work will be done in one semester, Spring 2027, following a week-by-week plan (Section 7.3).
 
-**Data availability.** Daily temperature and dengue case counts for Dhaka are available for 2022–2024, and the model parameters are taken from published studies.
+**Data availability.** Daily temperature and dengue case counts for Dhaka are available for 2022–2024, and the mosquito model parameters are taken from published studies.
 
 **Ethical considerations.** Only public, aggregated data are used, and no personal or patient information is involved.
 
@@ -317,7 +309,7 @@ Every step of the project is written, or will be written, in Python and can be r
 
 ## Risk and how it will be handled
 
-The main risk is that there are no mosquito count data for Dhaka, so the predicted mosquito population cannot be compared directly with observed mosquito numbers. To handle this risk, I will compare the predicted mosquito peaks with published larval surveys of Dhaka (Islam et al., 2021) and with the dengue data.
+The main risk is that there are no mosquito count data for Dhaka, so the predicted mosquito population cannot be compared directly with observed mosquito numbers. To handle this risk, I will compare the predicted aquatic stage in the monsoon months with published larval surveys of Dhaka (June–October, in seven years between 2002 and 2013; Islam et al., 2021), and the predicted mosquito peaks with the dengue data.
 
 ```{=latex}
 \needspace{20\baselineskip}
@@ -383,6 +375,10 @@ Table 6 shows the same plan month by month, from August 2026 to May 2027.
 
 # References {-}
 
+```{=latex}
+\setstretch{1.15}
+```
+
 ::: {.refs}
 Alaton, P., Djehiche, B., & Stillberger, D. (2002). On modelling and pricing weather derivatives. *Applied Mathematical Finance*, 9(1), 1–20. https://doi.org/10.1080/13504860210132897
 
@@ -393,8 +389,6 @@ Benth, F. E., & Šaltytė-Benth, J. (2005). Stochastic modelling of temperature 
 Carrington, L. B., Armijos, M. V., Lambrechts, L., Barker, C. M., & Scott, T. W. (2013). Effects of fluctuating daily temperatures at critical thermal extremes on *Aedes aegypti* life-history traits. *PLoS ONE*, 8(3), e58824. https://doi.org/10.1371/journal.pone.0058824
 
 Directorate General of Health Services (DGHS). (2022–2024). *Daily dengue situation press releases* [Press releases]. Ministry of Health and Family Welfare, Bangladesh. https://dghs.gov.bd
-
-Hasan, M. N., Khalil, I., Chowdhury, M. A. B., et al. (2024). Two decades of endemic dengue in Bangladesh (2000–2022): Trends, seasonality, and impact of temperature and rainfall patterns on transmission dynamics. *Journal of Medical Entomology*, 61(2), 345–353. https://doi.org/10.1093/jme/tjae001
 
 Hasan, M. N., Rahman, M., Uddin, M., et al. (2025). The 2023 fatal dengue outbreak in Bangladesh highlights a paradigm shift of geographical distribution of cases. *Epidemiology and Infection*, 153, e3. https://doi.org/10.1017/S0950268824001791
 
