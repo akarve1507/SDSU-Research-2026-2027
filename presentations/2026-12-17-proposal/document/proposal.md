@@ -201,14 +201,7 @@ d\varepsilon_d=r_d(\bar\varepsilon_d-\varepsilon_d)\,dt+\sigma_d\,dW_d,\qquad B=
 \tag{4}
 $$
 
-with $W_d$ independent of $W_m$. Equation (3) is linear in $A$ and can be solved with an integrating factor. Between consecutive zeros of $\sin\theta_m$,
-
-$$
-A(t)=\sin\theta_m(t)\Big[\frac{A(0)}{\sin\theta_m(0)}e^{-r_mt}+\bar\varepsilon_m\big(1-e^{-r_mt}\big)+\sigma_m\int_0^t\frac{e^{-r_m(t-s)}}{\sin\theta_m(s)}\,dW_m(s)\Big].
-\tag{5}
-$$
-
-The solution has two consequences for the rest of the work. First, because the stochastic integral has mean zero, the mean of $A$ approaches $\bar\varepsilon_m\sin\theta_m(t)$, so the mean temperature of the model follows the smooth profile $T_m+\bar\varepsilon_m\sin\theta_m(t)+\bar\varepsilon_d\sin\theta_d(t)$. Differences between mosquito populations driven by the stochastic and the smooth temperature can then be attributed to randomness rather than to a different average climate. The exception is the period near each zero of $\sin\theta_m$, where the solution above does not hold and the simulations bound the drift (Section 5.4.3); in 20,000 simulated paths with the fitted values, the mean of the model is up to about 0.6 °C cooler than the smooth profile for about a month after early April and up to about 0.5 °C warmer for about a month after early October, and within 0.03 °C of it on average at other times. Second, the coefficient of $A$ in the drift, $a(t)=\omega_m\cos\theta_m/\sin\theta_m-r_m$, changes sign at each zero of $\sin\theta_m$. It is strongly negative just before a zero, which damps departures of $A$ from its mean, and strongly positive just after, which amplifies them. The spread of the model therefore narrows before early April and early October and widens after these dates.
+with $W_d$ independent of $W_m$. These are the equations of the model used in this work. Without the random terms, and with the amplitudes at their averages, the model reduces to the smooth profile $T_m+\bar\varepsilon_m\sin\theta_m(t)+\bar\varepsilon_d\sin\theta_d(t)$, which has the form of the temperature curve of Vaidya and Wang (2022). Because Eq. (3) divides by $\sin\theta_m$, its drift becomes very large near early April and early October, where $\sin\theta_m$ is close to zero.
 
 ### Parameter estimation
 
@@ -219,10 +212,10 @@ $$
 Y_i&=A_{i+1}-A_i-\omega_m A_i\frac{\cos\theta_m(t_i)}{\sin\theta_m(t_i)},\qquad X_i=\bar\varepsilon_m\sin\theta_m(t_i)-A_i,\\
 r_m&=\frac{\sum_i X_iY_i}{\sum_i X_i^2},\qquad \sigma_m=\mathrm{SD}(Y_i-r_mX_i).
 \end{aligned}
-\tag{6}
+\tag{5}
 $$
 
-Days with $|\sin\theta_m|<0.1$ were left out because the drift is singular there, so 1,026 of the 1,095 one-day pairs were used. The day–night amplitude on day $i$ was taken as half the daily range, $\varepsilon_{d,i}=(T^{\max}_i-T^{\min}_i)/2$; its average is $\bar\varepsilon_d$, and $r_d$ and $\sigma_d$ were estimated by the same type of regression. Because the data have no hourly values, the daily maximum was assumed to occur at 3 p.m. ($\phi_d=0.625$ day). Table 2 lists the fitted values.
+Days with $|\sin\theta_m|<0.1$, near early April and early October, were left out because the equation divides by almost zero there, so 1,026 of the 1,095 one-day pairs were used. The day–night amplitude on day $i$ was taken as half the daily range, $\varepsilon_{d,i}=(T^{\max}_i-T^{\min}_i)/2$; its average is $\bar\varepsilon_d$, and $r_d$ and $\sigma_d$ were estimated by the same type of regression. Because the data have no hourly values, the daily maximum was assumed to occur at 3 p.m. ($\phi_d=0.625$ day). Table 2 lists the fitted values.
 
 ```{=latex}
 \needspace{6\baselineskip}
@@ -248,18 +241,18 @@ I solved the model with the Euler–Maruyama method (Kloeden & Platen, 1992; Hig
 
 $$
 X_{n+1}=X_n+f(X_n,t_n)\,\Delta t+g(X_n,t_n)\sqrt{\Delta t}\;\xi_n,\qquad \xi_n\sim\mathcal{N}(0,1).
-\tag{7}
+\tag{6}
 $$
 
-The daily mean temperature $T_m+A$ was simulated with a step of one day after a one-year warm-up; the day–night component averages to zero over a day and does not enter it. The day–night amplitude $\varepsilon_d$ was simulated with a step of one hour. In the drift of Eq. (3), $|\sin\theta_m|$ was bounded below by 0.1.
+The daily mean temperature $T_m+A$ was simulated with a step of one day after a one-year warm-up; the day–night component averages to zero over a day and does not enter it. The day–night amplitude $\varepsilon_d$ was simulated with a step of one hour. In the denominator of Eq. (3), $|\sin\theta_m|$ was kept at 0.1 or more. Each simulated path is one possible weather history for Dhaka: all paths share the same seasonal pattern, but their day-to-day swings differ.
 
 ### Model validation
 
-For each day, the 2.5th and 97.5th percentiles of 200 simulated paths form the model's 95% band (Figure 3). Averaged over 20 random seeds, the observed daily mean temperature lies inside the band on 93.2% of the 1,096 days (standard deviation 0.34 percentage points), close to the nominal 95%. As expected from Section 5.4.1, the band narrows before early April and early October and widens after.
+For each day, the 2.5th and 97.5th percentiles of 200 simulated paths form the model's 95% band (Figure 3). Averaged over 20 random seeds, the observed daily mean temperature lies inside the band on 93.2% of the 1,096 days (standard deviation 0.34 percentage points), close to the nominal 95%. The band is wide, and it bulges near early April and early October, where $\sin\theta_m$ is close to zero.
 
 ![The model's 95% band (2.5th to 97.5th percentiles of 200 simulated paths, one random seed) and the observed daily mean temperature of Dhaka.](figures/fig3_band.pdf){width=100%}
 
-Figure 4 compares the complete model, with the day–night component computed every hour, with the observed daily temperature range. The model follows both the seasonal cycle and the size of the daily range. Averaged over the 1,096 days and 200 simulated runs, its daily mean, maximum and minimum temperatures and its day–night amplitude are within 0.5 °C of the observed values (Table 3).
+Figure 4 compares the complete model, with the day–night component computed every hour, with the observed daily temperature range. The model follows both the seasonal cycle and the size of the daily range. Averaged over the 1,096 days and 200 simulated runs, its daily mean, maximum and minimum temperatures and its day–night amplitude are within 0.5 °C of the observed values (Table 3). The model therefore reproduces both the seasons and the daily temperature range of Dhaka.
 
 ![The complete model (one simulated run, hourly values; the band spans the lowest to the highest hourly value of each day) and the observed daily range and daily mean temperature.](figures/fig4_observed.pdf){width=100%}
 
@@ -284,23 +277,23 @@ The MINN of Lenz et al. (2027) is trained with a loss that combines the model eq
 
 The network will take as input a time $t_k$ and will return the predicted mean $\hat m(t_k;w)$ and variance $\hat v(t_k;w)$ of the model state at that time, where $w$ denotes the network's weights. Training will proceed in three stages:
 
-1. Simulate many paths of the model with Eq. (7) and compute their sample mean $m(t_k)$ and sample variance $v(t_k)$ at times $t_k$.
+1. Simulate many paths of the model with Eq. (6) and compute their sample mean $m(t_k)$ and sample variance $v(t_k)$ at times $t_k$.
 2. Evaluate the network at the same times.
 3. Adjust the weights $w$ by gradient descent to minimize the moment-matching loss (in practice, each term will be scaled so that means and variances of different sizes count equally),
 
 $$
 \mathcal{L}(w)=\sum_{k}\Big[\big(\hat m(t_k;w)-m(t_k)\big)^2+\big(\hat v(t_k;w)-v(t_k)\big)^2\Big].
-\tag{8}
+\tag{7}
 $$
 
 The model equations and the noise $dW$ enter through the simulated paths of stage 1; where they enter will be documented for each version of the network. The temperature model will serve as the test case, because its mean and variance can be computed exactly. For a linear equation $dX=[a(t)X+b(t)]\,dt+\sigma\,dW$, Itô's formula gives
 
 $$
 \frac{dm}{dt}=a(t)\,m+b(t),\qquad \frac{dv}{dt}=2a(t)\,v+\sigma^2 ,
-\tag{9}
+\tag{8}
 $$
 
-which holds for Eq. (3) with $a(t)=\omega_m\cos\theta_m/\sin\theta_m-r_m$ and $b(t)=r_m\bar\varepsilon_m\sin\theta_m$, and for the amplitude in Eq. (4) with $a=-r_d$ and $b=r_d\bar\varepsilon_d$. Solving Eq. (9) with the same bound on $|\sin\theta_m|$ as in the simulations gives exact values against which the network will be checked. The network will be evaluated by the root mean square error of its predicted mean and variance, by a regression of its error on the true value (a slope and intercept of zero indicate no bias), and by a two-sample t-test comparing its predictions with the reference values.
+which holds for Eq. (3) with $a(t)=\omega_m\cos\theta_m/\sin\theta_m-r_m$ and $b(t)=r_m\bar\varepsilon_m\sin\theta_m$, and for the amplitude in Eq. (4) with $a=-r_d$ and $b=r_d\bar\varepsilon_d$. Solving Eq. (8) with the same bound on $|\sin\theta_m|$ as in the simulations gives exact values against which the network will be checked. The network will be evaluated by the root mean square error of its predicted mean and variance, by a regression of its error on the true value (a slope and intercept of zero indicate no bias), and by a two-sample t-test comparing its predictions with the reference values.
 
 ### Step 3: stochastic mosquito model
 
@@ -308,7 +301,7 @@ We will use the mosquito part of the model of Vaidya and Wang (2022), without de
 
 $$
 \lambda_1=k\,\delta(T)\Big(1-\frac{A}{C}\Big)M,\qquad \lambda_2=\theta(T)A,\qquad \lambda_3=\mu_a(T)A,\qquad \lambda_4=\mu_m(T)M,
-\tag{10}
+\tag{9}
 $$
 
 where $\delta$, $\theta$, $\mu_a$ and $\mu_m$ are the temperature-dependent egg-laying, development, aquatic death and adult death rates of Vaidya and Wang (2022), and $k=0.5$ (Vaidya & Wang, 2022). The carrying capacity $C$ is set to 10,000; because no mosquito counts exist to estimate it, results will also be reported relative to $C$. The temperature $T$ comes from the stochastic temperature model, so its randomness enters every rate. Random life events will be added with the diffusion approximation (Gillespie, 2000; Allen, 2017), in which each event has its own Wiener process and a noise term equal to the square root of its rate:
@@ -318,10 +311,10 @@ $$
 dA&=(\lambda_1-\lambda_2-\lambda_3)\,dt+\sqrt{\lambda_1}\,dW_1-\sqrt{\lambda_2}\,dW_2-\sqrt{\lambda_3}\,dW_3,\\
 dM&=(\lambda_2-\lambda_4)\,dt+\sqrt{\lambda_2}\,dW_2-\sqrt{\lambda_4}\,dW_4 .
 \end{aligned}
-\tag{11}
+\tag{10}
 $$
 
-The development event uses the same Wiener process $W_2$ in both equations, because each aquatic mosquito that leaves the aquatic stage becomes an adult. The temperature equations (3)–(4) and the mosquito equations (11) will be solved together with the Euler–Maruyama method, Eq. (7), with a step of one hour. The stochastic model will be checked against the deterministic model of Vaidya and Wang (2022) by switching all random terms off.
+The development event uses the same Wiener process $W_2$ in both equations, because each aquatic mosquito that leaves the aquatic stage becomes an adult. The temperature equations (3)–(4) and the mosquito equations (10) will be solved together with the Euler–Maruyama method, Eq. (6), with a step of one hour. The stochastic model will be checked against the deterministic model of Vaidya and Wang (2022) by switching all random terms off.
 
 ### Step 4: final results
 
@@ -372,7 +365,7 @@ The study also has four limitations. First, the seasonal drift in Eq. (3) is sin
 Each stage begins when the previous one is complete and ends with a written description and a review with the advisor.
 
 1. **Stochastic temperature model (completed).** Fitted to the data for 2022–2024 and tested with the 95% band and the comparison with observed daily temperatures.
-2. **MINN with moment matching.** Complete when the network reproduces the exact mean and variance of the temperature model, Eq. (9), and its error, regression and t-test results are recorded.
+2. **MINN with moment matching.** Complete when the network reproduces the exact mean and variance of the temperature model, Eq. (8), and its error, regression and t-test results are recorded.
 3. **Stochastic mosquito model.** Complete when the model runs with the stochastic temperature model and reduces to the deterministic model when all random terms are switched off.
 4. **Final results.** Complete when the comparisons, the effect of each source of randomness, the dengue risk and the predictions of the MINN for the mosquito model are recorded.
 5. **Dengue model (if time allows).** Complete when the dengue model has been compared with the reported hospital cases.
