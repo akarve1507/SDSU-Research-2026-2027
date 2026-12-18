@@ -170,9 +170,11 @@ This work will therefore address each of these drawbacks within one temperature-
 
 ## Data
 
-Two data sets cover the 1,096 days from 1 January 2022 to 31 December 2024 (Figure 2). Daily weather records for Dhaka give the daily mean, maximum and minimum temperature, with no missing days; I converted them from degrees Fahrenheit to degrees Celsius. They are used in steps 1–4. The DGHS press releases give the daily number of dengue hospital cases in Dhaka, with eight days missing (11 January 2023, 16 February 2023 and 18–23 July 2024). These counts are cases reported by hospitals rather than all infections; they will be used to compare the timing of the predicted dengue risk with the observed cases and, if time allows, to test the dengue model. No mosquito counts are available for Dhaka. To test the temperature model on data it was not fitted to, the year 2024 is also held out (Section 5.4.4).
+The project uses two data sets, both covering the 1,096 days from 1 January 2022 to 31 December 2024 (Figure 2). The first is the daily temperature of Dhaka, taken from historical weather records for the city: the daily mean, maximum and minimum temperature, with no missing days. These data are used in step 1 and will be used in steps 2 to 4. The second is the daily number of dengue hospital cases in Dhaka, taken from the press releases of the Directorate General of Health Services (DGHS, 2022–2024). Eight days have no value (11 January 2023, 16 February 2023 and 18–23 July 2024), and the days with data give a total of 188,187 cases. These data will be used to check the predicted dengue risk, which is taken as proportional to the predicted number of adult female mosquitoes, and, if time allows, to test a full dengue transmission model. There are no mosquito counts for Dhaka.
 
-![Daily temperature in Dhaka (top) and weekly dengue hospital cases (bottom), 1 January 2022 to 31 December 2024. Gray bars mark weeks with missing days. Sources: daily weather records for Dhaka and DGHS press releases.](figures/fig2_data.pdf){width=100%}
+Figure 2 shows that the dengue cases do not simply rise and fall with temperature: the yearly waves of cases come at different times of the year (Section 1.2), and there is no simple, linear link between temperature and cases. This is why a nonlinear mosquito model, with a life cycle, delays and randomness, is needed.
+
+![Daily temperature in Dhaka (top) and weekly dengue hospital cases (bottom), 1 January 2022 to 31 December 2024. Gray bars mark weeks with missing days. Sources: historical weather records for Dhaka and DGHS (2022–2024).](figures/fig2_data.pdf){width=100%}
 
 ## Preliminary results: the stochastic temperature model
 
