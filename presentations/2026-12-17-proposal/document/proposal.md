@@ -120,7 +120,9 @@ $$
 \tag{1}
 $$
 
-with $a_{0\theta}=8.044\times10^{-5}$, $a_{1\theta}=11.386$, $a_{2\theta}=40.1461$ and $\varepsilon_\theta=10^{-6}$. At 27.11 °C, the average temperature of Dhaka over 2022–2024, this rate is 0.124 per day. If the temperature instead spent half of the time at 20.11 °C and half at 34.11 °C, which gives the same average, the rate would be 0.063 and 0.153 per day at these two temperatures, and its average, 0.108 per day, would be about 13% lower. This example illustrates the effect and is not a result for Dhaka, but it shows that the two rates are not the same and that, in this case, the temperature swings lower the average rate. Laboratory studies show the same behavior: daily temperature swings change the survival and development of *Aedes aegypti* even when the mean temperature is the same (Lambrechts et al., 2011; Carrington et al., 2013). A mosquito model driven by a smooth temperature curve can therefore give a biased mosquito population. A model that keeps the randomness of temperature will show how large this bias is and will give the range of likely mosquito numbers.
+with $a_{0\theta}=8.044\times10^{-5}$, $a_{1\theta}=11.386$, $a_{2\theta}=40.1461$ and $\varepsilon_\theta=10^{-6}$. At 27.11 °C, the average temperature of Dhaka over 2022–2024, this rate is 0.124 per day. If the temperature instead spent half of the time at 20.11 °C and half at 34.11 °C, which gives the same average, the rate would be 0.063 and 0.153 per day at these two temperatures, and its average, 0.108 per day, would be about 13% lower (Figure 2). This example illustrates the effect and is not a result for Dhaka, but it shows that the two rates are not the same and that, in this case, the temperature swings lower the average rate. Laboratory studies show the same behavior: daily temperature swings change the survival and development of *Aedes aegypti* even when the mean temperature is the same (Lambrechts et al., 2011; Carrington et al., 2013). A mosquito model driven by a smooth temperature curve can therefore give a biased mosquito population. A model that keeps the randomness of temperature will show how large this bias is and will give the range of likely mosquito numbers.
+
+![Development rate from the aquatic stage to the adult stage, Eq. (1), at the average temperature of Dhaka and when the temperature swings.](figures/fig_justification.pdf){width=80%}
 
 ## Importance
 
@@ -170,9 +172,9 @@ This work will therefore address each of these drawbacks within one temperature-
 
 ## Data
 
-The project uses two data sets, both covering the 1,096 days from 1 January 2022 to 31 December 2024 (Figure 2). The first is the daily temperature of Dhaka, taken from historical weather records for the city: the daily mean, maximum and minimum temperature, with no missing days. These data are used in step 1 and will be used in steps 2 to 4. The second is the daily number of dengue hospital cases in Dhaka, taken from the press releases of the Directorate General of Health Services (DGHS, 2022–2024). Eight days have no value (11 January 2023, 16 February 2023 and 18–23 July 2024), and the days with data give a total of 188,187 cases. These data will be used to check the predicted dengue risk, which is taken as proportional to the predicted number of adult female mosquitoes, and, if time allows, to test a full dengue transmission model. There are no mosquito counts for Dhaka.
+The project uses two data sets, both covering the 1,096 days from 1 January 2022 to 31 December 2024 (Figure 3). The first is the daily temperature of Dhaka, taken from historical weather records for the city: the daily mean, maximum and minimum temperature, with no missing days. These data are used in step 1 and will be used in steps 2 to 4. The second is the daily number of dengue hospital cases in Dhaka, taken from the press releases of the Directorate General of Health Services (DGHS, 2022–2024). Eight days have no value (11 January 2023, 16 February 2023 and 18–23 July 2024), and the days with data give a total of 188,187 cases. These data will be used to check the predicted dengue risk, which is taken as proportional to the predicted number of adult female mosquitoes, and, if time allows, to test a full dengue transmission model. There are no mosquito counts for Dhaka.
 
-Figure 2 shows that the dengue cases do not simply rise and fall with temperature: the yearly waves of cases come at different times of the year (Section 1.2), and there is no simple, linear link between temperature and cases. This is why a nonlinear mosquito model, with a life cycle, delays and randomness, is needed.
+Figure 3 shows that the dengue cases do not simply rise and fall with temperature: the yearly waves of cases come at different times of the year (Section 1.2), and there is no simple, linear link between temperature and cases. This is why a nonlinear mosquito model, with a life cycle, delays and randomness, is needed.
 
 ![Daily temperature in Dhaka (top) and weekly dengue hospital cases (bottom), 1 January 2022 to 31 December 2024. Gray bars mark weeks with missing days. Sources: historical weather records for Dhaka and DGHS (2022–2024).](figures/fig2_data.pdf){width=100%}
 
@@ -248,11 +250,11 @@ The daily mean temperature $T_m+A$ was simulated with a step of one day after a 
 
 ### Model validation
 
-For each day, the 2.5th and 97.5th percentiles of 200 simulated paths form the model's 95% band (Figure 3). Averaged over 20 random seeds, the observed daily mean temperature lies inside the band on 93.2% of the 1,096 days (standard deviation 0.34 percentage points), close to the nominal 95%. The band is wide, and it bulges near early April and early October, where $\sin\theta_m$ is close to zero.
+For each day, the 2.5th and 97.5th percentiles of 200 simulated paths form the model's 95% band (Figure 4). Averaged over 20 random seeds, the observed daily mean temperature lies inside the band on 93.2% of the 1,096 days (standard deviation 0.34 percentage points), close to the nominal 95%. The band is wide, and it bulges near early April and early October, where $\sin\theta_m$ is close to zero.
 
 ![The model's 95% band (2.5th to 97.5th percentiles of 200 simulated paths, one random seed) and the observed daily mean temperature of Dhaka.](figures/fig3_band.pdf){width=100%}
 
-Figure 4 compares the complete model, with the day–night component computed every hour, with the observed daily temperature range. The model follows both the seasonal cycle and the size of the daily range. Averaged over the 1,096 days and 200 simulated runs, its daily mean, maximum and minimum temperatures and its day–night amplitude are within 0.5 °C of the observed values (Table 3). The model therefore reproduces both the seasons and the daily temperature range of Dhaka.
+Figure 5 compares the complete model, with the day–night component computed every hour, with the observed daily temperature range. The model follows both the seasonal cycle and the size of the daily range. Averaged over the 1,096 days and 200 simulated runs, its daily mean, maximum and minimum temperatures and its day–night amplitude are within 0.5 °C of the observed values (Table 3). The model therefore reproduces both the seasons and the daily temperature range of Dhaka.
 
 ![The complete model (one simulated run, hourly values; the band spans the lowest to the highest hourly value of each day) and the observed daily range and daily mean temperature.](figures/fig4_observed.pdf){width=100%}
 
@@ -374,6 +376,10 @@ Table 6 shows the same plan month by month, from August 2026 to May 2027.
 | Paper, report and presentation | | | | | | | | | ■ | ■ |
 
 : Gantt chart, August 2026 to May 2027.
+
+```{=latex}
+\clearpage
+```
 
 # References {-}
 

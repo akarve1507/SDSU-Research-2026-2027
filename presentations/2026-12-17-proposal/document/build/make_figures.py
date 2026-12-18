@@ -1,10 +1,11 @@
 """Figures for the written proposal (document/figures/*.pdf), made from the repo's saved data and step code only.
 
-Fig. 2  Dhaka daily temperature (range and mean) and weekly dengue hospital cases, 2022-2024 (S01 data).
-Fig. 1  The proposed framework (diagram, Section 2).
-Fig. 3  95% band of the temperature model (200 runs, seed 1, all-years fit) against the real daily mean (S03 code).
-Fig. 4  Complete model (with the day-night part, hourly) against the real daily range (S03 day-night method, all days).
-Fig. 5  Test year: band of the model fitted on 2022-2023 only, against the real 2024 temperatures (S03 code).
+Figure 1  The proposed framework, the five boxes of slide 8 (Section 2.4): fig1_framework.pdf
+Figure 2  Development rate at the average temperature and with temperature swings, as on slide 10 (Section 4.1): fig_justification.pdf
+Figure 3  Dhaka daily temperature (range and mean) and weekly dengue hospital cases, 2022-2024, S01 data (Section 5.3): fig2_data.pdf
+Figure 4  95% band of the temperature model (200 runs, seed 1, all-years fit) against the real daily mean, S03 code (Section 5.4.4): fig3_band.pdf
+Figure 5  Complete model (with the day-night part, hourly) against the real daily range (Section 5.4.4): fig4_observed.pdf
+Removed from the proposal on 17 Dec: the 2024 test-year figure, now saved to the archive folder only.
 Every number quoted in the proposal is checked here against figures/S03_temperature_check/one_wave/results.json.
 Run: python presentations/2026-12-17-proposal/document/build/make_figures.py
 """
@@ -46,7 +47,7 @@ def year_axis(ax):
     ax.set_xlim(dates.iloc[0], dates.iloc[-1]); ax.grid(axis="y", color="#E3E4E5", lw=0.6)
 
 
-# Fig. 1: data
+# Figure 3: data (Section 5.3), file fig2_data.pdf
 cases = daily["dengue_cases_dhaka"]
 wk_end, wk = [], []
 for b in range(n // 7):
@@ -64,7 +65,32 @@ a2.bar(np.array(wk_end)[miss], np.full(miss.sum(), np.nanmax(wk) * 1.05), width=
 a2.set_ylabel("Hospital cases per week"); a2.legend(loc="upper left"); year_axis(a2)
 fig.savefig(OUT / "fig2_data.pdf"); plt.close(fig)
 
-# Fig. 1: framework (Section 2), the same five boxes as the proposal slide
+# Figure 2: justification (Section 4.1), drawn from the same function and points as slide 10
+a0j, a1j, a2j, epj = 8.044e-5, 11.386, 40.1461, 1e-6
+def thj(T):
+    T = np.asarray(T, float)
+    return np.where((T >= a1j) & (T <= a2j), epj + a0j * T * (T - a1j) * np.sqrt(np.clip(a2j - T, 0, None)), epj)
+mj, loj, hij = 27.11, 27.11 - 7, 27.11 + 7
+rmj, raj = float(thj(mj)), float((thj(loj) + thj(hij)) / 2)
+assert round(rmj, 3) == 0.124 and round(float(thj(loj)), 3) == 0.063 and round(float(thj(hij)), 3) == 0.153 and round(raj, 3) == 0.108
+fig, ax = plt.subplots(figsize=(W * 0.78, 2.9))
+Tg = np.arange(12, 40.0001, 0.05)
+ax.plot(Tg, thj(Tg), color=BLACK, lw=1.6, zorder=2)
+ax.plot([mj, mj], [0, rmj], color=BLACK, lw=0.9, ls=(0, (3, 3)), zorder=2)
+ax.plot([loj, hij], [thj(loj), thj(hij)], color=RED, lw=1.3, zorder=3)
+ax.scatter([loj, hij], [thj(loj), thj(hij)], s=22, color=RED, zorder=4)
+ax.scatter([mj], [rmj], s=42, color=BLACK, zorder=5, label="Rate at the average\ntemperature (27.1 °C)")
+ax.scatter([mj], [raj], s=42, color=RED, zorder=5, label="Average rate when the\ntemperature swings (half the\ntime at 20 °C, half at 34 °C)")
+from matplotlib.patches import Ellipse
+ax.add_patch(Ellipse((mj, (rmj + raj) / 2), 2.6, (rmj - raj) + 0.03, fill=False, ec=RED, lw=1.1, zorder=4))
+ax.set_xlim(12, 40); ax.set_ylim(0, 0.16)
+ax.set_xticks([15, 20, 25, 30, 35, 40]); ax.set_yticks([0, 0.05, 0.10, 0.15])
+ax.set_xlabel("Temperature (°C)"); ax.set_ylabel("Development rate,\naquatic stage to adult (per day)")
+ax.grid(axis="y", color="#E3E4E5", lw=0.6); ax.spines[["top", "right"]].set_visible(False)
+ax.legend(loc="upper left", frameon=False, fontsize=6.8, handletextpad=0.4, borderaxespad=0.1, labelspacing=0.8, handlelength=1.0)
+fig.savefig(OUT / "fig_justification.pdf"); plt.close(fig)
+
+# Figure 1: framework (Section 2), the same five boxes as the proposal slide
 fig, ax = plt.subplots(figsize=(W, 1.6)); ax.set_xlim(0, 100); ax.set_ylim(0, 24); ax.axis("off")
 boxes = [("Stochastic\ntemperature", "Seasonal and\nday-to-day", False),
          ("Stochastic\nmosquito", "Temperature plus\nrandom life events", False),
@@ -82,7 +108,7 @@ for i, (t, d, out) in enumerate(boxes):
         ax.annotate("", xy=(x - 0.3, 12), xytext=(x - gap + 0.3, 12), arrowprops=dict(arrowstyle="-|>", color=RED if i == 4 else LGRAY, lw=1.1))
 fig.savefig(OUT / "fig1_framework.pdf"); plt.close(fig)
 
-# Fig. 3: 95% band, all-years fit
+# Figure 4: 95% band, all-years fit, file fig3_band.pdf
 sim = s03.simulate_daily_mean(p, c, n, c["band_runs"], 1)
 lo, hi = np.percentile(sim, [2.5, 97.5], axis=1)
 assert abs(100 * ((T >= lo) & (T <= hi)).mean() - res["coverage_all_by_seed"][0]) < 1e-9
@@ -93,7 +119,7 @@ ax.plot(dates, T, color=BLACK, lw=0.8, label="observed daily mean")
 ax.set_ylabel("Daily mean temperature (°C)"); ax.legend(loc="lower center", ncol=2, bbox_to_anchor=(0.5, 1.0)); year_axis(ax)
 fig.savefig(OUT / "fig3_band.pdf"); plt.close(fig)
 
-# Fig. 4: complete model (hourly, with day-night part) vs real daily range; same method as S03 day_night_plot, all days
+# Figure 5: complete model (hourly, with day-night part) vs real daily range; same method as S03 day_night_plot, all days
 dt = 1 / 24; th = np.arange(n * 24) * dt; mid = np.arange(n) + 0.5; R = sim.shape[1]
 rng = np.random.default_rng(1); eps = np.empty((n * 24, R)); e = np.full(R, p["eps_d_bar"])
 for k in range(n * 24):
@@ -111,7 +137,7 @@ ax.plot(dates, T, color=BLACK, lw=0.7, label="observed daily mean")
 ax.set_ylabel("Temperature (°C)"); ax.legend(loc="lower center", ncol=3, bbox_to_anchor=(0.5, 1.0)); year_axis(ax)
 fig.savefig(OUT / "fig4_observed.pdf"); plt.close(fig)
 
-# Fig. 5: test year
+# Removed from the proposal (17 Dec): test year, saved to the archive only
 simt = s03.simulate_daily_mean(p_tr, c, n, c["band_runs"], 1)
 lot, hit = np.percentile(simt, [2.5, 97.5], axis=1); test = (dates.dt.year == 2024).to_numpy()
 assert abs(100 * ((T >= lot) & (T <= hit))[test].mean() - res["coverage_test_by_seed"][0]) < 1e-9
@@ -123,5 +149,5 @@ ax.fill_between(dates[test], lot[test], hit[test], color=RED, alpha=0.22, lw=0, 
 ax.axvline(dates[np.argmax(test)], color=RED, lw=0.9, ls="--")
 ax.plot(dates, T, color=BLACK, lw=0.8, label="observed daily mean")
 ax.set_ylabel("Daily mean temperature (°C)"); ax.legend(loc="lower center", ncol=3, bbox_to_anchor=(0.5, 1.0)); year_axis(ax)
-fig.savefig(OUT / "fig5_test_year.pdf"); plt.close(fig)
+fig.savefig(OUT.parent / "archive" / "v8_before_final_2026-12-17" / "figures" / "fig5_test_year_removed.pdf"); plt.close(fig)
 print("figures written to", OUT)
