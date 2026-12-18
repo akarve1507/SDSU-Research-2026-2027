@@ -9,7 +9,7 @@ toc: false
 \begin{center}{\large\bfseries Abstract}\end{center}
 ```
 
-Dengue is a growing public-health problem in Dhaka, Bangladesh, where more than 188,000 dengue hospital cases were reported between 2022 and 2024. The disease is spread by the mosquito *Aedes aegypti*, whose egg laying, development and mortality depend nonlinearly on temperature. Because of this nonlinearity, random fluctuations in temperature can change the size of the mosquito population even when the average temperature stays the same. Most mechanistic mosquito models, however, represent temperature by a constant or by a smooth seasonal curve, so the effect of these fluctuations is not known. This project will use models to predict that effect for Dhaka. A stochastic differential equation model of daily temperature, with random seasonal and day–night components, will be fitted to observed data and used to drive a stochastic model of aquatic and adult female mosquitoes in which egg laying, development and death also occur at random. A Math-model Informed Neural Network (MINN), trained to match the mean and variance of these models, will provide fast predictions of the mosquito population and its uncertainty. Dengue risk will be taken as proportional to the predicted number of adult mosquitoes, and the results will be compared with those of the same model driven by a smooth temperature curve. In preliminary work, the temperature model was fitted to daily data for 2022–2024. The observed daily mean temperature fell inside the model's 95% band on 93.2% of the days, and the model reproduced the average daily mean, maximum and minimum temperatures to within 0.5 °C. When the model was fitted to 2022 and 2023 only, its band covered 87.8% of the days in 2024. If time permits, the framework will be extended to a full dengue transmission model.
+Dengue is a growing public-health problem in Dhaka, Bangladesh, where more than 188,000 dengue hospital cases were reported between 2022 and 2024. The disease is spread by the mosquito *Aedes aegypti*, whose egg laying, development and mortality depend nonlinearly on temperature. Because of this nonlinearity, random fluctuations in temperature can change the size of the mosquito population even when the average temperature stays the same. Most mechanistic mosquito models, however, represent temperature by a constant or by a smooth seasonal curve, so the effect of these fluctuations is not known. This project will use models to predict that effect for Dhaka. A stochastic differential equation model of daily temperature, with random seasonal and day–night components, will be fitted to observed data and used to drive a stochastic model of aquatic and adult female mosquitoes in which egg laying, development and death also occur at random. A Math-model Informed Neural Network (MINN), trained to match the mean and variance of these models, will provide fast predictions of the mosquito population and its uncertainty. Dengue risk will be taken as proportional to the predicted number of adult mosquitoes, and the results will be compared with those of the same model driven by a smooth temperature curve. In preliminary work, the temperature model was fitted to daily data for 2022–2024. The observed daily mean temperature fell inside the model's 95% band on 93.2% of the days, and the model reproduced the average daily mean, maximum and minimum temperatures to within 0.5 °C. If time permits, the framework will be extended to a full dengue transmission model.
 
 **Keywords:** dengue; *Aedes aegypti*; stochastic differential equations; temperature variability; mosquito population dynamics; neural networks; Dhaka
 
@@ -276,10 +276,6 @@ Figure 4 compares the complete model, with the day–night component computed ev
 
 : Observed and modeled temperatures (model values: mean of 200 simulated runs).
 
-To test the model on data it had not been fitted to, I refitted it to 2022 and 2023 only and computed its band for 2024 in the same way (Figure 5). Averaged over 20 seeds, 87.8% of the 366 days of 2024 fall inside the band. About half of the missed days fall in January 2024, the coldest period of the three years, when the model does not reach the observed low temperatures.
-
-![Test year. Band of the model fitted to 2022 and 2023 only, over the fitting years (gray) and over 2024 (red), with the observed daily mean temperature.](figures/fig5_test_year.pdf){width=100%}
-
 ## Planned methods for steps 2 to 4
 
 ### Step 2: MINN trained by moment matching
@@ -375,7 +371,7 @@ The study also has four limitations. First, the seasonal drift in Eq. (3) is sin
 
 Each stage begins when the previous one is complete and ends with a written description and a review with the advisor.
 
-1. **Stochastic temperature model (completed).** Fitted to the data for 2022–2024 and tested with the 95% band, the comparison with observed daily temperatures and the 2024 test year.
+1. **Stochastic temperature model (completed).** Fitted to the data for 2022–2024 and tested with the 95% band and the comparison with observed daily temperatures.
 2. **MINN with moment matching.** Complete when the network reproduces the exact mean and variance of the temperature model, Eq. (9), and its error, regression and t-test results are recorded.
 3. **Stochastic mosquito model.** Complete when the model runs with the stochastic temperature model and reduces to the deterministic model when all random terms are switched off.
 4. **Final results.** Complete when the comparisons, the effect of each source of randomness, the dengue risk and the predictions of the MINN for the mosquito model are recorded.
