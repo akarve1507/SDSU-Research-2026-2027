@@ -92,22 +92,18 @@ Further runs will switch the temperature randomness and the randomness of life e
 ## General objective
 
 ::: {.keybox title=""}
-To predict how random variation in temperature, across seasons and from day to day, changes the mosquito population and dengue risk in Dhaka.
+To show how random variation in temperature, across seasons and from day to day, changes the predicted mosquito population and dengue risk in Dhaka.
 :::
 
 ## Specific objectives
 
-The project is divided into five steps, each with one specific objective. The first step is complete.
+The work is organized in four steps, each with its own specific objective, and a fifth step that will be carried out if time allows.
 
-1. **Temperature model (step 1, completed).** Fit a stochastic model of daily temperature, written in sine–cosine form with random seasonal and day–night components, to the observations of Dhaka for 2022–2024, and test how well it reproduces them.
-2. **MINN (step 2).** Train a MINN by moment matching on the temperature model and check its mean and variance against the exact values. The same network will be trained on the mosquito model in step 4.
-3. **Mosquito model (step 3).** Construct a stochastic model of aquatic and adult female mosquitoes in which the temperature-dependent rates are driven by the temperature model and every life event is random.
-4. **Final results (step 4).** Simulate the coupled model over 2022–2024, compare it with the model driven by a smooth temperature curve, separate the effects of temperature randomness and life-event randomness, express the result as a change in dengue risk, and predict the mean and spread of the mosquito population with the MINN trained on the mosquito model.
-5. **Dengue model (step 5, if time allows).** Add dengue transmission to the mosquito model and compare the predicted cases with the hospital cases of Dhaka.
-
-## Expected outcomes
-
-The project will deliver four results: a stochastic temperature model fitted to Dhaka and tested on a year it was not fitted to; a temperature-driven stochastic mosquito model; an estimate of how much temperature randomness and life-event randomness each change the predicted mosquito population and dengue risk; and a MINN trained by moment matching that predicts the mean and spread of the mosquito population. The results will be written up as the final project report and prepared for submission to a journal.
+1. **Temperature model.** Create a stochastic temperature model for Dhaka and fit it to the daily temperature data from 2022 to 2024. This step has been completed, and its results are presented in Section 5.4.
+2. **MINN.** Build a Math-model Informed Neural Network (MINN) that learns the temperature model and the mosquito model by moment matching, that is, by matching the mean and the variance of each model. It will learn the temperature model first and, in step 4, the mosquito model built in step 3.
+3. **Mosquito model.** Build a stochastic model of aquatic and adult female mosquitoes that is driven by the random temperature of step 1 and in which egg laying, development and death occur as random life events.
+4. **Final results.** Predict the mosquito population and the dengue risk in Dhaka, and show how much the randomness in temperature changes them.
+5. **Dengue model (if time allows).** Build a full dengue transmission model and compare its predictions with the dengue hospital cases reported in Dhaka.
 
 ```{=latex}
 \needspace{8\baselineskip}
