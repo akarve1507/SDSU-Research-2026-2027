@@ -273,72 +273,86 @@ Figure 4 compares the complete model, with the day–night component computed ev
 
 The project draws on four fields. *Stochastic differential equations* provide the temperature and mosquito models, their estimation and their numerical solution. *Mathematical biology and population dynamics* provide the temperature-dependent mosquito life cycle. *Scientific machine learning* provides the MINN. *Epidemiology and public health* provide the setting: dengue in Dhaka and the use of mosquito predictions to assess risk.
 
+```{=latex}
+\clearpage
+```
+
 # Software methodology
 
-All computations are written in Python and can be rerun from the raw data. Table 4 lists the main tools for each stage.
+Every step of the project is written, or will be written, in Python and can be rerun from the raw data. The work is done on a laptop, an HP Omen 16 Max with 32 GB of RAM and an NVIDIA RTX 5080 laptop GPU. Table 4 lists the tools used from the data to the final prediction.
 
 | **Stage** | **Task** | **Tools** |
 |:------------------------------|:-------------------------------------------------|:--------------------------|
-| Data | Read, clean, summarize and plot the temperature and dengue data | pandas, Matplotlib |
-| Step 1: temperature model | Fit the model and simulate random paths | NumPy |
-| Step 2: MINN | Build, train and test the network | PyTorch, SciPy |
-| Step 3: mosquito model | Simulate the temperature-driven mosquito population | NumPy |
-| Step 4: final results | Run the comparisons and train the MINN on the mosquito model | NumPy, PyTorch |
-| Figures and notebooks | Produce figures and rerun each step | Matplotlib, Jupyter, Google Colab |
-| Version control | Record every change and host the code | Git, GitHub |
+| Data | Read the daily data, clean it, summarize the records and visualize them | pandas, Matplotlib |
+| Step 1: stochastic temperature model | Fit the temperature model and simulate many random paths | NumPy |
+| Step 2: MINN | Build the neural network and train it; test its predictions | PyTorch, SciPy |
+| Step 3: temperature-driven stochastic mosquito model | Simulate the stochastic mosquito model | NumPy |
+| Step 4: predicted mosquito population and dengue risk | Run the trained models to predict the mosquito population and estimate the dengue risk | NumPy |
+| Results: figures and notebooks | Make the figures and run each step | Matplotlib, Jupyter, Google Colab |
+| Version control | Record every change and host the project | Git, GitHub |
 
-: Software used at each stage.
+: Software used at each stage, from the data to the final prediction.
 
-The code is organized in one folder per step, each holding its code, a description, its inputs, outputs and checks. All settings are kept in one configuration file. Each model version is a separate module with a fixed interface, so a new temperature model, mosquito model or neural network can be added and selected in the settings without changing the steps. A run script reruns any step whose code, inputs or settings have changed, together with every later step that depends on it, and archives the previous results instead of deleting them. A Jupyter notebook is generated from the code of each step so that it can also be run in Google Colab. Each step follows the same cycle: derive the equations, set the parameters from the data and the literature, simulate, compare with the data or an exact solution, and review the result with the advisor.
+```{=latex}
+\clearpage
+```
 
 # Feasibility
 
-## Resources, data and ethics
+## Resources and conditions
 
-The project can be completed with the resources available. All planned computations, including training the networks and simulating several hundred paths of the coupled model, run on a laptop with 32 GB of memory and an NVIDIA RTX 5080 laptop GPU, or in Google Colab, using free and open-source software. The temperature and dengue data for 2022–2024 have been collected and cleaned, and the mosquito parameters are published (Vaidya & Wang, 2022). Only public, aggregated data are used, so no personal or patient information is involved. Step 1 is complete, and the remaining steps are planned for Spring 2027 under the supervision of Prof. Naveen K. Vaidya, with regular meetings to review each step.
+**Resources.** All computations will run on a laptop with 32 GB of RAM and an NVIDIA RTX 5080 laptop GPU, using free, open-source Python tools.
 
-## Risks and limitations
+**Time constraints.** The remaining work will be done in one semester, Spring 2027, following a week-by-week plan (Section 7.3).
 
-The main risk is that no mosquito counts are available for Dhaka, so the predicted mosquito population cannot be compared with observed numbers. The model comparisons of step 4 do not need such data; in addition, the timing of the predicted mosquito peaks will be compared with published larval surveys of Dhaka (Islam et al., 2021) and with the dengue hospital cases.
+**Data availability.** Daily temperature and dengue case counts for Dhaka are available for 2022–2024, and the model parameters are taken from published studies.
 
-The study also has four limitations. First, the seasonal drift in Eq. (3) is singular where $\sin\theta_m$ is zero, so it is bounded in the simulations; results for about a month after early April and early October will be interpreted with care. Second, the mosquito rates are taken from Vaidya and Wang (2022) and the carrying capacity is not estimated for Dhaka, so mosquito numbers will be interpreted in relative rather than absolute terms. Third, the temperature model underestimates unusually cold periods, such as January 2024. Fourth, dengue risk is taken as proportional to mosquito numbers, which leaves out the effect of temperature on the virus; the dengue model of step 5 would remove this limitation.
+**Ethical considerations.** Only public, aggregated data are used, and no personal or patient information is involved.
 
-## Development stages
+**Research environment.** The work is guided by the advisor, Prof. Naveen K. Vaidya, and supported by San Diego State University.
 
-Each stage begins when the previous one is complete and ends with a written description and a review with the advisor.
+**Practical impact.** The project will lay the groundwork for dengue risk prediction in Dhaka.
 
-1. **Stochastic temperature model (completed).** Fitted to the data for 2022–2024 and tested with the 95% band and the comparison with observed daily temperatures.
-2. **MINN with moment matching.** Complete when the network reproduces the exact mean and variance of the temperature model.
-3. **Stochastic mosquito model.** Complete when the model runs with the stochastic temperature model and reduces to the deterministic model when all random terms are switched off.
-4. **Final results.** Complete when the comparisons, the effect of each source of randomness, the dengue risk and the predictions of the MINN for the mosquito model are recorded.
-5. **Dengue model (if time allows).** Complete when the dengue model has been compared with the reported hospital cases.
+## Risk and how it will be handled
 
-The final report and the journal manuscript will bring the stages together.
+The main risk is that there are no mosquito count data for Dhaka, so the predicted mosquito population cannot be compared directly with observed mosquito numbers. To handle this risk, I will compare the predicted mosquito peaks with published larval surveys of Dhaka (Islam et al., 2021) and with the dengue data.
+
+```{=latex}
+\needspace{20\baselineskip}
+```
 
 ## Time budget
 
-Table 5 lists the work completed in Fall 2026 and the plan for Spring 2027, in which the tasks follow one another at 9 hours per week.
+Table 5 lists the work completed in Fall 2026 and the plan for Spring 2027. In Spring 2027 the tasks will follow one another at 9 hours a week, 126 hours in total. We plan to publish the work as a paper.
 
-```{=latex}
-\needspace{6\baselineskip}
-```
-
-| **Task** | **Dates** | **Weeks** | **Hours** |
-|:----------------------------------------------|:-------------------------------|------:|------:|
-| *Fall 2026 (completed)* | | | |
-| Topic finding | 21 Aug – 20 Sep 2026 | 4 | — |
-| Background and literature review | 21 Sep – 1 Nov 2026 | 6 | — |
-| Step 1: temperature model | 2 Nov – 6 Dec 2026 | 5 | — |
-| *Spring 2027 (planned)* | | | |
-| Step 2: MINN for temperature | 18 Jan – 14 Feb 2027 | 4 | 36 |
-| SDSU Student Research Symposium preparation | 15–26 Feb 2027 | 2 | 18 |
-| Step 3: mosquito model | 1–21 Mar 2027 | 3 | 27 |
-| Step 4: final results | 22–28 Mar and 5–18 Apr 2027 | 3 | 27 |
-| Paper, report and presentation | 19 Apr – 2 May 2027 | 2 | 18 |
-| **Spring 2027 total** | | **14** | **126** |
-| Step 5: dengue model (if time allows) | — | — | — |
+| **Task** | **Weeks** | **Hours** |
+|:------------------------------------------------------------|------:|------:|
+| *Fall 2026 (completed)* | | |
+| Topic finding | 4 | — |
+| Background and literature review | 6 | — |
+| Step 1: temperature model | 5 | — |
+| *Spring 2027 (planned)* | | |
+| Step 2: MINN for temperature | 4 | 36 |
+| SDSU Student Symposium preparation | 2 | 18 |
+| Step 3: mosquito model | 3 | 27 |
+| Step 4: final results | 3 | 27 |
+| Paper, report and presentation | 2 | 18 |
+| **Spring 2027 total, 9 hours a week** | **14** | **126** |
+| Step 5: dengue model, if time allows | — | — |
 
 : Time budget. Spring break (29 March – 2 April 2027) falls within step 4.
+
+## Development stages
+
+The work will be carried out in the following stages, one after another.
+
+1. **Stochastic temperature model (completed in Fall 2026).** The model was fitted to the daily data of Dhaka for 2022–2024 and checked against the observed temperatures (Section 5.4).
+2. **MINN for temperature.** A MINN will learn the temperature model by moment matching.
+3. **Mosquito model.** A temperature-driven stochastic mosquito model with random life events will be built.
+4. **Final results.** The mosquito population and dengue risk in Dhaka will be predicted, and the results will show how much the randomness in temperature changes them.
+5. **Dengue model (if time allows).** If steps 1–4 are finished in time, a full dengue model will be built and compared with the hospital cases of Dhaka.
+
+The work will end with the paper, the report and the final presentation.
 
 ```{=latex}
 \needspace{16\baselineskip}
@@ -346,15 +360,15 @@ Table 5 lists the work completed in Fall 2026 and the plan for Spring 2027, in w
 
 ## Gantt chart
 
-Table 6 shows the same plan month by month.
+Table 6 shows the same plan month by month, from August 2026 to May 2027.
 
 | **Task** | **Aug** | **Sep** | **Oct** | **Nov** | **Dec** | **Jan** | **Feb** | **Mar** | **Apr** | **May** |
-|:----------------------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+|:------------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Topic finding | ■ | ■ | | | | | | | | |
 | Background and literature review | | ■ | ■ | | | | | | | |
 | Step 1: temperature model | | | | ■ | ■ | | | | | |
 | Step 2: MINN for temperature | | | | | | ■ | ■ | | | |
-| Symposium preparation | | | | | | | ■ | | | |
+| SDSU Student Symposium preparation | | | | | | | ■ | | | |
 | Step 3: mosquito model | | | | | | | | ■ | | |
 | Step 4: final results | | | | | | | | ■ | ■ | |
 | Paper, report and presentation | | | | | | | | | ■ | ■ |
