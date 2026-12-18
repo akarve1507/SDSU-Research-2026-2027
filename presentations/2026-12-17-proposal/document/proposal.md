@@ -150,23 +150,23 @@ Laboratory studies have also shown that daily temperature swings change mosquito
 
 ## Previous approaches and how this work will overcome them
 
-The work builds on four lines of research. Table 1 summarizes the three on which the models are built.
+This work starts from three earlier approaches, one for each part of the plan. Table 1 lists them, together with their drawbacks and how this work will overcome them.
 
-| **Component** | **Starting point** | **Limitation** | **How this work will address it** |
+| **Part** | **Starting point** | **Drawback** | **How this work will overcome it** |
 |:----------------|:-------------------------------|:-------------------------------|:-------------------------------|
-| Mosquito model | Vaidya and Wang (2022): temperature-dependent rates for the life stages of *Aedes aegypti* | Temperature is a fixed seasonal and day–night curve, and births and deaths are not random | Drive the model with a stochastic temperature model and make each life event random (Allen, 2017) |
-| Temperature model | Alaton et al. (2002); Benth and Šaltytė-Benth (2005): a seasonal mean plus a mean-reverting random part | Built for weather derivatives; not fitted to Dhaka or linked to a mosquito population | Fit the model to the daily data of Dhaka and use it to drive the mosquito model |
-| Neural network | Lenz et al. (2027): the MINN, trained with the model equations and the data | Applied to deterministic disease models only | Train the MINN by moment matching (O'Leary et al., 2022) |
+| Mosquito model | Vaidya and Wang (2022): temperature-dependent rates for each life stage of *Aedes aegypti* | Temperature is a smooth curve, and the model has no randomness | Add random temperature and random life events |
+| Random temperature | Alaton et al. (2002); Benth and Šaltytė-Benth (2005): a seasonal pattern plus a random part pulled back to it | Made for finance and weather; never fitted to Dhaka or linked to mosquitoes | Fit the model to the daily data of Dhaka |
+| Neural network (MINN) | Lenz et al. (2027): a network trained with the model equations and the data | Not yet used for random temperature or mosquito models | A MINN with moment matching |
 
-: Earlier approaches on which the models are built, their limitations, and how this work will address them.
+: Earlier approaches, their drawbacks, and how this work will overcome them.
 
-**Temperature-driven mosquito models.** Vaidya and Wang (2022) built a model of *Aedes aegypti* and dengue in which every rate depends on temperature, with temperature written as the sum of a seasonal and a daily sine wave, and derived conditions under which the mosquito population persists. Related models let temperature vary in space (Vaidya et al., 2019) or compared stage-structured mosquito models with field abundance data (El Moustaid & Johnson, 2019). In all of them the temperature curve repeats exactly from year to year and the population changes without chance events.
+**Mosquito model.** Vaidya and Wang (2022) give temperature-dependent rates for each life stage of *Aedes aegypti*. In their model, however, temperature is a smooth seasonal and day–night curve, and the mosquito population changes without any randomness. This work will drive the model with a random temperature model and will add a random term for each life event, following Allen (2017).
 
-**Stochastic temperature models.** In the weather-derivatives literature, daily temperature is modeled as a seasonal mean plus a random part that is pulled back toward that mean, an Ornstein–Uhlenbeck process (Alaton et al., 2002), with later extensions to seasonal variance (Benth & Šaltytė-Benth, 2005). These models reproduce the persistence and spread of observed temperatures, but they have not been used for Dhaka or to drive a population model.
+**Random temperature.** Alaton et al. (2002) and Benth and Šaltytė-Benth (2005) model daily temperature as a seasonal pattern plus a random part that is pulled back toward it. These models were made for finance and weather applications, and they have never been fitted to Dhaka or linked to mosquitoes. This work will fit such a model, written in sine–cosine form, to the daily temperature data of Dhaka and will use it to drive the mosquito model.
 
-**Stochastic population models.** Random births and deaths are usually described by a continuous-time Markov chain or by its diffusion approximation, a stochastic differential equation in which each event adds a noise term whose variance equals the event's rate (Gillespie, 2000; Allen, 2017). This approach is common in epidemic modeling but, as far as we know, has not been applied to a mosquito population driven by random temperature.
+**Neural network.** Lenz et al. (2027) built the MINN, a neural network trained with the model equations and the data. It has not yet been used for random temperature or mosquito models. This work will build a MINN that learns the mean and spread of these models by moment matching, as in SPINODE (O'Leary et al., 2022).
 
-**Equation-informed neural networks.** Physics-informed neural networks include the governing differential equations in their training loss (Raissi et al., 2019; Lu et al., 2021), and the MINN of Lenz et al. (2027) applies this idea to infectious disease models. A network of this kind has been trained for a mosquito population with deterministic inputs (Viet Cuong et al., 2024). For a stochastic differential equation, however, each run gives a different path, so there is no single path for the network to follow. O'Leary et al. (2022) addressed this with SPINODE, which trains the network to match the mean and covariance of the random states instead.
+This work will therefore address each of these drawbacks within one temperature-driven mosquito model.
 
 ## Data
 
@@ -440,8 +440,6 @@ Carrington, L. B., Armijos, M. V., Lambrechts, L., Barker, C. M., & Scott, T. W.
 
 Directorate General of Health Services (DGHS). (2022–2024). *Daily dengue situation press releases* [Press releases]. Ministry of Health and Family Welfare, Bangladesh. https://dghs.gov.bd
 
-El Moustaid, F., & Johnson, L. R. (2019). Modeling temperature effects on population density of the dengue mosquito *Aedes aegypti*. *Insects*, 10(11), 393. https://doi.org/10.3390/insects10110393
-
 Gillespie, D. T. (2000). The chemical Langevin equation. *The Journal of Chemical Physics*, 113(1), 297–306. https://doi.org/10.1063/1.481811
 
 Hasan, M. N., Khalil, I., Chowdhury, M. A. B., et al. (2024). Two decades of endemic dengue in Bangladesh (2000–2022): Trends, seasonality, and impact of temperature and rainfall patterns on transmission dynamics. *Journal of Medical Entomology*, 61(2), 345–353. https://doi.org/10.1093/jme/tjae001
@@ -458,21 +456,13 @@ Lambrechts, L., Paaijmans, K. P., Fansiri, T., et al. (2011). Impact of daily te
 
 Lenz, P., Gan, G., Wang, F.-B., & Vaidya, N. K. (2027). Math-model informed neural network (MINN) for reproduction number of infectious diseases. *Journal of Computational and Applied Mathematics*, 493, 118135. https://doi.org/10.1016/j.cam.2026.118135
 
-Lu, L., Meng, X., Mao, Z., & Karniadakis, G. E. (2021). DeepXDE: A deep learning library for solving differential equations. *SIAM Review*, 63(1), 208–228. https://doi.org/10.1137/19M1274067
-
 Mordecai, E. A., Cohen, J. M., Evans, M. V., et al. (2017). Detecting the impact of temperature on transmission of Zika, dengue, and chikungunya using mechanistic models. *PLoS Neglected Tropical Diseases*, 11(4), e0005568. https://doi.org/10.1371/journal.pntd.0005568
 
 O'Leary, J., Paulson, J. A., & Mesbah, A. (2022). Stochastic physics-informed neural ordinary differential equations. *Journal of Computational Physics*, 468, 111466. https://doi.org/10.1016/j.jcp.2022.111466
 
-Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. *Journal of Computational Physics*, 378, 686–707. https://doi.org/10.1016/j.jcp.2018.10.045
-
 Sharmin, S., Glass, K., Viennet, E., & Harley, D. (2015). Interaction of mean temperature and daily fluctuation influences dengue incidence in Dhaka, Bangladesh. *PLoS Neglected Tropical Diseases*, 9(7), e0003901. https://doi.org/10.1371/journal.pntd.0003901
 
-Vaidya, N. K., Li, X., & Wang, F.-B. (2019). Impact of spatially heterogeneous temperature on the dynamics of dengue epidemics. *Discrete and Continuous Dynamical Systems – Series B*, 24(1), 321–349. https://doi.org/10.3934/dcdsb.2018099
-
 Vaidya, N. K., & Wang, F.-B. (2022). Persistence of mosquito vector and dengue: Impact of seasonal and diurnal temperature variations. *Discrete and Continuous Dynamical Systems – Series B*, 27(1), 393–420. https://doi.org/10.3934/dcdsb.2021048
-
-Viet Cuong, D., Lalić, B., Petrić, M., Thanh Binh, N., & Roantree, M. (2024). Adapting physics-informed neural networks to improve ODE optimization in mosquito population dynamics. *PLoS ONE*, 19(12), e0315762. https://doi.org/10.1371/journal.pone.0315762
 
 World Health Organization. (2025, August 21). *Dengue and severe dengue* [Fact sheet]. https://www.who.int/news-room/fact-sheets/detail/dengue-and-severe-dengue
 :::
