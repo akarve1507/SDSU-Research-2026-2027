@@ -1,0 +1,89 @@
+\usepackage{newunicodechar}
+\newunicodechar{■}{$\blacksquare$}
+\newunicodechar{□}{$\square$}
+\newunicodechar{√}{$\surd$}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{setspace}
+\setstretch{1.25}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\large\bfseries}{\thesection}{0.8em}{}
+\titleformat{\subsection}{\normalfont\normalsize\bfseries}{\thesubsection}{0.7em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries\itshape}{\thesubsubsection}{0.7em}{}
+\titlespacing*{\section}{0pt}{16pt plus 2pt minus 2pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt plus 2pt minus 2pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{10pt plus 2pt minus 2pt}{4pt}
+\usepackage{hanging}
+\usepackage{etoolbox}
+\usepackage{tocloft}
+\renewcommand{\cfttoctitlefont}{\hfill\normalfont\large\bfseries}
+\renewcommand{\cftaftertoctitle}{\hfill}
+\renewcommand{\cftloftitlefont}{\hfill\normalfont\large\bfseries}
+\renewcommand{\cftafterloftitle}{\hfill}
+\renewcommand{\cftlottitlefont}{\hfill\normalfont\large\bfseries}
+\renewcommand{\cftafterlottitle}{\hfill}
+\renewcommand{\contentsname}{Table of Contents}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\renewcommand{\cftsecfont}{\bfseries}
+\renewcommand{\cftsecpagefont}{\bfseries}
+\setlength{\cftbeforesecskip}{3pt}
+\renewcommand{\cftfigpresnum}{Figure }
+\renewcommand{\cfttabpresnum}{Table }
+\setlength{\cftfignumwidth}{5em}
+\setlength{\cfttabnumwidth}{4.5em}
+\usepackage{fancyhdr}
+\fancypagestyle{main}{\fancyhf{}\fancyhead[L]{\small\itshape COMP 797 Project Proposal}\fancyhead[R]{\small\itshape A. A. Karve}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0.4pt}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\thepage}\renewcommand{\headrulewidth}{0pt}}
+\pagestyle{plain}
+\makeatletter
+\renewcommand{\maketitle}{%
+  \begin{titlepage}
+  \setstretch{1.0}\centering
+  \vspace*{0cm}
+  \includegraphics[width=3.2cm]{build/sdsu_seal.png}\par
+  \vspace{0.5cm}
+  {\large SAN DIEGO STATE UNIVERSITY\par}
+  \vspace{0.1cm}
+  {\normalsize Computational Science Research Center\par}
+  \vspace{0.9cm}
+  \rule{\textwidth}{0.8pt}\par
+  \vspace{0.5cm}
+  {\LARGE\bfseries \@title\par}
+  \vspace{0.4cm}
+  \rule{\textwidth}{0.8pt}\par
+  \vspace{0.9cm}
+  {\normalsize A Project Proposal\\ Presented to the Computational Science Research Center\\ San Diego State University\par}
+  \vspace{0.6cm}
+  {\normalsize Submitted for COMP 797\par}
+  \vspace{0.6cm}
+  {\normalsize by\par}
+  \vspace{0.3cm}
+  {\large\bfseries Anusha A. Karve\par}
+  \vspace{0.9cm}
+  {\normalsize\bfseries Proposal Committee\par}
+  \vspace{0.3cm}
+  {\normalsize\begin{tabular}{@{}ll@{}}
+  Advisor & Prof. Naveen K. Vaidya, Department of Mathematics and Statistics\\
+  Member & Prof. Barbara A. Bailey, Department of Mathematics and Statistics\\
+  Member & Prof. Parag Katira, Department of Mechanical Engineering
+  \end{tabular}\par}
+  \vfill
+  {\normalsize \@date\par}
+  \end{titlepage}
+  \pagenumbering{roman}\setcounter{page}{2}}
+\makeatother
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\renewcommand{\arraystretch}{1.15}
+\usepackage{needspace}
+\usepackage[most]{tcolorbox}
+\newtcolorbox{keybox}[1]{enhanced,breakable,colback=black!3,colframe=black!70,boxrule=0.5pt,arc=1pt,
+  left=8pt,right=8pt,top=5pt,bottom=6pt,before skip=8pt,after skip=10pt,
+  title={#1},fonttitle=\bfseries\small,coltitle=black,colbacktitle=black!3,
+  attach title to upper={\par\smallskip},boxed title style={empty}}
+\newtcolorbox{keyboxnt}{enhanced,breakable,colback=black!3,colframe=black!70,boxrule=0.5pt,arc=1pt,left=8pt,right=8pt,top=6pt,bottom=6pt,before skip=8pt,after skip=10pt}
+\usepackage{caption}
+\captionsetup{font={small,stretch=1.1},labelfont=bf,labelsep=period,skip=5pt}
+\captionsetup[table]{position=top}
+\usepackage{float}
+\floatplacement{figure}{H}

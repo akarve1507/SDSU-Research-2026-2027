@@ -1,7 +1,7 @@
 """Figures for the written proposal (document/figures/*.pdf), made from the repo's saved data and step code only.
 
-Fig. 1  Dhaka daily temperature (range and mean) and weekly dengue hospital cases, 2022-2024 (S01 data).
-Fig. 2  The proposed framework (diagram).
+Fig. 2  Dhaka daily temperature (range and mean) and weekly dengue hospital cases, 2022-2024 (S01 data).
+Fig. 1  The proposed framework (diagram, Section 2).
 Fig. 3  95% band of the temperature model (200 runs, seed 1, all-years fit) against the real daily mean (S03 code).
 Fig. 4  Complete model (with the day-night part, hourly) against the real daily range (S03 day-night method, all days).
 Fig. 5  Test year: band of the model fitted on 2022-2023 only, against the real 2024 temperatures (S03 code).
@@ -62,25 +62,48 @@ a2.bar(wk_end, wk, width=6, color=RED, lw=0)
 miss = np.isnan(wk)
 a2.bar(np.array(wk_end)[miss], np.full(miss.sum(), np.nanmax(wk) * 1.05), width=6, color=LGRAY, alpha=0.3, lw=0, label="week with missing days")
 a2.set_ylabel("Hospital cases per week"); a2.legend(loc="upper left"); year_axis(a2)
-fig.savefig(OUT / "fig1_data.pdf"); plt.close(fig)
+fig.savefig(OUT / "fig2_data.pdf"); plt.close(fig)
 
-# Fig. 2: framework
-fig, ax = plt.subplots(figsize=(W, 1.9)); ax.set_xlim(0, 100); ax.set_ylim(0, 30); ax.axis("off")
-boxes = [("Stochastic\ntemperature\nmodel", "seasonal and\nday-to-day\nrandomness", False),
-         ("Stochastic\nmosquito\nmodel", "driven by\ntemperature, with\nrandom life events", False),
-         ("MINN", "learns both\nmodels by\nmoment matching", False),
-         ("Mosquito\npopulation", "predicted mean\nand spread", True),
-         ("Dengue\nrisk", "proportional to\nmosquito numbers", True)]
-bw, gap = 17.2, 3.5
-for i, (t, d, out) in enumerate(boxes):
-    x = i * (bw + gap)
-    ax.add_patch(FancyBboxPatch((x, 1), bw, 28, boxstyle="round,pad=0,rounding_size=1.6", lw=1.1,
-                                ec=RED if out else BLACK, fc="#FBEFF1" if out else "white"))
-    ax.text(x + bw / 2, 21, t, ha="center", va="center", fontsize=8, weight="bold", color=RED if out else BLACK, linespacing=1.05)
-    ax.text(x + bw / 2, 8, d, ha="center", va="center", fontsize=7, color=GRAY, linespacing=1.1)
-    if i:
-        ax.annotate("", xy=(x - 0.4, 15), xytext=(x - gap + 0.4, 15), arrowprops=dict(arrowstyle="-|>", color=RED if i == 4 else LGRAY, lw=1.1))
-fig.savefig(OUT / "fig2_framework.pdf"); plt.close(fig)
+# Fig. 1: framework (Section 2)
+fig, ax = plt.subplots(figsize=(W, 3.4)); ax.set_xlim(0, 100); ax.set_ylim(0, 70); ax.axis("off")
+bw, bh, gap = 17.0, 18.0, 3.75
+X = [i * (bw + gap) for i in range(5)]
+def box(x, y, title, sub, out=False, dashed=False, w=bw, h=bh):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0,rounding_size=1.4", lw=1.0,
+                                ec=RED if out else (LGRAY if dashed else BLACK), ls="--" if dashed else "-",
+                                fc="#FBEFF1" if out else "white"))
+    ax.text(x + w / 2, y + h * 0.66, title, ha="center", va="center", fontsize=6.9, weight="bold",
+            color=RED if out else (GRAY if dashed else BLACK), linespacing=1.05)
+    if sub: ax.text(x + w / 2, y + h * 0.24, sub, ha="center", va="center", fontsize=5.8, color=GRAY, linespacing=1.05)
+def arrow(x0, y0, x1, y1, col=LGRAY, label=None, dy=1.6):
+    ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="-|>", color=col, lw=1.0, shrinkA=0, shrinkB=0))
+    if label: ax.text((x0 + x1) / 2, (y0 + y1) / 2 + dy, label, ha="center", va="bottom", fontsize=6, color=GRAY, style="italic")
+yt, yb, ym = 28, 2, 54
+box(X[0], yt, "Stochastic\ntemperature\nmodel", "random seasonal\nand day–night parts")
+box(X[1], yt, "Stochastic\nmosquito\nmodel", "random rates and\nlife events")
+box(X[2], yt, "Mosquito\npopulation", "mean and spread\nof many paths", out=True)
+box(X[3], yt, "Dengue\nrisk", "proportional to\nadult mosquitoes", out=True)
+box(X[4], yt, "Dengue model\nand hospital\ncases", "if time allows", dashed=True)
+mw = X[1] + bw - X[0]
+box(X[0], ym, "MINN", "trained on both models by moment matching", w=mw, h=13)
+box(X[0], yb, "Smooth\ntemperature\ncurve", "seasonal and\nday–night sine waves")
+box(X[1], yb, "Same\nmosquito model,\nno randomness", "")
+box(X[2], yb, "Mosquito\npopulation", "one curve, no spread", out=True)
+cy = yt + bh / 2
+arrow(X[0] + bw, cy, X[1], cy)
+arrow(X[1] + bw, cy, X[2], cy)
+arrow(X[2] + bw, cy, X[3], cy, col=RED)
+arrow(X[3] + bw, cy, X[4], cy)
+cb = yb + bh / 2
+arrow(X[0] + bw, cb, X[1], cb); arrow(X[1] + bw, cb, X[2], cb)
+arrow(X[0] + bw / 2, yt + bh, X[0] + bw / 2, ym)
+arrow(X[1] + bw / 2, yt + bh, X[1] + bw / 2, ym)
+ax.annotate("", xy=(X[2] + bw / 2, yt + bh), xytext=(X[1] + bw, ym + 6.5),
+            arrowprops=dict(arrowstyle="-|>", color=LGRAY, lw=1.0, connectionstyle="angle,angleA=0,angleB=90", shrinkA=0, shrinkB=0))
+ax.text(X[2] + bw / 2 + 1.0, ym + 1.5, "one week ahead", ha="left", va="center", fontsize=6, color=GRAY, style="italic")
+ax.annotate("", xy=(X[2] + bw / 2, yb + bh), xytext=(X[2] + bw / 2, yt), arrowprops=dict(arrowstyle="<|-|>", color=RED, lw=1.0, shrinkA=0, shrinkB=0))
+ax.text(X[2] + bw / 2 + 1.2, (yb + bh + yt) / 2, "Comparison", ha="left", va="center", fontsize=7, color=RED, weight="bold")
+fig.savefig(OUT / "fig1_framework.pdf"); plt.close(fig)
 
 # Fig. 3: 95% band, all-years fit
 sim = s03.simulate_daily_mean(p, c, n, c["band_runs"], 1)

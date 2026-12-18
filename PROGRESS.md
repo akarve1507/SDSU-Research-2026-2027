@@ -90,6 +90,8 @@ All research before the proposal on 17 Dec; then Paper 1 and Paper 2, finished a
 
 ## Next steps ▶️
 
+**From 2026-12-17 (written proposal):** ✅ final written proposal ready for submission (`presentations/2026-12-17-proposal/document/COMP797_Proposal_Karve.pdf`, 24 pages; DECISIONS P42; checks 91–92 approved). Open: Prof. Vaidya to confirm the MINN plan (Q-a).
+
 **From 2026-12-17 (plug-in architecture, branch `plugin-architecture`):**
 1. ✅ Fixes from checks 87/88 done; full rerun: 25 of 25 identical, 50 figures byte for byte; step notebooks rebuilt, all 27 notebooks OK.
 2. ✅ Verifier round 2 (check 89), supervisor approved (check 90); merged into `main` and pushed (with the change register, commit `a5d2cfa`).

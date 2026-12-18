@@ -1,65 +1,113 @@
 ---
 title: "Data-Driven Stochastic Mosquito Dynamic Model for Predicting Dengue Risk"
-date: "17 December 2026"
-toc: true
-toc-depth: 2
+date: "December 17, 2026"
+toc: false
 ---
 
-\newpage\pagenumbering{arabic}
+```{=latex}
+\addcontentsline{toc}{section}{Abstract}
+\begin{center}{\large\bfseries Abstract}\end{center}
+```
 
-# Abstract {-}
+Dengue is a growing public-health problem in Dhaka, Bangladesh, where more than 188,000 dengue hospital cases were reported between 2022 and 2024. The disease is spread by the mosquito *Aedes aegypti*, whose egg laying, development and mortality depend nonlinearly on temperature. Because of this nonlinearity, random fluctuations in temperature can change the size of the mosquito population even when the average temperature stays the same. Most mechanistic mosquito models, however, represent temperature by a constant or by a smooth seasonal curve, so the effect of these fluctuations is not known. This project will use models to predict that effect for Dhaka. A stochastic differential equation model of daily temperature, with random seasonal and day–night components, will be fitted to observed data and used to drive a stochastic model of aquatic and adult female mosquitoes in which egg laying, development and death also occur at random. The predicted mosquito population, with its mean and spread, will be compared with that of the same model driven by a smooth temperature curve, and dengue risk will be taken as proportional to the predicted number of adult mosquitoes. A Math-model Informed Neural Network (MINN), trained to match the mean and variance of the stochastic models, will give the mean and spread of the population one week ahead from any day. In preliminary work, the temperature model was fitted to daily data for 2022–2024. The observed daily mean temperature fell inside the model's 95% band on 93.2% of the days, and the model reproduced the average daily mean, maximum and minimum temperatures to within 0.5 °C. When the model was fitted to 2022 and 2023 only, its band covered 87.8% of the days in 2024. If time permits, the framework will be extended to a full dengue transmission model.
 
-Dengue is transmitted mainly by *Aedes aegypti* mosquitoes, whose development, survival and reproduction depend nonlinearly on temperature. In Dhaka, Bangladesh, temperature varies at random both across seasons and from day to day, yet mechanistic mosquito models usually drive the life cycle with a constant or a smooth periodic temperature curve. Because the mosquito rates are nonlinear, the average of a rate over a fluctuating temperature differs from the rate at the average temperature, so a model without temperature randomness can give a biased mosquito population. We propose a Math-model Informed Neural Network (MINN) framework for data-driven stochastic modeling of temperature and mosquito dynamics in Dhaka, as a step toward predicting dengue risk. A stochastic differential equation model of daily temperature, fitted to observed data, will drive a stochastic model of aquatic and adult female mosquitoes in which every life event carries its own demographic noise. A MINN trained by moment matching will learn the mean and variance of these stochastic models, and the predicted mosquito population, taken as proportional to dengue risk, will be compared with predictions under a smooth temperature curve. As preliminary work, I fitted the temperature model to the daily temperature of Dhaka from 1 January 2022 to 31 December 2024. The observed daily mean temperature lies inside the model's 95% band on 93.2% of the days, and the complete model reproduces the observed average daily mean, maximum and minimum temperatures to within 0.5 °C. If time allows, the framework will be extended to a full dengue transmission model.
+**Keywords:** dengue; *Aedes aegypti*; stochastic differential equations; temperature variability; mosquito population dynamics; neural networks; Dhaka
+
+```{=latex}
+\clearpage
+\begingroup\setstretch{1.0}
+\setcounter{tocdepth}{2}
+\tableofcontents
+\clearpage
+\addcontentsline{toc}{section}{List of Figures}
+\listoffigures
+\vspace{1cm}
+\addcontentsline{toc}{section}{List of Tables}
+\listoftables
+\endgroup
+\clearpage
+\pagenumbering{arabic}\pagestyle{main}
+```
 
 # Introduction
 
-Mosquito-borne diseases are closely tied to climate. Their vectors are small ectotherms whose body temperature follows that of their surroundings, so the weather a mosquito experiences sets the pace of its development, its survival and its contact with people. Dengue, transmitted mainly by *Aedes aegypti* (Mordecai et al., 2017), is among the most widespread of these diseases. About half of the world's population now lives at risk of infection, and the number of cases reported to the World Health Organization rose from about half a million in 2000 to 14.6 million in 2024. Part of this rise reflects better surveillance, but the disease has also spread to more than 100 countries and caused more than 12,000 reported deaths in 2024 (World Health Organization [WHO], 2025). Its history is one of adaptation: the virus moved from a forest cycle among non-human primates into human populations and became established in cities (Vasilakis et al., 2011).
+## Dengue as a global health problem
 
-In Bangladesh the burden has grown rapidly. Dengue was reported there every year from 2000 to 2022, with a rising trend and a seasonal pattern tied to temperature and rainfall (Hasan et al., 2024). The outbreak of 2023, with 321,179 reported cases and 1,705 deaths, was the largest in the country's history (Hasan et al., 2025). Dhaka, its capital and one of the most densely populated cities in the world, provides the setting for this work. Over the three years from 2022 to 2024, the daily press releases of the Directorate General of Health Services (DGHS, 2022–2024) recorded 188,187 dengue hospital cases in the city, with a wave in the second half of each year and a peak of 8,059 cases in a single week of July 2023 (Figure 1).
+Dengue is a viral disease transmitted to humans by the bite of infected female *Aedes* mosquitoes, mainly *Aedes aegypti*, and it can progress to a severe, potentially fatal form (WHO, 2025). Cases reported worldwide rose from about 0.5 million in 2000 to 14.6 million in 2024, and more than 12,000 deaths were reported in 2024 (WHO, 2025). Roughly half of the world's population now lives where dengue can be transmitted, and although part of the rise reflects better reporting, the disease has also spread to new regions (WHO, 2025).
 
-![Daily temperature in Dhaka (top) and weekly dengue hospital cases (bottom), 1 January 2022 to 31 December 2024. Gray bars mark weeks with missing days. Sources: historical weather records for Dhaka and DGHS press releases.](figures/fig1_data.pdf){width=100%}
+## Dengue in Dhaka
 
-The connection between weather and these epidemics runs through the biology of the mosquito. Egg laying, development from egg to adult, survival at each stage and the time the virus needs to mature inside the mosquito all depend on temperature, and each of them responds in its own nonlinear way (Mordecai et al., 2017; Vaidya and Wang, 2022). Because these responses are curved rather than straight, the mosquito population depends not only on how warm a place is on average but also on how its temperature varies. Laboratory experiments have shown exactly this: mosquitoes reared under fluctuating temperatures differ in survival, development and infection from mosquitoes reared at the same constant mean (Lambrechts et al., 2011; Carrington et al., 2013). The temperature of a real city fluctuates in a way no laboratory schedule reproduces. In Dhaka it follows a clear seasonal cycle, yet it also departs from that cycle at random, by different amounts each year and each day; between 2022 and 2024 the daily mean ranged from 14.1 °C to 33.8 °C. Figure 1 also makes clear that dengue cases do not simply track temperature. The signal is filtered through the mosquito life cycle, with its delays and its own randomness.
+Bangladesh reported dengue in every year from 2000 to 2022, with a rising trend and a strong seasonal pattern (Hasan et al., 2024). The 2023 outbreak was the largest in the country's history, with 321,179 reported cases and 1,705 deaths (Hasan et al., 2025). In Dhaka, the capital, the daily press releases of the Directorate General of Health Services (DGHS, 2022–2024) record 188,187 dengue hospital cases from 1 January 2022 to 31 December 2024. Cases rose in the second half of every year, but the peak did not come at the same time. In 2022 and 2024 weekly cases peaked in late October or early November. In 2023 the peak came more than three months earlier, with 8,059 cases in the week of 22–28 July.
 
-Mathematical models are the natural tool for following this signal, but so far they have treated the mosquito life cycle and the randomness of temperature separately. Mechanistic mosquito models describe the life cycle in detail but drive it with a constant or smoothly periodic temperature, whereas stochastic models of daily temperature, developed for weather risk, describe the random fluctuations in detail but, to our knowledge, have not been connected to a biological population. In this proposal we bring the two together. We will fit a stochastic model of daily temperature to the data of Dhaka, use it to drive a stochastic model of the mosquito population that also carries the randomness of births and deaths, and train a Math-model Informed Neural Network on these models so that the mean and spread of the population can be predicted efficiently. Comparing the result with a model driven by a smooth temperature curve will show how much temperature randomness matters for the mosquito population, and hence for dengue risk, in a city where dengue is a major public-health problem.
+## Temperature and the mosquito life cycle
 
-The remainder of the proposal is organized as follows. Section 2 states the problem and the proposed solution, and Section 3 sets out the objectives. Section 4 explains why the work is needed. Section 5 reviews the literature, describes the data and presents the preliminary results and the planned methods. Sections 6 and 7 cover the software and the feasibility of the plan.
+*Aedes aegypti* cannot regulate its body temperature, so its rates of egg laying, development and death all depend on the temperature of its surroundings (Mordecai et al., 2017; Vaidya & Wang, 2022). These relationships are nonlinear. Egg laying and development are fastest, and mortality is lowest, at intermediate temperatures; mortality rises toward both extremes. As a result, two places with the same average temperature but different amounts of variation can support different mosquito populations. Mosquitoes reared under fluctuating temperatures differed in survival, development time and virus transmission from mosquitoes reared at a constant temperature with the same mean (Lambrechts et al., 2011; Carrington et al., 2013).
+
+## Temperature variation in Dhaka
+
+Temperature in Dhaka varies in two ways. It follows a regular annual cycle, cool from December to February and warm from April to September. It also departs from that cycle irregularly, by different amounts each year and each day. Between 2022 and 2024 the daily mean temperature ranged from 14.1 °C to 33.8 °C. Mordecai et al. (2017) estimated that dengue transmission is possible between about 18 °C and 34 °C. The coldest days in Dhaka fell below the lower limit, and the warmest came close to the upper limit. Temperature-dependent mosquito and transmission models generally leave the irregular part out. For example, Mordecai et al. (2017) evaluated mosquito traits at constant temperatures, and Vaidya and Wang (2022) described temperature with smooth seasonal and daily sine waves. To our knowledge, how much the irregular departures change the mosquito population, and with it the risk of dengue, has not been quantified for Dhaka.
+
+## Aim and structure of this proposal
+
+We will use models to predict how random temperature variation changes the mosquito population of Dhaka and, through it, the risk of dengue. We will fit a stochastic model of daily temperature to observed data and use it to drive a stochastic model of the mosquito life cycle. The predicted mean and spread of the mosquito population will be compared with the single curve that the same mosquito model gives under a smooth temperature curve. We will also train a Math-model Informed Neural Network (MINN; Lenz et al., 2027), first on the temperature model, whose mean and variance are known exactly and so provide a check on the network, and then on the mosquito model. The mosquito model is nonlinear, so its mean and spread (variance) have no closed-form equations and must be estimated from many simulations. The MINN will be trained to match these moments (O'Leary et al., 2022) and will give the mean and spread of the mosquito population one week ahead from any day.
+
+Section 2 states the problem and the proposed solution. Section 3 sets out the objectives, and Section 4 gives the justification for the study and its importance. Section 5 reviews the background, describes the data and presents the preliminary results and the planned methods. Sections 6 and 7 cover the software methodology and the feasibility of the study.
 
 # Problem statement and proposed solution
 
-Mechanistic models of mosquito populations represent temperature as a constant, a seasonal mean or a smooth periodic function (Mordecai et al., 2017; Vaidya and Wang, 2022). These representations capture the average seasonal cycle but leave out the random component of real temperature, both across seasons and from day to day. Statistical studies of dengue in Dhaka, on the other hand, relate weather variables to case counts through regression and time-series models, but they do not represent the mosquito life cycle (Sharmin et al., 2015; Islam et al., 2021). Between these two lines of work lies an unanswered question: how much does random variation in temperature change the mosquito population of a city such as Dhaka? To our knowledge, no study has addressed it.
+## Gap in existing work
+
+Statistical studies relate weather to dengue cases in Dhaka. Sharmin et al. (2015) analyzed monthly dengue counts together with daily temperature records and found that high mean temperatures combined with a small daily temperature range (daily maximum minus minimum) were associated with more dengue cases one month later. Islam et al. (2021) related temperature, rainfall and humidity to mosquito larval indices and to dengue cases. These studies identify associations, but they do not represent the mosquito life cycle, so they cannot show how temperature acts through it. The mechanistic studies discussed in Sections 1.3 and 1.4 describe how temperature affects each trait and life stage of the mosquito, but they generally leave out its irregular departures.
+
+## Problem statement
 
 ::: {.keybox title="Problem statement"}
-Current mosquito population models ignore the random variation of temperature across seasons and from day to day, so its effect on the mosquito population of Dhaka is unknown.
+Mosquito population models generally represent temperature as a constant or a smooth periodic curve, whereas the temperature of Dhaka varies at random, across seasons and from day to day. As a result, the effect of this random variation on the mosquito population of Dhaka, and therefore on dengue risk, has not been quantified.
 :::
+
+## Research question
 
 ::: {.keybox title="Research question"}
-How does random variation in temperature, across seasons and from day to day, change the mosquito population in Dhaka?
+How does random variation in temperature, across seasons and from day to day, change the predicted mosquito population and dengue risk in Dhaka?
 :::
 
-We propose to answer this question with the framework shown in Figure 2. Its first component is a stochastic differential equation (SDE) model of daily temperature, fitted to the observed temperatures of Dhaka, whose solutions are possible temperature histories with the same statistical properties as the data. These temperature paths will drive the second component, a stochastic model of aquatic and adult female mosquitoes. Because every mosquito rate is a function of temperature, the randomness of temperature enters the mosquito model directly; in addition, each life event (egg laying, development and death) contributes demographic noise of its own. The third component is a Math-model Informed Neural Network (MINN), which will learn these stochastic models by matching their mean and variance, so that predictions can be produced quickly while remaining consistent with the underlying equations. The output is the predicted mosquito population of Dhaka, with its mean and spread. Since more dengue-carrying mosquitoes imply a higher chance of transmission, we will take the dengue risk to be proportional to the predicted mosquito population. Comparing these predictions with those of the same model driven by a smooth temperature curve will isolate the effect of temperature randomness. If time allows, a full dengue transmission model will be added.
+## Proposed solution
 
-![The proposed framework. The stochastic temperature model drives the stochastic mosquito model, a MINN learns both models by moment matching, and the predicted mosquito population gives the dengue risk.](figures/fig2_framework.pdf){width=100%}
+The proposed framework (Figure 1) has two stochastic models, a MINN that learns them, and two outputs.
+
+- **Stochastic temperature model.** A model of temperature in Dhaka with a seasonal and a day–night cycle, fitted to daily observations from 2022 to 2024. Random terms in both cycles represent variation across seasons and from day to day, so that each simulated path is one possible temperature history.
+- **Stochastic mosquito model.** A model of the aquatic stage (eggs, larvae and pupae, as one group) and of adult female mosquitoes, driven by these temperature paths. Every rate in the model depends on temperature, so random temperature makes the rates random, and each life event (egg laying, development and death) adds randomness of its own.
+- **MINN.** A Math-model Informed Neural Network (Lenz et al., 2027) fitted by moment matching (O'Leary et al., 2022). It will be trained first on the temperature model, whose exact mean and variance provide a check, and then on the temperature-driven mosquito model. For the mosquito model, given the temperature and the numbers of aquatic and adult mosquitoes on any day, the trained network will give the mean and spread of the mosquito population over the following week. Its week-ahead predictions will be compared with the simulated mean and spread, to test whether a MINN can learn a stochastic, temperature-driven mosquito model.
+- **Mosquito population.** The number of adult female mosquitoes, reported as a mean and a spread. Over 2022–2024 these will come from many simulated paths of the stochastic models; one week ahead from any day, they will come from the MINN.
+- **Dengue risk.** Taken, as a first approximation, to be proportional to the predicted number of adult female mosquitoes. This leaves out the effect of temperature on transmission at each bite and on virus development inside the mosquito, which the dengue model, planned if time allows, will include.
+
+![The proposed framework. Top: the stochastic models and their outputs; the MINN learns both models and gives week-ahead predictions. Bottom: the same mosquito model without randomness, driven by the smooth temperature curve. The two predicted populations are compared.](figures/fig1_framework.pdf){width=100%}
+
+We will answer the research question by comparing two versions of the mosquito model. In the first, the stochastic mosquito model is driven by the stochastic temperature model. In the second, the same model, without any randomness, is driven by the smooth seasonal and day–night curve on which the stochastic temperature model is built. This curve is close to the long-run mean of the stochastic temperature model; the two differ only for about a month after early April and after early October (Section 5.4.1). Outside these two periods and the weeks that follow them, the difference between the simulated mean and the result of the model without randomness measures how far a smooth temperature curve biases the mosquito population, and the spread gives the range of likely mosquito numbers. Because dengue risk is taken as proportional to mosquito numbers, the same comparison gives the relative change in dengue risk.
+
+Further runs will switch the temperature randomness and the randomness of life events on and off in turn, to separate the effect of random temperature variation from that of random life events. These runs, like the 2022–2024 comparison, will use direct simulation, because the MINN will predict only one week ahead and will be trained only on the fully random model. If time allows, a full dengue transmission model will replace the proportionality assumption above and will be compared with the dengue hospital cases of Dhaka.
 
 # Objectives (general and specific)
 
 ## General objective
 
 ::: {.keybox title=""}
-To show how random variation in temperature, across seasons and from day to day, changes the predicted mosquito population and dengue risk in Dhaka.
+To predict how random variation in temperature, across seasons and from day to day, changes the mosquito population and dengue risk in Dhaka.
 :::
 
 ## Specific objectives
 
-The work is organized in five steps, one for each specific objective.
+The project is divided into five steps, each with one specific objective. The first step is complete.
 
-1. **Temperature model.** Develop a stochastic temperature model for Dhaka, fitted to daily data from 2022 to 2024, with a seasonal component in sine–cosine form and random components, and validate it against the observed temperatures.
-2. **MINN.** Build a MINN that learns the stochastic models by moment matching. It will first be trained on the temperature model (step 2) and then extended to the temperature-driven mosquito model once that model is built (step 4).
-3. **Mosquito model.** Build a stochastic model of aquatic and adult female mosquitoes, driven by the random temperature and by random life events, without dengue transmission.
-4. **Final results.** Predict the mosquito population and the dengue risk, and quantify how much the temperature randomness changes them, by comparison with a smooth temperature curve and by switching each source of randomness on and off.
-5. **Extension, if time allows.** Build a full dengue transmission model and compare it with the dengue hospital cases of Dhaka.
+1. **Temperature model (step 1, completed).** Fit a stochastic model of daily temperature, written in sine–cosine form with random seasonal and day–night components, to the observations of Dhaka for 2022–2024, and test how well it reproduces them.
+2. **MINN (step 2).** Train a MINN by moment matching on the temperature model and check its week-ahead mean and variance against the exact values. The same network will be trained on the mosquito model in step 4.
+3. **Mosquito model (step 3).** Construct a stochastic model of aquatic and adult female mosquitoes in which the temperature-dependent rates are driven by the temperature model and every life event is random.
+4. **Final results (step 4).** Simulate the coupled model over 2022–2024, compare it with the model driven by a smooth temperature curve, separate the effects of temperature randomness and life-event randomness, express the result as a change in dengue risk, and test the week-ahead predictions of the MINN trained on the mosquito model.
+5. **Dengue model (step 5, if time allows).** Add dengue transmission to the mosquito model and compare the predicted cases with the hospital cases of Dhaka.
 
-The expected outcomes are a stochastic temperature model fitted and validated for Dhaka, a MINN trained by moment matching, a temperature-driven stochastic mosquito model, and a quantitative estimate of how much each source of randomness changes the predicted mosquito population and dengue risk. These outcomes will be reported in the final project report and prepared as a journal manuscript.
+## Expected outcomes
+
+The project will deliver four results: a stochastic temperature model fitted to Dhaka and tested on a year it was not fitted to; a temperature-driven stochastic mosquito model; an estimate of how much temperature randomness and life-event randomness each change the predicted mosquito population and dengue risk; and an assessment of whether a MINN trained by moment matching can predict the week-ahead mean and spread of a stochastic mosquito model. The results will be written up as the final project report and prepared for submission to a journal.
 
 ```{=latex}
 \needspace{8\baselineskip}
@@ -69,28 +117,26 @@ The expected outcomes are a stochastic temperature model fitted and validated fo
 
 ## Justification
 
-The case for including temperature randomness rests on a simple mathematical fact. If a rate $f(T)$ is a nonlinear function of temperature and $T$ fluctuates, then in general $\mathbb{E}[f(T)]\neq f(\mathbb{E}[T])$, an inequality that has a definite sign whenever $f$ is convex or concave (Jensen's inequality). A model driven by the average temperature therefore misestimates the average value of every nonlinear rate. The development rate of aquatic mosquitoes into adults in the model of Vaidya and Wang (2022) illustrates the size of the effect:
+The study rests on a property of nonlinear functions. Let $f(T)$ be a mosquito rate, such as the development rate, and let the temperature $T$ fluctuate. In general, the average of $f(T)$ is not equal to $f$ evaluated at the average temperature, $\mathbb{E}[f(T)]\neq f(\mathbb{E}[T])$; where $f$ is concave, the average rate is lower, and where it is convex, it is higher (Jensen's inequality). A model that uses only the average temperature therefore gives every nonlinear rate the wrong average value. In the model of Vaidya and Wang (2022), the rate at which aquatic mosquitoes develop into adults is
 
 $$
 \theta(T)=\varepsilon_\theta+a_{0\theta}\,T\,(T-a_{1\theta})\sqrt{a_{2\theta}-T},
 \tag{1}
 $$
 
-with $a_{0\theta}=8.044\times10^{-5}$, $a_{1\theta}=11.386$, $a_{2\theta}=40.1461$ and $\varepsilon_\theta=10^{-6}$. At the mean temperature of Dhaka, 27.11 °C, Eq. (1) gives $\theta=0.124$ per day. If the temperature were instead 20.11 °C for half of the time and 34.11 °C for the other half, with the same mean, the rate would be 0.063 and 0.153 per day, with an average of 0.108 per day, about 13% lower. Laboratory studies show that such effects occur in practice: daily temperature fluctuations alter the survival, development and infection of *Aedes aegypti* even when the mean temperature is unchanged (Lambrechts et al., 2011; Carrington et al., 2013), and vectorial capacity depends on the daily temperature range as well as on the mean (Liu-Helmersson et al., 2014). A mosquito model driven only by a smooth temperature curve can therefore give a biased estimate of the mosquito population. A model that retains the random variation will show how large this bias is and how wide the range of likely mosquito numbers can be.
+with $a_{0\theta}=8.044\times10^{-5}$, $a_{1\theta}=11.386$, $a_{2\theta}=40.1461$ and $\varepsilon_\theta=10^{-6}$. At 27.11 °C, the mean temperature of Dhaka over 2022–2024, the rate is 0.124 per day. If instead the temperature spent half of the time at 20.11 °C and half at 34.11 °C (the same mean), the rate would be 0.063 and 0.153 per day at these two temperatures, and its average, 0.108 per day, would be about 13% lower. Similar errors arise for egg laying and mortality, and they pass from one stage of the life cycle to the next. Experiments confirm that such effects are real: daily temperature fluctuations change the survival, development and infection of *Aedes aegypti* at an unchanged mean (Lambrechts et al., 2011; Carrington et al., 2013), and the capacity of mosquitoes to transmit dengue depends on the daily temperature range as well as on the mean (Liu-Helmersson et al., 2014). A mosquito model driven by a smooth temperature curve can therefore misjudge both the size of the population and the uncertainty around it.
 
 ## Importance
 
-The work matters first for public health. Bangladesh had its worst dengue year on record in 2023 (Hasan et al., 2025), and Dhaka carries a large share of its cases. Predictions of the mosquito population and of dengue risk that come with a quantified uncertainty could help the city plan mosquito control before cases rise, and could later support an early-warning system. Because the framework needs only daily temperature data, which are recorded almost everywhere, it could also be adapted to other cities after a city-specific temperature fit.
+For public health, Dhaka needs to know when the mosquito population will grow so that mosquito control can begin before cases rise. Predictions that come with a stated uncertainty are more useful for this purpose than a single curve, and the same framework could later support an early-warning system. Because the only input data are daily temperatures, which are recorded almost everywhere, the framework could be applied to other cities once their temperature model has been fitted.
 
-The work also matters for methods. To our knowledge, it will be the first to connect a stochastic temperature model, of the kind developed for weather derivatives, to a stochastic mosquito population model, so that both environmental and demographic randomness are represented explicitly. It will also extend the MINN, so far used for deterministic disease models, to stochastic models through moment matching. A trained network of this kind provides fast predictions of the mean and spread that remain consistent with the underlying mathematics, which is valuable whenever many random paths would otherwise be needed.
+For computational science, the project links three tools that have so far been used separately. Stochastic temperature models of the kind used to price weather derivatives have not been used to drive a biological population; mosquito models with temperature-dependent rates have not included random life events together with random temperature; and the MINN has so far been applied to deterministic disease models. Training a MINN by moment matching on a stochastic, temperature-driven model will show whether such a network can give fast predictions of the mean and spread of a random population.
 
 # Problem background
 
 ## What is known
 
-The link between climate and dengue in Bangladesh has been studied mainly with statistical methods. Sharmin et al. (2015) showed with time-series regression that the interaction between mean temperature and daily temperature fluctuation influences dengue incidence in Dhaka, with high mean temperatures and small fluctuations associated with more cases about one month later. Other studies related monthly temperature, rainfall and humidity to dengue cases in Dhaka and nationally (Islam et al., 2018; Rahman et al., 2020; Hasan et al., 2024), and Islam et al. (2021) related climate to mosquito larval indices and then to dengue cases. These studies establish associations, but they do not represent the mosquito population or the mechanisms through which temperature acts.
-
-Laboratory and trait-based studies supply these mechanisms. Mordecai et al. (2017) assembled thermal response curves for the traits of *Aedes* mosquitoes and showed that transmission of dengue, Zika and chikungunya is possible between about 18 and 34 °C and peaks at 26–29 °C. Experiments in which the temperature fluctuated around a fixed mean showed that the fluctuation itself changes mosquito survival, development and infection (Lambrechts et al., 2011; Carrington et al., 2013). These results concern individual traits under controlled conditions. They do not show how temperature fluctuations, as they occur in a real city over several years, change the size and timing of the mosquito population.
+Three findings from earlier work frame this project. First, the life-history traits of *Aedes aegypti*, including egg laying, development, survival and biting, have been measured in the laboratory at constant temperatures, and each follows a curved thermal response (Mordecai et al., 2017). Combining these responses, Mordecai et al. (2017) estimated that dengue transmission is fastest between 26 °C and 29 °C. Second, the temperature fluctuation itself matters: at the same mean, a fluctuating temperature changes mosquito survival, development and infection (Lambrechts et al., 2011; Carrington et al., 2013), and a model of vectorial capacity depends on the daily temperature range (Liu-Helmersson et al., 2014). Third, in Bangladesh, dengue cases are associated with temperature, rainfall and humidity (Islam et al., 2018; Rahman et al., 2020; Hasan et al., 2024), and in Dhaka with the combination of mean temperature and daily temperature range (Sharmin et al., 2015). What is not known is how the random part of a real city's temperature, observed over several years, changes the size and timing of its mosquito population.
 
 ```{=latex}
 \needspace{6\baselineskip}
@@ -98,80 +144,84 @@ Laboratory and trait-based studies supply these mechanisms. Mordecai et al. (201
 
 ## Previous approaches and how this work will overcome them
 
-Our plan builds on three bodies of mechanistic and computational work, summarized in Table 1.
+The work builds on four lines of research. Table 1 summarizes the three on which the models are built.
 
-| **Part** | **Starting point** | **Drawback** | **How we will overcome it** |
+| **Component** | **Starting point** | **Limitation** | **How this work will address it** |
 |:----------------|:-------------------------------|:-------------------------------|:-------------------------------|
-| Mosquito model | Vaidya and Wang (2022): temperature-dependent rates for each life stage of *Aedes aegypti* | Temperature is a deterministic seasonal and diurnal profile, and the population has no demographic noise | Drive the model with a stochastic temperature model and add demographic noise for each life event (Allen, 2017) |
-| Random temperature | Alaton et al. (2002); Benth and Šaltytė-Benth (2005): a deterministic seasonal mean plus a mean-reverting (Ornstein–Uhlenbeck) component | Developed for weather derivatives; not fitted to Dhaka or linked to mosquito dynamics | Fit the model to the daily data of Dhaka in sine–cosine form and use it to drive the mosquito model |
-| Neural network | Lenz et al. (2027): the MINN, trained with the model equations and the data | Not yet applied to stochastic temperature or mosquito models | Train the MINN by moment matching, as in SPINODE (O'Leary et al., 2022) |
+| Mosquito model | Vaidya and Wang (2022): temperature-dependent rates for the life stages of *Aedes aegypti* | Temperature is a fixed seasonal and day–night curve, and births and deaths are not random | Drive the model with a stochastic temperature model and make each life event random (Allen, 2017) |
+| Temperature model | Alaton et al. (2002); Benth and Šaltytė-Benth (2005): a seasonal mean plus a mean-reverting random part | Built for weather derivatives; not fitted to Dhaka or linked to a mosquito population | Fit the model to the daily data of Dhaka and use it to drive the mosquito model |
+| Neural network | Lenz et al. (2027): the MINN, trained with the model equations and the data | Applied to deterministic disease models only | Train the MINN by moment matching (O'Leary et al., 2022) |
 
-: Previous approaches, their drawbacks and how this work will overcome them.
+: Earlier approaches on which the models are built, their limitations, and how this work will address them.
 
-*Temperature-driven mosquito models.* Vaidya and Wang (2022) developed a mosquito and dengue model in which every rate depends on temperature, and represented temperature as the sum of a seasonal and a diurnal sine wave. They derived threshold conditions for the persistence of the mosquito population under these periodic conditions. Related work let temperature vary in space (Vaidya et al., 2019) or compared stage-structured mosquito models with field abundance data (El Moustaid and Johnson, 2019). In all of these models temperature is deterministic: the same temperature profile is repeated every year, and the population itself evolves without demographic noise.
+**Temperature-driven mosquito models.** Vaidya and Wang (2022) built a model of *Aedes aegypti* and dengue in which every rate depends on temperature, with temperature written as the sum of a seasonal and a daily sine wave, and derived conditions under which the mosquito population persists. Related models let temperature vary in space (Vaidya et al., 2019) or compared stage-structured mosquito models with field abundance data (El Moustaid & Johnson, 2019). In all of them the temperature curve repeats exactly from year to year and the population changes without chance events.
 
-*Stochastic temperature models.* In the finance and weather literature, daily temperature is commonly modeled as a deterministic seasonal mean plus a mean-reverting random component of Ornstein–Uhlenbeck type (Alaton et al., 2002), with extensions to seasonal volatility and non-Gaussian noise (Benth and Šaltytė-Benth, 2005). These models reproduce the persistence and variability of observed temperatures well, but they were designed for pricing weather derivatives and have not been fitted to Dhaka or used to drive a biological population model.
+**Stochastic temperature models.** In the weather-derivatives literature, daily temperature is modeled as a seasonal mean plus a random part that is pulled back toward that mean, an Ornstein–Uhlenbeck process (Alaton et al., 2002), with later extensions to seasonal variance (Benth & Šaltytė-Benth, 2005). These models reproduce the persistence and spread of observed temperatures, but they have not been used for Dhaka or to drive a population model.
 
-*Stochastic population models.* Demographic randomness in small or fluctuating populations is usually represented by continuous-time Markov chains or by their diffusion approximations, stochastic differential equations in which each event contributes a noise term whose variance equals its rate (Gillespie, 2000; Allen, 2017). This approach has been widely used for epidemic models but, as far as we know, not for a mosquito population driven by a random temperature.
+**Stochastic population models.** Random births and deaths are usually described by a continuous-time Markov chain or by its diffusion approximation, a stochastic differential equation in which each event adds a noise term whose variance equals the event's rate (Gillespie, 2000; Allen, 2017). This approach is common in epidemic modeling but, as far as we know, has not been applied to a mosquito population driven by random temperature.
 
-*Equation-informed neural networks.* Physics-informed neural networks add the governing differential equations to the training loss of a neural network (Raissi et al., 2019; Lu et al., 2021), and Lenz et al. (2027) developed the MINN on this principle for infectious disease models. The only equation-guided network for a mosquito population that we found was trained with deterministic inputs (Viet Cuong et al., 2024). For an SDE, however, every realization is different, so a loss that enforces the equation along a single path has no unique target. O'Leary et al. (2022) resolved this difficulty with SPINODE, which trains the network by matching the mean and covariance of the stochastic states rather than individual paths.
+**Equation-informed neural networks.** Physics-informed neural networks include the governing differential equations in their training loss (Raissi et al., 2019; Lu et al., 2021), and the MINN of Lenz et al. (2027) applies this idea to infectious disease models. A network of this kind has been trained for a mosquito population with deterministic inputs (Viet Cuong et al., 2024). For a stochastic differential equation, however, each run gives a different path, so there is no single path for the network to follow. O'Leary et al. (2022) addressed this with SPINODE, which trains the network to match the mean and covariance of the random states instead.
 
-This work will address each of the drawbacks above within one temperature-driven stochastic mosquito model.
+```{=latex}
+\needspace{8\baselineskip}
+```
 
 ## Data
 
-I used two data sources covering 1 January 2022 to 31 December 2024 (1,096 days), shown in Figure 1. Historical daily weather records for Dhaka provide the daily mean, maximum and minimum temperature, with no missing days; I converted them from degrees Fahrenheit to degrees Celsius. These data are used in steps 1–4. The DGHS press releases provide the daily number of dengue hospital cases in Dhaka over the same period, with values missing on eight days (11 January 2023, 16 February 2023 and 18–23 July 2024). These are cases reported by hospitals, not all infections, and they will be used to check the predicted dengue risk and, if time allows, the full dengue model. No mosquito counts are available for Dhaka, so the mosquito predictions will be assessed through model comparisons and against the dengue data. The year 2024 is also held out as a test year for the temperature model (Section 5.4.4).
+Two data sets cover the 1,096 days from 1 January 2022 to 31 December 2024 (Figure 2). Daily weather records for Dhaka give the daily mean, maximum and minimum temperature, with no missing days; I converted them from degrees Fahrenheit to degrees Celsius. They are used in steps 1–4. The DGHS press releases give the daily number of dengue hospital cases in Dhaka, with eight days missing (11 January 2023, 16 February 2023 and 18–23 July 2024). These counts are cases reported by hospitals rather than all infections; they will be used to compare the timing of the predicted dengue risk with the observed cases and, if time allows, to test the dengue model. No mosquito counts are available for Dhaka. To test the temperature model on data it was not fitted to, the year 2024 is also held out (Section 5.4.4).
+
+![Daily temperature in Dhaka (top) and weekly dengue hospital cases (bottom), 1 January 2022 to 31 December 2024. Gray bars mark weeks with missing days. Sources: daily weather records for Dhaka and DGHS press releases.](figures/fig2_data.pdf){width=100%}
 
 ## Preliminary results: the stochastic temperature model
 
 ### Model formulation
 
-Time $t$ is measured in days, with $t=0$ on 1 January 2022. Following and extending the temperature profile of Vaidya and Wang (2022), we write the temperature as the sum of a long-term mean $T_m$, a seasonal component $A(t)$ and a day–night component $B(t)$:
+Time $t$ is measured in days, with $t=0$ on 1 January 2022. Extending the temperature profile of Vaidya and Wang (2022), we write the temperature as the sum of a long-term mean $T_m$, a seasonal component $A(t)$ and a day–night component $B(t)$:
 
 $$
 T(t)=T_m+A(t)+B(t),\qquad A(t)=\varepsilon_m(t)\sin\theta_m(t),\qquad B(t)=\varepsilon_d(t)\sin\theta_d(t),
 \tag{2}
 $$
 
-where $\theta_m(t)=\omega_m(t+\phi_m)$ with $\omega_m=2\pi/365$, and $\theta_d(t)=2\pi(t+\phi_d)$. In the deterministic profile of Vaidya and Wang (2022) the amplitudes $\varepsilon_m$ and $\varepsilon_d$ are constant. We instead let them vary and revert toward their averages, $d\varepsilon_m=r_m(\bar\varepsilon_m-\varepsilon_m)\,dt$. Applying the product rule to $A=\varepsilon_m\sin\theta_m$, substituting $\varepsilon_m=A/\sin\theta_m$ and adding a random forcing gives the SDE for the seasonal component,
+where $\theta_m(t)=\omega_m(t+\phi_m)$ with $\omega_m=2\pi/365$, and $\theta_d(t)=2\pi(t+\phi_d)$. Vaidya and Wang (2022) keep the amplitudes $\varepsilon_m$ and $\varepsilon_d$ constant. We let them change over time and return toward their averages, $d\varepsilon_m=r_m(\bar\varepsilon_m-\varepsilon_m)\,dt$. Differentiating $A=\varepsilon_m\sin\theta_m$, replacing $\varepsilon_m$ by $A/\sin\theta_m$ and adding a random forcing gives the equation for the seasonal component,
 
 $$
 dA=\Big[r_m\bar\varepsilon_m\sin\theta_m-r_mA+\omega_m\,A\,\frac{\cos\theta_m}{\sin\theta_m}\Big]dt+\sigma_m\,dW_m ,
 \tag{3}
 $$
 
-where $W_m$ is a standard Wiener process. The day–night component is simulated through its amplitude,
+where $W_m$ is a standard Wiener process. The day–night component is modeled through its amplitude,
 
 $$
 d\varepsilon_d=r_d(\bar\varepsilon_d-\varepsilon_d)\,dt+\sigma_d\,dW_d,\qquad B=\varepsilon_d\sin\theta_d ,
 \tag{4}
 $$
 
-with $W_d$ independent of $W_m$. Equation (3) is linear in $A$, so it can be solved with an integrating factor. Between consecutive zeros of $\sin\theta_m$,
+with $W_d$ independent of $W_m$. Equation (3) is linear in $A$ and can be solved with an integrating factor. Between consecutive zeros of $\sin\theta_m$,
 
 $$
 A(t)=\sin\theta_m(t)\Big[\frac{A(0)}{\sin\theta_m(0)}e^{-r_mt}+\bar\varepsilon_m\big(1-e^{-r_mt}\big)+\sigma_m\int_0^t\frac{e^{-r_m(t-s)}}{\sin\theta_m(s)}\,dW_m(s)\Big].
 \tag{5}
 $$
 
-Two consequences of Eqs. (3) and (5) shape the rest of the work. First, the stochastic integral has zero mean, so after the initial transient $\mathbb{E}[A(t)]=\bar\varepsilon_m\sin\theta_m(t)$, and the mean temperature of the model equals the smooth profile of Vaidya and Wang (2022), $\mathbb{E}[T(t)]=T_m+\bar\varepsilon_m\sin\theta_m(t)+\bar\varepsilon_d\sin\theta_d(t)$. Differences between the mosquito populations produced by the stochastic and the smooth temperature models can therefore be attributed to the randomness rather than to a different average climate, apart from the short periods around the zeros of $\sin\theta_m$ discussed next. Second, the coefficient of $A$ in the drift, $a(t)=\omega_m\cot\theta_m-r_m$, changes sign at each zero of $\sin\theta_m$, near early April and early October. It is strongly negative just before a zero, which damps the deviations of $A$ from its mean, and strongly positive just after, which amplifies them. The variance of $A$ therefore shrinks before these dates and grows after them, and the drift becomes singular at the zeros themselves. This is why the drift is bounded in the simulations and why the model's band narrows and then widens around early April and early October.
+The solution has two consequences for the rest of the work. First, because the stochastic integral has mean zero, the mean of $A$ approaches $\bar\varepsilon_m\sin\theta_m(t)$, so the mean temperature of the model follows the smooth profile $T_m+\bar\varepsilon_m\sin\theta_m(t)+\bar\varepsilon_d\sin\theta_d(t)$. Differences between mosquito populations driven by the stochastic and the smooth temperature can then be attributed to randomness rather than to a different average climate. The exception is the period near each zero of $\sin\theta_m$, where the solution above does not hold and the simulations bound the drift (Section 5.4.3); in 20,000 simulated paths with the fitted values, the mean of the model is up to about 0.6 °C cooler than the smooth profile for about a month after early April and up to about 0.5 °C warmer for about a month after early October, and within 0.03 °C of it on average at other times. Second, the coefficient of $A$ in the drift, $a(t)=\omega_m\cos\theta_m/\sin\theta_m-r_m$, changes sign at each zero of $\sin\theta_m$. It is strongly negative just before a zero, which damps departures of $A$ from its mean, and strongly positive just after, which amplifies them. The spread of the model therefore narrows before early April and early October and widens after these dates.
 
 ### Parameter estimation
 
-I estimated the parameters from the daily data. $T_m$ is the average of the daily mean temperatures. For each year I fitted a sine wave with a one-year period by least squares; $\bar\varepsilon_m$ is the average of the three yearly amplitudes (4.31, 4.26 and 5.06 °C), and $\phi_m$ is the phase of the wave fitted to all three years. The reversion rate $r_m$ and the noise intensity $\sigma_m$ were obtained by regression on the one-day increments of the discretized Eq. (3), with $A_i=T_i-T_m$:
+I estimated the parameters from the daily data. The mean temperature $T_m$ is the average of the daily mean temperatures. For each year I fitted a sine wave with a period of one year by least squares; $\bar\varepsilon_m$ is the average of the three yearly amplitudes (4.31, 4.26 and 5.06 °C), and $\phi_m$ is the phase of the wave fitted to all three years. The reversion rate $r_m$ and the noise intensity $\sigma_m$ were estimated by regression on the one-day changes of Eq. (3) written in discrete form, with $A_i=T_i-T_m$:
 
 $$
 \begin{aligned}
 Y_i&=A_{i+1}-A_i-\omega_m A_i\frac{\cos\theta_m(t_i)}{\sin\theta_m(t_i)},\qquad X_i=\bar\varepsilon_m\sin\theta_m(t_i)-A_i,\\
-r_m&=\frac{\sum X_iY_i}{\sum X_i^2},\qquad \sigma_m=\mathrm{SD}(Y_i-r_mX_i).
+r_m&=\frac{\sum_i X_iY_i}{\sum_i X_i^2},\qquad \sigma_m=\mathrm{SD}(Y_i-r_mX_i).
 \end{aligned}
 \tag{6}
 $$
 
-Days with $|\sin\theta_m|<0.1$ were excluded because the drift is singular there; 1,026 of the 1,095 one-day pairs were used. The day–night amplitude was taken as half the daily range, $\varepsilon_{d,i}=(T^{\max}_i-T^{\min}_i)/2$; its average gives $\bar\varepsilon_d$, and $r_d$ and $\sigma_d$ were obtained by the same type of regression. Because the data contain no hourly values, the daily maximum was assumed to occur at 3 p.m. ($\phi_d=0.625$ day). Table 2 lists the fitted values.
+Days with $|\sin\theta_m|<0.1$ were left out because the drift is singular there, so 1,026 of the 1,095 one-day pairs were used. The day–night amplitude on day $i$ was taken as half the daily range, $\varepsilon_{d,i}=(T^{\max}_i-T^{\min}_i)/2$; its average is $\bar\varepsilon_d$, and $r_d$ and $\sigma_d$ were estimated by the same type of regression. Because the data have no hourly values, the daily maximum was assumed to occur at 3 p.m. ($\phi_d=0.625$ day). Table 2 lists the fitted values.
 
 ```{=latex}
-\needspace{13\baselineskip}
+\needspace{6\baselineskip}
 ```
 
 | **Parameter** | **Meaning** | **Fitted value** |
@@ -186,28 +236,28 @@ Days with $|\sin\theta_m|<0.1$ were excluded because the drift is singular there
 | $\sigma_d$ | day–night noise intensity (°C/$\sqrt{\text{day}}$) | 0.884 |
 | $\phi_d$ | phase of the daily cycle (days, assumed) | 0.625 |
 
-: Fitted parameters of the temperature model (2022–2024).
+: Fitted parameters of the temperature model, 2022–2024.
 
 ### Numerical simulation
 
-I solved the model numerically with the Euler–Maruyama method (Kloeden and Platen, 1992; Higham, 2001). For an SDE $dX=f(X,t)\,dt+g(X,t)\,dW$ the scheme advances the solution by
+I solved the model with the Euler–Maruyama method (Kloeden & Platen, 1992; Higham, 2001). For an equation $dX=f(X,t)\,dt+g(X,t)\,dW$, the method advances the solution over a step $\Delta t$ by
 
 $$
 X_{n+1}=X_n+f(X_n,t_n)\,\Delta t+g(X_n,t_n)\sqrt{\Delta t}\;\xi_n,\qquad \xi_n\sim\mathcal{N}(0,1).
 \tag{7}
 $$
 
-The daily mean temperature $T_m+A$ (the day–night component averages out over a day) was simulated with a step of one day after a one-year warm-up, and the day–night amplitude $\varepsilon_d$ with a step of one hour. In the drift of Eq. (3), $|\sin\theta_m|$ was bounded below by 0.1. Each simulated path is one possible weather history with the statistical properties of the fitted model.
+The daily mean temperature $T_m+A$ was simulated with a step of one day after a one-year warm-up; the day–night component averages to zero over a day and does not enter it. The day–night amplitude $\varepsilon_d$ was simulated with a step of one hour. In the drift of Eq. (3), $|\sin\theta_m|$ was bounded below by 0.1.
 
 ### Model validation
 
-For each day, the 2.5th and 97.5th percentiles of 200 simulated paths define the model's 95% band (Figure 3). I repeated the procedure with 20 random seeds. On average over the seeds, the observed daily mean temperature lies inside the band on 93.2% of the 1,096 days (standard deviation 0.34 percentage points), close to the nominal 95%. As explained in Section 5.4.1, the band narrows and then widens around early April and early October.
+For each day, the 2.5th and 97.5th percentiles of 200 simulated paths form the model's 95% band (Figure 3). Averaged over 20 random seeds, the observed daily mean temperature lies inside the band on 93.2% of the 1,096 days (standard deviation 0.34 percentage points), close to the nominal 95%. As expected from Section 5.4.1, the band narrows before early April and early October and widens after.
 
 ![The model's 95% band (2.5th to 97.5th percentiles of 200 simulated paths, one random seed) and the observed daily mean temperature of Dhaka.](figures/fig3_band.pdf){width=100%}
 
-Figure 4 compares the complete model, including the day–night component computed every hour, with the observed daily temperature range. The model reproduces both the seasonal cycle and the size of the daily range. Averaged over the 1,096 days and over 200 random runs, the model's daily mean, maximum and minimum temperatures and its day–night amplitude are within 0.5 °C of the observed values (Table 3).
+Figure 4 compares the complete model, with the day–night component computed every hour, with the observed daily temperature range. The model follows both the seasonal cycle and the size of the daily range. Averaged over the 1,096 days and 200 simulated runs, its daily mean, maximum and minimum temperatures and its day–night amplitude are within 0.5 °C of the observed values (Table 3).
 
-![The complete model (one random run, hourly values; the band spans the lowest to the highest hourly value of each day) against the observed daily range and daily mean temperature.](figures/fig4_observed.pdf){width=100%}
+![The complete model (one simulated run, hourly values; the band spans the lowest to the highest hourly value of each day) and the observed daily range and daily mean temperature.](figures/fig4_observed.pdf){width=100%}
 
 ```{=latex}
 \needspace{10\baselineskip}
@@ -220,42 +270,49 @@ Figure 4 compares the complete model, including the day–night component comput
 | Daily minimum temperature | 23.56 | 23.15 |
 | Day–night amplitude (half the daily range) | 3.86 | 3.93 |
 
-: Observed and modeled temperatures (model values: mean of 200 random runs).
+: Observed and modeled temperatures (model values: mean of 200 simulated runs).
 
-Finally, to test the model on data it had not seen, I refitted it to 2022 and 2023 only and computed the band for 2024 in the same way (Figure 5). On average over 20 seeds, 87.8% of the 366 days of 2024 fall inside the predicted band. About half of the missed days occur during a cold spell in January 2024, the coldest period of the three years, which the model underestimates.
+To test the model on data it had not been fitted to, I refitted it to 2022 and 2023 only and computed its band for 2024 in the same way (Figure 5). Averaged over 20 seeds, 87.8% of the 366 days of 2024 fall inside the band. About half of the missed days fall in January 2024, the coldest period of the three years, when the model does not reach the observed low temperatures.
 
-![Test year. Band of the model fitted to 2022 and 2023 only (gray) and the band it predicts for 2024 (red shading), with the observed daily mean temperature.](figures/fig5_test_year.pdf){width=100%}
+![Test year. Band of the model fitted to 2022 and 2023 only, over the fitting years (gray) and over 2024 (red), with the observed daily mean temperature.](figures/fig5_test_year.pdf){width=100%}
 
 ## Planned methods for steps 2 to 4
 
-### Step 2: MINN with moment matching
+### Step 2: MINN trained by moment matching
 
-The standard MINN loss enforces the model equation at collocation points together with a fit to the data (Lenz et al., 2027). This is appropriate for an ordinary differential equation, which has a unique solution for given initial conditions, but not for an SDE, whose realizations differ from one another. We will therefore train the network on the statistical moments of the model rather than on individual paths, following SPINODE (O'Leary et al., 2022). The procedure has four stages. First, the mean $m(t_k)$ and variance $v(t_k)$ of the state are estimated at times $t_k$. Second, a neural network with parameters $w$ represents the part of the model to be learned. Third, the randomness is propagated through the model equations to obtain the predicted mean $\hat m(t_k;w)$ and variance $\hat v(t_k;w)$. Fourth, the parameters are found by gradient descent to minimize the moment-matching loss
+The MINN of Lenz et al. (2027) is trained with a loss that combines the model equations with the data. For an ordinary differential equation this target is well defined, because the solution is unique for given starting values. For a stochastic differential equation it is not, because every run gives a different path. We will therefore train the network on the mean and variance of the model, following SPINODE (O'Leary et al., 2022).
+
+The network will take as input a start day $t_0$, the state of the model on that day and a time $s$ between 0 and 7 days, and will return the predicted mean $\hat m(t_0,s;w)$ and variance $\hat v(t_0,s;w)$ of the state at $t_0+s$, where $w$ denotes the network's weights. Training will proceed in four stages:
+
+1. Choose start days across 2022–2024 and, for each, the state of the model on that day.
+2. From each start day, simulate many paths of the model with Eq. (7) and compute their sample mean $m$ and sample variance $v$ at each day $s=1,\dots,7$.
+3. Evaluate the network at the same start days and times.
+4. Adjust the weights $w$ by gradient descent to minimize the moment-matching loss, with each term scaled so that means and variances of different sizes count equally,
 
 $$
-\mathcal{L}(w)=\sum_{k}\Big[\big(\hat m(t_k;w)-m(t_k)\big)^2+\big(\hat v(t_k;w)-v(t_k)\big)^2\Big].
+\mathcal{L}(w)=\sum_{t_0}\sum_{s=1}^{7}\Big[\big(\hat m(t_0,s;w)-m(t_0,s)\big)^2+\big(\hat v(t_0,s;w)-v(t_0,s)\big)^2\Big].
 \tag{8}
 $$
 
-The temperature model offers a natural test case. For a linear SDE $dX=[a(t)X+b(t)]\,dt+\sigma\,dW$, Itô's formula gives closed equations for the mean and variance,
+The model equations and the noise $dW$ enter through the simulated paths of stage 2; where they enter will be documented for each version of the network. The temperature model will serve as the test case, because its mean and variance can be computed exactly. For a linear equation $dX=[a(t)X+b(t)]\,dt+\sigma\,dW$, Itô's formula gives
 
 $$
 \frac{dm}{dt}=a(t)\,m+b(t),\qquad \frac{dv}{dt}=2a(t)\,v+\sigma^2 ,
 \tag{9}
 $$
 
-which for Eq. (3) hold with $a(t)=\omega_m\cot\theta_m-r_m$ and $b(t)=r_m\bar\varepsilon_m\sin\theta_m$, and for Eq. (4) with $a=-r_d$ and $b=r_d\bar\varepsilon_d$. With the same lower bound on $|\sin\theta_m|$ as in the simulations, Eq. (9) provides exact reference moments against which the network can be checked. The mosquito model is nonlinear, and its moment equations do not close, so in step 4 the moments will be estimated from simulated paths, which is precisely the setting for which moment matching was designed. A further question concerns the data moments: SPINODE estimates them from many repeated trajectories, whereas Dhaka provides a single temperature series. We will estimate them over moving windows of days and test the sensitivity of the results to the window length. Every stage of the network, including where the model equations and the noise $dW$ enter, will be documented. The network will be evaluated by the root mean square error against the exact or simulated moments and against the data, by a regression of the error on the true value (a slope and intercept of zero indicate no bias), and by a two-sample t-test comparing the network's predictions with the simulated values.
+which holds for Eq. (3) with $a(t)=\omega_m\cos\theta_m/\sin\theta_m-r_m$ and $b(t)=r_m\bar\varepsilon_m\sin\theta_m$, and for the amplitude in Eq. (4) with $a=-r_d$ and $b=r_d\bar\varepsilon_d$. Solving Eq. (9) with the same bound on $|\sin\theta_m|$ as in the simulations gives exact values against which the network will be checked. The network will be evaluated by the root mean square error of its predicted mean and variance, by a regression of its error on the true value (a slope and intercept of zero indicate no bias), and by a two-sample t-test comparing its predictions with the reference values.
 
-### Step 3: the stochastic mosquito model
+### Step 3: stochastic mosquito model
 
-We will use the mosquito part of the model of Vaidya and Wang (2022), with aquatic mosquitoes $A$ (eggs, larvae and pupae) and adult female mosquitoes $M$, and without dengue transmission. Following the notation of that paper, in this subsection $A$ denotes a number of mosquitoes rather than the seasonal temperature component of Eq. (2). Four events change the population: recruitment of new aquatic mosquitoes, development from the aquatic to the adult stage, aquatic death and adult death. Their rates are
+We will use the mosquito part of the model of Vaidya and Wang (2022), without dengue transmission. Its state consists of the number of aquatic mosquitoes $A$ (eggs, larvae and pupae) and the number of adult female mosquitoes $M$; in this subsection $A$ follows the notation of that paper and is not the seasonal temperature component of Eq. (2), and $\theta(T)$ is the development rate of Eq. (1), not the phase of the temperature waves. Four events change the population: new aquatic mosquitoes from egg laying, development from the aquatic to the adult stage, aquatic death and adult death. Their rates are
 
 $$
 \lambda_1=k\,\delta(T)\Big(1-\frac{A}{C}\Big)M,\qquad \lambda_2=\theta(T)A,\qquad \lambda_3=\mu_a(T)A,\qquad \lambda_4=\mu_m(T)M,
 \tag{10}
 $$
 
-where $\delta$, $\theta$, $\mu_a$ and $\mu_m$ are the temperature-dependent egg-laying, development and death rates of Vaidya and Wang (2022) and $k=0.5$ (Vaidya and Wang, 2022). The carrying capacity is set to $C=10{,}000$; because no mosquito counts exist to fix it, results will also be reported relative to $C$. The temperature $T$ is supplied by the stochastic temperature model, so its randomness enters every rate. Demographic noise is added with the diffusion approximation of Allen (2017), in which each event receives an independent Wiener process and a noise term equal to the square root of its rate (Gillespie, 2000):
+where $\delta$, $\theta$, $\mu_a$ and $\mu_m$ are the temperature-dependent egg-laying, development, aquatic death and adult death rates of Vaidya and Wang (2022), and $k=0.5$ (Vaidya & Wang, 2022). The carrying capacity $C$ is set to 10,000; because no mosquito counts exist to estimate it, results will also be reported relative to $C$. The temperature $T$ comes from the stochastic temperature model, so its randomness enters every rate. Random life events will be added with the diffusion approximation (Gillespie, 2000; Allen, 2017), in which each event has its own Wiener process and a noise term equal to the square root of its rate:
 
 $$
 \begin{aligned}
@@ -265,84 +322,88 @@ dM&=(\lambda_2-\lambda_4)\,dt+\sqrt{\lambda_2}\,dW_2-\sqrt{\lambda_4}\,dW_4 .
 \tag{11}
 $$
 
-The development event appears in both equations with the same Wiener process, because one aquatic mosquito leaving the aquatic stage becomes one adult. The temperature equations (3)–(4) and the mosquito equations (11) will be solved together with the Euler–Maruyama method, Eq. (7), with a step of one hour.
+The development event uses the same Wiener process $W_2$ in both equations, because each aquatic mosquito that leaves the aquatic stage becomes an adult. The temperature equations (3)–(4) and the mosquito equations (11) will be solved together with the Euler–Maruyama method, Eq. (7), with a step of one hour. The stochastic model will be checked against the deterministic model of Vaidya and Wang (2022) by switching all random terms off.
 
 ### Step 4: final results
 
-In step 4 the MINN of step 2 will be extended to the temperature-driven mosquito model, and 200 random paths of the full model will be simulated. We will report the predicted adult mosquito population with its 95%, 90% and 85% bands. The dengue risk will be taken as proportional to the predicted adult population and compared with the weekly dengue hospital cases of Dhaka, using the timing of the yearly peaks (in weeks) and the correlation between the predicted risk and the cases. Because cases are not exactly proportional to mosquitoes, this comparison is approximate, and it will be reported as such.
+The coupled model will be simulated over 2022–2024 with 200 random paths, and the predicted number of adult mosquitoes will be reported with its mean and its 95%, 90% and 85% bands. The effect of temperature randomness will be quantified in three ways:
 
-The effect of temperature randomness will be quantified in four ways. We will compare the predictions with those of the same model driven by the smooth temperature profile, which, by Eq. (5), has the same mean temperature outside the short periods around the zeros of $\sin\theta_m$. We will switch each source of randomness (the daily mean temperature, the day–night amplitude and the mosquito events) on and off to identify the most influential one. We will vary one parameter at a time, including the noise intensities, the wave amplitudes and the carrying capacity, to measure the sensitivity of the population. Finally, we will confirm that halving the time step does not change the results.
+1. **Comparison with a smooth temperature curve.** The predicted mean will be compared with the single curve that the same model, without any randomness, gives under the smooth temperature profile of Section 5.4.1, outside the periods in which the two mean temperatures differ and the weeks that follow them.
+2. **Switching sources of randomness.** The randomness of the daily mean temperature, of the day–night amplitude and of the life events will be switched on and off in turn, to find which source changes the population most.
+3. **Sensitivity.** One parameter at a time, including the noise intensities, the temperature amplitudes and the carrying capacity, will be varied, and the time step will be halved to confirm that the results do not depend on it.
+
+Dengue risk, taken as proportional to the number of adult mosquitoes, will be compared with the weekly dengue hospital cases of Dhaka through the timing of the yearly peaks and the correlation between the two series. Since cases depend on more than mosquito numbers, this comparison is approximate and will be reported as such. Finally, the MINN of step 2 will be trained on the coupled model, and its week-ahead predictions will be compared with the simulated mean and variance using the same measures as in step 2.
 
 ## Research fields
 
-The project lies at the intersection of four fields. The random temperature and mosquito models, their estimation and their numerical solution draw on *stochastic differential equations*. The temperature-dependent life cycle comes from *mathematical biology and population dynamics*, and the MINN from *scientific machine learning*. *Epidemiology and public health* supply the setting: dengue in Dhaka, its reported hospital cases and the use of mosquito predictions to assess risk.
+The project draws on four fields. *Stochastic differential equations* provide the temperature and mosquito models, their estimation and their numerical solution. *Mathematical biology and population dynamics* provide the temperature-dependent mosquito life cycle. *Scientific machine learning* provides the MINN. *Epidemiology and public health* provide the setting: dengue in Dhaka and the use of mosquito predictions to assess risk.
 
 # Software methodology
 
-All steps are implemented in Python and can be rerun from the raw data. Table 4 lists the tools used at each stage of the work.
+All computations are written in Python and can be rerun from the raw data. Table 4 lists the main tools for each stage.
 
 | **Stage** | **Task** | **Tools** |
 |:------------------------------|:-------------------------------------------------|:--------------------------|
-| Data | Read, clean, summarize and visualize the daily temperature and dengue data | pandas, Matplotlib |
-| Step 1: temperature model | Fit the model and simulate many random paths | NumPy |
-| Step 2: MINN | Build and train the neural network and test its predictions | PyTorch, SciPy |
-| Step 3: mosquito model | Simulate the temperature-driven aquatic and adult populations | NumPy |
-| Step 4: final results | Extend the MINN, predict the mosquito population and estimate the dengue risk | NumPy, PyTorch |
-| Figures and notebooks | Produce the figures and rerun each step | Matplotlib, Jupyter, Google Colab |
-| Version control | Record every change and host the project | Git, GitHub |
+| Data | Read, clean, summarize and plot the temperature and dengue data | pandas, Matplotlib |
+| Step 1: temperature model | Fit the model and simulate random paths | NumPy |
+| Step 2: MINN | Build, train and test the network | PyTorch, SciPy |
+| Step 3: mosquito model | Simulate the temperature-driven mosquito population | NumPy |
+| Step 4: final results | Run the comparisons and train the MINN on the mosquito model | NumPy, PyTorch |
+| Figures and notebooks | Produce figures and rerun each step | Matplotlib, Jupyter, Google Colab |
+| Version control | Record every change and host the code | Git, GitHub |
 
-: Software used at each stage of the work.
+: Software used at each stage.
 
-The computations run on a laptop (HP Omen 16 Max, 32 GB RAM, NVIDIA RTX 5080 laptop GPU) or in Google Colab. The code is organized in one folder per step, containing its code, a description, its inputs, outputs and checks. All settings are kept in a single configuration file, and a run script reruns any changed step together with every later step that depends on it, so that a change in the data or in a setting propagates to every result. Earlier results are archived rather than deleted, and a Jupyter notebook is generated from the code of each step. Every step follows the same cycle: derive the equations, set the parameters from the data and the literature, simulate, compare with the data or with an exact solution, and review the result with the advisor.
+The code is organized in one folder per step, each holding its code, a description, its inputs, outputs and checks. All settings are kept in one configuration file. Each model version is a separate module with a fixed interface, so a new temperature model, mosquito model or neural network can be added and selected in the settings without changing the steps. A run script reruns any step whose code, inputs or settings have changed, together with every later step that depends on it, and archives the previous results instead of deleting them. A Jupyter notebook is generated from the code of each step so that it can also be run in Google Colab. Each step follows the same cycle: derive the equations, set the parameters from the data and the literature, simulate, compare with the data or an exact solution, and review the result with the advisor.
 
 # Feasibility
 
-## Resources, data, ethics and research environment
+## Resources, data and ethics
 
-The project is feasible with the resources at hand. All planned computations, including the training of the neural networks and the simulation of several hundred random paths of the coupled model, run on a laptop with 32 GB of RAM and an RTX 5080 laptop GPU using free, open-source Python tools. The daily temperature and dengue case data for 2022–2024 have already been collected and cleaned, and the mosquito parameters are available in published studies. Only public, aggregated data are used, so no personal or patient information is involved. The remaining work fits in one semester, Spring 2027, following the plan in Table 5, and the temperature model of step 1 has already been fitted and validated. The work is supervised by Prof. Naveen K. Vaidya, with regular meetings to review each step, within the Computational Science program at San Diego State University.
+The project can be completed with the resources available. All planned computations, including training the networks and simulating several hundred paths of the coupled model, run on a laptop with 32 GB of memory and an NVIDIA RTX 5080 laptop GPU, or in Google Colab, using free and open-source software. The temperature and dengue data for 2022–2024 have been collected and cleaned, and the mosquito parameters are published (Vaidya & Wang, 2022). Only public, aggregated data are used, so no personal or patient information is involved. Step 1 is complete, and the remaining steps are planned for Spring 2027 under the supervision of Prof. Naveen K. Vaidya, with regular meetings to review each step.
 
 ## Risks and limitations
 
-The main risk is the absence of mosquito count data for Dhaka. In addition to the model comparisons of step 4, we will compare the predicted mosquito peaks with published mosquito surveys of Dhaka, such as the larval indices studied by Islam et al. (2021), and with the dengue data.
+The main risk is that no mosquito counts are available for Dhaka, so the predicted mosquito population cannot be compared with observed numbers. The model comparisons of step 4 do not need such data; in addition, the timing of the predicted mosquito peaks will be compared with published larval surveys of Dhaka (Islam et al., 2021) and with the dengue hospital cases.
 
-The study also has limitations that we will state and address. The seasonal drift in Eq. (3) is singular where $\sin\theta_m$ vanishes, which forces a lower bound on $|\sin\theta_m|$ and widens the band near early April and early October; results in these periods will be compared with the smooth model and interpreted with care. Moment matching usually relies on many repeated trajectories, whereas Dhaka provides a single temperature series, so the choice of the window used to estimate the data moments will be tested explicitly. The mosquito rates come from Vaidya and Wang (2022) and the carrying capacity is not fitted to Dhaka, so mosquito numbers will be interpreted in relative rather than absolute terms. Finally, the temperature model underestimates unusually cold periods, such as January 2024, which will be kept in mind when interpreting winter results.
+The study also has four limitations. First, the seasonal drift in Eq. (3) is singular where $\sin\theta_m$ is zero, so it is bounded in the simulations; results for about a month after early April and early October will be interpreted with care. Second, the mosquito rates are taken from Vaidya and Wang (2022) and the carrying capacity is not estimated for Dhaka, so mosquito numbers will be interpreted in relative rather than absolute terms. Third, the temperature model underestimates unusually cold periods, such as January 2024. Fourth, dengue risk is taken as proportional to mosquito numbers, which leaves out the effect of temperature on the virus; the dengue model of step 5 would remove this limitation.
+
+## Development stages
+
+Each stage begins when the previous one is complete and ends with a written description and a review with the advisor.
+
+1. **Stochastic temperature model (completed).** Fitted to the data for 2022–2024 and tested with the 95% band, the comparison with observed daily temperatures and the 2024 test year.
+2. **MINN with moment matching.** Complete when the network reproduces the exact mean and variance of the temperature model, Eq. (9), and its error, regression and t-test results are recorded.
+3. **Stochastic mosquito model.** Complete when the model runs with the stochastic temperature model and reduces to the deterministic model when all random terms are switched off.
+4. **Final results.** Complete when the comparisons, the effect of each source of randomness, the dengue risk and the week-ahead predictions of the MINN for the mosquito model are recorded.
+5. **Dengue model (if time allows).** Complete when the dengue model has been compared with the reported hospital cases.
+
+The final report and the journal manuscript will bring the stages together.
 
 ## Time budget
 
-The plan covers Fall 2026 (completed) and Spring 2027 (planned). In Spring 2027 the tasks run one after another at 9 hours per week (Table 5), ending with a project report and a journal manuscript.
+Table 5 lists the work completed in Fall 2026 and the plan for Spring 2027, in which the tasks follow one another at 9 hours per week.
 
 ```{=latex}
-\needspace{18\baselineskip}
+\needspace{6\baselineskip}
 ```
 
 | **Task** | **Dates** | **Weeks** | **Hours** |
 |:----------------------------------------------|:-------------------------------|------:|------:|
-| *Fall 2026, completed* | | | |
+| *Fall 2026 (completed)* | | | |
 | Topic finding | 21 Aug – 20 Sep 2026 | 4 | — |
 | Background and literature review | 21 Sep – 1 Nov 2026 | 6 | — |
 | Step 1: temperature model | 2 Nov – 6 Dec 2026 | 5 | — |
-| *Spring 2027, planned* | | | |
+| *Spring 2027 (planned)* | | | |
 | Step 2: MINN for temperature | 18 Jan – 14 Feb 2027 | 4 | 36 |
 | SDSU Student Research Symposium preparation | 15–26 Feb 2027 | 2 | 18 |
 | Step 3: mosquito model | 1–21 Mar 2027 | 3 | 27 |
 | Step 4: final results | 22–28 Mar and 5–18 Apr 2027 | 3 | 27 |
 | Paper, report and presentation | 19 Apr – 2 May 2027 | 2 | 18 |
-| **Spring total (9 hours per week)** | | **14** | **126** |
-| Step 5: dengue model, if time allows | — | — | — |
+| **Spring 2027 total** | | **14** | **126** |
+| Step 5: dengue model (if time allows) | — | — | — |
 
 : Time budget. Spring break (29 March – 2 April 2027) falls within step 4.
-
-## Development stages
-
-The stages follow the order of the steps, and each stage begins when the previous one is complete.
-
-1. **Stochastic temperature model (completed in Fall 2026).** Fitted to the daily data of 2022–2024 and validated with the 95% band, the comparison of daily temperatures and the 2024 test year.
-2. **MINN with moment matching.** Done once the network reproduces the exact mean and variance of the temperature model, Eq. (9), and its accuracy, regression and t-test results are recorded.
-3. **Stochastic mosquito model.** Finished when the mosquito model runs with the random temperature of step 1 and its random terms have been checked against the smooth model.
-4. **Final results.** Complete when the MINN has been extended to the mosquito model and the predicted mosquito population, its bands, the dengue risk and the effect of each source of randomness are recorded.
-5. **Dengue model (if time allows).** Concludes with a comparison of the dengue model with the reported hospital cases, with 2024 as the test year.
-
-Each stage will end with a written description and a review with the advisor. The final report and the journal manuscript will bring all stages together.
 
 ```{=latex}
 \needspace{16\baselineskip}
@@ -350,13 +411,15 @@ Each stage will end with a written description and a review with the advisor. Th
 
 ## Gantt chart
 
+Table 6 shows the same plan month by month.
+
 | **Task** | **Aug** | **Sep** | **Oct** | **Nov** | **Dec** | **Jan** | **Feb** | **Mar** | **Apr** | **May** |
 |:----------------------------------|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
 | Topic finding | ■ | ■ | | | | | | | | |
 | Background and literature review | | ■ | ■ | | | | | | | |
 | Step 1: temperature model | | | | ■ | ■ | | | | | |
 | Step 2: MINN for temperature | | | | | | ■ | ■ | | | |
-| SDSU Student Research Symposium preparation | | | | | | | ■ | | | |
+| Symposium preparation | | | | | | | ■ | | | |
 | Step 3: mosquito model | | | | | | | | ■ | | |
 | Step 4: final results | | | | | | | | ■ | ■ | |
 | Paper, report and presentation | | | | | | | | | ■ | ■ |
@@ -413,8 +476,6 @@ Sharmin, S., Glass, K., Viennet, E., & Harley, D. (2015). Interaction of mean te
 Vaidya, N. K., Li, X., & Wang, F.-B. (2019). Impact of spatially heterogeneous temperature on the dynamics of dengue epidemics. *Discrete and Continuous Dynamical Systems – Series B*, 24(1), 321–349. https://doi.org/10.3934/dcdsb.2018099
 
 Vaidya, N. K., & Wang, F.-B. (2022). Persistence of mosquito vector and dengue: Impact of seasonal and diurnal temperature variations. *Discrete and Continuous Dynamical Systems – Series B*, 27(1), 393–420. https://doi.org/10.3934/dcdsb.2021048
-
-Vasilakis, N., Cardosa, J., Hanley, K. A., Holmes, E. C., & Weaver, S. C. (2011). Fever from the forest: Prospects for the continued emergence of sylvatic dengue virus and its impact on public health. *Nature Reviews Microbiology*, 9(7), 532–541. https://doi.org/10.1038/nrmicro2595
 
 Viet Cuong, D., Lalić, B., Petrić, M., Thanh Binh, N., & Roantree, M. (2024). Adapting physics-informed neural networks to improve ODE optimization in mosquito population dynamics. *PLoS ONE*, 19(12), e0315762. https://doi.org/10.1371/journal.pone.0315762
 

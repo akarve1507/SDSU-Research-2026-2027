@@ -23,3 +23,5 @@ Anusha A. Karve · Advisor: Prof. Naveen K. Vaidya · Committee: Prof. Barbara A
 - Slide files: `build/slides_v2/` (final); working copy `build/slides_draft/`; template `build/deck_template.html`.
 - Build: `cd build && SLIDES_DIR=slides_v2 python build_opening.py deck_template.html deck.html` → `sample/deck.html`.
 - Older versions and removed slides: `build/archive/`, `build/slides_draft_archive/`, `script/archive/` (never deleted).
+
+- **Final written proposal (for submission):** `document/COMP797_Proposal_Karve.pdf` (built from `document/proposal.md` with `document/build/make_final.sh`).
