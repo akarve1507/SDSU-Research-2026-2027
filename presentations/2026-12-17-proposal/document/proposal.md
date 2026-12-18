@@ -144,11 +144,9 @@ The project is a first step toward predicting dengue risk in Dhaka.
 
 ## What is known
 
-Three findings from earlier work frame this project. First, the life-history traits of *Aedes aegypti*, including egg laying, development, survival and biting, have been measured in the laboratory at constant temperatures, and each follows a curved thermal response (Mordecai et al., 2017). Combining these responses, Mordecai et al. (2017) estimated that dengue transmission is fastest between 26 °C and 29 °C. Second, the temperature fluctuation itself matters: at the same mean, a fluctuating temperature changes mosquito survival, development and infection (Lambrechts et al., 2011; Carrington et al., 2013), and a model of vectorial capacity depends on the daily temperature range (Liu-Helmersson et al., 2014). Third, in Bangladesh, dengue cases are associated with temperature, rainfall and humidity (Islam et al., 2018; Rahman et al., 2020; Hasan et al., 2024), and in Dhaka with the combination of mean temperature and daily temperature range (Sharmin et al., 2015). What is not known is how the random part of a real city's temperature, observed over several years, changes the size and timing of its mosquito population.
+The life cycle of *Aedes aegypti* has four stages: egg, larva, pupa and adult. Eggs, larvae and pupae live in water and together form the aquatic stage. Every stage depends on temperature. In the temperature-dependent rates of the mosquito model of Vaidya and Wang (2022), development from the aquatic stage to the adult stage is fastest near 33 °C, aquatic survival is best near 17 °C, adult survival is best near 24 °C, and egg laying rises with warmth and levels off above 30 °C. No single temperature is therefore best for every stage. Temperature also acts on the virus: after a female mosquito takes in the virus from an infected person, the virus grows inside the mosquito for 8–12 days at 25–28 °C before the mosquito can infect a healthy person (WHO, 2025), and this time changes with temperature and with daily temperature swings (Lambrechts et al., 2011). Combining the temperature responses of the mosquito and the virus, models predict that dengue spreads between about 18 °C and 34 °C and fastest between 26 °C and 29 °C (Mordecai et al., 2017).
 
-```{=latex}
-\needspace{6\baselineskip}
-```
+Laboratory studies have also shown that daily temperature swings change mosquito survival and development even when the mean temperature is the same (Carrington et al., 2013). In Dhaka, statistical studies have linked weather to dengue cases (Sharmin et al., 2015; Islam et al., 2021), but, as Section 2.1 explains, they leave out the mosquito life cycle. What is not yet known is how the random variation of a real city's temperature changes its mosquito population.
 
 ## Previous approaches and how this work will overcome them
 
@@ -169,10 +167,6 @@ The work builds on four lines of research. Table 1 summarizes the three on which
 **Stochastic population models.** Random births and deaths are usually described by a continuous-time Markov chain or by its diffusion approximation, a stochastic differential equation in which each event adds a noise term whose variance equals the event's rate (Gillespie, 2000; Allen, 2017). This approach is common in epidemic modeling but, as far as we know, has not been applied to a mosquito population driven by random temperature.
 
 **Equation-informed neural networks.** Physics-informed neural networks include the governing differential equations in their training loss (Raissi et al., 2019; Lu et al., 2021), and the MINN of Lenz et al. (2027) applies this idea to infectious disease models. A network of this kind has been trained for a mosquito population with deterministic inputs (Viet Cuong et al., 2024). For a stochastic differential equation, however, each run gives a different path, so there is no single path for the network to follow. O'Leary et al. (2022) addressed this with SPINODE, which trains the network to match the mean and covariance of the random states instead.
-
-```{=latex}
-\needspace{8\baselineskip}
-```
 
 ## Data
 
@@ -456,8 +450,6 @@ Hasan, M. N., Rahman, M., Uddin, M., et al. (2025). The 2023 fatal dengue outbre
 
 Higham, D. J. (2001). An algorithmic introduction to numerical simulation of stochastic differential equations. *SIAM Review*, 43(3), 525–546. https://doi.org/10.1137/S0036144500378302
 
-Islam, M. Z., Rutherford, S., Phung, D., et al. (2018). Correlates of climate variability and dengue fever in two metropolitan cities in Bangladesh. *Cureus*, 10(10), e3398. https://doi.org/10.7759/cureus.3398
-
 Islam, S., Haque, C. E., Hossain, S., & Hanesiak, J. (2021). Climate variability, dengue vector abundance and dengue fever cases in Dhaka, Bangladesh: A time-series study. *Atmosphere*, 12(7), 905. https://doi.org/10.3390/atmos12070905
 
 Kloeden, P. E., & Platen, E. (1992). *Numerical solution of stochastic differential equations*. Springer. https://doi.org/10.1007/978-3-662-12616-5
@@ -466,15 +458,11 @@ Lambrechts, L., Paaijmans, K. P., Fansiri, T., et al. (2011). Impact of daily te
 
 Lenz, P., Gan, G., Wang, F.-B., & Vaidya, N. K. (2027). Math-model informed neural network (MINN) for reproduction number of infectious diseases. *Journal of Computational and Applied Mathematics*, 493, 118135. https://doi.org/10.1016/j.cam.2026.118135
 
-Liu-Helmersson, J., Stenlund, H., Wilder-Smith, A., & Rocklöv, J. (2014). Vectorial capacity of *Aedes aegypti*: Effects of temperature and implications for global dengue epidemic potential. *PLoS ONE*, 9(3), e89783. https://doi.org/10.1371/journal.pone.0089783
-
 Lu, L., Meng, X., Mao, Z., & Karniadakis, G. E. (2021). DeepXDE: A deep learning library for solving differential equations. *SIAM Review*, 63(1), 208–228. https://doi.org/10.1137/19M1274067
 
 Mordecai, E. A., Cohen, J. M., Evans, M. V., et al. (2017). Detecting the impact of temperature on transmission of Zika, dengue, and chikungunya using mechanistic models. *PLoS Neglected Tropical Diseases*, 11(4), e0005568. https://doi.org/10.1371/journal.pntd.0005568
 
 O'Leary, J., Paulson, J. A., & Mesbah, A. (2022). Stochastic physics-informed neural ordinary differential equations. *Journal of Computational Physics*, 468, 111466. https://doi.org/10.1016/j.jcp.2022.111466
-
-Rahman, K. M., Sharker, Y., Rumi, R. A., et al. (2020). An association between rainy days with clinical dengue fever in Dhaka, Bangladesh: Findings from a hospital based study. *International Journal of Environmental Research and Public Health*, 17(24), 9506. https://doi.org/10.3390/ijerph17249506
 
 Raissi, M., Perdikaris, P., & Karniadakis, G. E. (2019). Physics-informed neural networks: A deep learning framework for solving forward and inverse problems involving nonlinear partial differential equations. *Journal of Computational Physics*, 378, 686–707. https://doi.org/10.1016/j.jcp.2018.10.045
 
